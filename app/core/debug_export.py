@@ -30,6 +30,9 @@ CORE_FILES = (
 )
 
 DIAGNOSTIC_PATTERNS = (
+    "basin_scan.csv",
+    "basin_scan_attractors.csv",
+    "basin_scan_progress.json",
     "basin_manifold_surface.json",
     "basin_manifold_audit.csv",
     "basin_manifold.json",

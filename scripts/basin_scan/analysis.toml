@@ -1,0 +1,6 @@
+id = "basin_scan"
+name = "Basin volume scan"
+group = "Time integration and attractors"
+description = "Scan relative basin volumes across a control parameter at one or more depths."
+entrypoint = "run.py"
+form = "basin_scan"

@@ -194,7 +194,7 @@ def plots(folder, p, upper_s, states, labels, targets, rows, adaptive=False):
     save(fig,folder,'basin_projected_slabs')
 
 
-def run(values, ctx):
+def run(values, ctx, *, make_plots=True):
     started = time.monotonic()
     p = Parameters.from_mapping(values, allow_extra=True)
     if p.N_wc <= 0:
@@ -221,7 +221,7 @@ def run(values, ctx):
     manifold_report={}
     if requested=='hybrid':
         from scripts.basin_manifold import run_manifold
-        if run_manifold(p,upper_s,eq,targets,discovery,values,ctx,target_seconds=target_seconds):
+        if run_manifold(p,upper_s,eq,targets,discovery,values,ctx,target_seconds=target_seconds,make_plots=make_plots):
             return
         report_path=ctx.folder/'basin_manifold.json'
         if report_path.is_file():manifold_report=json.loads(report_path.read_text(encoding='utf-8'))
@@ -278,9 +278,10 @@ def run(values, ctx):
                  convergence_days_median=float(np.median([r['days'] for r in results.values()])),
                  limitations='Finite-time numerical classification; intervals describe sampling uncertainty, not missed attractors or numerical error. At most one stable interior cycle is searched for; unresolved samples remain in denominator.')
     (ctx.folder/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False),encoding='utf-8')
-    ctx.checkpoint(92,'Plotting basin fractions',force=True)
-    plots(ctx.folder/'figures',p,upper_s,area_states,labels,targets,rows,adaptive=adaptive)
-    if adaptive:boundary_plot(ctx.folder/'figures',p,upper_s,area_states,labels,ids,sampling,rows)
+    if make_plots:
+        ctx.checkpoint(92,'Plotting basin fractions',force=True)
+        plots(ctx.folder/'figures',p,upper_s,area_states,labels,targets,rows,adaptive=adaptive)
+        if adaptive:boundary_plot(ctx.folder/'figures',p,upper_s,area_states,labels,ids,sampling,rows)
     ctx.checkpoint(100,'Completed basin analysis',force=True)
 
 

@@ -122,7 +122,7 @@ class Application(tk.Tk):
         if not self.page_canvas.winfo_exists(): return
         width=max(1,self.page_canvas.winfo_width())
         height=(self.page_canvas.winfo_height() if self.page=='Parameter inspection' or
-                (self.page=='Create job' and self.selected_analysis and self.selected_analysis.form in ('continuation_1d','continuation_2d','timeseries','sensitivity'))
+                (self.page=='Create job' and self.selected_analysis and self.selected_analysis.form in ('continuation_1d','continuation_2d','timeseries','sensitivity','basin_scan'))
                 else max(self.body.winfo_reqheight(),self.page_canvas.winfo_height()))
         self.page_canvas.itemconfigure(self._body_window,width=width,height=height)
         self.page_canvas.configure(scrollregion=(0,0,width,height))
@@ -348,7 +348,7 @@ class Application(tk.Tk):
             from app.sensitivity_form import SensitivityForm
             SensitivityForm(self.body,self,spec).pack(fill='both',expand=True)
             return
-        if spec.form in ('continuation_1d', 'continuation_2d', 'timeseries'):
+        if spec.form in ('continuation_1d', 'continuation_2d', 'timeseries', 'basin_scan'):
             from app.continuation_form import ContinuationForm
             ContinuationForm(self.body, self, spec, seed_id).pack(fill='both', expand=True)
             return

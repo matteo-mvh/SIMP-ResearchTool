@@ -11,6 +11,13 @@ from app.core.job_eta import (bind_creation_estimate, continuation_values,)
 # Short display labels only; backend keys and validation remain unchanged.
 CONTINUATION_LABELS = {
     'depth_count': 'Depth count',
+    'basin_sampling_mode': 'Basin method',
+    'basin_manifold_resolution': 'Manifold resolution (coarse nodes)',
+    'basin_manifold_audit': 'Independent manifold audit samples',
+    'basin_S_max': 'Common maximum initial S (0 = automatic)',
+    'basin_days': 'Maximum integration days per seed',
+    'basin_cycles': 'Search for stable periodic attractors',
+    'basin_samples': 'Volume audit samples per parameter point',
     'depths': 'Depths (m)',
     'depth_workers': 'Workers (parallel depths)',
     'x_parameter': 'X parameter',
@@ -39,7 +46,8 @@ class ContinuationForm(tk.Frame):
         super().__init__(parent, bg=C['bg'])
         self.app, self.spec = app, spec
         self.is_timeseries = spec.form == 'timeseries'
-        self.dimensions = 0 if self.is_timeseries else 1 if spec.form == 'continuation_1d' else 2
+        self.is_basin_scan = spec.form == 'basin_scan'
+        self.dimensions = 0 if self.is_timeseries else 1 if spec.form in ('continuation_1d','basin_scan') else 2
         self.controls, self.widgets = {}, {}
         self.seed = tk.StringVar(value='')
         self.name = tk.StringVar(value=spec.name)
@@ -79,11 +87,18 @@ class ContinuationForm(tk.Frame):
                 label(caption,f'{key} · {description}',9).pack(anchor='w')
                 label(caption,unit,8,muted=True).pack(anchor='w')
                 self.add_input(row,key,width=10).pack(side='right')
-        label(right,'Time-series settings' if self.is_timeseries else 'Continuation settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
+        label(right,'Basin-volume scan settings' if self.is_basin_scan else 'Time-series settings' if self.is_timeseries else 'Continuation settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
         tasks=self.scroll_panel(right)
         # Display task controls in logical groups, using the registered schema
         # as the single source of defaults, choices and supported settings.
-        if self.is_timeseries:
+        if self.is_basin_scan:
+            groups = [
+                ('Depths and control range', ('depth_count','depths','x_parameter','x_min','x_max','x_resolution')),
+                ('Basin method and integration', ('basin_sampling_mode','basin_workers','basin_backend','basin_days','basin_cycles','basin_compare_reference')),
+                ('Sampling domain and fallback', ('basin_S_max','basin_samples','basin_seed','basin_boundary_budget','basin_boundary_depth')),
+                ('Stable-manifold tracing', ('basin_manifold_resolution','basin_manifold_audit')),
+            ]
+        elif self.is_timeseries:
             groups = [('Time series', ('depth_count','depths','duration','samples',
                                        'initial_M','initial_S','initial_P','plot_groups'))]
         else:
@@ -113,6 +128,7 @@ class ContinuationForm(tk.Frame):
                 row=tk.Frame(tasks,bg='white');row.pack(fill='x',padx=px(12),pady=px(6))
                 caption = (meta.get('description', key) if self.is_timeseries else
                            CONTINUATION_LABELS.get(key, key.replace('_', ' ').capitalize()))
+                if self.is_basin_scan and key=='x_resolution':caption='Control range intervals (intervals + 1 points)'
                 label(row,caption,9,wraplength=px(340),justify='left').pack(anchor='w')
                 self.add_input(row,key,width=27).pack(fill='x',pady=(px(3),0))
                 shown.add(key)
@@ -131,6 +147,10 @@ class ContinuationForm(tk.Frame):
                    '1 depth → one panel · 2 → side by side · 4 → 2×2\n'
               'γ and β are discrete; not continuation axes.\n'
               'Output: PNG and PDF.')
+        if self.is_basin_scan:
+            help_text = ('1 / 2 / 4 depths use one / two / 2×2 panels. Each control value is independently evaluated. '
+                         'Hybrid tries the stable manifold before adaptive fallback. '
+                         'Only aggregate figures are generated. A common S ceiling is used throughout.')
         if self.dimensions == 2 and 'depth_workers' in self.controls:
             help_text += ('\nWorkers ≤ depth count. Native reuse: off initially. '
                           'Step factor 1: original step limit.')
@@ -230,6 +250,9 @@ class ContinuationForm(tk.Frame):
             if self.is_timeseries:
                 from model.timeseries_config import parse_job as parse_timeseries
                 parse_timeseries(values)
+            elif self.is_basin_scan:
+                from model.basin_scan_config import parse_scan
+                parse_scan(values)
             else:parse_job(values,self.dimensions)
             job=self.app.repo.create_job(self.name.get(),self.spec,values,seed_id=self.seed.get().strip())
             if queue:self.app.repo.enqueue([job['id']]);start_worker()
