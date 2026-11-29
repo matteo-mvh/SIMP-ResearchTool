@@ -1,0 +1,3 @@
+index,attractor,kind,color,fraction,sampled_volume,method,refinement_difference,audit_fraction,audit_ci_low,audit_ci_high
+3,MS,equilibrium,#9e9d41,0.09723269756845009,373512.4286850362,conditional manifold quadrature,0.0002853235230581286,0.078125,0.03383117690855046,0.17019537354162906
+4,P,equilibrium,#418cc8,0.9027673024315499,3467915.794800074,conditional manifold quadrature,0.0002853235230581286,0.921875,0.8298046264583709,0.9661688230914496

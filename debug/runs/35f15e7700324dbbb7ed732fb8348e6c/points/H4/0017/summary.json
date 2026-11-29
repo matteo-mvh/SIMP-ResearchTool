@@ -1,0 +1,101 @@
+{
+  "seconds": 227.65481570002157,
+  "N_wc": 425.15,
+  "H": 4.0,
+  "S_max": 190.92414796910913,
+  "samples": 256,
+  "seed": 42,
+  "workers": 8,
+  "max_days": 20000.0,
+  "domain_volume_areal": 17255010.675789863,
+  "distribution": "uniform on M>=0, HP>=0, M+HP<=N_wc, 0<=S<=S_max",
+  "cycle_discovery": "not_confirmed",
+  "fractions": [
+    {
+      "index": 3,
+      "attractor": "MS",
+      "kind": "equilibrium",
+      "color": "#9e9d41",
+      "count": 3,
+      "fraction": 0.01171875,
+      "observed_ci_low": 0.0,
+      "observed_ci_high": 0.09660009473378872,
+      "possible_fraction_upper": 0.01171875,
+      "sampled_volume": 202207.15635691246
+    },
+    {
+      "index": 4,
+      "attractor": "P",
+      "kind": "equilibrium",
+      "color": "#418cc8",
+      "count": 253,
+      "fraction": 0.98828125,
+      "observed_ci_low": 0.9033999052662113,
+      "observed_ci_high": 1.0,
+      "possible_fraction_upper": 0.98828125,
+      "sampled_volume": 17052803.51943295
+    },
+    {
+      "index": -1,
+      "attractor": "Unresolved",
+      "kind": "unresolved",
+      "color": "#a6a6a6",
+      "count": 0,
+      "fraction": 0.0,
+      "observed_ci_low": 0.0,
+      "observed_ci_high": 0.08488134473378872,
+      "possible_fraction_upper": 0.0,
+      "sampled_volume": 0.0
+    }
+  ],
+  "sampling_mode": "adaptive",
+  "requested_sampling_mode": "hybrid",
+  "manifold_attempt": {
+    "status": "fallback",
+    "saddle": "MP",
+    "saddle_state": [
+      335.49625433476155,
+      0.0,
+      21.130697216866814
+    ],
+    "eigenvalues": [
+      [
+        0.05128861094242332,
+        0.0
+      ],
+      [
+        -2.6620273682465174,
+        0.0
+      ],
+      [
+        -0.025097549218344818,
+        0.0
+      ]
+    ],
+    "method": "forward-time stable-manifold BVP; M graph over S, HP; finite terminal plane",
+    "coarse": {
+      "upper_fraction": 0.02415694770829214,
+      "P_edge": 0.20950227474697228,
+      "solves": 162,
+      "max_terminal": 5.810706741891187e-05,
+      "max_residual": 9.99828264629938e-07,
+      "horizon": 398.4452789792955,
+      "tolerance": 1e-06,
+      "quadrature_nodes": 12,
+      "S_step": 0.04
+    },
+    "reason": "Unresolved surface intersection P=0.00050414418, S=0.65",
+    "seconds": 175.5493576999288
+  },
+  "pilot_count": 16,
+  "leaf_count": 8,
+  "target_discovery_seconds": 1.6506008000578731,
+  "sampling_seconds": 49.991216400056146,
+  "backends": {
+    "reference_lsoda": 256
+  },
+  "reference_comparison": {},
+  "confidence_method": "conditional weighted Hoeffding",
+  "convergence_days_median": 7500.0,
+  "limitations": "Finite-time numerical classification; intervals describe sampling uncertainty, not missed attractors or numerical error. At most one stable interior cycle is searched for; unresolved samples remain in denominator."
+}

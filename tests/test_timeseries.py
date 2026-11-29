@@ -11,7 +11,10 @@ from scripts.timeseries_runner import integrate, run
 
 class TimeSeriesTests(unittest.TestCase):
     def test_discovery_and_validation(self):
-        self.assertEqual(set(discover()),{'timeseries','continuation_1d','continuation_2d','sensitivity'})
+        self.assertEqual(set(discover()), {
+            'timeseries', 'continuation_1d', 'continuation_2d',
+            'sensitivity', 'basin', 'basin_scan'
+        })
         p,depths,groups,initial,v=parse_job({'plot_groups':'MS, S, P','depth_count':'2','depths':'2, 4'})
         self.assertEqual(groups,['MS','S','P'])
         for invalid in ({'plot_groups':'MS, X'},{'depths':'0'},{'initial_P':100},{'plot_groups':'MM'}):
@@ -21,6 +24,7 @@ class TimeSeriesTests(unittest.TestCase):
         p,_,_,initial,_=parse_job({})
         t,y=integrate(p,initial,30,51)
         reference=solve_ivp(rhs,(0,30),[1,1,1/p.H],args=(p,),t_eval=t,rtol=1e-10,atol=1e-12)
+        self.assertTrue(reference.success)
         np.testing.assert_allclose(y[:3],reference.y*np.array([[1],[1],[p.H]]),rtol=2e-5,atol=1e-7)
         np.testing.assert_allclose(y[0]+y[2]+y[3],p.N_wc)
         np.testing.assert_allclose(y[:3,0],initial)

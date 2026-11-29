@@ -1,0 +1,5 @@
+{
+  "status": "fallback",
+  "reason": "Requires exactly two detected stable equilibria and no verified stable cycle",
+  "seconds": 5.2600051276385784e-05
+}

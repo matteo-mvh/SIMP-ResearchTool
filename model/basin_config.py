@@ -7,6 +7,12 @@ def job_schema():
     schema.update({
         'basin_sampling_mode': dict(type='choice', default='hybrid', options=['hybrid','adaptive','uniform'], category='Basin sampling',
                                     description='Hybrid traces a supported saddle manifold and checks it independently; otherwise adaptive sampling.'),
+        'basin_manifold_timeout': dict(type='float', default=600., min=0., category='Manifold tracing', unit='s',
+                                       description='Cooperative time budget per manifold attempt; 0 disables. Active audit tasks may finish before fallback.'),
+        'basin_auto_horizon': dict(type='boolean', default=False, category='Basin sampling',
+                                   description='Increase the requested horizon near weakly attracting equilibria, capped by basin_days_cap.'),
+        'basin_days_cap': dict(type='float', default=100000., min=500., category='Basin sampling', unit='days',
+                               description='Upper limit for automatic horizon; never reduces the manually requested horizon.'),
         'basin_manifold_resolution': dict(type='integer', default=12, min=6, max=64, category='Manifold tracing',
                                           description='Coarse quadrature nodes; refined solve uses twice as many and a smaller S step.'),
         'basin_manifold_audit': dict(type='integer', default=64, min=32, max=100000, category='Manifold tracing',

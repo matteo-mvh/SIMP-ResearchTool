@@ -1,0 +1,24 @@
+{
+  "completed": 21,
+  "total": 21,
+  "last": {
+    "H": 4.0,
+    "x": 500.0,
+    "status": "completed",
+    "method": "manifold",
+    "S_max": 190.92414796910913,
+    "cycle_discovery": "not_confirmed",
+    "reason": "",
+    "0": 0.0,
+    "M": 0.01812063005050159,
+    "S": 0.0,
+    "P": 0.9818793699494984,
+    "MS": 0.0,
+    "MP": 0.0,
+    "SP": 0.0,
+    "MSP": 0.0,
+    "Periodic": 0.0,
+    "Unresolved": 0.0,
+    "seconds": 189.69700759998523
+  }
+}

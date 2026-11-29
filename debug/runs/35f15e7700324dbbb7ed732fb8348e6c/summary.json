@@ -1,0 +1,19 @@
+{
+  "seconds": 119244.37315320002,
+  "parameter": "N_wc",
+  "depths": [
+    4.0
+  ],
+  "interval_count": 20,
+  "points": 21,
+  "completed": 21,
+  "failed": 0,
+  "S_max": 190.92414796910913,
+  "methods": {
+    "manifold": 9,
+    "adaptive": 12,
+    "uniform": 0
+  },
+  "sampling_domain": "Uniform in feasible M, S, HP; common S ceiling, N_wc-dependent triangle.",
+  "limitations": "Independent fixed-parameter calculations, not manifold continuation. Fractions aggregated by community; periodic and unresolved separate. Manifold results conditional; audit intervals and refinement differences retained in per-point outputs, no common error measure. No interpolation across unsampled values."
+}

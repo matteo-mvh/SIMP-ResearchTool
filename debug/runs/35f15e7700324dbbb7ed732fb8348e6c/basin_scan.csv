@@ -1,0 +1,22 @@
+H,x,status,method,seconds,S_max,cycle_discovery,reason,0,M,S,P,MS,MP,SP,MSP,Periodic,Unresolved
+4.0,1.0,completed,adaptive,36.26748590008356,190.92414796910913,analytically_excluded_MSP,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+4.0,25.95,completed,adaptive,79.65275859995745,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+4.0,50.9,completed,adaptive,110.0730382000329,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+4.0,75.85,completed,adaptive,383.6842565999832,190.92414796910913,verified,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+4.0,100.8,completed,adaptive,283.63447259995155,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+4.0,125.75,completed,adaptive,116264.2955464999,190.92414796910913,not_confirmed,"Forward checks do not establish a consistent separator: [5, -1, 5, -1, 5, -1, 5, -1, 5, -1, 5, -1, 5, -1]",0.0,0.0,0.0,0.6437499999999998,0.0,0.0,0.0,0.284375,0.0,0.07187500000000002
+4.0,150.7,completed,adaptive,90.42815679998603,190.92414796910913,not_confirmed,Independent audit did not fully agree with reconstructed graph; see audit CSV,0.0,0.0,0.0,0.7955729166666666,0.20442708333333334,0.0,0.0,0.0,0.0,0.0
+4.0,175.65,completed,manifold,54.54256020009052,190.92414796910913,not_confirmed,,0.0,0.0,0.0,0.8703233432367395,0.12967665676326043,0.0,0.0,0.0,0.0,0.0
+4.0,200.6,completed,manifold,59.72676059999503,190.92414796910913,not_confirmed,,0.0,0.0,0.0,0.9027673024315499,0.09723269756845009,0.0,0.0,0.0,0.0,0.0
+4.0,225.54999999999998,completed,manifold,67.5342101000715,190.92414796910913,not_confirmed,,0.0,0.0,0.0,0.9231154817458235,0.07688451825417651,0.0,0.0,0.0,0.0,0.0
+4.0,250.5,completed,manifold,64.08472439995967,190.92414796910913,not_confirmed,,0.0,0.0,0.0,0.9370754960388004,0.06292450396119958,0.0,0.0,0.0,0.0,0.0
+4.0,275.45,completed,manifold,65.18858269997872,190.92414796910913,not_confirmed,,0.0,0.0,0.0,0.9472276119505122,0.05277238804948779,0.0,0.0,0.0,0.0,0.0
+4.0,300.4,completed,manifold,52.6327005000785,190.92414796910913,not_confirmed,,0.0,0.0,0.0,0.954922243868816,0.04507775613118404,0.0,0.0,0.0,0.0,0.0
+4.0,325.34999999999997,completed,manifold,60.9644945000764,190.92414796910913,not_confirmed,,0.0,0.0,0.0,0.9609391076100615,0.0390608923899385,0.0,0.0,0.0,0.0,0.0
+4.0,350.3,completed,adaptive,66.93707520002499,190.92414796910913,not_confirmed,"Unresolved surface intersection P=0.00063942091, S=0.65",0.0,0.0,0.0,0.98046875,0.01953125,0.0,0.0,0.0,0.0,0.0
+4.0,375.25,completed,adaptive,355.17536200000905,190.92414796910913,not_confirmed,"Unresolved surface intersection P=0.00058819332, S=0.65",0.0,0.0,0.0,0.984375,0.015625,0.0,0.0,0.0,0.0,0.0
+4.0,400.2,completed,adaptive,246.21549570001662,190.92414796910913,not_confirmed,"Unresolved surface intersection P=0.00054348693, S=0.65",0.0,0.0,0.0,0.98828125,0.01171875,0.0,0.0,0.0,0.0,0.0
+4.0,425.15,completed,adaptive,227.80207169998903,190.92414796910913,not_confirmed,"Unresolved surface intersection P=0.00050414418, S=0.65",0.0,0.0,0.0,0.98828125,0.01171875,0.0,0.0,0.0,0.0,0.0
+4.0,450.09999999999997,completed,adaptive,234.413887099945,190.92414796910913,not_confirmed,"Unresolved surface intersection P=0.00046926523, S=0.65",0.0,0.0,0.0,0.98828125,0.0,0.0,0.0,0.0,0.0,0.01171875
+4.0,475.05,completed,manifold,206.16569960000925,190.92414796910913,not_confirmed,,0.0,0.019882354514782177,0.0,0.9801176454852178,0.0,0.0,0.0,0.0,0.0,0.0
+4.0,500.0,completed,manifold,189.69700759998523,190.92414796910913,not_confirmed,,0.0,0.01812063005050159,0.0,0.9818793699494984,0.0,0.0,0.0,0.0,0.0,0.0

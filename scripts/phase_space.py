@@ -136,6 +136,7 @@ def make_targets(p, equilibria, orbit, period):
         ident = e.community+(' '+str(seen[e.community]) if seen[e.community]>1 else '')
         targets.append(dict(id=ident, state=area(e.biomass,p.H).tolist(),
                             stable=e.stability.classification, kind='equilibrium',
+                            eigenvalues=[[float(v.real),float(v.imag)] for v in e.stability.eigenvalues],
                             color=COLORS[e.community] if seen[e.community]==1 else
                             ['#d04177','#0d849b','#9e5b21','#6073af'][((seen[e.community]-2)%4)]))
     if orbit is not None:
@@ -169,18 +170,21 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
     z = np.log(y0)
     field = field or (lambda t,z:growth(z,p))
     solver = solver or solve_ivp
+    from scripts.log_integration import integrate_segment
     chunks, elapsed, label, reason = [],0.,-1,'integration horizon reached'
+    retries=0; last_attempts=[]; min_log=z.copy()
     # Sample three successive periods to distinguish recurrence from a
     # transient passage near a cycle. No label from extrema or a single endpoint.
     interval = max(500., max((4*T for _,T,_,_ in cycles),default=0.))
     try:
         while elapsed < max_days:
             dt = min(interval,max_days-elapsed)
-            sol = solver(field,(0.,dt),z,method='LSODA',
-                            rtol=2e-8,atol=2e-10,dense_output=True)
-            if not sol.success or not physical(np.exp(sol.y),p):
+            sol, last_attempts = integrate_segment(p,z,(0.,dt),field=field,solver=solver)
+            retries += max(0,len(last_attempts)-1)
+            if sol is None:
                 reason = 'integration failed or left physical domain'
                 break
+            min_log=np.minimum(min_log,np.min(sol.y,axis=1))
             z = sol.y[:,-1]
             elapsed += dt
             if keep_path:chunks.append(area(np.exp(sol.sol(np.linspace(0,dt,100))).T,p.H))
@@ -218,7 +222,9 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
         indices = np.linspace(0,len(path)-1,180).astype(int)
         path = path[indices]
     return dict(initial=rounded(start),s_layer=k,p_layer=j,label=label,reason=reason,
-                days=round(elapsed,2),path=rounded(path))
+                days=round(elapsed,2),path=rounded(path),
+                retries=retries,last_state_area=area(np.exp(z),p.H).tolist(),
+                min_log_biomass=min_log.tolist(),last_attempts=last_attempts)
 
 
 def choose_frames(axis, locations, events, count):

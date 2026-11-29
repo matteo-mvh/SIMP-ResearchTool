@@ -1,0 +1,75 @@
+{
+  "targets": [
+    {
+      "id": "0",
+      "state": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stable": "unstable",
+      "kind": "equilibrium",
+      "color": "#777777"
+    },
+    {
+      "id": "M",
+      "state": [
+        199.64105825921422,
+        0.0,
+        0.0
+      ],
+      "stable": "unstable",
+      "kind": "equilibrium",
+      "color": "#df8531"
+    },
+    {
+      "id": "MP",
+      "state": [
+        97.89380418926223,
+        0.0,
+        95.27307517935974
+      ],
+      "stable": "unstable",
+      "kind": "equilibrium",
+      "color": "#ac476e"
+    },
+    {
+      "id": "MS",
+      "state": [
+        198.17947173965095,
+        84.61146346934363,
+        0.0
+      ],
+      "stable": "stable",
+      "kind": "equilibrium",
+      "color": "#9e9d41"
+    },
+    {
+      "id": "P",
+      "state": [
+        0.0,
+        0.0,
+        123.68078756676591
+      ],
+      "stable": "stable",
+      "kind": "equilibrium",
+      "color": "#418cc8"
+    },
+    {
+      "id": "S",
+      "state": [
+        0.0,
+        152.7393183752873,
+        0.0
+      ],
+      "stable": "unstable",
+      "kind": "equilibrium",
+      "color": "#258c58"
+    }
+  ],
+  "cycle_discovery": {
+    "status": "disabled",
+    "exclusion": null,
+    "attempts": []
+  }
+}

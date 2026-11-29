@@ -21,7 +21,8 @@ class ManifoldFailure(RuntimeError):
 
 
 class Trace:
-    def __init__(self, p, upper_s, saddle, horizon, tol, checkpoint):
+    def __init__(self, p, upper_s, saddle, horizon, tol, checkpoint, deadline=None):
+        self.deadline=deadline
         self.p = p
         self.scale = np.array([p.N_wc, upper_s, p.N_wc/p.H])
         self.q = np.asarray(saddle.biomass)/self.scale
@@ -38,12 +39,18 @@ class Trace:
         self.mesh=np.unique(np.r_[np.linspace(0,min(10,horizon),31),np.linspace(min(10,horizon),horizon,101)])
         self.max_terminal=0.;self.max_residual=0.
 
+    def check_deadline(self):
+        if self.deadline is not None and time.monotonic()>=self.deadline:
+            raise ManifoldFailure("Manifold time budget exceeded")
+
     def field(self,t,z):
+        self.check_deadline()
         # Broadcast the authoritative equations across collocation nodes.
         y=z*self.scale[:,None]
         return z*np.asarray(growth_expressions(*y,self.p,np.exp))
 
     def solve(self,bc,previous=None,delta=None):
+        self.check_deadline()
         self.count+=1
         if self.count%10==0:self.checkpoint(self.count)
         x=self.mesh
@@ -216,6 +223,13 @@ def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,m
     from scripts.basin_runner import sample_initial,fractions,export_rows
     from scripts.basin_fast import BasinPool
     started=time.monotonic();folder=ctx.folder;report=dict(status='running')
+    budget=float(values.get('basin_manifold_timeout',600.))
+    if not math.isfinite(budget) or budget<0:raise ValueError('Invalid manifold time budget')
+    deadline=started+budget if budget>0 else None
+    report['time_budget_seconds']=budget
+    def check_deadline():
+        if deadline is not None and time.monotonic()>=deadline:
+            raise ManifoldFailure('Manifold time budget exceeded')
     def fail(reason):
         report.update(status='fallback',reason=str(reason),seconds=time.monotonic()-started)
         save_json(folder/'basin_manifold.json',report)
@@ -250,10 +264,10 @@ def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,m
         def progress(stage,base):
             return lambda count:ctx.checkpoint(base,f'Manifold {stage} · {count} BVP solves')
         ctx.checkpoint(5,'Tracing coarse stable manifold',force=True)
-        a=Trace(p,upper_s,saddle,T,1e-6,progress('coarse',10)).calculate(n,.04)
+        a=Trace(p,upper_s,saddle,T,1e-6,progress('coarse',10),deadline).calculate(n,.04)
         report['coarse']={k:v for k,v in a.items() if k!='rows'}
         ctx.checkpoint(35,'Refining stable manifold and terminal horizon',force=True)
-        b=Trace(p,upper_s,saddle,T*1.1,1e-6,progress('refined',40)).calculate(2*n,.025)
+        b=Trace(p,upper_s,saddle,T*1.1,1e-6,progress('refined',40),deadline).calculate(2*n,.025)
         report['refined']={k:v for k,v in b.items() if k!='rows'}
         if not all(0<=r['upper_fraction']<=1 for r in (a,b)):
             return fail('Nonphysical geometric volume')
@@ -262,9 +276,12 @@ def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,m
         states=sample_initial(p,upper_s,audit_n,int(values.get('basin_seed',42))+117)
         workers=min(int(values.get('basin_workers',4)),audit_n)
         # Reference backend avoids Numba startup and audits the authoritative RHS.
-        def check(done,stage,seconds):ctx.checkpoint(65+20*min(1,done/(audit_n+16)),f'{stage} · {done} integrations')
+        def check(done,stage,seconds):
+            check_deadline()
+            ctx.checkpoint(65+20*min(1,done/(audit_n+16)),f'{stage} · {done} integrations')
         with BasinPool(p,targets,days,workers,'reference',check) as pool:
             check_result=audit(b,p,upper_s,targets,states,pool.evaluate)
+        check_deadline()
         lower,upper=check_result['lower'],check_result['upper'];actual=check_result['actual'];pred=check_result['predicted']
         vol=.5*p.N_wc**2*upper_s;ar=fractions(actual,targets,vol)
         unresolved=int(np.sum(actual<0));disagree=int(np.sum(actual!=pred))

@@ -1,0 +1,42 @@
+{
+  "targets": [
+    {
+      "id": "0",
+      "state": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stable": "unstable",
+      "kind": "equilibrium",
+      "color": "#777777"
+    },
+    {
+      "id": "M",
+      "state": [
+        0.6622740026512443,
+        0.0,
+        0.0
+      ],
+      "stable": "unstable",
+      "kind": "equilibrium",
+      "color": "#df8531"
+    },
+    {
+      "id": "S",
+      "state": [
+        0.0,
+        152.7393183752873,
+        0.0
+      ],
+      "stable": "stable",
+      "kind": "equilibrium",
+      "color": "#258c58"
+    }
+  ],
+  "cycle_discovery": {
+    "status": "analytically_excluded_MSP",
+    "exclusion": "P: maximum per-capita growth -0.15820462 d^-1 is negative",
+    "attempts": []
+  }
+}

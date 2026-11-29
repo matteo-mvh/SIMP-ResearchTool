@@ -19,6 +19,8 @@ MAX_FILE_SIZE = 1024 * 1024       # 1 MiB
 MAX_LOG_SIZE = 128 * 1024         # 128 KiB
 MAX_DIAGNOSTIC_FILES = 64
 MAX_PERIODIC_WORKERS = 8
+MAX_BASIN_POINT_FILES = 512
+MAX_BASIN_POINT_BYTES = 24 * 1024 * 1024
 
 CORE_FILES = (
     "config.json",
@@ -30,6 +32,16 @@ CORE_FILES = (
 )
 
 DIAGNOSTIC_PATTERNS = (
+    "timeseries_H*.csv",
+    "timeseries_diagnostics*.json",
+    "timeseries_partial_H*.csv",
+    "seeds.csv",
+    "stable_states.jsonl",
+    "curves_H*.csv",
+    "overview_H*.csv",
+    "region_samples_H*.csv",
+    "phase_space_progress.json",
+    "basin_horizon.json",
     "basin_scan.csv",
     "basin_scan_attractors.csv",
     "basin_scan_progress.json",
@@ -61,6 +73,31 @@ DIAGNOSTIC_PATTERNS = (
     "periodic_error_*.txt",
     "equilibrium_preview_error_*.txt",
 )
+
+
+# Prioritize metadata and summaries across all parameter points first.
+BASIN_POINT_PATTERNS = (
+    "parameters.json", "summary.json", "basin_manifold.json", "basin_horizon.json",
+    "basin_fractions.csv", "basin_targets.json", "basin_samples.csv",
+    "basin_sampling.json", "basin_manifold_audit.csv", "basin_comparison.csv",
+    "basin_manifold_surface.json",
+)
+
+
+def basin_point_files(source):
+    selected, skipped = [], []
+    used=0
+    for name in BASIN_POINT_PATTERNS:
+        for path in sorted(source.glob("points/H*/[0-9]*/"+name)):
+            if not path.is_file() or path.is_symlink():continue
+            relative=path.relative_to(source).as_posix()
+            try:size=path.stat().st_size
+            except OSError:
+                skipped.append(relative);continue
+            if size>MAX_FILE_SIZE or len(selected)>=MAX_BASIN_POINT_FILES or used+size>MAX_BASIN_POINT_BYTES:
+                skipped.append(relative);continue
+            selected.append(path);used+=size
+    return selected,skipped
 
 
 def log_export_warning(message):
@@ -213,6 +250,8 @@ def export_debug(repo, job, final=False, failure=None):
         files = [source / name for name in CORE_FILES]
         extra = sorted({path for pattern in DIAGNOSTIC_PATTERNS for path in source.glob(pattern)})
         files.extend(extra[:MAX_DIAGNOSTIC_FILES])
+        point_files, point_skipped=basin_point_files(source)
+        files.extend(point_files)
 
         # Export recent native workers during AND after the run.
         requests = sorted(
@@ -235,6 +274,10 @@ def export_debug(repo, job, final=False, failure=None):
                     remove_debug_tree(directory)
 
         skipped = [str(path.relative_to(source)) for path in extra[MAX_DIAGNOSTIC_FILES:]]
+        skipped.extend(point_skipped)
+        # Remove stale partial time series once the corresponding full file exists.
+        for old in target.glob("timeseries_partial_H*.csv"):
+            if not (source/old.name).is_file():old.unlink(missing_ok=True)
         for path in files:
             if not path.is_file():
                 continue

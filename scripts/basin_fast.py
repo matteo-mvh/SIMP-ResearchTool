@@ -97,7 +97,7 @@ def init_basin(p,targets,days,mode):
 def evaluate_basin(item):
     i,state=item
     if _CONTEXT is None:
-        row=classify_seed((tuple(state),0,0))
+        row=classify_seed((tuple(state),0,0),keep_path=False)
         backend='reference_lsoda'
     else:
         f,j,a,backend=_CONTEXT
@@ -115,7 +115,7 @@ def evaluate_basin(item):
             if reference['label']>=0:
                 row=reference;backend='reference_fallback'
     row.pop('path',None);row.pop('s_layer',None);row.pop('p_layer',None)
-    row['backend']=backend
+    row['backend']=backend+('_retry' if row.get('retries',0) else '')
     return i,row
 
 

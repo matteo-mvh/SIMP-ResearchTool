@@ -3,31 +3,48 @@ from dataclasses import replace
 import json
 import time
 import numpy as np
-from scipy.integrate import solve_ivp
-from model.shared_eqn import rhs, jacobian
 from model.timeseries_config import parse_job
 from app.core.control import load_args, StopRequested
 
 
-def integrate(p, initial, duration, samples, checkpoint=lambda fraction:None):
-    # M,S are already areal. Only phytoplankton is volumetric internally.
-    state=np.array([initial[0],initial[1],initial[2]/p.H])
+def integrate(p, initial, duration, samples, checkpoint=lambda fraction:None, *, report=None):
+    """Positive biomass coordinates, exact invariant zero-species faces."""
+    from scripts.log_integration import decode, integrate_segment, physical
+    initial=np.asarray(initial,dtype=float)
+    state=initial/np.array([1.,1.,p.H])
+    if not physical(state,p): raise ValueError('Initial state is outside the physical domain')
+    active=state>0
     times=np.linspace(0,duration,samples)
-    chunks=[]
-    last=0
-    # Bounded integration intervals allow cooperative pause/stop and progress.
+    z=np.log(state[active]); last=0; chunks=[state[:,None]]; attempts=[]
+    min_log=np.full(3,np.nan);min_log[active]=z
+    def snapshot(status):
+        y=np.concatenate(chunks,axis=1)
+        area=np.vstack((y[0],y[1],y[2]*p.H,p.N_wc-y[0]-y[2]*p.H))
+        diag=dict(status=status,coordinates='log biomass; zero species invariant',
+                  last_valid_day=float(times[last]),last_state_area=area[:,-1].tolist(),
+                  minimum_log_biomass=[float(x) if np.isfinite(x) else None for x in min_log],
+                  retry_count=sum(max(0,len(a['attempts'])-1) for a in attempts),segments=attempts)
+        if report is not None:report(times[:last+1],area,diag)
+        return area
+    snapshot('running')
     for end in np.unique(np.linspace(1,samples-1,min(100,samples-1),dtype=int)):
         checkpoint(last/(samples-1))
-        sol=solve_ivp(rhs,(times[last],times[end]),state,args=(p,),method='BDF',
-                      jac=lambda t,y,p:jacobian(y,p),t_eval=times[last:end+1],rtol=1e-7,atol=1e-9)
-        if not sol.success: raise RuntimeError(sol.message)
-        chunks.append(sol.y if last==0 else sol.y[:,1:])
-        state=sol.y[:,-1];last=end
-    y=np.concatenate(chunks,axis=1)
-    area=np.vstack((y[0],y[1],y[2]*p.H,p.N_wc-y[0]-y[2]*p.H))
-    if not np.all(np.isfinite(area)) or np.min(area)<-1e-5:
-        raise RuntimeError('Integration left the physical nonnegative domain; inspect initial values and settings')
-    return times,area
+        if active.any():
+            sol,records=integrate_segment(p,z,(times[last],times[end]),active=active,
+                                         audit_times=times[last:end+1],max_step=20.)
+            attempts.append(dict(start=float(times[last]),end=float(times[end]),attempts=records))
+            if sol is None:
+                snapshot('failed')
+                raise RuntimeError(f'Log integration failed after day {times[last]:g}: {records[-1]["message"]}')
+            z=sol.y[:,-1]
+            min_log[active]=np.minimum(min_log[active],np.min(sol.y,axis=1))
+            chunks.append(decode(sol.sol(times[last+1:end+1]),active))
+        else:
+            chunks.append(np.zeros((3,end-last)))
+        last=end
+        # Retain partial trajectories during the run, not just after completion.
+        if len(attempts)%10==0 or last==samples-1:snapshot('running')
+    return times,snapshot('completed')
 
 
 def run(values,ctx):
@@ -36,11 +53,21 @@ def run(values,ctx):
     p,depths,groups,initial,v=parse_job(values)
     started=time.monotonic();datasets=[]
     for i,h in enumerate(depths):
+        partial=ctx.folder/f'timeseries_partial_H{h:g}.csv'
+        diagnostic=ctx.folder/f'timeseries_diagnostics_H{h:g}.json'
+        def report(t,y,info):
+            tmp=partial.with_suffix('.tmp')
+            np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
+                       header='time_days,M_area,S_area,P_area,N_area',comments='')
+            tmp.replace(partial)
+            tmp=diagnostic.with_suffix('.tmp')
+            tmp.write_text(json.dumps(info,indent=2,allow_nan=False),encoding='utf-8');tmp.replace(diagnostic)
         t,y=integrate(replace(p,H=h),initial,float(v['duration']),int(v['samples']),
-                      lambda f:ctx.checkpoint(85*(i+f)/len(depths),f'Integrating depth {h:g} m'))
+                      lambda f:ctx.checkpoint(85*(i+f)/len(depths),f'Integrating depth {h:g} m'),report=report)
         datasets.append((h,t,y))
         np.savetxt(ctx.folder/f'timeseries_H{h:g}.csv',np.column_stack((t,y.T)),delimiter=',',
                    header='time_days,M_area,S_area,P_area,N_area',comments='')
+        partial.unlink(missing_ok=True)
     for index,group in enumerate(groups):
         ctx.checkpoint(85+14*index/len(groups),f'Plotting {group}',force=True)
         rows=2 if len(depths)==4 else 1;cols=2 if len(depths)>1 else 1

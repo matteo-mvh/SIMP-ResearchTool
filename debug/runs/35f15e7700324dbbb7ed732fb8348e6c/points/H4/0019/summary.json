@@ -1,0 +1,147 @@
+{
+  "seconds": 205.9329877999844,
+  "target_discovery_seconds": 1.6504443000303581,
+  "N_wc": 475.05,
+  "H": 4.0,
+  "S_max": 190.92414796910913,
+  "sampling_mode": "manifold",
+  "requested_sampling_mode": "hybrid",
+  "samples": 64,
+  "domain_volume_areal": 21543165.129934575,
+  "fractions": [
+    {
+      "index": 1,
+      "attractor": "M",
+      "kind": "equilibrium",
+      "color": "#df8531",
+      "fraction": 0.019882354514782177,
+      "sampled_volume": 428328.84648385266,
+      "method": "conditional manifold quadrature",
+      "refinement_difference": 9.170589830043499e-05,
+      "audit_fraction": 0.03125,
+      "audit_ci_low": 0.008612138346171874,
+      "audit_ci_high": 0.10697291770958313
+    },
+    {
+      "index": 3,
+      "attractor": "P",
+      "kind": "equilibrium",
+      "color": "#418cc8",
+      "fraction": 0.9801176454852178,
+      "sampled_volume": 21114836.283450723,
+      "method": "conditional manifold quadrature",
+      "refinement_difference": 9.170589830043499e-05,
+      "audit_fraction": 0.96875,
+      "audit_ci_low": 0.8930270822904169,
+      "audit_ci_high": 0.9913878616538281
+    }
+  ],
+  "status": "conditional_geometry_passed",
+  "saddle": "MP",
+  "saddle_state": [
+    387.9176442088433,
+    0.0,
+    20.562953060634854
+  ],
+  "eigenvalues": [
+    [
+      0.05937317166998568,
+      0.0
+    ],
+    [
+      -2.8553292017317573,
+      0.0
+    ],
+    [
+      -0.02679463156275723,
+      0.0
+    ]
+  ],
+  "method": "forward-time stable-manifold BVP; M graph over S, HP; finite terminal plane",
+  "coarse": {
+    "upper_fraction": 0.01979064861648174,
+    "P_edge": 0.18207361000199745,
+    "solves": 178,
+    "max_terminal": 5.5483394236058225e-05,
+    "max_residual": 9.992612205157737e-07,
+    "horizon": 373.20908767035786,
+    "tolerance": 1e-06,
+    "quadrature_nodes": 12,
+    "S_step": 0.04
+  },
+  "refined": {
+    "upper_fraction": 0.019882354514782177,
+    "P_edge": 0.18207361000199745,
+    "solves": 437,
+    "max_terminal": 2.0717606706280533e-05,
+    "max_residual": 9.997880986794258e-07,
+    "horizon": 410.52999643739366,
+    "tolerance": 1e-06,
+    "quadrature_nodes": 24,
+    "S_step": 0.025
+  },
+  "refinement_difference": 9.170589830043499e-05,
+  "audit_count": 64,
+  "audit_unresolved": 0,
+  "audit_disagreements": 0,
+  "side_count": 14,
+  "side_labels": [
+    3,
+    1,
+    3,
+    1,
+    3,
+    1,
+    3,
+    1,
+    3,
+    1,
+    3,
+    1,
+    3,
+    1
+  ],
+  "upper_target": "M",
+  "lower_target": "P",
+  "audit_fractions": [
+    {
+      "index": 1,
+      "attractor": "M",
+      "kind": "equilibrium",
+      "color": "#df8531",
+      "count": 2,
+      "fraction": 0.03125,
+      "observed_ci_low": 0.008612138346171874,
+      "observed_ci_high": 0.10697291770958313,
+      "possible_fraction_upper": 0.03125,
+      "sampled_volume": 673223.9103104555
+    },
+    {
+      "index": 3,
+      "attractor": "P",
+      "kind": "equilibrium",
+      "color": "#418cc8",
+      "count": 62,
+      "fraction": 0.96875,
+      "observed_ci_low": 0.8930270822904169,
+      "observed_ci_high": 0.9913878616538281,
+      "possible_fraction_upper": 0.96875,
+      "sampled_volume": 20869941.21962412
+    },
+    {
+      "index": -1,
+      "attractor": "Unresolved",
+      "kind": "unresolved",
+      "color": "#a6a6a6",
+      "count": 0,
+      "fraction": 0.0,
+      "observed_ci_low": 0.0,
+      "observed_ci_high": 0.05662405979280534,
+      "possible_fraction_upper": 0.0,
+      "sampled_volume": 0.0
+    }
+  ],
+  "upper_fraction": 0.019882354514782177,
+  "lower_fraction": 0.9801176454852178,
+  "limitations": "Assumes one single-valued separator connected to MP; finite forward audit cannot exclude additional components or cycles. Refinement difference is not a rigorous error bound."
+}

@@ -1,0 +1,69 @@
+{
+  "seconds": 45.57303760002833,
+  "N_wc": 200.0,
+  "H": 4.0,
+  "S_max": 190.92414796910913,
+  "samples": 256,
+  "seed": 42,
+  "workers": 8,
+  "max_days": 20000.0,
+  "domain_volume_areal": 3818482.9593821825,
+  "distribution": "uniform on M>=0, HP>=0, M+HP<=N_wc, 0<=S<=S_max",
+  "cycle_discovery": "disabled",
+  "fractions": [
+    {
+      "index": 3,
+      "attractor": "MS",
+      "kind": "equilibrium",
+      "color": "#9e9d41",
+      "count": 54,
+      "fraction": 0.09635416666666669,
+      "observed_ci_low": 0.0,
+      "observed_ci_high": 0.20592933751651715,
+      "possible_fraction_upper": 0.09635416666666669,
+      "sampled_volume": 367926.74348213745
+    },
+    {
+      "index": 4,
+      "attractor": "P",
+      "kind": "equilibrium",
+      "color": "#418cc8",
+      "count": 202,
+      "fraction": 0.9036458333333333,
+      "observed_ci_low": 0.7940706624834828,
+      "observed_ci_high": 1.0,
+      "possible_fraction_upper": 0.9036458333333333,
+      "sampled_volume": 3450556.215900045
+    },
+    {
+      "index": -1,
+      "attractor": "Unresolved",
+      "kind": "unresolved",
+      "color": "#a6a6a6",
+      "count": 0,
+      "fraction": 0.0,
+      "observed_ci_low": 0.0,
+      "observed_ci_high": 0.10957517084985045,
+      "possible_fraction_upper": 0.0,
+      "sampled_volume": 0.0
+    }
+  ],
+  "sampling_mode": "adaptive",
+  "requested_sampling_mode": "hybrid",
+  "manifold_attempt": {
+    "status": "fallback",
+    "reason": "Cycle discovery must be enabled and completed without a detected cycle",
+    "seconds": 8.290004916489124e-05
+  },
+  "pilot_count": 114,
+  "leaf_count": 57,
+  "target_discovery_seconds": 0.023590400000102818,
+  "sampling_seconds": 45.09524669998791,
+  "backends": {
+    "numba_lsoda": 256
+  },
+  "reference_comparison": {},
+  "confidence_method": "conditional weighted Hoeffding",
+  "convergence_days_median": 7500.0,
+  "limitations": "Finite-time numerical classification; intervals describe sampling uncertainty, not missed attractors or numerical error. At most one stable interior cycle is searched for; unresolved samples remain in denominator."
+}

@@ -1,0 +1,4 @@
+index,attractor,kind,color,count,fraction,observed_ci_low,observed_ci_high,possible_fraction_upper,sampled_volume
+3,MS,equilibrium,#9e9d41,4,0.015625,0.0,0.10050634473378872,0.015625,210035.30092702678
+4,P,equilibrium,#418cc8,252,0.984375,0.8994936552662113,1.0,0.984375,13232223.958402688
+-1,Unresolved,unresolved,#a6a6a6,0,0.0,0.0,0.08488134473378872,0.0,0.0

@@ -1,0 +1,37 @@
+{
+  "status": "fallback",
+  "saddle": "MP",
+  "saddle_state": [
+    256.727864098401,
+    0.0,
+    21.999546323647305
+  ],
+  "eigenvalues": [
+    [
+      0.03892850375900636,
+      0.0
+    ],
+    [
+      -2.371221625442756,
+      0.0
+    ],
+    [
+      -0.022552136829904517,
+      0.0
+    ]
+  ],
+  "method": "forward-time stable-manifold BVP; M graph over S, HP; finite terminal plane",
+  "coarse": {
+    "upper_fraction": 0.034104502257145626,
+    "P_edge": 0.2657179055771965,
+    "solves": 165,
+    "max_terminal": 6.348588094874821e-05,
+    "max_residual": 9.990688966055114e-07,
+    "horizon": 443.41696201221293,
+    "tolerance": 1e-06,
+    "quadrature_nodes": 12,
+    "S_step": 0.04
+  },
+  "reason": "Unresolved surface intersection P=0.00063942091, S=0.65",
+  "seconds": 46.831567400018685
+}
