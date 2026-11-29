@@ -1,0 +1,136 @@
+{
+  "engine": "pyoomph native pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting",
+  "dimensions": 1,
+  "depths": [
+    4.0
+  ],
+  "axes": [
+    {
+      "name": "N_wc",
+      "low": 60.0,
+      "high": 140.0,
+      "resolution": 200
+    }
+  ],
+  "seconds": 788.8418427000288,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D native periodic results remain individual verified locations and transects.",
+  "diagnostics": 14,
+  "depth_workers": 1,
+  "performance": {
+    "4.0": {
+      "native_initialisations": 25,
+      "native_reuses": 0,
+      "reuse_failures": 0,
+      "native_setup_seconds": 15.01869539998006,
+      "native_total_seconds": 18.312598299700767,
+      "prepared_seeds": 2,
+      "covered_seeds": 0,
+      "native_corrections": 2,
+      "adaptive_steps": 0,
+      "adaptive_fallbacks": 0,
+      "equilibrium_seconds": 34.601026899996214,
+      "oscillation_seconds": 721.1110081999796,
+      "elapsed_seconds": 755.7120666999836
+    }
+  },
+  "periodic": {
+    "4.0": {
+      "verified_points": 77,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 101,
+        "checked_locations": 101,
+        "completed_locations": 101,
+        "native_attempts": 0,
+        "search_attempts": 612,
+        "shooting_attempts": 117,
+        "direct_return_cycles": 2,
+        "analytical_exclusions": 0,
+        "refinement_rounds": 4,
+        "elapsed_seconds": 690.3389922999777,
+        "verified_periodic_locations": 77,
+        "unvisited_locations": [],
+        "incomplete_locations": [
+          [
+            0.4657159713
+          ],
+          [
+            0.1341963486
+          ],
+          [
+            0.4661159713
+          ],
+          [
+            0.1337963486
+          ],
+          [
+            0.4682159713
+          ],
+          [
+            0.1316963486
+          ],
+          [
+            0.1297980638
+          ],
+          [
+            0.4703971627
+          ],
+          [
+            0.125
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0625
+          ],
+          [
+            0.5625
+          ],
+          [
+            0.0
+          ],
+          [
+            0.625
+          ],
+          [
+            0.6875
+          ],
+          [
+            0.75
+          ],
+          [
+            0.8125
+          ],
+          [
+            0.875
+          ],
+          [
+            0.9375
+          ],
+          [
+            1.0
+          ],
+          [
+            0.59375
+          ],
+          [
+            0.609375
+          ],
+          [
+            0.6015625
+          ],
+          [
+            0.59765625
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  }
+}
