@@ -1,0 +1,26 @@
+{
+  "seconds": 46.57918000000063,
+  "depths": [
+    4.0,
+    8.0
+  ],
+  "plot_groups": [
+    "MSP",
+    "MS",
+    "P",
+    "N"
+  ],
+  "scenario_enabled": true,
+  "scenario_summary": {
+    "4.0": {
+      "completed": 0,
+      "not_completed": 1
+    },
+    "8.0": {
+      "completed": 1,
+      "not_completed": 0
+    }
+  },
+  "equation_source": "model/shared_eqn.py",
+  "units": "mmol N/m\u00b2"
+}
