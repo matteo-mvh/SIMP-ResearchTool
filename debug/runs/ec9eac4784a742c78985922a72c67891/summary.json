@@ -1,0 +1,60 @@
+{
+  "seconds": 45.58139750000555,
+  "N_wc": 100.8,
+  "H": 4.0,
+  "S_max": 191.0,
+  "samples": 256,
+  "seed": 42,
+  "workers": 8,
+  "max_days": 20000.0,
+  "requested_max_days": 20000.0,
+  "domain_volume_areal": 970341.12,
+  "distribution": "uniform on M>=0, HP>=0, M+HP<=N_wc, 0<=S<=S_max",
+  "cycle_discovery": "not_confirmed",
+  "fractions": [
+    {
+      "index": 3,
+      "attractor": "MSP",
+      "kind": "equilibrium",
+      "color": "#8055b5",
+      "count": 0,
+      "fraction": 0.0,
+      "observed_ci_low": 0.0,
+      "observed_ci_high": 0.08645822276949366,
+      "possible_fraction_upper": 1.0,
+      "sampled_volume": 0.0
+    },
+    {
+      "index": -1,
+      "attractor": "Unresolved",
+      "kind": "unresolved",
+      "color": "#a6a6a6",
+      "count": 256,
+      "fraction": 1.0,
+      "observed_ci_low": 0.9135417772305063,
+      "observed_ci_high": 1.0,
+      "possible_fraction_upper": 1.0,
+      "sampled_volume": 970341.12
+    }
+  ],
+  "sampling_mode": "adaptive",
+  "requested_sampling_mode": "hybrid",
+  "manifold_attempt": {
+    "status": "fallback",
+    "time_budget_seconds": 600.0,
+    "reason": "Requires exactly two detected stable equilibria and no verified stable cycle",
+    "seconds": 3.7499936297535896e-05
+  },
+  "pilot_count": 114,
+  "leaf_count": 57,
+  "target_discovery_seconds": 0.9583447999320924,
+  "sampling_seconds": 44.471301699988544,
+  "backends": {
+    "reference_lsoda": 225,
+    "reference_lsoda_retry": 31
+  },
+  "reference_comparison": {},
+  "confidence_method": "conditional weighted Hoeffding",
+  "convergence_days_median": 20000.0,
+  "limitations": "Finite-time numerical classification; intervals describe sampling uncertainty, not missed attractors or numerical error. At most one stable interior cycle is searched for; unresolved samples remain in denominator."
+}
