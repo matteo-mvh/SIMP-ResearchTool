@@ -1,0 +1,20 @@
+{
+  "run_id": "5dd040068209439491a776f609b842e0",
+  "analysis_id": "basin",
+  "created_at": "2026-11-29T12:03:57+00:00",
+  "started_at": "2026-11-29T12:03:58+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\basin\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261129_130357_Basin_of_attraction_test_5dd04006\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261129_130357_Basin_of_attraction_test_5dd04006"
+  ],
+  "status": "completed",
+  "ended_at": "2026-11-29T12:05:05+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
+}

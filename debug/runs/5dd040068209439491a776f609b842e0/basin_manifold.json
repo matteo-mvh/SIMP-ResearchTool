@@ -1,0 +1,6 @@
+{
+  "status": "fallback",
+  "time_budget_seconds": 600.0,
+  "reason": "Requires exactly two detected stable equilibria and no verified stable cycle",
+  "seconds": 7.920002099126577e-05
+}
