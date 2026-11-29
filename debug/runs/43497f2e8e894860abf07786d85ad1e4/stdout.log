@@ -3,9 +3,6 @@ EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
-PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
-EIGEN SOLVER WAS SET TO: scipy
-PARDISO WARNING: backward error 2.731e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
@@ -16,9 +13,15 @@ EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
+*** JIT cache Tier-2 shadow-mode MISMATCH for ecosystem: the same pre-codegen fingerprint previously produced different generated code than this run. The fingerprint's coverage (see get_precodegen_fingerprint_text() in src/codegen.cpp) is missing something - Tier 2 is NOT yet safe to trust for skipping codegen in this case. Codegen ran in full regardless; this is reported for investigation only.
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
 EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+Rotating eigenvector by 2.45913 to get <Re(eigenvector),Im(eigenvector)> = 3.98419e-11 ~ 0, maximize <Re(eigenvector),Re(eigenvector)>=0.948093 and <Im(eigenvector),Im(eigenvector)>= 0.0519069
 EIGEN SOLVER WAS SET TO: scipy

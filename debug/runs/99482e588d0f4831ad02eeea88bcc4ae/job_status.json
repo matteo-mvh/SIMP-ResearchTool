@@ -1,0 +1,18 @@
+{
+  "id": "99482e588d0f4831ad02eeea88bcc4ae",
+  "name": "Time series analysis",
+  "analysis_id": "timeseries",
+  "status": "completed",
+  "progress": 100.0,
+  "phase": "Completed",
+  "error": "",
+  "exit_code": 0,
+  "created_at": "2026-11-29T11:30:35+00:00",
+  "started_at": "2026-11-29T11:32:46+00:00",
+  "ended_at": "2026-11-29T11:33:12+00:00",
+  "exported_at": 1795951992.3113782,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": []
+}
