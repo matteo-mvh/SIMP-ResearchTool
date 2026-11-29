@@ -1,0 +1,1099 @@
+{
+  "status": "failed",
+  "last_valid_day": 1500.0,
+  "last_state_area": [
+    499.5993306893085,
+    0.012444724305152413,
+    1.5864905148731603e-198,
+    0.40066931069151224
+  ],
+  "scenario_events": [],
+  "minimum_log_biomass": [
+    6.173786103901937,
+    -4.386458496469241,
+    -456.8366184205668
+  ],
+  "retry_count": 0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 25.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 25.0,
+          "nfev": 280,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 25.0,
+      "end": 50.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 50.0,
+          "nfev": 84,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 50.0,
+      "end": 75.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 75.0,
+          "nfev": 70,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 75.0,
+      "end": 100.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 100.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 100.0,
+      "end": 125.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 125.0,
+          "nfev": 65,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 125.0,
+      "end": 150.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 150.0,
+          "nfev": 70,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 150.0,
+      "end": 175.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 175.0,
+          "nfev": 70,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 175.0,
+      "end": 200.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 200.0,
+          "nfev": 74,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 200.0,
+      "end": 225.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 225.0,
+          "nfev": 64,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 225.0,
+      "end": 250.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 250.0,
+          "nfev": 74,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 250.0,
+      "end": 275.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 275.0,
+          "nfev": 73,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 275.0,
+      "end": 300.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 300.0,
+          "nfev": 70,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 300.0,
+      "end": 325.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 325.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 325.0,
+      "end": 350.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 350.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 350.0,
+      "end": 375.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 375.0,
+          "nfev": 74,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 375.0,
+      "end": 400.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 400.0,
+          "nfev": 73,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 400.0,
+      "end": 425.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 425.0,
+          "nfev": 73,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 425.0,
+      "end": 450.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 450.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 450.0,
+      "end": 475.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 475.0,
+          "nfev": 75,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 475.0,
+      "end": 500.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 500.0,
+          "nfev": 73,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 500.0,
+      "end": 525.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 525.0,
+          "nfev": 72,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 525.0,
+      "end": 550.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 550.0,
+          "nfev": 72,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 550.0,
+      "end": 575.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 575.0,
+          "nfev": 63,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 575.0,
+      "end": 600.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 600.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 600.0,
+      "end": 625.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 625.0,
+          "nfev": 68,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 625.0,
+      "end": 650.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 650.0,
+          "nfev": 61,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 650.0,
+      "end": 675.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 675.0,
+          "nfev": 71,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 675.0,
+      "end": 700.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 700.0,
+          "nfev": 70,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 700.0,
+      "end": 725.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 725.0,
+          "nfev": 73,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 725.0,
+      "end": 750.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 750.0,
+          "nfev": 68,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 750.0,
+      "end": 775.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 775.0,
+          "nfev": 70,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 775.0,
+      "end": 800.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 800.0,
+          "nfev": 64,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 800.0,
+      "end": 825.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 825.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 825.0,
+      "end": 850.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 850.0,
+          "nfev": 64,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 850.0,
+      "end": 875.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 875.0,
+          "nfev": 68,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 875.0,
+      "end": 900.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 900.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 900.0,
+      "end": 925.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 925.0,
+          "nfev": 66,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 925.0,
+      "end": 950.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 950.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 950.0,
+      "end": 975.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 975.0,
+          "nfev": 72,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 975.0,
+      "end": 1000.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1000.0,
+          "nfev": 65,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1000.0,
+      "end": 1025.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1025.0,
+          "nfev": 71,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1025.0,
+      "end": 1050.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1050.0,
+          "nfev": 66,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1050.0,
+      "end": 1075.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1075.0,
+          "nfev": 71,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1075.0,
+      "end": 1100.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1100.0,
+          "nfev": 68,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1100.0,
+      "end": 1125.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1125.0,
+          "nfev": 66,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1125.0,
+      "end": 1150.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1150.0,
+          "nfev": 65,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1150.0,
+      "end": 1175.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1175.0,
+          "nfev": 69,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1175.0,
+      "end": 1200.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1200.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1200.0,
+      "end": 1225.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1225.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1225.0,
+      "end": 1250.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1250.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1250.0,
+      "end": 1275.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1275.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1275.0,
+      "end": 1300.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1300.0,
+          "nfev": 61,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1300.0,
+      "end": 1325.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1325.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1325.0,
+      "end": 1350.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1350.0,
+          "nfev": 61,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1350.0,
+      "end": 1375.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1375.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1375.0,
+      "end": 1400.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1400.0,
+          "nfev": 67,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1400.0,
+      "end": 1425.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1425.0,
+          "nfev": 62,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1425.0,
+      "end": 1450.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1450.0,
+          "nfev": 62,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1450.0,
+      "end": 1475.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1475.0,
+          "nfev": 62,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "start": 1475.0,
+      "end": 1500.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "LSODA",
+          "max_step": 20.0,
+          "rtol": 2e-08,
+          "atol": 2e-10,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "reached": 1500.0,
+          "nfev": 62,
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}

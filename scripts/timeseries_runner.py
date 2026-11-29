@@ -7,6 +7,52 @@ from model.timeseries_config import parse_job
 from app.core.control import load_args, StopRequested
 
 
+def _write_output(path, writer, *, optional=False):
+    """Atomic output with bounded retries for transient Windows file locks.
+
+    Debug snapshots are best-effort; essential results still raise on failure.
+    Use a unique temporary sibling and close it before writing (Windows).
+    """
+    import os
+    import tempfile
+    import sys
+    from pathlib import Path
+    path = Path(path)
+    tmp = None
+    try:
+        fd, name = tempfile.mkstemp(prefix=path.name+'.', suffix='.debugtmp', dir=path.parent)
+        tmp = Path(name)
+        os.close(fd)
+        writer(tmp)
+        for attempt in range(7):
+            try:
+                os.replace(tmp, path)
+                return True
+            except PermissionError:
+                if attempt == 6:
+                    raise
+                time.sleep(min(.05*2**attempt, .8))
+    except OSError as exc:
+        if not optional:
+            raise
+        print(f'WARNING: Debug snapshot not updated: {path.name}: {exc}', file=sys.stderr, flush=True)
+        return False
+    finally:
+        if tmp is not None:
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError as exc:
+                print(f'WARNING: Temporary snapshot cleanup deferred: {tmp.name}: {exc}', file=sys.stderr, flush=True)
+
+
+def _remove_partial(path):
+    try:
+        path.unlink(missing_ok=True)
+    except OSError as exc:
+        import sys
+        print(f'WARNING: Partial snapshot cleanup deferred: {path.name}: {exc}', file=sys.stderr, flush=True)
+
+
 def integrate(p, initial, duration, samples, checkpoint=lambda fraction:None, *, report=None):
     """Positive biomass coordinates, exact invariant zero-species faces."""
     from scripts.log_integration import decode, integrate_segment, physical
@@ -60,25 +106,23 @@ def run(values,ctx):
         partial=ctx.folder/f'timeseries_partial_H{h:g}.csv'
         diagnostic=ctx.folder/f'timeseries_diagnostics_H{h:g}.json'
         def report(t,y,info):
-            tmp=partial.with_suffix('.tmp')
-            np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
-                       header='time_days,M_area,S_area,P_area,N_area',comments='')
-            tmp.replace(partial)
-            tmp=diagnostic.with_suffix('.tmp')
-            tmp.write_text(json.dumps(info,indent=2,allow_nan=False),encoding='utf-8');tmp.replace(diagnostic)
+            _write_output(partial,lambda tmp:np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
+                          header='time_days,M_area,S_area,P_area,N_area',comments=''),optional=True)
+            _write_output(diagnostic,lambda tmp:tmp.write_text(json.dumps(info,indent=2,allow_nan=False),
+                          encoding='utf-8'),optional=True)
         ph=replace(p,H=h)
         progress=lambda f:ctx.checkpoint(85*(i+f)/len(depths),f'Integrating depth {h:g} m')
         if actions:
             t,y,parameters,history,events=run_scenario(ph,initial,float(v['duration']),int(v['samples']),actions,progress,report)
-            (ctx.folder/f'scenario_events_H{h:g}.json').write_text(json.dumps(events,indent=2,allow_nan=False),encoding='utf-8')
+            _write_output(ctx.folder/f'scenario_events_H{h:g}.json',lambda tmp:tmp.write_text(json.dumps(events,indent=2,allow_nan=False),encoding='utf-8'))
             event_summaries[str(h)]=dict(completed=sum(e['status']=='completed' for e in events),not_completed=sum(e['status']!='completed' for e in events))
         else:
             t,y=integrate(ph,initial,float(v['duration']),int(v['samples']),progress,report=report)
             parameters=[ph]*len(t);history=None;events=[]
         datasets.append((h,t,y,events))
-        np.savetxt(ctx.folder/f'timeseries_H{h:g}.csv',np.column_stack((t,y.T)),delimiter=',',
-                   header='time_days,M_area,S_area,P_area,N_area',comments='')
-        partial.unlink(missing_ok=True)
+        _write_output(ctx.folder/f'timeseries_H{h:g}.csv',lambda tmp:np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
+                      header='time_days,M_area,S_area,P_area,N_area',comments=''))
+        _remove_partial(partial)
         ctx.checkpoint(85*(i+1)/len(depths),f'Flux diagnostics at {h:g} m',force=True)
         export_fluxes(ctx.folder,h,t,y,parameters,history,events)
     for index,group in enumerate(groups):
@@ -95,8 +139,8 @@ def run(values,ctx):
             ax.set(title=f'H = {h:g} m',xlabel='Time (days)',ylabel='Areal amount (mmol N/m²)')
             ax.grid(alpha=.2);ax.legend(frameon=False)
         fig.tight_layout();save(fig,ctx.folder/'figures',f'timeseries_{index+1:02d}_{group}')
-    (ctx.folder/'summary.json').write_text(json.dumps({'seconds':time.monotonic()-started,
-        'depths':depths,'plot_groups':groups,'scenario_enabled':bool(actions),'scenario_summary':event_summaries,'equation_source':'model/shared_eqn.py','units':'mmol N/m²'},indent=2))
+    _write_output(ctx.folder/'summary.json',lambda tmp:tmp.write_text(json.dumps({'seconds':time.monotonic()-started,
+        'depths':depths,'plot_groups':groups,'scenario_enabled':bool(actions),'scenario_summary':event_summaries,'equation_source':'model/shared_eqn.py','units':'mmol N/m²'},indent=2),encoding='utf-8'))
     ctx.checkpoint(100,'Completed time series',force=True)
 
 
