@@ -1,0 +1,196 @@
+{
+  "engine": "pyoomph native pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting",
+  "dimensions": 1,
+  "depths": [
+    4.0
+  ],
+  "axes": [
+    {
+      "name": "N_wc",
+      "low": 1.0,
+      "high": 500.0,
+      "resolution": 100
+    }
+  ],
+  "seconds": 1476.790914000012,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D native periodic results remain individual verified locations and transects.",
+  "diagnostics": 17,
+  "depth_workers": 1,
+  "performance": {
+    "4.0": {
+      "native_initialisations": 29,
+      "native_reuses": 0,
+      "reuse_failures": 0,
+      "native_setup_seconds": 40.85415899998043,
+      "native_total_seconds": 90.00104300014209,
+      "prepared_seeds": 9,
+      "covered_seeds": 0,
+      "native_corrections": 9,
+      "adaptive_steps": 0,
+      "adaptive_fallbacks": 0,
+      "equilibrium_seconds": 209.32930700003635,
+      "oscillation_seconds": 875.0506914999569,
+      "elapsed_seconds": 1084.3800500000361
+    }
+  },
+  "periodic": {
+    "4.0": {
+      "verified_points": 11,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 49,
+        "checked_locations": 49,
+        "completed_locations": 49,
+        "native_attempts": 0,
+        "search_attempts": 225,
+        "shooting_attempts": 41,
+        "direct_return_cycles": 0,
+        "analytical_exclusions": 1,
+        "refinement_rounds": 3,
+        "elapsed_seconds": 744.2062920000171,
+        "verified_periodic_locations": 11,
+        "unvisited_locations": [],
+        "incomplete_locations": [
+          [
+            0.1397509176
+          ],
+          [
+            0.1929003561
+          ],
+          [
+            0.1393509176
+          ],
+          [
+            0.1933003561
+          ],
+          [
+            0.1960524012
+          ],
+          [
+            0.1347509176
+          ],
+          [
+            0.1979003561
+          ],
+          [
+            0.1347162984
+          ],
+          [
+            0.125
+          ],
+          [
+            0.25
+          ],
+          [
+            0.0625
+          ],
+          [
+            0.3125
+          ],
+          [
+            0.375
+          ],
+          [
+            0.4375
+          ],
+          [
+            0.5
+          ],
+          [
+            0.5625
+          ],
+          [
+            0.625
+          ],
+          [
+            0.6875
+          ],
+          [
+            0.75
+          ],
+          [
+            0.8125
+          ],
+          [
+            0.875
+          ],
+          [
+            0.9375
+          ],
+          [
+            1.0
+          ],
+          [
+            0.2239501781
+          ],
+          [
+            0.28125
+          ],
+          [
+            0.03125
+          ],
+          [
+            0.90625
+          ],
+          [
+            0.2109252671
+          ],
+          [
+            0.046875
+          ],
+          [
+            0.296875
+          ],
+          [
+            0.015625
+          ],
+          [
+            0.890625
+          ],
+          [
+            0.2174377226
+          ],
+          [
+            0.0546875
+          ],
+          [
+            0.2890625
+          ],
+          [
+            0.0078125
+          ],
+          [
+            0.8984375
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  },
+  "flux_diagnostics": {
+    "4.0": {
+      "equilibrium_rows": 9237,
+      "cycle_rows": 33,
+      "missing_cycle_flux_locations": [],
+      "figures": [
+        "fluxes_N_wc_H4_0",
+        "fluxes_N_wc_H4_M",
+        "fluxes_N_wc_H4_MP",
+        "fluxes_N_wc_H4_MS",
+        "fluxes_N_wc_H4_P",
+        "fluxes_N_wc_H4_S",
+        "fluxes_N_wc_H4_MSP",
+        "fluxes_N_wc_H4_SP",
+        "fluxes_N_wc_H4_periodic"
+      ],
+      "flux_basis": "areal, signed losses; P multiplied by H",
+      "cycle_summary": "trapezoidal mean and sampled extrema; no additional integration",
+      "seconds": 340.08346140000504
+    }
+  }
+}

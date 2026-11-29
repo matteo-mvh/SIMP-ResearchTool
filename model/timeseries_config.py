@@ -7,6 +7,8 @@ from model.shared_eqn import Parameters
 def job_schema():
     schema=parameter_schema()
     schema.update({
+        'scenario_enabled':dict(type='boolean',default=False,description='Enable scenario interventions'),
+        'scenario_actions':dict(type='string',default='[]',description='Scenario catalogue actions (JSON)'),
         'depth_count':dict(type='choice',default='1',options=['1','2','4'],description='Depth panels'),
         'depths':dict(type='string',default='4',description='Depths (m), comma separated'),
         'duration':dict(type='float',default=1000.,min=.001,description='Simulation duration (days)'),
@@ -37,4 +39,6 @@ def parse_job(values):
     p=Parameters.from_mapping({**v,'H':depths[0]},allow_extra=True)
     if initial[0]+initial[2]>p.N_wc:
         raise ValueError('Initial M + P must not exceed the water-column inventory N_wc (areal units)')
+    from model.scenario_config import parse_scenario
+    parse_scenario(v)
     return p,depths,groups,initial,v

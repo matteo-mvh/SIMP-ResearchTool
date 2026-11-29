@@ -90,7 +90,7 @@ _CONTEXT=None
 
 def init_basin(p,targets,days,mode):
     global _CONTEXT
-    init_worker(p,targets,days)
+    init_worker(p,targets,days,extension_days=max(days,100000.))
     _CONTEXT=make_kernel(p) if mode!='reference' else None
 
 

@@ -135,6 +135,33 @@ class ContinuationForm(tk.Frame):
 
         for title,keys in groups:
             add_group(title,keys)
+        if self.is_timeseries:
+            from app.scenario_form import edit_scenario
+            self.controls['scenario_enabled']=tk.BooleanVar(value=False)
+            self.controls['scenario_actions']=tk.StringVar(value='[]')
+            card=ttk.LabelFrame(tasks,text='Scenario interventions',padding=8)
+            card.pack(fill='x',padx=px(12),pady=px(8))
+            scenario_note=tk.StringVar(value='No interventions — standard time integration')
+            def configure_scenario():
+                import json
+                try:duration=float(self.controls['duration'].get())
+                except ValueError:
+                    messagebox.showerror('Invalid duration','Enter a valid simulation duration first.',parent=self);return False
+                result=edit_scenario(self,self.controls['scenario_actions'].get(),duration)
+                if result is None:return False
+                self.controls['scenario_actions'].set(result)
+                scenario_note.set(f'{len(json.loads(result))} configured intervention(s)')
+                return True
+            def toggle_scenario():
+                enabled=self.controls['scenario_enabled']
+                if enabled.get():
+                    if not configure_scenario():enabled.set(False)
+                if not enabled.get():scenario_note.set('No interventions — standard time integration')
+                scenario_button.configure(state='normal' if enabled.get() else 'disabled')
+            ttk.Checkbutton(card,text='Enable scenario',variable=self.controls['scenario_enabled'],command=toggle_scenario).pack(anchor='w')
+            scenario_button=ttk.Button(card,text='Open scenario catalogue',command=configure_scenario,state='disabled')
+            scenario_button.pack(fill='x',pady=4)
+            ttk.Label(card,textvariable=scenario_note,wraplength=px(320)).pack(anchor='w')
         # Automatically expose future task settings declared by continuation_config.
         # Do not add undeclared options: the job validator must accept every field.
         if not self.is_timeseries:

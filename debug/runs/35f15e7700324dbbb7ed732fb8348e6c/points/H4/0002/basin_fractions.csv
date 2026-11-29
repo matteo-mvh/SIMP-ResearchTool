@@ -1,3 +1,0 @@
-index,attractor,kind,color,count,fraction,observed_ci_low,observed_ci_high,possible_fraction_upper,sampled_volume
-3,MSP,equilibrium,#8055b5,256,1.0,0.9151186552662113,1.0,1.0,247324.0958999238
--1,Unresolved,unresolved,#a6a6a6,0,0.0,0.0,0.08488134473378872,0.0,0.0

@@ -677,6 +677,13 @@ def verify_cycle(p, cycle, diagnostic=None, heartbeat=None):
             row.update({name+'_min': float(values.min()), name+'_max': float(values.max()),
                         name+'_mean': float(values[:-1].mean())})
         row['cycle_log_state'] = z0.tolist()  # Preserve phase for the offline 3D viewer.
+        # Reuse the already verified 513 samples; do not repeat integration.
+        try:
+            from scripts.continuation_fluxes import cycle_flux_statistics
+            row['flux_statistics'] = cycle_flux_statistics(states,p)
+        except Exception as exc:
+            row['flux_error'] = str(exc)
+            traceback.print_exc()
         diagnostic['verification_reason'] = 'verified_stable_cycle'
         return dict(row=row, seed=dict(log_state=z0.tolist(), period=T))
     except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError) as exc:
@@ -2025,6 +2032,22 @@ def run(values, ctx, dimensions):
     else:
         plot_2d(datasets, axes, ctx.folder/'figures',)
 
+    flux_summary = {}
+    if dimensions == 1:
+        from scripts.continuation_fluxes import write_diagnostics
+        for i,d in enumerate(datasets):
+            start_flux=time.monotonic()
+            try:
+                result=write_diagnostics(d,base,axes[0],ctx.folder,
+                    checkpoint=lambda msg:ctx.checkpoint(94+5*i/len(datasets),msg,force=True))
+                flux_summary[str(d['H'])]=dict(result,seconds=time.monotonic()-start_flux)
+            except StopRequested:
+                raise
+            except Exception as exc:
+                traceback.print_exc()
+                (ctx.folder/f'flux_diagnostics_error_H{d["H"]:g}.txt').write_text(traceback.format_exc(),encoding='utf-8')
+                flux_summary[str(d['H'])]=dict(error=str(exc),seconds=time.monotonic()-start_flux)
+
     summary = dict(
         engine='pyoomph native pseudo-arclength',
         periodic_engine=(
@@ -2090,6 +2113,7 @@ def run(values, ctx, dimensions):
             for d in datasets
         }
 
+    if dimensions == 1:summary['flux_diagnostics']=flux_summary
     write_json(ctx.folder/'summary.json', summary,)
     ctx.checkpoint(100, 'Completed native continuation', force=True,)
     return datasets

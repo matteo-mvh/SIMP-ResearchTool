@@ -33,6 +33,9 @@ CORE_FILES = (
 
 DIAGNOSTIC_PATTERNS = (
     "timeseries_H*.csv",
+    "timeseries_fluxes_H*.csv",
+    "timeseries_parameters_H*.csv",
+    "scenario_events_H*.json",
     "timeseries_diagnostics*.json",
     "timeseries_partial_H*.csv",
     "seeds.csv",
@@ -61,6 +64,9 @@ DIAGNOSTIC_PATTERNS = (
     "basin_samples.csv",
     "basin_comparison.csv",
     "branches_*.csv",
+    "equilibrium_fluxes_H*.csv",
+    "cycle_fluxes_H*.csv",
+    "flux_diagnostics_error_H*.txt",
     "stable_orbit_scan_*.csv",
     "figures_revised/hopf_audit_*.json",
     "figures_revised/bifurcation*.csv",

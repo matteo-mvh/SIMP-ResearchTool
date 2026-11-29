@@ -149,7 +149,7 @@ def make_targets(p, equilibria, orbit, period):
 _CONTEXT = None
 
 
-def init_worker(p, targets, duration):
+def init_worker(p, targets, duration, extension_days=None):
     global _CONTEXT
     eq = [(i,np.array(t['state']),np.maximum(abs(np.array(t['state'])),1.))
           for i,t in enumerate(targets) if t['kind']=='equilibrium' and t['stable']=='stable']
@@ -160,11 +160,12 @@ def init_worker(p, targets, duration):
         path = np.asarray(t['path'])
         scale = np.maximum(np.ptp(path,axis=0), 1e-4*np.maximum(np.mean(path,axis=0),1.))
         cycles.append((i,float(t['period']),scale,cKDTree(path/scale)))
-    _CONTEXT = p,eq,cycles,duration
+    _CONTEXT = p,eq,cycles,duration,max(duration,extension_days or duration)
 
 
 def classify_seed(item, *, keep_path=True, field=None, solver=None):
-    p,eq,cycles,max_days = _CONTEXT
+    p,eq,cycles,max_days,hard_cap = _CONTEXT
+    extensions = 0
     y0,k,j = item
     start = area(y0,p.H)
     z = np.log(y0)
@@ -177,7 +178,14 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
     # transient passage near a cycle. No label from extrema or a single endpoint.
     interval = max(500., max((4*T for _,T,_,_ in cycles),default=0.))
     try:
-        while elapsed < max_days:
+        while True:
+            # Only extend after an unresolved trajectory reaches its current horizon.
+            # Resume the accepted logarithmic state; do not restart from y0.
+            if elapsed >= max_days:
+                if max_days >= hard_cap:
+                    break
+                max_days = min(2*max_days,hard_cap)
+                extensions += 1
             dt = min(interval,max_days-elapsed)
             sol, last_attempts = integrate_segment(p,z,(0.,dt),field=field,solver=solver)
             retries += max(0,len(last_attempts)-1)
@@ -186,7 +194,7 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
                 break
             min_log=np.minimum(min_log,np.min(sol.y,axis=1))
             z = sol.y[:,-1]
-            elapsed += dt
+            elapsed = min(max_days,elapsed+dt)
             if keep_path:chunks.append(area(np.exp(sol.sol(np.linspace(0,dt,100))).T,p.H))
             found = []
             tail = area(np.exp(sol.sol(np.linspace(max(0.,dt-min(250.,dt)),dt,8))).T,p.H)
@@ -222,7 +230,7 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
         indices = np.linspace(0,len(path)-1,180).astype(int)
         path = path[indices]
     return dict(initial=rounded(start),s_layer=k,p_layer=j,label=label,reason=reason,
-                days=round(elapsed,2),path=rounded(path),
+                days=round(elapsed,2),path=rounded(path),extensions=extensions,
                 retries=retries,last_state_area=area(np.exp(z),p.H).tolist(),
                 min_log_biomass=min_log.tolist(),last_attempts=last_attempts)
 

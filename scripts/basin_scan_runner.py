@@ -86,40 +86,61 @@ def plot(folder, axis, depths, records, upper_s):
     from matplotlib.lines import Line2D
     from matplotlib.ticker import PercentFormatter
     from model.parameter_metadata import parameter_schema
-    unit = parameter_schema()[axis.name]['unit']
-    x = np.linspace(axis.low,axis.high,axis.resolution+1)
-    width = (axis.high-axis.low)/axis.resolution*.87
-    rows,cols = (2,2) if len(depths)==4 else (1,len(depths))
-    categories = [c for c in ORDER if any(r.get(c,0)>0 for r in records)]
-    # Bars represent only computed nodes, not an interpolation or exact threshold.
-    fig, axs = plt.subplots(rows,cols,figsize=(6.4*cols,4.2*rows),squeeze=False,sharex=True,sharey=True)
-    for H,ax in zip(depths,axs.flat):
-        data = [r for r in records if r['H']==H and r['status']=='completed']
-        xp = np.array([r['x'] for r in data]); bottom = np.zeros(len(data))
-        for c in categories:
-            y = np.array([r[c] for r in data]); ax.bar(xp,y,width=width,bottom=bottom,color=COLORS[c],linewidth=0)
-            bottom += y
-        for method,marker in [('manifold','D'),('adaptive','o'),('uniform','s')]:
-            points=[r['x'] for r in data if r['method']==method]
-            ax.scatter(points,[-.045]*len(points),marker=marker,s=16,c='#444444',clip_on=False,zorder=5)
-        ax.set(title=f'H = {H:g} m',xlabel=f'{axis.name} [{unit}]',ylabel='Relative basin volume',ylim=(-.075,1.02),xlim=(x[0]-width/2,x[-1]+width/2))
-        ax.yaxis.set_major_formatter(PercentFormatter(1)); ax.set_yticks(np.linspace(0,1,6)); ax.grid(axis='y',alpha=.18); ax.set_axisbelow(True)
+    unit=parameter_schema()[axis.name]['unit']
+    x=np.linspace(axis.low,axis.high,axis.resolution+1)
+    rows,cols=(2,2) if len(depths)==4 else (1,len(depths))
+    categories=[c for c in ORDER if any(r.get(c,0)>0 for r in records if r['status']=='completed')]
+    methods=[('manifold','D'),('adaptive','o'),('uniform','s')]
     handles=[Patch(color=COLORS[c],label=c) for c in categories]
-    handles += [Line2D([],[],marker=m,ls='',color='#444444',label=l,markersize=5) for l,m in [('Manifold','D'),('Adaptive','o'),('Uniform','s')] if any(r['method']==l.lower() for r in records)]
-    if handles: fig.legend(handles=handles,loc='lower center',ncol=min(6,len(handles)),frameon=False,fontsize=9)
-    fig.suptitle(f'Relative basin volume across {axis.name} · common S₀ ceiling {upper_s:.3g} mmol N/m²')
-    fig.tight_layout(rect=(0,.12,1,.94)); save(fig,folder,'basin_volume_scan')
-    # Separate resolved categories on lines: markers only, no fabricated interpolation.
-    fig, axs = plt.subplots(rows,cols,figsize=(6.4*cols,4.2*rows),squeeze=False,sharex=True,sharey=True)
-    for H,ax in zip(depths,axs.flat):
-        data=[r for r in records if r['H']==H and r['status']=='completed']
-        for c in categories:
-            for method, marker in [('manifold','D'),('adaptive','o'),('uniform','s')]:
-                ds=[r for r in data if r['method']==method]
-                if ds: ax.scatter([r['x'] for r in ds],[r[c] for r in ds],color=COLORS[c],marker=marker,s=20,alpha=.9)
-        ax.set(title=f'H = {H:g} m',xlabel=f'{axis.name} [{unit}]',ylabel='Relative basin volume',ylim=(-.035,1.035));ax.yaxis.set_major_formatter(PercentFormatter(1));ax.grid(alpha=.18)
-    if handles:fig.legend(handles=handles,loc='lower center',ncol=min(6,len(handles)),frameon=False,fontsize=9)
-    fig.suptitle('Basin fractions at calculated parameter values (no interpolation)');fig.tight_layout(rect=(0,.12,1,.94));save(fig,folder,'basin_volume_points')
+    handles += [Line2D([],[],marker=m,ls='',color='#444444',label=l.title(),markersize=5)
+                for l,m in methods if any(r['method']==l for r in records)]
+    for stacked,name in [(True,'basin_volume_scan'),(False,'basin_volume_points')]:
+        fig,axs=plt.subplots(rows,cols,figsize=(6.4*cols,4.2*rows),squeeze=False,sharex=True,sharey=True)
+        for H,ax in zip(depths,axs.flat):
+            data=[r for r in records if r['H']==H and r['status']=='completed']
+            # Keep the complete expected grid; NaNs break lines and areas at failures/missing nodes.
+            lookup={int(np.argmin(abs(x-r['x']))):r for r in data}
+            valid=np.array([i in lookup for i in range(len(x))])
+            bottom=np.where(valid,0.,np.nan)
+            for c in categories:
+                y=np.array([float(lookup[i][c]) if i in lookup else np.nan for i in range(len(x))])
+                if stacked:
+                    ax.fill_between(x,bottom,bottom+y,where=valid,color=COLORS[c],linewidth=0)
+                    # Display isolated computed nodes even when no adjacent value exists.
+                    isolated=valid & ~np.r_[False,valid[:-1]] & ~np.r_[valid[1:],False]
+                    ax.vlines(x[isolated],bottom[isolated],(bottom+y)[isolated],color=COLORS[c],lw=3)
+                    bottom=bottom+y
+                else:
+                    ax.plot(x,y,color=COLORS[c],lw=1.8)
+                    for method,marker in methods:
+                        ds=[r for r in data if r['method']==method]
+                        if ds:ax.scatter([r['x'] for r in ds],[r[c] for r in ds],color=COLORS[c],marker=marker,s=17,zorder=3)
+            if stacked:
+                for method,marker in methods:
+                    xp=[r['x'] for r in data if r['method']==method]
+                    ax.scatter(xp,[-.045]*len(xp),marker=marker,s=16,c='#444444',clip_on=False,zorder=5)
+            ax.set(title=f'H = {H:g} m',xlabel=f'{axis.name} [{unit}]',ylabel='Relative basin volume',
+                   ylim=(-.075 if stacked else -.035,1.035),xlim=(x[0],x[-1]))
+            ax.yaxis.set_major_formatter(PercentFormatter(1));ax.set_yticks(np.linspace(0,1,6));ax.grid(axis='y',alpha=.18);ax.set_axisbelow(True)
+        for ax in axs.flat[len(depths):]:ax.set_visible(False)
+        if handles:fig.legend(handles=handles,loc='lower center',ncol=min(6,len(handles)),frameon=False,fontsize=9)
+        fig.suptitle(f'Relative basin volume across {axis.name} · common S₀ ceiling {upper_s:.3g} mmol N/m²')
+        fig.text(.5,.90,'Linear visual guides between adjacent calculated nodes; gaps denote missing or failed points.',ha='center',fontsize=8)
+        fig.tight_layout(rect=(0,.12,1,.89));save(fig,folder,name)
+
+
+def replot(folder):
+    """Render an existing scan without repeating any basin calculation."""
+    folder=Path(folder)
+    config=json.loads((folder/'config.json').read_text(encoding='utf-8'))
+    _,depths,axis=parse_scan(config['parameters'])
+    with (folder/'basin_scan.csv').open(encoding='utf-8',newline='') as f:
+        records=list(csv.DictReader(f))
+    for r in records:
+        for k in ('H','x','S_max',*ORDER):
+            if r.get(k,'')!='':r[k]=float(r[k])
+    if not records:raise ValueError('No basin scan records')
+    plot(folder/'figures',axis,depths,records,records[0]['S_max'])
 
 
 def run(values,ctx):
@@ -166,7 +187,7 @@ def run(values,ctx):
         interval_count=axis.resolution,points=len(jobs),completed=completed,failed=len(jobs)-completed,S_max=upper_s,
         methods={m:sum(r['method']==m for r in records) for m in ('manifold','adaptive','uniform')},
         sampling_domain='Uniform in feasible M, S, HP; common S ceiling, N_wc-dependent triangle.',
-        limitations='Independent fixed-parameter calculations, not manifold continuation. Fractions aggregated by community; periodic and unresolved separate. Manifold results conditional; audit intervals and refinement differences retained in per-point outputs, no common error measure. No interpolation across unsampled values.'))
+        limitations='Independent fixed-parameter calculations, not manifold continuation. Fractions aggregated by community; periodic and unresolved separate. Manifold results conditional; audit intervals and refinement differences retained in per-point outputs, no common error measure. Plot uses linear visual interpolation between adjacent completed grid nodes; no additional calculations and no interpolation across failed points.'))
     ctx.checkpoint(100,'Completed basin-volume scan',force=True)
 
 

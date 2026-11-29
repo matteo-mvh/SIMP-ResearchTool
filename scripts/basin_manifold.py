@@ -307,7 +307,7 @@ def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,m
         export_rows(folder/'basin_fractions.csv',estimates)
         export_rows(folder/'basin_samples.csv',[dict(index=i,M0=float(y[0]),S0=float(y[1]),P0_area=float(y[2]*p.H),
                     attractor_index=int(ac),attractor=targets[ac]['id'] if ac>=0 else 'Unresolved',
-                    days=check_result['result'][i]['days'],reason=check_result['result'][i]['reason']) for i,(y,ac) in enumerate(zip(states,actual))])
+                    days=check_result['result'][i]['days'],extensions=check_result['result'][i].get('extensions',0),reason=check_result['result'][i]['reason']) for i,(y,ac) in enumerate(zip(states,actual))])
         if make_plots:
             ctx.checkpoint(92,'Plotting manifold geometry',force=True)
             plot_geometry(folder/'figures',p,upper_s,targets,lower,upper,b,a,ar)

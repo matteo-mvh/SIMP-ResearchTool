@@ -1,5 +1,0 @@
-{
-  "status": "fallback",
-  "reason": "Cycle discovery must be enabled and completed without a detected cycle",
-  "seconds": 8.290004916489124e-05
-}

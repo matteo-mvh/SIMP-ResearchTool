@@ -355,6 +355,52 @@ def run_job(repo, job):
         export_debug(repo, job, final=True, failure=failure,)
 
 
+def sync_if_queue_empty(repo):
+    """Run the user's existing sync batch once after the last queued job."""
+    try:
+        with repo.connect() as db:
+            pending = db.execute("SELECT 1 FROM jobs WHERE status IN ('queued','running','paused') LIMIT 1").fetchone()
+        if pending:
+            return
+        STATE.mkdir(parents=True, exist_ok=True)
+        with (STATE / 'git_sync.log').open('a', encoding='utf-8') as log:
+            def note(message):
+                print(f'{now()} | {message}', file=log, flush=True)
+            batch = ROOT / 'Sync SIMP.bat'
+            if not batch.is_file():
+                note('Sync skipped: Sync SIMP.bat not found in repository root')
+                return
+            if sys.platform != 'win32':
+                note('Sync skipped: Windows batch requires Windows')
+                return
+            note('Queue empty; starting Sync SIMP.bat')
+            # The existing batch owns all Git staging, commit and push policy.
+            command = f'"{os.environ.get("COMSPEC", "cmd.exe")}" /d /c call "Sync SIMP.bat"'
+            proc = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
+                                    stdout=log, stderr=subprocess.STDOUT,
+                                    creationflags=subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW)
+            deadline = time.monotonic() + 300.
+            try:
+                while proc.poll() is None:
+                    heartbeat()  # Keep the existing worker lock/heartbeat alive during sync.
+                    if time.monotonic() >= deadline:
+                        note('Sync timed out after 300 s; terminating batch')
+                        force_terminate(proc)
+                        return
+                    time.sleep(.25)
+                note(f'Sync finished, exit code {proc.returncode}')
+            finally:
+                if proc.poll() is None:
+                    force_terminate(proc)
+    except Exception as exc:
+        # A Git/launch failure must never change a scientific job's status.
+        try:
+            with (STATE / 'git_sync.log').open('a', encoding='utf-8') as log:
+                print(f'{now()} | Sync error: {exc}', file=log)
+        except OSError:
+            pass
+
+
 def work_loop(once=False):
     """Sequential background scheduler."""
     repo = Repository()
@@ -379,6 +425,7 @@ def work_loop(once=False):
             job = repo.claim_next()
             if job:
                 run_job(repo, job)
+                sync_if_queue_empty(repo)
 
             elif once:
                 break

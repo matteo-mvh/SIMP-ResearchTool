@@ -33,8 +33,8 @@ class TimeSeriesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ctx=RunContext(tmp)
             run({'duration':2,'samples':9,'depth_count':'2','depths':'2,4','plot_groups':'MS, S, P'},ctx)
-            self.assertEqual(len(list((ctx.folder/'figures').glob('*.png'))),3)
-            self.assertEqual(len(list((ctx.folder/'figures').glob('*.pdf'))),3)
+            self.assertEqual(len(list((ctx.folder/'figures').glob('*.png'))),5)
+            self.assertEqual(len(list((ctx.folder/'figures').glob('*.pdf'))),5)
             for h in (2,4):
                 data=np.loadtxt(ctx.folder/f'timeseries_H{h}.csv',delimiter=',',skiprows=1)
                 self.assertEqual(data.shape,(9,5))

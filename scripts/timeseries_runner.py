@@ -51,7 +51,11 @@ def run(values,ctx):
     ctx.checkpoint(0,'Preparing time integration',force=True)
     from scripts.continuation_plots import plt,save,VARIABLE_COLORS
     p,depths,groups,initial,v=parse_job(values)
-    started=time.monotonic();datasets=[]
+    from model.scenario_config import parse_scenario
+    from scripts.scenario_runner import run_scenario
+    from scripts.timeseries_fluxes import export_fluxes
+    actions=parse_scenario(v)
+    started=time.monotonic();datasets=[];event_summaries={}
     for i,h in enumerate(depths):
         partial=ctx.folder/f'timeseries_partial_H{h:g}.csv'
         diagnostic=ctx.folder/f'timeseries_diagnostics_H{h:g}.json'
@@ -62,24 +66,37 @@ def run(values,ctx):
             tmp.replace(partial)
             tmp=diagnostic.with_suffix('.tmp')
             tmp.write_text(json.dumps(info,indent=2,allow_nan=False),encoding='utf-8');tmp.replace(diagnostic)
-        t,y=integrate(replace(p,H=h),initial,float(v['duration']),int(v['samples']),
-                      lambda f:ctx.checkpoint(85*(i+f)/len(depths),f'Integrating depth {h:g} m'),report=report)
-        datasets.append((h,t,y))
+        ph=replace(p,H=h)
+        progress=lambda f:ctx.checkpoint(85*(i+f)/len(depths),f'Integrating depth {h:g} m')
+        if actions:
+            t,y,parameters,history,events=run_scenario(ph,initial,float(v['duration']),int(v['samples']),actions,progress,report)
+            (ctx.folder/f'scenario_events_H{h:g}.json').write_text(json.dumps(events,indent=2,allow_nan=False),encoding='utf-8')
+            event_summaries[str(h)]=dict(completed=sum(e['status']=='completed' for e in events),not_completed=sum(e['status']!='completed' for e in events))
+        else:
+            t,y=integrate(ph,initial,float(v['duration']),int(v['samples']),progress,report=report)
+            parameters=[ph]*len(t);history=None;events=[]
+        datasets.append((h,t,y,events))
         np.savetxt(ctx.folder/f'timeseries_H{h:g}.csv',np.column_stack((t,y.T)),delimiter=',',
                    header='time_days,M_area,S_area,P_area,N_area',comments='')
         partial.unlink(missing_ok=True)
+        ctx.checkpoint(85*(i+1)/len(depths),f'Flux diagnostics at {h:g} m',force=True)
+        export_fluxes(ctx.folder,h,t,y,parameters,history,events)
     for index,group in enumerate(groups):
         ctx.checkpoint(85+14*index/len(groups),f'Plotting {group}',force=True)
         rows=2 if len(depths)==4 else 1;cols=2 if len(depths)>1 else 1
         fig,axes=plt.subplots(rows,cols,figsize=(6*cols,4*rows),squeeze=False,sharex=True,sharey=True)
-        for ax,(h,t,y) in zip(axes.flat,datasets):
+        for ax,(h,t,y,events) in zip(axes.flat,datasets):
             for key in group:
                 ax.plot(t,y['MSPN'.index(key)],label=key,color=VARIABLE_COLORS[key if key in 'MS' else key+'_area'])
+            for e in events:
+                if 'start_day' not in e:continue
+                ax.axvline(e['start_day'],color='.4',ls='--',lw=.8)
+                if e.get('end_day',e['start_day'])>e['start_day']:ax.axvspan(e['start_day'],e['end_day'],color='.5',alpha=.09)
             ax.set(title=f'H = {h:g} m',xlabel='Time (days)',ylabel='Areal amount (mmol N/m²)')
             ax.grid(alpha=.2);ax.legend(frameon=False)
         fig.tight_layout();save(fig,ctx.folder/'figures',f'timeseries_{index+1:02d}_{group}')
     (ctx.folder/'summary.json').write_text(json.dumps({'seconds':time.monotonic()-started,
-        'depths':depths,'plot_groups':groups,'equation_source':'model/shared_eqn.py','units':'mmol N/m²'},indent=2))
+        'depths':depths,'plot_groups':groups,'scenario_enabled':bool(actions),'scenario_summary':event_summaries,'equation_source':'model/shared_eqn.py','units':'mmol N/m²'},indent=2))
     ctx.checkpoint(100,'Completed time series',force=True)
 
 

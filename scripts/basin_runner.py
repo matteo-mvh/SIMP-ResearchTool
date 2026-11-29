@@ -205,14 +205,9 @@ def run(values, ctx, *, make_plots=True):
     if not (n>=16 and days>=500 and workers>=1 and seed>=0): raise ValueError('Invalid basin sampling settings')
     eq=solve_equilibria(p)
     requested_days=days
-    if values.get('basin_auto_horizon',False) in (True,'true','True',1,'1'):
-        cap=float(values.get('basin_days_cap',100000.))
-        if not math.isfinite(cap) or cap<500.:raise ValueError('Invalid automatic horizon cap')
-        rates=[-e.stability.spectral_abscissa for e in eq if e.stability.classification=='stable']
-        if rates:days=max(days,min(cap,20./min(rates)))
-    values={**values,'basin_days':days}
+    cap=max(days,100000.)
     (ctx.folder/'basin_horizon.json').write_text(json.dumps(dict(requested_days=requested_days,
-        effective_days=days,rule='20 local e-folding times, bounded by configured cap; not a convergence guarantee'),indent=2),encoding='utf-8')
+        effective_days=cap,rule='Extend only unresolved trajectories at the horizon, doubling up to the cap; resume the last log state.'),indent=2),encoding='utf-8')
     upper_s=float(values.get('basin_S_max',0.))
     if upper_s==0:
         s=seagrass_biomass(0.,0.,p)
@@ -276,11 +271,11 @@ def run(values, ctx, *, make_plots=True):
     export_rows(ctx.folder/'basin_samples.csv',[dict(index=i,M0=float(a[0]),S0=float(a[1]),P0_area=float(a[2]),
         attractor_index=int(labels[i]),attractor=targets[labels[i]]['id'] if labels[i]>=0 else 'Unresolved',
         days=results[i]['days'],reason=results[i]['reason'],weight=float(weights[i]),cell=int(ids[i]),backend=results[i]['backend'],
-        retries=results[i].get('retries',0),last_state_area=json.dumps(results[i].get('last_state_area')),
+        extensions=results[i].get('extensions',0),retries=results[i].get('retries',0),last_state_area=json.dumps(results[i].get('last_state_area')),
         min_log_biomass=json.dumps(results[i].get('min_log_biomass')),
         last_attempts=json.dumps(results[i].get('last_attempts'))) for i,a in enumerate(area_states)])
     summary=dict(seconds=time.monotonic()-started,N_wc=p.N_wc,H=p.H,S_max=upper_s,samples=n,seed=seed,workers=workers,
-                 max_days=days,requested_max_days=requested_days,domain_volume_areal=volume,distribution='uniform on M>=0, HP>=0, M+HP<=N_wc, 0<=S<=S_max',
+                 max_days=cap,requested_max_days=requested_days,extended_samples=sum(r.get('extensions',0)>0 for r in result_rows),domain_volume_areal=volume,distribution='uniform on M>=0, HP>=0, M+HP<=N_wc, 0<=S<=S_max',
                  cycle_discovery=discovery['status'],fractions=rows,
                  sampling_mode='adaptive' if adaptive else 'uniform',requested_sampling_mode=requested,
                  manifold_attempt=manifold_report,pilot_count=sampling.get('pilot_count',0),
