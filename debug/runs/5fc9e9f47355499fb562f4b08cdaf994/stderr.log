@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\timeseries\run.py", line 7, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ~~~~^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\timeseries_runner.py", line 105, in main
+    try:run(values,ctx)
+        ~~~^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\timeseries_runner.py", line 72, in run
+    t,y,parameters,history,events=run_scenario(ph,initial,float(v['duration']),int(v['samples']),actions,progress,report)
+                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\scenario_runner.py", line 123, in run_scenario
+    return snapshot('completed')
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\scenario_runner.py", line 21, in snapshot
+    if report:report(np.asarray(times),y,info)
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\timeseries_runner.py", line 66, in report
+    tmp.replace(partial)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Mmm\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 780, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261129_142930_Time_series_analysis_5fc9e9f4\\timeseries_partial_H4.tmp' -> 'C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261129_142930_Time_series_analysis_5fc9e9f4\\timeseries_partial_H4.csv'
