@@ -1,24 +1,24 @@
 {
-  "completed": 6,
-  "total": 51,
+  "completed": 37,
+  "total": 52,
   "last": {
     "H": 4.0,
-    "x": 50.900000000000006,
+    "x": 353.2352941176471,
     "status": "completed",
     "method": "adaptive",
     "S_max": 190.92414796910913,
     "cycle_discovery": "not_confirmed",
-    "reason": "Requires exactly two detected stable equilibria and no verified stable cycle",
+    "reason": "Unresolved surface intersection P=0.00063301026, S=0.65",
     "0": 0.0,
     "M": 0.0,
     "S": 0.0,
-    "P": 0.0,
-    "MS": 0.0,
+    "P": 0.98046875,
+    "MS": 0.01953125,
     "MP": 0.0,
     "SP": 0.0,
-    "MSP": 1.0,
+    "MSP": 0.0,
     "Periodic": 0.0,
     "Unresolved": 0.0,
-    "seconds": 130.3297880999744
+    "seconds": 221.55094479990657
   }
 }

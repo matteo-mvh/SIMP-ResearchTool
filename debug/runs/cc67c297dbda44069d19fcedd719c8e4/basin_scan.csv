@@ -1,7 +1,0 @@
-H,x,status,method,seconds,S_max,cycle_discovery,reason,0,M,S,P,MS,MP,SP,MSP,Periodic,Unresolved
-4.0,1.0,completed,adaptive,38.545489600044675,190.92414796910913,analytically_excluded_MSP,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-4.0,10.98,completed,adaptive,89.20334190002177,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
-4.0,20.96,completed,adaptive,79.49746999994386,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
-4.0,30.94,completed,adaptive,99.76066069991793,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
-4.0,40.92,completed,adaptive,95.86963460000698,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
-4.0,50.900000000000006,completed,adaptive,130.3297880999744,190.92414796910913,not_confirmed,Requires exactly two detected stable equilibria and no verified stable cycle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0

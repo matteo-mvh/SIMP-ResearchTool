@@ -1,0 +1,17 @@
+{
+  "run_id": "a33d885f0b2a4025a13b50fec27e42e6",
+  "analysis_id": "basin_scan",
+  "created_at": "2026-11-29T12:47:14+00:00",
+  "started_at": "2026-11-29T17:23:06+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\basin_scan\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261129_134714_Basin_volume_scan_a33d885f\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261129_134714_Basin_volume_scan_a33d885f"
+  ],
+  "status": "running"
+}
