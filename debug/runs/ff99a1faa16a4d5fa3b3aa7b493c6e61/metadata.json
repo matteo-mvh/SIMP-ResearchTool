@@ -13,5 +13,8 @@
     "--output",
     "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261130_142517_lowN_MS_ff99a1fa"
   ],
-  "status": "running"
+  "status": "failed",
+  "ended_at": "2026-11-30T13:44:55+00:00",
+  "exit_code": 1,
+  "registered_seeds": 0
 }

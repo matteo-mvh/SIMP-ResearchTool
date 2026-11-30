@@ -1,0 +1,163 @@
+
+
+======================================================================
+Oomph-lib ERROR
+
+ at D:/a/pyoomph/pyoomph/src/thirdparty/oomph-lib/include/problem.cc:11031
+
+ in double oomph::Problem::arc_length_step_solve_helper(double* const&, const double&, const unsigned int&)
+
+--------------------------------------------------------
+
+DESIRED ARC-LENGTH STEP 0 HAS FALLEN BELOW MINIMUM TOLERANCE, 1e-08
+
+======================================================================
+
+
+
+======================================================================
+Oomph-lib ERROR
+
+ at D:/a/pyoomph/pyoomph/src/thirdparty/oomph-lib/include/problem.cc:11031
+
+ in double oomph::Problem::arc_length_step_solve_helper(double* const&, const double&, const unsigned int&)
+
+--------------------------------------------------------
+
+DESIRED ARC-LENGTH STEP 0 HAS FALLEN BELOW MINIMUM TOLERANCE, 1e-08
+
+======================================================================
+
+
+
+======================================================================
+Oomph-lib ERROR
+
+ at D:/a/pyoomph/pyoomph/src/thirdparty/oomph-lib/include/problem.cc:11031
+
+ in double oomph::Problem::arc_length_step_solve_helper(double* const&, const double&, const unsigned int&)
+
+--------------------------------------------------------
+
+DESIRED ARC-LENGTH STEP 0 HAS FALLEN BELOW MINIMUM TOLERANCE, 1e-08
+
+======================================================================
+
+
+
+======================================================================
+Oomph-lib ERROR
+
+ at D:/a/pyoomph/pyoomph/src/thirdparty/oomph-lib/include/problem.cc:11031
+
+ in double oomph::Problem::arc_length_step_solve_helper(double* const&, const double&, const unsigned int&)
+
+--------------------------------------------------------
+
+DESIRED ARC-LENGTH STEP 0 HAS FALLEN BELOW MINIMUM TOLERANCE, 1e-08
+
+======================================================================
+
+
+
+======================================================================
+Oomph-lib ERROR
+
+ at D:/a/pyoomph/pyoomph/src/thirdparty/oomph-lib/include/problem.cc:11031
+
+ in double oomph::Problem::arc_length_step_solve_helper(double* const&, const double&, const unsigned int&)
+
+--------------------------------------------------------
+
+DESIRED ARC-LENGTH STEP 0 HAS FALLEN BELOW MINIMUM TOLERANCE, 1e-08
+
+======================================================================
+
+
+
+======================================================================
+Oomph-lib ERROR
+
+ at D:/a/pyoomph/pyoomph/src/thirdparty/oomph-lib/include/problem.cc:11031
+
+ in double oomph::Problem::arc_length_step_solve_helper(double* const&, const double&, const unsigned int&)
+
+--------------------------------------------------------
+
+DESIRED ARC-LENGTH STEP 0 HAS FALLEN BELOW MINIMUM TOLERANCE, 1e-08
+
+======================================================================
+
+Process SpawnProcess-1:
+Traceback (most recent call last):
+  File "C:\Users\Mmm\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Mmm\AppData\Local\Programs\Python\Python313\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1882, in _child
+    data = _run_depth(p, axes, options, dimensions, folder, report,)
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1652, in _run_depth
+    data = refine_regions(
+        data,
+    ...<11 lines>...
+        on_round=save_refinement_checkpoint,
+    )
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\model\continuation_refinement.py", line 143, in refine_regions
+    classify()
+    ~~~~~~~~^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\model\continuation_refinement.py", line 71, in classify
+    return analyze_regions(dataset,base,axes,samples,checkpoint,lookup=lookup)
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\model\continuation_regions.py", line 142, in analyze_regions
+    checkpoint(f'Checking region {i+1}/{len(polygons)} · sample {j+1}/{len(coords)}')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1523, in checkpoint
+    report(.75*local_progress, phase,)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1878, in report
+    _atomic_bytes(work/f'{index}.progress', json.dumps([progress, phase]).encode('utf-8'),)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 100, in _atomic_bytes
+    os.replace(temporary, path)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261130_142517_lowN_MS_ff99a1fa\\simp_workers_qsbw7zsq\\0.progress.tmp' -> 'C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261130_142517_lowN_MS_ff99a1fa\\simp_workers_qsbw7zsq\\0.progress'
+Traceback (most recent call last):
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_2d\run.py", line 11, in <module>
+    raise SystemExit(classified_main(2))
+                     ~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\bifurcation_classification.py", line 1138, in classified_main
+    run(values, ctx, dimensions)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 2011, in run
+    datasets = _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,)
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1970, in _parallel_depths
+    raise RuntimeError(f'Depth H={depths[i]:g} ' f'worker failed: {detail}')
+RuntimeError: Depth H=4 worker failed: Traceback (most recent call last):
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1882, in _child
+    data = _run_depth(p, axes, options, dimensions, folder, report,)
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1652, in _run_depth
+    data = refine_regions(
+        data,
+    ...<11 lines>...
+        on_round=save_refinement_checkpoint,
+    )
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\model\continuation_refinement.py", line 143, in refine_regions
+    classify()
+    ~~~~~~~~^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\model\continuation_refinement.py", line 71, in classify
+    return analyze_regions(dataset,base,axes,samples,checkpoint,lookup=lookup)
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\model\continuation_regions.py", line 142, in analyze_regions
+    checkpoint(f'Checking region {i+1}/{len(polygons)} · sample {j+1}/{len(coords)}')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1523, in checkpoint
+    report(.75*local_progress, phase,)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 1878, in report
+    _atomic_bytes(work/f'{index}.progress', json.dumps([progress, phase]).encode('utf-8'),)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_runner.py", line 100, in _atomic_bytes
+    os.replace(temporary, path)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261130_142517_lowN_MS_ff99a1fa\\simp_workers_qsbw7zsq\\0.progress.tmp' -> 'C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261130_142517_lowN_MS_ff99a1fa\\simp_workers_qsbw7zsq\\0.progress'
+

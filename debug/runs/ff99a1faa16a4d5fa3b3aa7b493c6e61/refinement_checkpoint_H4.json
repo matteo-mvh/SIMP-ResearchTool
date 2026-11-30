@@ -1,0 +1,15 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "local_searches": 8,
+      "endpoint_retries": 0,
+      "new_curves": 0,
+      "new_checks": 2913,
+      "unresolved_area_before": 4.296135543854104e-08,
+      "unresolved_area_after": 1.659250889372424e-09
+    }
+  ],
+  "curve_count": 24,
+  "status": "partial_checkpoint"
+}
