@@ -1,0 +1,109 @@
+{
+  "sample_count": 50000,
+  "eligible_samples": 50000,
+  "bistable_samples": 13469,
+  "solver_errors": 0,
+  "marginal_samples": 0,
+  "bistability_probability": 0.26938,
+  "bistability_fraction_bounds": [
+    0.26938,
+    0.26938
+  ],
+  "delta_S_definition": "max(S) - min(S) among strictly stable equilibria, mmol N/m\u00b2; undefined otherwise",
+  "sampling": "Uniform randomized LHS for continuous parameters; grazing switches jointly stratified over admissible pairs when both vary",
+  "limitations": "Detected equilibrium bistability, not basin probability. Finite root search may miss roots. Marginal/error samples excluded from probability denominator. Bounds only account for flagged samples, not missed roots.",
+  "compute_seconds": 198.07365520007443,
+  "ranges": {
+    "N_wc": [
+      1.0,
+      2000.0
+    ],
+    "H": [
+      1.0,
+      9.0
+    ],
+    "kw": [
+      0.1,
+      1.0
+    ],
+    "mu_M": [
+      0.17,
+      0.55
+    ],
+    "mu_S": [
+      0.04,
+      0.13
+    ],
+    "mu_P": [
+      0.7,
+      1.3
+    ],
+    "k_P": [
+      0.02,
+      0.05
+    ],
+    "g_P": [
+      0.0,
+      1.0
+    ],
+    "g_M": [
+      0.0,
+      0.2
+    ],
+    "K_G_S": [
+      20.0,
+      150.0
+    ],
+    "m_SM": [
+      0.0,
+      0.003
+    ]
+  },
+  "plot_sample_size": 20000,
+  "requested_workers": 12,
+  "workers_used": 12,
+  "parallel_backend": "subprocess",
+  "predictive_sensitivity": {
+    "bistability": {
+      "validation_metric": "Brier loss (lower better)",
+      "value": 0.06792802707301318,
+      "baseline": 0.19702331462585035,
+      "beats_constant_baseline": true,
+      "samples": 20000,
+      "importance": {
+        "N_wc": 0.017286554454795953,
+        "H": 0.053953315310607895,
+        "kw": 0.05849405151509257,
+        "mu_M": 0.010149960221986762,
+        "mu_S": 0.0005347406140401911,
+        "mu_P": 0.018464792801889823,
+        "k_P": 0.00013959375092211234,
+        "g_P": 0.1572212547421346,
+        "g_M": 0.0024685705541459325,
+        "K_G_S": 0.0016564863682584669,
+        "m_SM": 0.00021633420893768518
+      }
+    },
+    "delta_S": {
+      "validation_metric": "R\u00b2",
+      "value": 0.8189530839830712,
+      "baseline": 0.0,
+      "beats_constant_baseline": true,
+      "samples": 5398,
+      "importance": {
+        "N_wc": 85.40719184232576,
+        "H": 35.80294567679253,
+        "kw": 29.76086273028603,
+        "mu_M": 6.637455294119798,
+        "mu_S": 3.0318024053088264,
+        "mu_P": 203.69891722675692,
+        "k_P": 5.8908566934215685,
+        "g_P": 1083.957922830479,
+        "g_M": 8.231206705265299,
+        "K_G_S": 2.9232648176515115,
+        "m_SM": 3.024191014711664
+      }
+    }
+  },
+  "figure_count": 34
+}

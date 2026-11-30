@@ -1,0 +1,20 @@
+{
+  "id": "693697dd4c97427abba2c8b1850ec92e",
+  "name": "Run B (linear, sigmodial)",
+  "analysis_id": "sensitivity",
+  "status": "completed",
+  "progress": 100.0,
+  "phase": "Completed",
+  "error": "",
+  "exit_code": 0,
+  "created_at": "2026-11-30T15:59:45+00:00",
+  "started_at": "2026-11-30T18:15:55+00:00",
+  "ended_at": "2026-11-30T18:22:52+00:00",
+  "exported_at": 1796062972.489223,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": [
+    "seeds.csv"
+  ]
+}
