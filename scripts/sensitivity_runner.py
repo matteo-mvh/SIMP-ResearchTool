@@ -27,16 +27,18 @@ BATCH_SIZE = 16
 
 
 def lhs_file(path, n, ranges, seed):
-    """One random permutation per column: exactly one draw in each LHS stratum.
+    """Disk-backed LHS; jointly stratify admissible grazing response pairs."""
+    from model.sensitivity_config import grazing_pairs
 
-    Disk-backed matrix; temporary memory is O(n), not O(n * parameters).
-    """
     keys = list(ranges)
     x = np.lib.format.open_memmap(
         path, mode='w+', dtype='float64', shape=(n, len(keys))
     )
     rng = np.random.default_rng(seed)
+    joint = 'gamma' in ranges and 'beta' in ranges
     for j, key in enumerate(keys):
+        if joint and key in ('gamma', 'beta'):
+            continue
         lo, hi = ranges[key]
         u = (rng.permutation(n) + rng.random(n)) / n
         x[:, j] = (
@@ -44,6 +46,12 @@ def lhs_file(path, n, ranges, seed):
             if key not in ('gamma', 'beta')
             else np.minimum(hi, lo + np.floor(u * (hi - lo + 1)))
         )
+    if joint:
+        pairs = np.asarray(grazing_pairs(ranges), dtype=np.int64)
+        u = (rng.permutation(n) + rng.random(n)) / n
+        category = np.minimum(len(pairs)-1, np.floor(u * len(pairs)).astype(int))
+        x[:, keys.index('gamma')] = pairs[category, 0]
+        x[:, keys.index('beta')] = pairs[category, 1]
     x.flush()
     return x
 
@@ -321,7 +329,7 @@ def run(values, ctx, job_id):
         'bistability_probability': bistable / eligible if eligible else None,
         'bistability_fraction_bounds': [bistable / n, (bistable + errors + marginals) / n],
         'delta_S_definition': 'max(S) - min(S) among strictly stable equilibria, mmol N/m²; undefined otherwise',
-        'sampling': 'Independent uniform randomized LHS; grazing switches discrete uniform',
+        'sampling': 'Uniform randomized LHS for continuous parameters; grazing switches jointly stratified over admissible pairs when both vary',
         'limitations': 'Detected equilibrium bistability, not basin probability. Finite root search may miss roots. Marginal/error samples excluded from probability denominator. Bounds only account for flagged samples, not missed roots.',
         'compute_seconds': time.monotonic() - started,
         'ranges': ranges, 'plot_sample_size': len(reservoir),

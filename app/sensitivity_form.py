@@ -5,7 +5,7 @@ from tkinter import ttk,messagebox
 from dataclasses import asdict
 from model.shared_eqn import Parameters
 from model.parameter_metadata import GROUPS
-from model.sensitivity_config import default_ranges,parse_job
+from model.sensitivity_config import default_ranges,parse_job,suggested_range
 from app.continuation_form import ContinuationForm
 from app.analysis_layout import equal_panels
 from app.core.job_eta import (bind_creation_estimate, sensitivity_values,)
@@ -48,7 +48,7 @@ class SensitivityForm(tk.Frame):
                 row.bind('<Configure>',wrap_caption)
                 included=tk.BooleanVar(value=key in ranges)
                 fixed=tk.StringVar(value=str(defaults[key]))
-                lo,hi=ranges.get(key,(0,1) if key in ('gamma','alpha_G') else (2,10) if key=='P_ref' else (1,2))
+                lo,hi=ranges.get(key,suggested_range(key))
                 low,high=tk.StringVar(value=str(lo)),tk.StringVar(value=str(hi))
                 controls=tk.Frame(row,bg='white');controls.pack(fill='x',pady=(px(3),px(2)))
                 toggle=button(controls,'',lambda k=key:self.toggle(k),width=7)
@@ -65,7 +65,7 @@ class SensitivityForm(tk.Frame):
             label(tasks,meta['description'],10).pack(anchor='w',padx=px(12),pady=(px(10),px(3)))
             widget=ttk.Combobox(tasks,textvariable=var,values=meta['options'],state='readonly') if 'options' in meta else ttk.Entry(tasks,textvariable=var)
             widget.pack(fill='x',padx=px(12))
-        help_label=label(tasks,'Uniform, independent LHS sampling.\nStarting ranges are 50–150% of model defaults; these are editable suggestions, not thesis uncertainty bounds.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nStandard / Thorough: 257 / 513 root-grid points with refinement. Finite root searches can miss narrow branches.\n\nAll samples become seeds. Figures: PNG + PDF.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
+        help_label=label(tasks,'Uniform LHS for continuous parameters; gamma and beta are jointly sampled over the three supported response types.\nStarting ranges follow thesis Table 3.4 and environmental controls. H and I_0 are fixed initially; H has an editable thesis range. alpha_G and P_ref are fixed unless enabled.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nStandard / Thorough: 257 / 513 root-grid points with refinement. Finite root searches can miss narrow branches.\n\nAll samples become seeds. Figures: PNG + PDF.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
         help_label.pack(fill='x',padx=px(12),pady=px(15))
         tasks.bind('<Configure>',lambda e:help_label.configure(wraplength=max(1,e.width-px(24))),add='+')
         if seed_id:
@@ -113,7 +113,7 @@ class SensitivityForm(tk.Frame):
         defaults=asdict(Parameters());ranges=default_ranges()
         for k,(enabled,fixed,low,high,_,_) in self.rows.items():
             fixed.set(str(defaults[k]));enabled.set(k in ranges)
-            a,b=ranges.get(k,(0,1) if k in ('gamma','alpha_G') else (2,10) if k=='P_ref' else (1,2));low.set(str(a));high.set(str(b));self.render(k)
+            a,b=ranges.get(k,suggested_range(k));low.set(str(a));high.set(str(b));self.render(k)
 
     def save(self,queue):
         from app.core.discovery import validate
