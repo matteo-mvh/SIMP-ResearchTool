@@ -1,0 +1,74 @@
+[
+  {
+    "community": "M",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 80
+  },
+  {
+    "community": "M",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 31
+  },
+  {
+    "community": "MS",
+    "direction": -1,
+    "reason": "Resident biomass reached a presence boundary",
+    "points": 191
+  },
+  {
+    "community": "MS",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "MSP",
+    "direction": -1,
+    "reason": "Resident biomass reached a presence boundary",
+    "points": 143
+  },
+  {
+    "community": "MSP",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "P",
+    "direction": -1,
+    "reason": "Resident biomass reached a presence boundary",
+    "points": 216
+  },
+  {
+    "community": "P",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "S",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "S",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "SP",
+    "direction": -1,
+    "reason": "Resident biomass reached a presence boundary",
+    "points": 161
+  },
+  {
+    "community": "SP",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  }
+]

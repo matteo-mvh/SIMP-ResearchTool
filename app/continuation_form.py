@@ -53,6 +53,7 @@ class ContinuationForm(tk.Frame):
         self.app, self.spec = app, spec
         self.is_timeseries = spec.form == 'timeseries'
         self.is_basin_scan = spec.form == 'basin_scan'
+        self.is_equilibrium_grid = spec.form == 'equilibrium_grid'
         self.dimensions = 0 if self.is_timeseries else 1 if spec.form in ('continuation_1d','basin_scan') else 2
         self.controls, self.widgets = {}, {}
         self.seed = tk.StringVar(value='')
@@ -67,6 +68,7 @@ class ContinuationForm(tk.Frame):
         button(top, 'Browse seed library', self.browse).pack(side='left')
         self.note = tk.StringVar(value='Choose a seed or edit the model. Continuation axes and depth are set on the right.')
         if self.is_timeseries:self.note.set('Choose a seed or edit the model. Time, initial biomasses, plots and depths are set on the right.')
+        if self.is_equilibrium_grid:self.note.set('Choose a seed or edit model parameters. Set independent grid axes, depths and solver workers on the right.')
         label(self, '', 9, muted=True, bg=C['bg'], textvariable=self.note,
               wraplength=px(900), justify='left').pack(anchor='w', pady=(0, px(8)))
         bottom = tk.Frame(self, bg='white'); bottom.pack(side='bottom', fill='x', pady=(px(8),0))
@@ -96,7 +98,12 @@ class ContinuationForm(tk.Frame):
         tasks=self.scroll_panel(right)
         # Display task controls in logical groups, using the registered schema
         # as the single source of defaults, choices and supported settings.
-        if self.is_basin_scan:
+        if self.is_equilibrium_grid:
+            groups = [
+                ('Depths and solver workers', ('depth_count','depths','workers','accuracy')),
+                ('Independent grid axes', ('x_parameter','x_min','x_max','x_resolution','y_parameter','y_min','y_max','y_resolution')),
+            ]
+        elif self.is_basin_scan:
             groups = [
                 ('Depths and control range', ('depth_count','depths','x_parameter','x_min','x_max','x_resolution')),
                 ('Basin method and integration', ('basin_sampling_mode','basin_workers','basin_backend','basin_days','basin_cycles','basin_compare_reference')),
@@ -135,6 +142,7 @@ class ContinuationForm(tk.Frame):
                 caption = (meta.get('description', key) if self.is_timeseries else
                            CONTINUATION_LABELS.get(key, key.replace('_', ' ').capitalize()))
                 if self.is_basin_scan and key=='x_resolution':caption='Control range intervals (intervals + 1 points)'
+                if self.is_equilibrium_grid and key in ('x_resolution','y_resolution'):caption=key[0].upper()+' grid points (including endpoints)'
                 caption_label=label(row,caption,9,wraplength=px(250),justify='left',anchor='w')
                 caption_label.pack(fill='x')
                 wrap_labels(row,caption_label)
@@ -189,6 +197,10 @@ class ContinuationForm(tk.Frame):
             help_text = ('1 / 2 / 4 depths use one / two / 2×2 panels. Each control value is independently evaluated. '
                          'Hybrid tries the stable manifold before adaptive fallback. '
                          'Only aggregate figures are generated. A common S ceiling is used throughout.')
+        if self.is_equilibrium_grid:
+            help_text = ('Independent equilibrium solves at every grid location. X points × Y points × depths. '
+                         'Workers operate across grid points, including at a single depth. '
+                         'No native continuation, periodic analysis or interpolation. PNG, PDF and CSV output.')
         if self.dimensions == 2 and 'depth_workers' in self.controls:
             help_text += ('\nWorkers ≤ depth count. Native reuse: off initially. '
                           'Step factor 1: original step limit.')
@@ -291,6 +303,9 @@ class ContinuationForm(tk.Frame):
             elif self.is_basin_scan:
                 from model.basin_scan_config import parse_scan
                 parse_scan(values)
+            elif self.is_equilibrium_grid:
+                from model.equilibrium_grid_config import parse_grid
+                parse_grid(values)
             else:parse_job(values,self.dimensions)
             job=self.app.repo.create_job(self.name.get(),self.spec,values,seed_id=self.seed.get().strip())
             if queue:self.app.repo.enqueue([job['id']]);start_worker()

@@ -1,0 +1,6 @@
+id = "equilibrium_grid"
+name = "2D equilibrium grid"
+group = "Continuation"
+description = "Independent dense 2D equilibrium scan. Map mono-, bi- and multistability with the shared equilibrium solver; no continuation or periodic analysis."
+entrypoint = "run.py"
+form = "equilibrium_grid"

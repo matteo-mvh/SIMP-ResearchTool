@@ -119,6 +119,9 @@ def workload(parameters, analysis):
     def n(key, default):
         return max(1., number(parameters.get(key), default))
 
+    if analysis == 'equilibrium_grid':
+        return n('x_resolution',201)*n('y_resolution',201)*len(depth_values(parameters))/n('workers',4)*(2 if parameters.get('accuracy')=='High' else 1)
+
     if analysis in CONTINUATION:
         dimensions = 2 if analysis.endswith('2d') else 1
         discovery = n('discovery_points', 9)/9

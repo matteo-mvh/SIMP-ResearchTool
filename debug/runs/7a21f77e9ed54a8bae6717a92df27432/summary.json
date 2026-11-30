@@ -1,0 +1,190 @@
+{
+  "engine": "pyoomph native pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting",
+  "dimensions": 1,
+  "depths": [
+    4.0,
+    8.0
+  ],
+  "axes": [
+    {
+      "name": "N_wc",
+      "low": 1.0,
+      "high": 500.0,
+      "resolution": 51
+    }
+  ],
+  "seconds": 389.33757119998336,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D stable mode verifies pointwise attracting cycles only; native Hopf mode searches branches connected to sampled Hopf seeds; full native mode additionally searches disconnected branches. None of these finite searches proves global absence of periodic orbits.",
+  "diagnostics": 12,
+  "depth_workers": 1,
+  "performance": {
+    "4.0": {
+      "native_initialisations": 25,
+      "native_reuses": 0,
+      "reuse_failures": 0,
+      "native_setup_seconds": 17.027980500017293,
+      "native_total_seconds": 23.36778640036937,
+      "prepared_seeds": 5,
+      "covered_seeds": 0,
+      "native_corrections": 5,
+      "adaptive_steps": 0,
+      "adaptive_fallbacks": 0,
+      "equilibrium_seconds": 55.89817309996579,
+      "oscillation_seconds": 39.57799669995438,
+      "elapsed_seconds": 95.47618610004429
+    },
+    "8.0": {
+      "native_initialisations": 0,
+      "native_reuses": 0,
+      "reuse_failures": 0,
+      "native_setup_seconds": 0.0,
+      "native_total_seconds": 0.0,
+      "prepared_seeds": 0,
+      "covered_seeds": 0,
+      "native_corrections": 0,
+      "adaptive_steps": 0,
+      "adaptive_fallbacks": 0,
+      "equilibrium_seconds": 10.239950899966061,
+      "oscillation_seconds": 4.163897500024177,
+      "elapsed_seconds": 14.403862099978141
+    }
+  },
+  "periodic": {
+    "4.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 20,
+        "checked_locations": 20,
+        "completed_locations": 20,
+        "native_attempts": 0,
+        "search_attempts": 68,
+        "shooting_attempts": 0,
+        "direct_return_cycles": 0,
+        "analytical_exclusions": 1,
+        "refinement_rounds": 2,
+        "elapsed_seconds": 23.394688799977303,
+        "verified_periodic_locations": 0,
+        "unvisited_locations": [],
+        "incomplete_locations": [
+          [
+            0.0625
+          ],
+          [
+            0.125
+          ],
+          [
+            0.1875
+          ],
+          [
+            0.25
+          ],
+          [
+            0.3125
+          ],
+          [
+            0.375
+          ],
+          [
+            0.4375
+          ],
+          [
+            0.5
+          ],
+          [
+            0.5625
+          ],
+          [
+            0.625
+          ],
+          [
+            0.6875
+          ],
+          [
+            0.75
+          ],
+          [
+            0.8125
+          ],
+          [
+            0.875
+          ],
+          [
+            0.9375
+          ],
+          [
+            1.0
+          ],
+          [
+            0.03125
+          ],
+          [
+            0.015625
+          ],
+          [
+            0.046875
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    },
+    "8.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed",
+      "coverage": {
+        "scheduled_locations": 17,
+        "checked_locations": 17,
+        "completed_locations": 17,
+        "native_attempts": 0,
+        "search_attempts": 0,
+        "shooting_attempts": 0,
+        "direct_return_cycles": 0,
+        "analytical_exclusions": 17,
+        "refinement_rounds": 0,
+        "elapsed_seconds": 0.2546861000591889,
+        "verified_periodic_locations": 0,
+        "unvisited_locations": [],
+        "incomplete_locations": [],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  },
+  "flux_diagnostics": {
+    "4.0": {
+      "equilibrium_rows": 3063,
+      "cycle_rows": 0,
+      "missing_cycle_flux_locations": [],
+      "figures": [
+        "fluxes_N_wc_H4_0",
+        "fluxes_N_wc_H4_M",
+        "fluxes_N_wc_H4_MS",
+        "fluxes_N_wc_H4_MSP",
+        "fluxes_N_wc_H4_P",
+        "fluxes_N_wc_H4_S",
+        "fluxes_N_wc_H4_SP"
+      ],
+      "flux_basis": "areal, signed losses; P multiplied by H",
+      "cycle_summary": "trapezoidal mean and sampled extrema; no additional integration",
+      "seconds": 216.61060610006098
+    },
+    "8.0": {
+      "equilibrium_rows": 93,
+      "cycle_rows": 0,
+      "missing_cycle_flux_locations": [],
+      "figures": [
+        "fluxes_N_wc_H8_0"
+      ],
+      "flux_basis": "areal, signed losses; P multiplied by H",
+      "cycle_summary": "trapezoidal mean and sampled extrema; no additional integration",
+      "seconds": 34.42509479995351
+    }
+  }
+}

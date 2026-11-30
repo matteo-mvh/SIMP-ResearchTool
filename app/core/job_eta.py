@@ -288,6 +288,9 @@ def estimate_text(parameters, history, analysis):
 
 
 def workload_text(parameters, analysis):
+    if analysis == 'equilibrium_grid':
+        total = int(number(parameters.get('x_resolution'),201))*int(number(parameters.get('y_resolution'),201))*len(depth_values(parameters))
+        return f'{total:,} grid points / {parameters.get("workers",4)} workers'
     if analysis in ('sensitivity', 'sensitivity_demo'):
         samples = int(number(parameters.get('sample_count'), 1000))
         workers = sensitivity_workers(parameters)
