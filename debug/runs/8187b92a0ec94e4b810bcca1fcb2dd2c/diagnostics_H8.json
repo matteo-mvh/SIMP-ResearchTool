@@ -1,0 +1,62 @@
+[
+  {
+    "community": "M",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "M",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "P",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "P",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "S",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "S",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29
+  },
+  {
+    "community": "MP",
+    "direction": -1,
+    "reason": "Resident biomass reached a presence boundary",
+    "points": 131
+  },
+  {
+    "community": "MP",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 22
+  },
+  {
+    "community": "MP",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 11
+  },
+  {
+    "community": "MP",
+    "direction": 1,
+    "reason": "Resident biomass reached a presence boundary",
+    "points": 167
+  }
+]

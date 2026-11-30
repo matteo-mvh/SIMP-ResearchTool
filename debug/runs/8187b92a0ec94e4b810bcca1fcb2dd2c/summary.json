@@ -1,0 +1,268 @@
+{
+  "engine": "pyoomph native pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting",
+  "dimensions": 1,
+  "depths": [
+    4.0,
+    8.0
+  ],
+  "axes": [
+    {
+      "name": "alpha_G",
+      "low": 0.0,
+      "high": 1.0,
+      "resolution": 51
+    }
+  ],
+  "seconds": 810.5611191999633,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D native periodic results remain individual verified locations and transects.",
+  "diagnostics": 26,
+  "depth_workers": 1,
+  "performance": {
+    "4.0": {
+      "native_initialisations": 33,
+      "native_reuses": 0,
+      "reuse_failures": 0,
+      "native_setup_seconds": 34.08119069982786,
+      "native_total_seconds": 44.432521999813616,
+      "prepared_seeds": 5,
+      "covered_seeds": 0,
+      "native_corrections": 5,
+      "adaptive_steps": 0,
+      "adaptive_fallbacks": 0,
+      "equilibrium_seconds": 105.76578210003208,
+      "oscillation_seconds": 116.8573519999627,
+      "elapsed_seconds": 222.62314800010063
+    },
+    "8.0": {
+      "native_initialisations": 21,
+      "native_reuses": 0,
+      "reuse_failures": 0,
+      "native_setup_seconds": 13.083426299854182,
+      "native_total_seconds": 19.294535900233313,
+      "prepared_seeds": 3,
+      "covered_seeds": 0,
+      "native_corrections": 3,
+      "adaptive_steps": 0,
+      "adaptive_fallbacks": 0,
+      "equilibrium_seconds": 63.90864850010257,
+      "oscillation_seconds": 74.12054669996724,
+      "elapsed_seconds": 138.02921740000602
+    }
+  },
+  "periodic": {
+    "4.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 21,
+        "checked_locations": 21,
+        "completed_locations": 21,
+        "native_attempts": 0,
+        "search_attempts": 74,
+        "shooting_attempts": 0,
+        "direct_return_cycles": 0,
+        "analytical_exclusions": 0,
+        "refinement_rounds": 2,
+        "elapsed_seconds": 85.83242609992158,
+        "verified_periodic_locations": 0,
+        "unvisited_locations": [],
+        "incomplete_locations": [
+          [
+            0.0
+          ],
+          [
+            0.0625
+          ],
+          [
+            0.125
+          ],
+          [
+            0.1875
+          ],
+          [
+            0.25
+          ],
+          [
+            0.3125
+          ],
+          [
+            0.375
+          ],
+          [
+            0.4375
+          ],
+          [
+            0.5
+          ],
+          [
+            0.5625
+          ],
+          [
+            0.625
+          ],
+          [
+            0.6875
+          ],
+          [
+            0.75
+          ],
+          [
+            0.8125
+          ],
+          [
+            0.875
+          ],
+          [
+            0.9375
+          ],
+          [
+            1.0
+          ],
+          [
+            0.03125
+          ],
+          [
+            0.09375
+          ],
+          [
+            0.015625
+          ],
+          [
+            0.078125
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    },
+    "8.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 22,
+        "checked_locations": 22,
+        "completed_locations": 22,
+        "native_attempts": 0,
+        "search_attempts": 44,
+        "shooting_attempts": 0,
+        "direct_return_cycles": 0,
+        "analytical_exclusions": 0,
+        "refinement_rounds": 2,
+        "elapsed_seconds": 54.07403220003471,
+        "verified_periodic_locations": 0,
+        "unvisited_locations": [],
+        "incomplete_locations": [
+          [
+            0.0
+          ],
+          [
+            0.0625
+          ],
+          [
+            0.125
+          ],
+          [
+            0.1875
+          ],
+          [
+            0.25
+          ],
+          [
+            0.3125
+          ],
+          [
+            0.375
+          ],
+          [
+            0.4375
+          ],
+          [
+            0.5
+          ],
+          [
+            0.5625
+          ],
+          [
+            0.625
+          ],
+          [
+            0.6875
+          ],
+          [
+            0.75
+          ],
+          [
+            0.8125
+          ],
+          [
+            0.875
+          ],
+          [
+            0.9375
+          ],
+          [
+            1.0
+          ],
+          [
+            0.15625
+          ],
+          [
+            0.65625
+          ],
+          [
+            0.140625
+          ],
+          [
+            0.171875
+          ],
+          [
+            0.640625
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  },
+  "flux_diagnostics": {
+    "4.0": {
+      "equilibrium_rows": 2730,
+      "cycle_rows": 0,
+      "missing_cycle_flux_locations": [],
+      "figures": [
+        "fluxes_alpha_G_H4_0",
+        "fluxes_alpha_G_H4_M",
+        "fluxes_alpha_G_H4_MS",
+        "fluxes_alpha_G_H4_MSP",
+        "fluxes_alpha_G_H4_P",
+        "fluxes_alpha_G_H4_S",
+        "fluxes_alpha_G_H4_SP",
+        "fluxes_alpha_G_H4_MP"
+      ],
+      "flux_basis": "areal, signed losses; P multiplied by H",
+      "cycle_summary": "trapezoidal mean and sampled extrema; no additional integration",
+      "seconds": 244.1719459000742
+    },
+    "8.0": {
+      "equilibrium_rows": 1593,
+      "cycle_rows": 0,
+      "missing_cycle_flux_locations": [],
+      "figures": [
+        "fluxes_alpha_G_H8_0",
+        "fluxes_alpha_G_H8_M",
+        "fluxes_alpha_G_H8_P",
+        "fluxes_alpha_G_H8_S",
+        "fluxes_alpha_G_H8_MP"
+      ],
+      "flux_basis": "areal, signed losses; P multiplied by H",
+      "cycle_summary": "trapezoidal mean and sampled extrema; no additional integration",
+      "seconds": 151.87682639993727
+    }
+  }
+}
