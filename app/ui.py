@@ -220,7 +220,6 @@ class Application(tk.Tk):
         self.head_title.pack(side='left')
         button(self.header,'Refresh',self.refresh_page).pack(side='right')
         self.footer=card(self.right)
-        self.footer.pack(side='bottom',fill='x',padx=px(30),pady=(0,px(17)))
         self.footer_eta=label(self.footer,'',9,muted=True)
         self.footer_eta.pack(side='bottom',anchor='w',padx=15,pady=(0,8))
         inner=tk.Frame(self.footer,bg=C['card']);inner.pack(fill='x',padx=15,pady=12)
@@ -249,6 +248,10 @@ class Application(tk.Tk):
 
     def navigate(self,page):
         self.page=page
+        if page=='Overview':
+            self.footer.pack_forget()
+        elif not self.footer.winfo_manager():
+            self.footer.pack(before=self.page_wrap,side='bottom',fill='x',padx=px(30),pady=(0,px(17)))
         self.selected_analysis=None
         self.current_result_id=None
         for x,b in self.nav.items():
