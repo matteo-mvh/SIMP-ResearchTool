@@ -83,6 +83,23 @@ def job_schema(dimensions):
                 options=['1', '2', '3'],
                 description='Maximum adaptive step multiplier',
             ),
+            'cycle_strategy': dict(
+                type='choice', default='stable',
+                options=['stable', 'hopf_native', 'full_native', 'off'],
+                description='Stable attractors / targeted native Hopf / full native / equilibrium only',
+            ),
+            'cycle_grid': dict(
+                type='integer', default=5, min=3, max=15,
+                description='Coarse stable-attractor grid per axis',
+            ),
+            'cycle_budget': dict(
+                type='integer', default=60, min=9, max=1000,
+                description='Maximum independently searched locations per depth',
+            ),
+            'cycle_refinement': dict(
+                type='integer', default=2, min=0, max=6,
+                description='Adaptive stable-attractor refinement rounds',
+            ),
             'transects': dict(
                 type='integer', default=5, min=2, max=15,
                 description='Seed-discovery transects per direction',
@@ -182,6 +199,9 @@ def parse_job(values, dimensions):
 
     limits = (
         ('discovery_points', 3, 200),
+        ('cycle_grid', 3, 15),
+        ('cycle_budget', 9, 1000),
+        ('cycle_refinement', 0, 6),
         ('max_steps', 20, 20000),
         ('transects', 2, 15),
         ('discovery_refinement', 0, 8),
@@ -196,11 +216,16 @@ def parse_job(values, dimensions):
     if dimensions == 2:
         choices = (
             ('depth_workers', ('1', '2', '4')),
+            ('cycle_strategy', ('stable', 'hopf_native', 'full_native', 'off')),
             ('reuse_native', ('off', 'on')),
             ('adaptive_step_factor', ('1', '2', '3')),
         )
         for key, allowed in choices:
             if str(v[key]) not in allowed:
                 raise ValueError(f'Invalid {key}: {v[key]}')
+
+    if dimensions == 2 and v['cycle_strategy'] == 'stable':
+        if int(v['cycle_budget']) < int(v['cycle_grid'])**2:
+            raise ValueError('Cycle budget must cover the complete coarse grid (grid squared)')
 
     return p, depths, axes, v

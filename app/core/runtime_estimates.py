@@ -446,6 +446,8 @@ def compatible_history(parameters, history, signature):
         if profile.get('signature') != signature:
             continue
 
+        if parameters.get('cycle_strategy','stable') != old.get('cycle_strategy','stable'):
+            continue
         if any(parameters.get(key) != old.get(key) for key in ('x_parameter', 'y_parameter')):
             continue
 

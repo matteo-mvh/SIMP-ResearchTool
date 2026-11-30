@@ -1,0 +1,61 @@
+H,u,v,uv,x,y,stable_equilibria,stable_equilibrium_count,equilibrium_search_error,oscillatory_instability,weak_oscillatory_damping,analytical_exclusion,stable_cycle_found,coexistence_eq_and_cycle,sampling_stage,status,seconds,attractor_class
+8.0,0.0,0.5896193972,"[0.0, 0.5896193972]",0.0,0.2948096986,MSP+P,2,,False,True,,False,False,coarse,cycle_not_confirmed,2.5678143999539316,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.6396193972,"[0.0, 0.6396193972]",0.0,0.3198096986,P,1,,True,True,,False,False,coarse,cycle_not_confirmed,4.189863000065088,stable_equilibrium_cycle_not_confirmed
+8.0,0.025,0.6146193972,"[0.025, 0.6146193972]",0.0012500000000000002,0.3073096986,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,1.356400099932216,stable_equilibrium_cycle_not_confirmed
+8.0,2.34006e-05,0.768017658,"[2.34006e-05, 0.768017658]",1.1700300000000002e-06,0.384008829,P,1,,True,True,,False,False,coarse,cycle_not_confirmed,1.9867365000536665,stable_equilibrium_cycle_not_confirmed
+8.0,0.500163681,0.706495098,"[0.500163681, 0.706495098]",0.02500818405,0.353247549,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,1.2572778000030667,stable_equilibrium_cycle_not_confirmed
+8.0,0.500163681,0.1954656865,"[0.500163681, 0.1954656865]",0.02500818405,0.09773284325,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6089659999124706,stable_equilibrium_cycle_not_confirmed
+8.0,0.0001808324,0.706495098,"[0.0001808324, 0.706495098]",9.04162e-06,0.353247549,MS+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.9907441000686958,stable_equilibrium_cycle_not_confirmed
+8.0,0.000163681,0.1954656865,"[0.000163681, 0.1954656865]",8.18405e-06,0.09773284325,MS+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.7103157000383362,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.0,"[0.0, 0.0]",0.0,0.0,MS+P,2,,False,False,No S-to-M feedback; autonomous competitive M-P subsystem,False,False,coarse,analytically_excluded,0.03452580003067851,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.25,"[0.0, 0.25]",0.0,0.125,MS+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.8403065000893548,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.5,"[0.0, 0.5]",0.0,0.25,MS+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.3943510999670252,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.75,"[0.0, 0.75]",0.0,0.375,P,1,,True,True,,False,False,coarse,cycle_not_confirmed,1.8683286000741646,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,1.0,"[0.0, 1.0]",0.0,0.5,P,1,,True,True,,False,False,coarse,cycle_not_confirmed,1.3994308999972418,stable_equilibrium_cycle_not_confirmed
+8.0,0.25,0.0,"[0.25, 0.0]",0.0125,0.0,M+P,2,,False,False,No S-to-M feedback; autonomous competitive M-P subsystem,False,False,coarse,analytically_excluded,0.013776300009340048,stable_equilibrium_cycle_not_confirmed
+8.0,0.25,0.25,"[0.25, 0.25]",0.0125,0.125,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.49171480000950396,stable_equilibrium_cycle_not_confirmed
+8.0,0.25,0.5,"[0.25, 0.5]",0.0125,0.25,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.46334929997101426,stable_equilibrium_cycle_not_confirmed
+8.0,0.25,0.75,"[0.25, 0.75]",0.0125,0.375,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6862702000653371,stable_equilibrium_cycle_not_confirmed
+8.0,0.25,1.0,"[0.25, 1.0]",0.0125,0.5,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.7454428999917582,stable_equilibrium_cycle_not_confirmed
+8.0,0.5,0.0,"[0.5, 0.0]",0.025,0.0,M+P,2,,False,False,No S-to-M feedback; autonomous competitive M-P subsystem,False,False,coarse,analytically_excluded,0.046259099966846406,stable_equilibrium_cycle_not_confirmed
+8.0,0.5,0.25,"[0.5, 0.25]",0.025,0.125,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.4368296000175178,stable_equilibrium_cycle_not_confirmed
+8.0,0.5,0.5,"[0.5, 0.5]",0.025,0.25,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6875449999934062,stable_equilibrium_cycle_not_confirmed
+8.0,0.5,0.75,"[0.5, 0.75]",0.025,0.375,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.5776778999716043,stable_equilibrium_cycle_not_confirmed
+8.0,0.5,1.0,"[0.5, 1.0]",0.025,0.5,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.3654962000437081,stable_equilibrium_cycle_not_confirmed
+8.0,0.75,0.0,"[0.75, 0.0]",0.037500000000000006,0.0,M+P,2,,False,False,No S-to-M feedback; autonomous competitive M-P subsystem,False,False,coarse,analytically_excluded,0.04702429997269064,stable_equilibrium_cycle_not_confirmed
+8.0,0.75,0.25,"[0.75, 0.25]",0.037500000000000006,0.125,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6549736999440938,stable_equilibrium_cycle_not_confirmed
+8.0,0.75,0.5,"[0.75, 0.5]",0.037500000000000006,0.25,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6272896999726072,stable_equilibrium_cycle_not_confirmed
+8.0,0.75,0.75,"[0.75, 0.75]",0.037500000000000006,0.375,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.5359616000205278,stable_equilibrium_cycle_not_confirmed
+8.0,0.75,1.0,"[0.75, 1.0]",0.037500000000000006,0.5,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6583719999762252,stable_equilibrium_cycle_not_confirmed
+8.0,1.0,0.0,"[1.0, 0.0]",0.05,0.0,M+P,2,,False,False,No S-to-M feedback; autonomous competitive M-P subsystem,False,False,coarse,analytically_excluded,0.03056990006007254,stable_equilibrium_cycle_not_confirmed
+8.0,1.0,0.25,"[1.0, 0.25]",0.05,0.125,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.5584832999156788,stable_equilibrium_cycle_not_confirmed
+8.0,1.0,0.5,"[1.0, 0.5]",0.05,0.25,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.44502880005165935,stable_equilibrium_cycle_not_confirmed
+8.0,1.0,0.75,"[1.0, 0.75]",0.05,0.375,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6058038000483066,stable_equilibrium_cycle_not_confirmed
+8.0,1.0,1.0,"[1.0, 1.0]",0.05,0.5,M+P,2,,False,False,,False,False,coarse,cycle_not_confirmed,0.6575605000834912,stable_equilibrium_cycle_not_confirmed
+8.0,0.125,0.6396193972,"[0.125, 0.6396193972]",0.00625,0.3198096986,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.6817764999577776,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.7646193972,"[0.0, 0.7646193972]",0.0,0.3823096986,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.1683924000244588,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.5146193972,"[0.0, 0.5146193972]",0.0,0.2573096986,MS+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.6606451000552624,stable_equilibrium_cycle_not_confirmed
+8.0,0.1250234006,0.768017658,"[0.1250234006, 0.768017658]",0.00625117003,0.384008829,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.7501427000388503,stable_equilibrium_cycle_not_confirmed
+8.0,2.34006e-05,0.893017658,"[2.34006e-05, 0.893017658]",1.1700300000000002e-06,0.446508829,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.8444170000730082,stable_equilibrium_cycle_not_confirmed
+8.0,2.34006e-05,0.643017658,"[2.34006e-05, 0.643017658]",1.1700300000000002e-06,0.321508829,MSP+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,1.006028400035575,stable_equilibrium_cycle_not_confirmed
+8.0,0.125,0.75,"[0.125, 0.75]",0.00625,0.375,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.40665319992695004,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.875,"[0.0, 0.875]",0.0,0.4375,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.0341312000527978,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.625,"[0.0, 0.625]",0.0,0.3125,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.8227084999671206,stable_equilibrium_cycle_not_confirmed
+8.0,0.125,1.0,"[0.125, 1.0]",0.00625,0.5,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.6064178000669926,stable_equilibrium_cycle_not_confirmed
+8.0,0.125,0.5896193972,"[0.125, 0.5896193972]",0.00625,0.2948096986,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.6323488999623805,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.7146193972,"[0.0, 0.7146193972]",0.0,0.3573096986,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.619095899979584,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.4646193972,"[0.0, 0.4646193972]",0.0,0.2323096986,MS+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.5369808999821544,stable_equilibrium_cycle_not_confirmed
+8.0,0.0625,0.6396193972,"[0.0625, 0.6396193972]",0.003125,0.3198096986,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.42001090000849217,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.7021193972,"[0.0, 0.7021193972]",0.0,0.3510596986,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.6051922000478953,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.5771193972,"[0.0, 0.5771193972]",0.0,0.2885596986,MSP+P,2,,False,True,,False,False,refinement,cycle_not_confirmed,2.360734299989417,stable_equilibrium_cycle_not_confirmed
+8.0,0.0625234006,0.768017658,"[0.0625234006, 0.768017658]",0.00312617003,0.384008829,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.5610490000108257,stable_equilibrium_cycle_not_confirmed
+8.0,2.34006e-05,0.830517658,"[2.34006e-05, 0.830517658]",1.1700300000000002e-06,0.415258829,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.253859999938868,stable_equilibrium_cycle_not_confirmed
+8.0,2.34006e-05,0.705517658,"[2.34006e-05, 0.705517658]",1.1700300000000002e-06,0.352758829,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.0348296000156552,stable_equilibrium_cycle_not_confirmed
+8.0,0.0625,0.75,"[0.0625, 0.75]",0.003125,0.375,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.49902680004015565,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.8125,"[0.0, 0.8125]",0.0,0.40625,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.0675591999897733,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.6875,"[0.0, 0.6875]",0.0,0.34375,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.5335590000031516,stable_equilibrium_cycle_not_confirmed
+8.0,0.0625,1.0,"[0.0625, 1.0]",0.003125,0.5,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.6946214000927284,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.9375,"[0.0, 0.9375]",0.0,0.46875,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.607887199963443,stable_equilibrium_cycle_not_confirmed
+8.0,0.0625,0.7646193972,"[0.0625, 0.7646193972]",0.003125,0.3823096986,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,1.0634723999537528,stable_equilibrium_cycle_not_confirmed
+8.0,0.0,0.8271193972,"[0.0, 0.8271193972]",0.0,0.4135596986,P,1,,True,True,,False,False,refinement,cycle_not_confirmed,1.3698645998956636,stable_equilibrium_cycle_not_confirmed
+8.0,0.0625234006,0.893017658,"[0.0625234006, 0.893017658]",0.00312617003,0.446508829,M+P,2,,False,False,,False,False,refinement,cycle_not_confirmed,0.5696383999893442,stable_equilibrium_cycle_not_confirmed

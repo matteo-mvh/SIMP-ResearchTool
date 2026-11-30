@@ -1,0 +1,27 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "local_searches": 4,
+      "endpoint_retries": 0,
+      "new_curves": 0,
+      "new_checks": 32,
+      "unresolved_area_before": 2.1714021076762e-05,
+      "unresolved_area_after": 2.1714021076762e-05
+    },
+    {
+      "round": 2,
+      "local_searches": 1,
+      "endpoint_retries": 0,
+      "new_curves": 0,
+      "new_checks": 3,
+      "unresolved_area_before": 2.1714021076762e-05,
+      "unresolved_area_after": 2.1714021076762e-05
+    }
+  ],
+  "equilibrium_checks": 580,
+  "stop_reason": "stalled",
+  "unresolved_regions": 1,
+  "unresolved_area": 2.1714021076762e-05,
+  "geometry_actions": 22
+}

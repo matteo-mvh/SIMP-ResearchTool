@@ -403,6 +403,7 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
     """Search without a global runtime, location or attempt budget."""
     options = periodic_options(values)
     dimensions = len(axes)
+    hopf_only = dimensions == 2 and values.get('cycle_strategy') == 'hopf_native'
 
     # Higher parameter resolution permits longer native traces.
     options['periodic_max_steps'] = max(
@@ -431,7 +432,11 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
         return
 
     samples = options['periodic_samples']
-    hopf = _hopf_seeds(data, dimensions, samples)
+    hopf = _hopf_seeds(data, dimensions, min(samples, 3) if hopf_only else samples)
+    payload['analysis_mode'] = 'hopf_native' if hopf_only else 'full_native'
+    if hopf_only:
+        payload['limitations'] = ('Native Hopf-connected branches only. '
+                                  'Disconnected cycles are not searched; absence is inconclusive.')
 
     # Hopf points are already verified equilibrium seeds.
     for uv, roots in hopf.items():
@@ -452,7 +457,7 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
         ))
         reused = [reused[i] for i in indices]
 
-    queue = list(dict.fromkeys([*hopf, *reused, *grid]))
+    queue = list(hopf) if hopf_only else list(dict.fromkeys([*hopf, *reused, *grid]))
     scheduled = set(queue)
     completed = set()
     locations = {}
@@ -725,9 +730,24 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
                     uv=list(uv),
                 )
                 process_events(attempt(task), location)
+            if hopf_only:
+                if not location['branches']:
+                    location['status'] = 'hopf_orbit_not_confirmed'
+                completed.add(uv)
+                save()
 
         # Stage 2: continue the emerging periodic branches.
         trace_pending()
+        if hopf_only:
+            payload['coverage']['global_discovery_skipped'] = True
+            payload['status'] = 'completed_targeted_hopf_search' if payload['branches'] else 'completed_no_hopf_orbit_confirmed'
+            if any(a['reason'] in ('worker_timeout', 'native_worker_crashed', 'solver_failed', 'launch_failed')
+                   for a in payload['attempts']):
+                payload['status'] = 'completed_with_unresolved_searches'
+            save()
+            if payload['coverage']['limit_reached']:
+                payload['status'] = 'completed_with_unresolved_searches'
+            return
 
         # Stage 3: search for additional, disconnected branches.
         rounds = options['periodic_refinement_rounds']

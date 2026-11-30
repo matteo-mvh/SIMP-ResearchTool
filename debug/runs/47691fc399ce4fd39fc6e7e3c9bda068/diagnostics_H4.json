@@ -1,0 +1,626 @@
+[
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.0009006899811,
+      0.14644660940673
+    ],
+    "seed_biomass": [
+      196.8513557077847,
+      65.57692738748253,
+      0.25584394915502073
+    ],
+    "reason": "Numerical event preconditioner did not converge"
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.0006004599874,
+      0.14644660940673
+    ],
+    "seed_biomass": [
+      188.10074488872408,
+      60.541921505024426,
+      2.4210228047139375
+    ],
+    "reason": "Numerical event preconditioner did not converge"
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 1,
+    "seed_coordinates": [
+      0.0,
+      0.09317593269432
+    ],
+    "seed_biomass": [
+      189.77764737731079,
+      98.37006556044436,
+      2.006439257525688
+    ],
+    "reason": "Numerical event preconditioner did not converge"
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 1,
+    "seed_coordinates": [
+      0.0,
+      0.09190297000209
+    ],
+    "seed_biomass": [
+      191.62280355206107,
+      103.23476817058322,
+      1.5500661422965194
+    ],
+    "reason": "Numerical event preconditioner did not converge"
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 18,
+    "endpoint": [
+      0.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 18,
+    "endpoint": [
+      1.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 29,
+    "endpoint": [
+      0.0020662640401408775,
+      0.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29,
+    "endpoint": [
+      0.0020662640401408775,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 27,
+    "endpoint": [
+      0.0,
+      0.08919500455847254
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 29,
+    "endpoint": [
+      0.0017653813775099303,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 31,
+    "endpoint": [
+      1.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 31,
+    "endpoint": [
+      0.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      1.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 31,
+    "endpoint": [
+      1.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 31,
+    "endpoint": [
+      0.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "S",
+    "invader": "M",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      1.0,
+      0.287795826854412
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 8,
+    "endpoint": [
+      0.0,
+      0.08919500455847255
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 48,
+    "endpoint": [
+      0.0017653813775099303,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0,
+      0.08919500455847257
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 23,
+    "endpoint": [
+      0.0017653813775099305,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0,
+      0.08919500455847254
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "MS",
+    "invader": "P",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 23,
+    "endpoint": [
+      0.0017653813775099305,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0020662640401408775,
+      0.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 54,
+    "endpoint": [
+      0.0020662640401408775,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0020662640401408775,
+      0.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 54,
+    "endpoint": [
+      0.0020662640401408775,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 54,
+    "endpoint": [
+      0.0020662640401408775,
+      0.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0020662640401408775,
+      1.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 54,
+    "endpoint": [
+      0.0020662640401408775,
+      0.0
+    ]
+  },
+  {
+    "kind": "invasion",
+    "community": "M",
+    "invader": "S",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0020662640401408775,
+      1.0
+    ]
+  },
+  {
+    "kind": "fold",
+    "community": "MS",
+    "invader": "",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 41,
+    "endpoint": [
+      0.0,
+      0.2881554739506708
+    ]
+  },
+  {
+    "kind": "fold",
+    "community": "MS",
+    "invader": "",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "endpoint": [
+      0.0016389991534343467,
+      1.0
+    ]
+  },
+  {
+    "kind": "fold",
+    "community": "MS",
+    "invader": "",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 96,
+    "endpoint": [
+      0.0,
+      0.2881554739506708
+    ]
+  },
+  {
+    "kind": "fold",
+    "community": "MS",
+    "invader": "",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.001638999153434347,
+      1.0
+    ]
+  },
+  {
+    "kind": "fold",
+    "community": "MS",
+    "invader": "",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 96,
+    "endpoint": [
+      0.0,
+      0.2881554739506709
+    ]
+  },
+  {
+    "kind": "fold",
+    "community": "MS",
+    "invader": "",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 2,
+    "endpoint": [
+      0.0016389991534343467,
+      1.0
+    ]
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 22,
+    "endpoint": [
+      0.0,
+      0.09275241896203103
+    ],
+    "refinement_round": 1
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 33,
+    "endpoint": [
+      0.0017239224389124879,
+      1.0
+    ],
+    "refinement_round": 1
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.001470223606,
+      0.423031809709
+    ],
+    "seed_biomass": [
+      195.51086287456909,
+      31.265873073424245,
+      0.5877919357968204
+    ],
+    "reason": "Numerical event preconditioner did not converge",
+    "refinement_round": 1,
+    "search": 1
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.001477850851,
+      0.422014230444
+    ],
+    "seed_biomass": [
+      195.74019820970568,
+      31.351564305646523,
+      0.531007756432474
+    ],
+    "reason": "Numerical event preconditioner did not converge",
+    "refinement_round": 1,
+    "search": 4
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.001470223606,
+      0.422014230444
+    ],
+    "seed_biomass": [
+      195.53253468627025,
+      31.31403178792488,
+      0.5824260390897275
+    ],
+    "reason": "Numerical event preconditioner did not converge",
+    "refinement_round": 1,
+    "search": 4
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.001108180382,
+      0.214031050983
+    ],
+    "seed_biomass": [
+      194.07366716521722,
+      47.75087384903979,
+      0.9435844588707025
+    ],
+    "reason": "Numerical event preconditioner did not converge",
+    "refinement_round": 1,
+    "search": 5
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.001121026743,
+      0.215267333276
+    ],
+    "seed_biomass": [
+      194.32562565662278,
+      47.644128197651256,
+      0.8812173544556352
+    ],
+    "reason": "Numerical event preconditioner did not converge",
+    "refinement_round": 1,
+    "search": 8
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.001295819495,
+      0.288413334149
+    ],
+    "seed_biomass": [
+      194.8345136725789,
+      39.33279279917864,
+      0.755242497015953
+    ],
+    "reason": "Numerical event preconditioner did not converge",
+    "refinement_round": 1,
+    "search": 9
+  },
+  {
+    "kind": "hopf",
+    "community": "MSP",
+    "invader": "",
+    "solved_axis": 0,
+    "seed_coordinates": [
+      0.001295819495,
+      0.287963442464
+    ],
+    "seed_biomass": [
+      194.8538650184777,
+      39.376842709726425,
+      0.7504518186330199
+    ],
+    "reason": "Numerical event preconditioner did not converge",
+    "refinement_round": 1,
+    "search": 12
+  }
+]

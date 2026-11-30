@@ -1789,10 +1789,22 @@ def _run_depth(p, axes, options, dimensions, folder, report):
             )
 
         else:
-
-            # Keep the established 2D implementation unchanged.
-            from model.periodic_orbits import (analyze_periodic,)
-            analyze_periodic(data, p, axes, options, periodic_checkpoint, folder,)
+            strategy = options.get('cycle_strategy', 'stable')
+            if strategy == 'stable':
+                from model.stable_attractors_2d import analyze_stable_attractors_2d
+                analyze_stable_attractors_2d(data, p, axes, options, periodic_checkpoint, folder)
+            elif strategy == 'off':
+                from model.periodic_orbits import export_periodic
+                data['stable_orbits'] = []
+                data['periodic_analysis'] = dict(method='Equilibrium only', status='disabled',
+                    analysis_mode='off', branches=[], locations=[], attempts=[], hopf=[],
+                    coverage=dict(scheduled_locations=0, checked_locations=0,
+                                  completed_locations=0, native_attempts=0))
+                export_periodic(data, folder, depth)
+            else:
+                # PyOOMPH Hopf switching + native periodic arclength continuation.
+                from model.periodic_orbits import analyze_periodic
+                analyze_periodic(data, p, axes, options, periodic_checkpoint, folder)
 
     except StopRequested:
         if dimensions == 1:
@@ -1828,6 +1840,8 @@ def _run_depth(p, axes, options, dimensions, folder, report):
                 write_json(folder/f'periodic_H{depth:g}.json', payload,)
                 plot_stable_attractors(data, axes[0], folder/'figures',)
 
+            elif options.get('cycle_strategy','stable') == 'stable':
+                write_json(folder/f'periodic_H{depth:g}.json', payload)
             else:
                 from model.periodic_orbits import (export_periodic,)
                 export_periodic(data, folder, depth)
@@ -2041,7 +2055,9 @@ def run(values, ctx, dimensions):
         periodic_engine=(
             'adaptive_ode_shooting'
             if dimensions == 1
-            else 'native_periodic_bvp'
+            else {'stable':'adaptive_ode_shooting_2d', 'off':'disabled',
+                  'hopf_native':'native_hopf_periodic_bvp',
+                  'full_native':'native_periodic_bvp'}[options.get('cycle_strategy','stable')]
         ),
         dimensions=dimensions,
         depths=depths,
@@ -2055,8 +2071,10 @@ def run(values, ctx, dimensions):
             'cannot establish global absence of cycles. '
             'Unstable periodic branches and exact periodic folds '
             'are not traced in 1D. '
-            '2D native periodic results remain individual '
-            'verified locations and transects.'
+            '2D stable mode verifies pointwise attracting cycles only; '
+            'native Hopf mode searches branches connected to sampled Hopf seeds; '
+            'full native mode additionally searches disconnected branches. '
+            'None of these finite searches proves global absence of periodic orbits.'
         ),
         diagnostics=sum(
             len(d['diagnostics'])
