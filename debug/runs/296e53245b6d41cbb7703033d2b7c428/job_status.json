@@ -1,0 +1,18 @@
+{
+  "id": "296e53245b6d41cbb7703033d2b7c428",
+  "name": "alpha sensitivty test",
+  "analysis_id": "sensitivity",
+  "status": "failed",
+  "progress": 0.0,
+  "phase": "Failed",
+  "error": "Exit code 1; see stderr.log",
+  "exit_code": 1,
+  "created_at": "2026-11-30T12:42:26+00:00",
+  "started_at": "2026-11-30T12:56:01+00:00",
+  "ended_at": "2026-11-30T12:56:09+00:00",
+  "exported_at": 1796043369.1683712,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": []
+}
