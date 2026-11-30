@@ -251,3 +251,12 @@ def load_args():
         parameters=parameters,
     )
     return parameters, context, data
+
+
+def run_cli(run):
+    parameters, context, _ = load_args()
+    try:
+        run(parameters, context)
+    except StopRequested:
+        return 130
+    return 0

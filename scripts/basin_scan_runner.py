@@ -11,7 +11,7 @@ import time
 from dataclasses import asdict, replace
 from pathlib import Path
 import numpy as np
-from app.core.control import load_args, StopRequested
+from app.core.control import run_cli, StopRequested
 from model.basin_scan_config import parse_scan, job_schema
 from model.shared_eqn import seagrass_biomass
 from scripts.basin_runner import run as run_basin
@@ -192,7 +192,4 @@ def run(values,ctx):
 
 
 def main():
-    values,ctx,_=load_args()
-    try:run(values,ctx)
-    except StopRequested:return 130
-    return 0
+    return run_cli(run)

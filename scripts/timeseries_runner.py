@@ -4,7 +4,7 @@ import json
 import time
 import numpy as np
 from model.timeseries_config import parse_job
-from app.core.control import load_args, StopRequested
+from app.core.control import run_cli
 
 
 def _write_output(path, writer, *, optional=False):
@@ -145,7 +145,4 @@ def run(values,ctx):
 
 
 def main():
-    values,ctx,_=load_args()
-    try:run(values,ctx)
-    except StopRequested:return 130
-    return 0
+    return run_cli(run)

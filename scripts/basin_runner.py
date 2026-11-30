@@ -14,7 +14,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 from pathlib import Path
 import numpy as np
-from app.core.control import load_args, StopRequested
+from app.core.control import run_cli
 from model.shared_eqn import Parameters, solve_equilibria, seagrass_biomass
 from scripts.phase_space import make_targets, orbit_samples, init_worker, classify_seed
 
@@ -293,10 +293,7 @@ def run(values, ctx, *, make_plots=True):
 
 
 def main():
-    values,ctx,_=load_args()
-    try: run(values,ctx)
-    except StopRequested: return 130
-    return 0
+    return run_cli(run)
 
 
 def boundary_plot(folder,p,upper_s,states,labels,ids,sampling,rows):

@@ -6,7 +6,9 @@ import os
 import subprocess
 import sys
 import tkinter as tk
-from tkinter import ttk, messagebox
+from concurrent.futures import ThreadPoolExecutor
+from fnmatch import fnmatchcase
+from tkinter import ttk, messagebox, filedialog
 from pathlib import Path
 from datetime import datetime
 
@@ -16,7 +18,8 @@ from PIL import Image, ImageTk
 from app.core.dpi import get_dpi_for_window
 
 from app.core.discovery import discover, validate
-from app.core.storage import Repository
+from app.core.storage import Repository, dump_json
+from app.core.git_sync import sync
 from app.core.job_eta import (bind_creation_estimate, queue_columns,)
 from app.core.worker import request, start_worker, worker_is_alive
 from app.core.paths import ROOT, DATA_ROOT, RESULTS, STATE, ASSETS
@@ -86,6 +89,14 @@ class Application(tk.Tk):
         self.minsize(min(px(1040), width), min(px(660), height))
         self.configure(bg=C['bg'])
         self.repo=Repository()
+        self.git_executor = ThreadPoolExecutor(max_workers=1)
+        self.git_task = None
+        self.preview_setting = STATE / 'first_plot.json'
+        try:
+            pattern = json.loads(self.preview_setting.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            pattern = '*'
+        self.first_plot = pattern if isinstance(pattern, str) and pattern else '*'
         self.analyses=discover()
         self.page='Overview'
         self.selected_analysis=None
@@ -290,6 +301,7 @@ class Application(tk.Tk):
         section=card(self.body);section.pack(fill='both',expand=True)
         top=tk.Frame(section,bg=C['card']);top.pack(fill='x',padx=16,pady=(14,8))
         label(top,'Recent jobs',13,True).pack(side='left')
+        button(top,'Sync to Git',self.sync_git).pack(side='right',padx=8)
         button(top,'View all results',lambda:self.navigate('Results')).pack(side='right')
         self.add_tree(section,('name','type','status','created'),
                       ('Job','Analysis','Status','Created'),(240,210,135,140),height=5,
@@ -756,19 +768,51 @@ class Application(tk.Tk):
         if figs:
             label(outer,'FIGURES',9,True,muted=True).pack(anchor='w',pady=(4,5))
             names=[p.name for p in figs]
-            self.plot_select=tk.StringVar(value=names[0])
+            first = next((p for p in figs if fnmatchcase(p.name,self.first_plot)), figs[0])
+            self.plot_select=tk.StringVar(value=first.name)
             c=ttk.Combobox(outer,values=names,textvariable=self.plot_select,state='readonly',width=40)
             c.pack(anchor='w',fill='x',pady=(0,8))
             c.bind('<<ComboboxSelected>>',lambda e:self.render_plot(folder/'figures'/self.plot_select.get()))
             self.plot_box=tk.Label(outer,bg=C['card'],text='Loading image...',fg=C['muted'])
             self.plot_box.pack(fill='both',expand=True)
-            self.render_plot(figs[0])
+            self.render_plot(first)
         else:
             label(outer,'No figures yet. Completed jobs save PNG plots here.',
                   10,muted=True,wraplength=410,justify='left').pack(anchor='w',pady=(20,10))
         files=sorted(p.name for p in folder.glob('*') if p.is_file() and p.name.endswith(('.csv','.log','.json')))
         label(outer,'OUTPUT FILES',9,True,muted=True).pack(anchor='w',pady=(13,5))
+        actions = tk.Frame(outer,bg=C['card'])
+        actions.pack(anchor='w')
+        for title, remove in [('Sync file to Git',False), ('Unsync file',True)]:
+            button(actions,title,lambda r=remove:self.sync_git(folder,r)).pack(side='left',padx=(0,6))
         label(outer,'    ·    '.join(files)[:270] or 'No files',9,muted=True,wraplength=475,justify='left').pack(anchor='w')
+
+    def sync_git(self, folder=None, remove=False):
+        if self.git_task is not None:
+            messagebox.showinfo('Git sync','A sync is in progress.',parent=self)
+            return
+        file = None
+        if folder is not None:
+            file = filedialog.askopenfilename(parent=self,initialdir=folder,
+                title='Untrack file and keep local copy' if remove else 'Select result file to sync')
+            if not file:
+                return
+            if not Path(file).resolve().is_relative_to(folder.resolve()):
+                messagebox.showerror('Git sync','Choose a file from this run.',parent=self)
+                return
+        self.git_task = self.git_executor.submit(sync,file,remove=remove)
+        def finish():
+            if not self.git_task.done():
+                self.after(200,finish)
+                return
+            task, self.git_task = self.git_task, None
+            try:
+                message = task.result()
+            except (ValueError,OSError,subprocess.SubprocessError) as exc:
+                messagebox.showerror('Git sync',str(exc),parent=self)
+                return
+            messagebox.showinfo('Git sync',message,parent=self)
+        finish()
 
     def open_phase_space(self, job, rebuild=False):
         """Build the standalone phase-space viewer off the Tk event thread."""
@@ -891,6 +935,27 @@ class Application(tk.Tk):
             block=tk.Frame(p,bg=C['card']);block.pack(fill='x',padx=20,pady=11)
             label(block,title,10,True,width=24,anchor='w').pack(side='left')
             label(block,value,10,muted=True,wraplength=630,justify='left').pack(side='left')
+        row=tk.Frame(p,bg=C['card'])
+        row.pack(fill='x',padx=20,pady=10)
+        label(row,'First result plot',10,True,width=24,anchor='w').pack(side='left')
+        patterns=['*','equilibrium_seagrass_states_*with_attractors.png','equilibrium_biomass_*',
+                  'stable_attractors_*','basin_volume_scan.png','basin_volume_fractions.png',
+                  'stable_states_2D_color.png','fluxes_*','timeseries_fluxes_*','timeseries_01_*']
+        choice=ttk.Combobox(row,values=patterns,width=36)
+        choice.set(self.first_plot)
+        choice.pack(side='left')
+        def save():
+            pattern=choice.get().strip() or '*'
+            try:
+                dump_json(self.preview_setting,pattern)
+            except OSError as exc:
+                messagebox.showerror('First result plot',str(exc),parent=self)
+                return
+            self.first_plot=pattern
+            choice.set(pattern)
+        button(row,'Save',save).pack(side='left',padx=8)
+        label(p,'Choose or enter a PNG filename pattern. * matches any text. The first alphabetical plot is the fallback.',
+              9,muted=True).pack(anchor='w',padx=20,pady=(0,10))
         button(self.body,'Open results directory',lambda:self.open_folder(RESULTS)).pack(anchor='w')
         label(self.body,'Scripts are discovered again whenever you refresh or open Create job.\n'
                         'The queue uses a separate process, with cooperative pause/stop checkpoints.\n'
