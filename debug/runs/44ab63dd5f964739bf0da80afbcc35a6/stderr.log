@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\sensitivity\run.py", line 6, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\sensitivity_runner.py", line 120, in main
+    try:run(values,ctx,job['id'])
+        ~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\sensitivity_runner.py", line 96, in run
+    record(future.result())
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Mmm\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Mmm\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

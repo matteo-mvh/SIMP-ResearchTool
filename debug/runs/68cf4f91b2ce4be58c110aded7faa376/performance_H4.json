@@ -1,0 +1,15 @@
+{
+  "native_initialisations": 24,
+  "native_reuses": 0,
+  "reuse_failures": 0,
+  "native_setup_seconds": 26.13121910020709,
+  "native_total_seconds": 35.58954349986743,
+  "prepared_seeds": 1,
+  "covered_seeds": 0,
+  "native_corrections": 1,
+  "adaptive_steps": 0,
+  "adaptive_fallbacks": 0,
+  "equilibrium_seconds": 67.62300459994003,
+  "oscillation_seconds": 84.46282939997036,
+  "elapsed_seconds": 152.08584499999415
+}
