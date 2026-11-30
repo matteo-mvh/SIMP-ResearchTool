@@ -1,0 +1,1967 @@
+{
+  "method": "Native PyOOMPH periodic boundary-value problems",
+  "settings": {
+    "periodic_analysis": "on",
+    "periodic_samples": 9,
+    "periodic_amplitudes": [
+      0.03,
+      0.15,
+      0.4,
+      0.8
+    ],
+    "periodic_period_factors": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "periodic_real_modes": "fallback",
+    "periodic_refinement_rounds": 1,
+    "periodic_mode": "collocation",
+    "periodic_nodes": 30,
+    "periodic_order": 3,
+    "periodic_refinement_levels": 4,
+    "periodic_max_steps": 1200,
+    "periodic_max_step": 0.015,
+    "periodic_min_step": 1e-07,
+    "periodic_global_newton": "on",
+    "periodic_newton_tolerance": 1e-09,
+    "periodic_newton_iterations": 25,
+    "periodic_validation_tolerance": 0.005,
+    "periodic_defect_tolerance": 0.005,
+    "periodic_floquet_tolerance": 0.0001,
+    "periodic_min_amplitude": 0.0001,
+    "periodic_min_period": 0.1,
+    "periodic_max_period": 100000.0,
+    "periodic_hopf_offset": 0.0004,
+    "periodic_timeout": 180.0
+  },
+  "excluded_communities": [
+    "0",
+    "M",
+    "S",
+    "P",
+    "MS",
+    "MP",
+    "SP"
+  ],
+  "exclusion_reason": "Competitive lower-dimensional SIMP subsystems",
+  "locations": [
+    {
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "x": 12.00569058285,
+      "y": 0.8,
+      "equilibrium_status": "msp_present",
+      "reason": "",
+      "msp_count": 1,
+      "round": 0,
+      "branches": [],
+      "status": "orbit_discovery_unsuccessful"
+    },
+    {
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "x": 12.44937758554,
+      "y": 0.5,
+      "equilibrium_status": "msp_present",
+      "reason": "",
+      "msp_count": 1,
+      "round": 0,
+      "branches": [],
+      "status": "orbit_discovery_unsuccessful"
+    }
+  ],
+  "branches": [],
+  "hopf": [],
+  "attempts": [
+    {
+      "task": 1,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.03,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 12.269477699999698,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 2,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.03,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.156253000022843,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 3,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.03,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.756225000019185,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 4,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.15,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.15455400000792,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 5,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.15,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.901721799978986,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 6,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.15,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.9469077999237925,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 7,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.4,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.59530329995323,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 8,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.4,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.623169000027701,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 9,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.4,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.21459450002294,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 10,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.8,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.914788999943994,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 11,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.8,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.376887600054033,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 12,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.8,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.176130299922079,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 13,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.03,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.72821189998649,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 14,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.03,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.555030600051396,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 15,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.03,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.719047999940813,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 16,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.15,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.16341089992784,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 17,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.15,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.574641300016083,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 18,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.15,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.538887600065209,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 19,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.4,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.394200299982913,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 20,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.4,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.727771700010635,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 21,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.4,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.76627699995879,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 22,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.8,
+      "period": 4991.046352255291,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.398981800070032,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 23,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.8,
+      "period": 9982.092704510582,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.593559900065884,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 24,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.8,
+      "period": 19964.185409021164,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.797034900053404,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 25,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.03,
+      "period": 220.61804516028084,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.572569599957205,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 26,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.03,
+      "period": 441.2360903205617,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.377072900068015,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 27,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.03,
+      "period": 882.4721806411234,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.345108499983326,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 28,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.15,
+      "period": 220.61804516028084,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.588445900008082,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 29,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.15,
+      "period": 441.2360903205617,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.321949700010009,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 30,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.15,
+      "period": 882.4721806411234,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.78485100006219,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 31,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.4,
+      "period": 220.61804516028084,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.965908400015905,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 32,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.4,
+      "period": 441.2360903205617,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.327970999991521,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 33,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.4,
+      "period": 882.4721806411234,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.380115800071508,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 34,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.8,
+      "period": 220.61804516028084,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.541934999986552,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 35,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.8,
+      "period": 441.2360903205617,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.345455500064418,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 36,
+      "kind": "manual",
+      "uv": [
+        0.02205549215,
+        1.0
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.8,
+      "period": 882.4721806411234,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.4036312000826,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 37,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.03,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 10.686629600008018,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 38,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.03,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.795196599909104,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 39,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.03,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.598982099909335,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 40,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.15,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 11.869428500067443,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 41,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.15,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.105809999979101,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 42,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.15,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.912206600070931,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 43,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.4,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.993186799925752,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 44,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.4,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 10.033977399929427,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 45,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.4,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.625337500008754,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 46,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.8,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.997608099947684,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 47,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.8,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 10.373100700089708,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 48,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_2",
+      "amplitude": 0.8,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.75141440005973,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 49,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.03,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.216035899939016,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 50,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.03,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 10.398295199964195,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 51,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.03,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 10.522846700041555,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 52,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.15,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.60795160010457,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 53,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.15,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.550329599995166,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 54,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.15,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.515760299982503,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 55,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.4,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.451866199960932,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 56,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.4,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.180303300032392,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 57,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.4,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.385306000011042,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 58,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.8,
+      "period": 9757.59597456763,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.789834799943492,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 59,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.8,
+      "period": 19515.19194913526,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.364802700001746,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 60,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_1_0",
+      "amplitude": 0.8,
+      "period": 39030.38389827052,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.763451399980113,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 61,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.03,
+      "period": 142.33839920141654,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.489107999950647,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 62,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.03,
+      "period": 284.67679840283307,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 7.34040119999554,
+      "trace_statistics": {},
+      "failures": [
+        "Collapsed stationary solution"
+      ]
+    },
+    {
+      "task": 63,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.03,
+      "period": 569.3535968056661,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.181199199985713,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 64,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.15,
+      "period": 142.33839920141654,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 10.391852199914865,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 65,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.15,
+      "period": 284.67679840283307,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 9.147440299973823,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 66,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.15,
+      "period": 569.3535968056661,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 8.600078699993901,
+      "trace_statistics": {},
+      "failures": [
+        "Period outside configured limits"
+      ]
+    },
+    {
+      "task": 67,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.4,
+      "period": 142.33839920141654,
+      "reason": "worker_timeout",
+      "exit_code": 1,
+      "seconds": 1938.0088437999366,
+      "trace_statistics": {},
+      "failures": []
+    },
+    {
+      "task": 68,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.4,
+      "period": 284.67679840283307,
+      "reason": "worker_timeout",
+      "exit_code": 1,
+      "seconds": 180.09123999997973,
+      "trace_statistics": {},
+      "failures": []
+    },
+    {
+      "task": 69,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.4,
+      "period": 569.3535968056661,
+      "reason": "worker_timeout",
+      "exit_code": 1,
+      "seconds": 3401.07776549994,
+      "trace_statistics": {},
+      "failures": []
+    },
+    {
+      "task": 70,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.8,
+      "period": 142.33839920141654,
+      "reason": "worker_timeout",
+      "exit_code": 1,
+      "seconds": 180.20261589996517,
+      "trace_statistics": {},
+      "failures": []
+    },
+    {
+      "task": 71,
+      "kind": "manual",
+      "uv": [
+        0.02294464446,
+        0.5
+      ],
+      "mode": "real_plane_2_0",
+      "amplitude": 0.8,
+      "period": 284.67679840283307,
+      "reason": "solver_failed",
+      "exit_code": 1,
+      "seconds": 28.173695500008762,
+      "trace_statistics": {},
+      "failures": [
+        "OomphException"
+      ]
+    }
+  ],
+  "coverage": {
+    "scheduled_locations": 151,
+    "checked_locations": 2,
+    "completed_locations": 1,
+    "native_attempts": 71,
+    "elapsed_seconds": 6314.611383500043,
+    "unvisited_locations": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.125
+      ],
+      [
+        0.0,
+        0.25
+      ],
+      [
+        0.0,
+        0.375
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.0,
+        0.625
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        0.875
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.02383379677,
+        0.14644660941
+      ],
+      [
+        0.02383379677,
+        0.85355339059
+      ],
+      [
+        0.03806023374,
+        0.25
+      ],
+      [
+        0.03806023374,
+        1.0
+      ],
+      [
+        0.0625,
+        0.5
+      ],
+      [
+        0.08426519385,
+        0.0
+      ],
+      [
+        0.08426519385,
+        0.75
+      ],
+      [
+        0.125,
+        0.0
+      ],
+      [
+        0.125,
+        0.125
+      ],
+      [
+        0.125,
+        0.14644660941
+      ],
+      [
+        0.125,
+        0.25
+      ],
+      [
+        0.125,
+        0.375
+      ],
+      [
+        0.125,
+        0.5
+      ],
+      [
+        0.125,
+        0.625
+      ],
+      [
+        0.125,
+        0.75
+      ],
+      [
+        0.125,
+        0.85355339059
+      ],
+      [
+        0.125,
+        0.875
+      ],
+      [
+        0.125,
+        1.0
+      ],
+      [
+        0.14644660941,
+        0.03806023374
+      ],
+      [
+        0.14644660941,
+        0.14644660941
+      ],
+      [
+        0.14644660941,
+        0.30865828382
+      ],
+      [
+        0.14644660941,
+        0.4375
+      ],
+      [
+        0.14644660941,
+        0.625
+      ],
+      [
+        0.14644660941,
+        0.8125
+      ],
+      [
+        0.14644660941,
+        0.9375
+      ],
+      [
+        0.1875,
+        0.0
+      ],
+      [
+        0.1875,
+        0.75
+      ],
+      [
+        0.22221488349,
+        0.0
+      ],
+      [
+        0.22221488349,
+        0.75
+      ],
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.25,
+        0.0096073598
+      ],
+      [
+        0.25,
+        0.125
+      ],
+      [
+        0.25,
+        0.25
+      ],
+      [
+        0.25,
+        0.375
+      ],
+      [
+        0.25,
+        0.40245483899
+      ],
+      [
+        0.25,
+        0.5
+      ],
+      [
+        0.25,
+        0.59754516101
+      ],
+      [
+        0.25,
+        0.625
+      ],
+      [
+        0.25,
+        0.75
+      ],
+      [
+        0.25,
+        0.875
+      ],
+      [
+        0.25,
+        0.9903926402
+      ],
+      [
+        0.25,
+        1.0
+      ],
+      [
+        0.30865828382,
+        0.14644660941
+      ],
+      [
+        0.30865828382,
+        0.85355339059
+      ],
+      [
+        0.3125,
+        0.5
+      ],
+      [
+        0.37137747939,
+        0.37220865884
+      ],
+      [
+        0.375,
+        0.0
+      ],
+      [
+        0.375,
+        0.125
+      ],
+      [
+        0.375,
+        0.25
+      ],
+      [
+        0.375,
+        0.375
+      ],
+      [
+        0.375,
+        0.5
+      ],
+      [
+        0.375,
+        0.625
+      ],
+      [
+        0.375,
+        0.75
+      ],
+      [
+        0.375,
+        0.875
+      ],
+      [
+        0.375,
+        1.0
+      ],
+      [
+        0.40245483899,
+        0.0
+      ],
+      [
+        0.40245483899,
+        0.75
+      ],
+      [
+        0.4375,
+        0.14644660941
+      ],
+      [
+        0.4375,
+        0.85355339059
+      ],
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.5,
+        0.0096073598
+      ],
+      [
+        0.5,
+        0.125
+      ],
+      [
+        0.5,
+        0.25
+      ],
+      [
+        0.5,
+        0.375
+      ],
+      [
+        0.5,
+        0.40245483899
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.59754516101
+      ],
+      [
+        0.5,
+        0.625
+      ],
+      [
+        0.5,
+        0.75
+      ],
+      [
+        0.5,
+        0.875
+      ],
+      [
+        0.5,
+        0.9903926402
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.5625,
+        0.14644660941
+      ],
+      [
+        0.5625,
+        1.0
+      ],
+      [
+        0.59754516101,
+        0.25
+      ],
+      [
+        0.59754516101,
+        1.0
+      ],
+      [
+        0.625,
+        0.0
+      ],
+      [
+        0.625,
+        0.125
+      ],
+      [
+        0.625,
+        0.25
+      ],
+      [
+        0.625,
+        0.375
+      ],
+      [
+        0.625,
+        0.5
+      ],
+      [
+        0.625,
+        0.625
+      ],
+      [
+        0.625,
+        0.75
+      ],
+      [
+        0.625,
+        0.875
+      ],
+      [
+        0.625,
+        1.0
+      ],
+      [
+        0.65625,
+        1.0
+      ],
+      [
+        0.6875,
+        0.25
+      ],
+      [
+        0.69134171618,
+        0.0
+      ],
+      [
+        0.69134171618,
+        0.75
+      ],
+      [
+        0.75,
+        0.0
+      ],
+      [
+        0.75,
+        0.03806023374
+      ],
+      [
+        0.75,
+        0.125
+      ],
+      [
+        0.75,
+        0.14644660941
+      ],
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.75,
+        0.30865828382
+      ],
+      [
+        0.75,
+        0.375
+      ],
+      [
+        0.75,
+        0.4375
+      ],
+      [
+        0.75,
+        0.5
+      ],
+      [
+        0.75,
+        0.625
+      ],
+      [
+        0.75,
+        0.75
+      ],
+      [
+        0.75,
+        0.77778511651
+      ],
+      [
+        0.75,
+        0.85690442331
+      ],
+      [
+        0.75,
+        0.875
+      ],
+      [
+        0.75,
+        1.0
+      ],
+      [
+        0.77778511651,
+        0.25
+      ],
+      [
+        0.8125,
+        0.25
+      ],
+      [
+        0.85355339059,
+        0.0
+      ],
+      [
+        0.85355339059,
+        0.08426519385
+      ],
+      [
+        0.85355339059,
+        0.22221488349
+      ],
+      [
+        0.85355339059,
+        0.375
+      ],
+      [
+        0.85355339059,
+        0.5625
+      ],
+      [
+        0.85355339059,
+        0.68846042905
+      ],
+      [
+        0.875,
+        0.0
+      ],
+      [
+        0.875,
+        0.125
+      ],
+      [
+        0.875,
+        0.14644660941
+      ],
+      [
+        0.875,
+        0.25
+      ],
+      [
+        0.875,
+        0.375
+      ],
+      [
+        0.875,
+        0.5
+      ],
+      [
+        0.875,
+        0.625
+      ],
+      [
+        0.875,
+        0.75
+      ],
+      [
+        0.875,
+        0.875
+      ],
+      [
+        0.875,
+        1.0
+      ],
+      [
+        0.91573480615,
+        0.14644660941
+      ],
+      [
+        0.9375,
+        0.14644660941
+      ],
+      [
+        0.96193976626,
+        0.14644660941
+      ],
+      [
+        0.96727468012,
+        0.5
+      ],
+      [
+        0.9903926402,
+        0.25
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0625
+      ],
+      [
+        1.0,
+        0.125
+      ],
+      [
+        1.0,
+        0.1875
+      ],
+      [
+        1.0,
+        0.25
+      ],
+      [
+        1.0,
+        0.3125
+      ],
+      [
+        1.0,
+        0.375
+      ],
+      [
+        1.0,
+        0.447265625
+      ],
+      [
+        1.0,
+        0.5
+      ],
+      [
+        1.0,
+        0.625
+      ],
+      [
+        1.0,
+        0.75
+      ],
+      [
+        1.0,
+        0.875
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "incomplete_locations": [
+      [
+        0.02294464446,
+        0.5
+      ]
+    ],
+    "pending_branches": [],
+    "incomplete_arms": [],
+    "limit_reached": true
+  },
+  "status": "running"
+}

@@ -1,0 +1,780 @@
+[Earlier log output omitted]
+d, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.751e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 9.399e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.802e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.235e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.751e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 9.399e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.802e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.235e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.751e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 9.399e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.802e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 9.187e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.030e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.624e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.470e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.224e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipyEIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 9.429e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.218e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 8.910e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.750e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.846e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 9.429e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.218e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 8.910e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.750e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.846e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.470e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.708e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.040e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.617e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.094e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.318e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.295e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.052e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 7.722e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.470e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.708e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.040e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.617e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.844e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.318e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.295e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.052e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 7.722e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 2.395e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.385e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.002e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 7.259e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.923e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 3.001e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 7.720e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.809e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.347e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.998e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 6.335e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.318e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.002e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.991e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.983e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.977e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.972e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.970e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.968e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 2.379e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.465e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.103e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.772e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.220e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 6.335e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.318e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.002e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.991e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.983e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.977e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.972e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.970e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.968e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 2.379e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.465e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.103e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.772e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.220e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 6.335e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.318e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.002e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.991e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.983e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.977e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.972e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.970e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.968e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 2.379e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.465e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.103e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.772e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.220e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 6.335e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.318e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.002e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.991e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.983e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.977e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.972e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.970e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.968e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 2.379e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 6.465e-04 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.103e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.772e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.220e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.243e-03 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.417e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.399e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.002e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.175e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 5.175e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 3.188e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.993e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 4.000e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 2.395e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 2.385e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.002e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 7.259e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 9.923e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+PARDISO WARNING: backward error 3.001e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 7.720e-02 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.809e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.347e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 3.998e-01 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+PARDISO WARNING: backward error 1.000e+00 exceeds the 1e-04 limit. repair_bad_solves is off, so the solution is used as it stands and only the factorisation is discarded. Set repair_bad_solves=True to have stronger pivoting tried, or switch to a dynamically pivoting solver (umfpack, or MUMPS via --petsc_mumps).
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy
+EIGEN SOLVER WAS SET TO: scipy

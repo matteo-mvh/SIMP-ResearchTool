@@ -1,0 +1,6 @@
+id = "equation_sensitivity"
+name = "Equation sensitivity · Eelgrass"
+group = "Sensitivity"
+description = "Compare stable eelgrass branches and potential hysteresis fields across alternative grazing equations at identical parameter values. Optional mechanism removal."
+entrypoint = "run.py"
+form = "equation_sensitivity"
