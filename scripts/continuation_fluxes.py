@@ -6,7 +6,7 @@ from dataclasses import replace
 import csv
 from pathlib import Path
 import numpy as np
-from model.shared_eqn import resource_expressions, grazing
+from model.shared_eqn import resource_expressions, production_expressions, background_losses, interaction_losses, light_factor, nutrient_factor, growth_expressions, attenuation_components
 
 SPECIES = ('M', 'S', 'P')
 NAMES = ('Macroalgae', 'Eelgrass', 'Phytoplankton')
@@ -29,18 +29,15 @@ def evaluate_fluxes(states, p):
     M,S,P = y
     light,N = resource_expressions(M,S,P,p,np.exp)
     I = np.asarray(light)
-    L = I/(np.array([p.K_I_M,p.K_I_S,p.K_I_P])[:,None]+I)
-    F = np.array([N/(p.K_N_M+N),np.full_like(N,np.nan),N/(p.K_N_P+N)])
+    L = light_factor(I,np.array([p.K_I_M,p.K_I_S,p.K_I_P])[:,None])
+    F = np.array([nutrient_factor(N,p.K_N_M),np.full_like(N,np.nan),nutrient_factor(N,p.K_N_P)])
     combined = L * np.array([F[0],np.ones_like(N),F[2]])
-    prod = np.array([p.mu_M,p.mu_S,p.mu_P])[:,None]*combined
-    mort = -np.broadcast_to(np.array([p.m_M,p.m_S,p.m_P])[:,None],y.shape)
-    inter = -np.array([grazing(S,p),p.m_SM*M,np.full_like(P,p.g_P)])
-    net = prod+mort+inter
+    prod = np.asarray(production_expressions(I,N,p))
+    mort = -np.broadcast_to(np.asarray(background_losses(p))[:,None],y.shape)
+    inter = -np.asarray(interaction_losses(M,S,P,p))
+    net = np.asarray(growth_expressions(M,S,P,p,np.exp))
     biomass = y*np.array([1.,1.,p.H])[:,None]
-    water = np.array([1.,1.,.5])[:,None]*np.full_like(P,p.kw*p.H)
-    phyto = np.array([1.,1.,.5])[:,None]*(p.k_P*P*p.H)
-    macro = np.array([.5,1.,0.])[:,None]*(p.k_M*M)
-    seagrass = np.array([0.,1.,0.])[:,None]*(p.k_S*S)
+    water,phyto,macro,seagrass = attenuation_components(M,S,P,p)
     return dict(zip(KEYS,(biomass,np.broadcast_to(N,y.shape),I,L,F,combined,
         prod,mort,inter,net,prod*biomass,mort*biomass,inter*biomass,net*biomass,
         water,phyto,macro,seagrass,water+phyto+macro+seagrass)))

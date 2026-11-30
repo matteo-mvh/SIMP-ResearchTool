@@ -3,12 +3,12 @@ import json
 import math
 import os
 from dataclasses import asdict
-from model.shared_eqn import Parameters
+from model.shared_eqn import Parameters, phyto_loss
 from model.parameter_metadata import parameter_schema
 
 
 def default_ranges():
-    return {k:[v*.5,v*1.5] for k,v in asdict(Parameters()).items() if k not in ('gamma','beta')}
+    return {k:[v*.5,v*1.5] for k,v in asdict(Parameters()).items() if k not in ('gamma','beta','alpha_G','P_ref')}
 
 
 def job_schema():
@@ -37,8 +37,8 @@ def parse_job(values):
         if k in ('k_S','m_S','m_M') and lo<=0:raise ValueError(f'{k}: reduced solver requires a positive minimum')
         ranges[k]=[lo,hi]
     lower={**asdict(p),**{k:b[0] for k,b in ranges.items()}}
-    if min(lower['k_S'],lower['m_S'],lower['m_M'],lower['m_P']+lower['g_P'])<=0:
-        raise ValueError('Reduced solver requires positive k_S, m_S, m_M and m_P + g_P')
+    if min(lower['k_S'],lower['m_S'],lower['m_M'],phyto_loss(0, Parameters(**{**lower, 'alpha_G': ranges.get('alpha_G',[p.alpha_G,p.alpha_G])[1]})))<=0:
+        raise ValueError('Reduced solver requires positive k_S, m_S, m_M and m_P + g_P*(1-alpha_G)')
     if ('gamma' in ranges and ranges['gamma'][0]==0 or p.gamma==0) and ('beta' in ranges or p.beta==2):
         raise ValueError('A range must not include the unsupported grazing pair gamma=0, beta=2')
     if not 2<=int(v['sample_count'])<=10000000:raise ValueError('Choose 2–10,000,000 samples')

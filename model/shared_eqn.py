@@ -40,15 +40,19 @@ class Parameters:
     H: float = 4.0
     I_0: float = 384.0
     kw: float = 0.30
+    alpha_G: float = 0.0  # fraction of grazing that is quadratic
+    P_ref: float = 5.0   # mmol N/m³; provisional comparison biomass
 
     def __post_init__(self):
         for f in fields(self):
             value = getattr(self, f.name)
             if not math.isfinite(value) or value < 0:
                 raise ValueError(f'{f.name} must be finite and nonnegative')
-        for name in ('H', 'K_I_M', 'K_I_S', 'K_I_P', 'K_N_M', 'K_N_P', 'K_G_S'):
+        for name in ('H', 'K_I_M', 'K_I_S', 'K_I_P', 'K_N_M', 'K_N_P', 'K_G_S', 'P_ref'):
             if getattr(self, name) <= 0:
                 raise ValueError(f'{name} must be positive')
+        if self.alpha_G > 1:
+            raise ValueError('alpha_G must be between 0 and 1')
         if (self.gamma, self.beta) not in ((0, 1), (1, 1), (1, 2)):
             raise ValueError('Grazing (gamma, beta) must be (0,1), (1,1), or (1,2)')
 
@@ -69,20 +73,100 @@ def _state(y):
     return y
 
 
+def water_column_attenuation(P,p):
+    return p.H*(p.kw+p.k_P*P)
+
+
+def attenuation_components(M,S,P,p):
+    """Component optical depths for diagnostics, in M,S,P order."""
+    water = np.array([1.,1.,.5])[:,None]*np.full_like(P,p.kw*p.H)
+    phyto = np.array([1.,1.,.5])[:,None]*(p.k_P*P*p.H)
+    macro = np.array([.5,1.,0.])[:,None]*(p.k_M*M)
+    seagrass = np.array([0.,1.,0.])[:,None]*(p.k_S*S)
+    return water,phyto,macro,seagrass
+
+
 def resource_expressions(M, S, P, p, exp):
     """Single algebraic resource definition for NumPy and pyoomph expressions."""
-    attenuation = p.H * (p.kw + p.k_P * P)
+    attenuation = water_column_attenuation(P,p)
     return (p.I_0*exp(-attenuation-p.k_M*M/2),
             p.I_0*exp(-attenuation-p.k_M*M-p.k_S*S),
-            p.I_0*exp(-attenuation/2)), (p.N_wc-M)/p.H-P
+            p.I_0*exp(-attenuation/2)), nutrient_inventory(M,P,p)
+
+
+def grazing_P(P, p):
+    """Per-capita P grazing, with constant and density-dependent components.
+
+    No branching on alpha_G: compatible with symbolic continuation parameters.
+    Multiplication by P gives the grazing flux; all losses recycle to N.
+    """
+    return p.g_P * (1 - p.alpha_G + p.alpha_G * P / p.P_ref)
+
+
+def grazing_P_derivative(p):
+    return p.g_P * p.alpha_G / p.P_ref
+
+
+def nutrient_inventory(M, P, p):
+    return (p.N_wc-M)/p.H-P
+
+
+def phyto_loss(P, p):
+    return p.m_P + grazing_P(P, p)
+
+
+def macroalgal_interference(M,p):
+    return p.m_SM*M
+
+
+def seagrass_loss(M, p):
+    return p.m_S + macroalgal_interference(M,p)
+
+
+def light_factor(I, K):
+    return I/(K+I)
+
+
+def nutrient_factor(N, K):
+    return N/(K+N)
+
+
+def light_limited_rate(mu,I,KI):
+    return mu*I/(KI+I)
+
+
+def production_rate(mu, I, KI, N, KN):
+    # Left-to-right order retained for baseline reproducibility.
+    return light_limited_rate(mu,I,KI)*N/(KN+N)
+
+
+def production_expressions(I, N, p):
+    IM, IS, IP = I
+    return (production_rate(p.mu_M, IM, p.K_I_M, N, p.K_N_M),
+            light_limited_rate(p.mu_S,IS,p.K_I_S),
+            production_rate(p.mu_P, IP, p.K_I_P, N, p.K_N_P))
+
+
+def background_losses(p):
+    return p.m_M, p.m_S, p.m_P
+
+
+def interaction_losses(M, S, P, p):
+    return grazing(S, p), macroalgal_interference(M,p), grazing_P(P, p)
 
 
 def growth_expressions(M, S, P, p, exp):
-    """Backend-neutral per-capita equations used by numerical and native solvers."""
-    (IM, IS, IP), N = resource_expressions(M, S, P, p, exp)
-    return (p.mu_M*IM/(p.K_I_M+IM)*N/(p.K_N_M+N)-p.m_M-grazing(S, p),
-            p.mu_S*IS/(p.K_I_S+IS)-p.m_S-p.m_SM*M,
-            p.mu_P*IP/(p.K_I_P+IP)*N/(p.K_N_P+N)-p.m_P-p.g_P)
+    """Authoritative per-capita equations for NumPy, Numba and PyOOMPH."""
+    I, N = resource_expressions(M, S, P, p, exp)
+    a,b,c = production_expressions(I,N,p)
+    ma,mb,mc = background_losses(p)
+    ga,gb,gc = interaction_losses(M,S,P,p)
+    return a-ma-ga, b-mb-gb, c-mc-gc
+
+
+def growth_upper_bounds(p, exp):
+    # All growth factors decrease with biomass; interaction losses increase.
+    return growth_expressions(0.,0.,0.,p,exp)
 
 
 def resources(y, p: Parameters):
@@ -111,22 +195,30 @@ def rhs(t, y, p: Parameters):
     return y * np.asarray(growth_expressions(*y, p, np.exp), dtype=float)
 
 
-def jacobian(y, p: Parameters):
-    """Analytical full-system Jacobian, including absent-species invasion rates."""
-    y = _state(y)
-    I, N = resources(y, p)
+def growth_derivative(M, S, P, p, exp):
+    """Analytical D F for per-capita growth; shared by all numerical solvers."""
+    light, N = resource_expressions(M,S,P,p,exp)
+    I = np.array(light)
     K = np.array([p.K_I_M, p.K_I_S, p.K_I_P])
     L = I/(K+I)
     dL = K*I/(K+I)**2
-    dlogI = np.array([[-p.k_M/2, 0, -p.H*p.k_P],
+    dlogI = np.array([[-p.k_M/2, 0., -p.H*p.k_P],
                      [-p.k_M, -p.k_S, -p.H*p.k_P],
-                     [0, 0, -p.H*p.k_P/2]])
-    dN = np.array([-1/p.H, 0, -1])
+                     [0., 0., -p.H*p.k_P/2]])
+    dN = np.array([-1/p.H, 0., -1.])
     DF = np.empty((3, 3))
     for i, mu, kn in ((0, p.mu_M, p.K_N_M), (2, p.mu_P, p.K_N_P)):
         DF[i] = mu * (N/(kn+N)*dL[i]*dlogI[i] + L[i]*kn/(kn+N)**2*dN)
-    DF[0, 1] -= grazing_derivative(y[1], p)
-    DF[1] = p.mu_S*dL[1]*dlogI[1] - np.array([p.m_SM, 0, 0])
+    DF[2, 2] -= grazing_P_derivative(p)
+    DF[0, 1] -= grazing_derivative(S, p)
+    DF[1] = p.mu_S*dL[1]*dlogI[1] - np.array([p.m_SM, 0., 0.])
+    return DF
+
+
+def jacobian(y, p: Parameters):
+    """Full biomass Jacobian, including absent-species invasion rates."""
+    y = _state(y)
+    DF = growth_derivative(*y,p,np.exp)
     return np.diag(per_capita(y, p)) + y[:, None]*DF
 
 
@@ -149,24 +241,60 @@ def classify_stability(y, p: Parameters, *, eigenvalue_tol=1e-8, matrix=None):
                      bool(np.any(np.abs(eig.real) <= eigenvalue_tol)))
 
 
+def seagrass_required_light(loss, p):
+    return p.K_I_S*loss/(p.mu_S-loss)
+
+
+def seagrass_from_light(M,P,required,p,log):
+    return (log(p.I_0/required) - water_column_attenuation(P,p) - p.k_M*M)/p.k_S
+
+
 def seagrass_biomass(M, P, p: Parameters):
-    """A.33; NaN denotes an undefined elimination, not a zero biomass."""
-    loss = p.m_S + p.m_SM*M
+    """A.33; NaN denotes undefined elimination, not zero biomass."""
+    loss = seagrass_loss(M,p)
     if p.I_0 <= 0 or p.k_S <= 0 or not 0 < loss < p.mu_S:
         return math.nan
-    required = p.K_I_S*loss/(p.mu_S-loss)
-    return (math.log(p.I_0/required) - p.H*(p.kw+p.k_P*P) - p.k_M*M)/p.k_S
+    return seagrass_from_light(M,P,seagrass_required_light(loss,p),p,math.log)
+
+
+def seagrass_biomass_grid(M,P,p):
+    if p.I_0<=0 or p.k_S<=0:
+        return np.zeros_like(M)
+    loss=seagrass_loss(M,p)
+    valid=(loss>0)&(loss<p.mu_S)
+    with np.errstate(divide='ignore',invalid='ignore'):
+        raw=seagrass_from_light(M,P,seagrass_required_light(loss,p),p,np.log)
+    return np.where(valid&np.isfinite(raw),np.maximum(raw,0.),0.)
+
+
+def phyto_capacity(P,p,exp):
+    # P light is independent of M and S; reuse the resource equation.
+    light=resource_expressions(0.,0.,P,p,exp)[0][2]
+    return light_limited_rate(p.mu_P,light,p.K_I_P)
+
+
+def phyto_required_nitrogen(loss, capacity, p):
+    return p.K_N_P*loss/(capacity-loss)
+
+
+def macroalgae_from_nitrogen(P,N,p):
+    return p.N_wc-p.H*(P+N)
 
 
 def macroalgae_from_phyto(P, p: Parameters):
     """A.32, eliminating dissolved N from F_P=0."""
-    light = p.I_0*math.exp(-p.H*(p.kw+p.k_P*P)/2)
-    loss = p.m_P+p.g_P
-    denominator = p.mu_P*light/(p.K_I_P+light)-loss
-    if denominator <= 0:
+    capacity=phyto_capacity(P,p,math.exp)
+    loss=phyto_loss(P,p)
+    if capacity-loss<=0:
         return math.nan
-    nitrogen = p.K_N_P*loss/denominator
-    return p.N_wc-p.H*(P+nitrogen)
+    return macroalgae_from_nitrogen(P,phyto_required_nitrogen(loss,capacity,p),p)
+
+
+def macroalgae_from_phyto_grid(P,p):
+    capacity=phyto_capacity(P,p,np.exp)
+    loss=phyto_loss(P,p)
+    with np.errstate(divide='ignore',invalid='ignore'):
+        return np.maximum(0.,macroalgae_from_nitrogen(P,phyto_required_nitrogen(loss,capacity,p),p))
 
 
 def scalar_roots(function: Callable[[float], float], lower, upper, *,
@@ -247,8 +375,8 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
     for v in (growth_tol, ode_tol, biomass_tol, eigenvalue_tol):
         if not math.isfinite(v) or v <= 0:
             raise ValueError('Solver tolerances must be finite and positive')
-    if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or p.m_P+p.g_P <= 0:
-        raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P > 0')
+    if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or phyto_loss(0, p) <= 0:
+        raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P*(1-alpha_G) > 0')
     equilibria = []
     def accept(label, y):
         y = np.asarray(y, dtype=float)
@@ -257,7 +385,7 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
             return
         if np.any(y[present] <= biomass_tol) or np.any(y[~present] != 0):
             return
-        N = (p.N_wc-y[0])/p.H-y[2]
+        N = nutrient_inventory(y[0],y[2],p)
         if N < -biomass_tol:
             return
         F = per_capita(y, p)
@@ -308,20 +436,9 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
                 M=xs;P=np.zeros_like(xs)
             else:
                 P=xs
-                light=p.I_0*np.exp(-p.H*(p.kw+p.k_P*P)/2)
-                loss=p.m_P+p.g_P
-                denominator=p.mu_P*light/(p.K_I_P+light)-loss
-                with np.errstate(divide='ignore',invalid='ignore'):
-                    M=np.maximum(0.,p.N_wc-p.H*(P+p.K_N_P*loss/denominator))
+                M=macroalgae_from_phyto_grid(P,p)
                 M=np.where(P==P0,0.,M)
-            S=np.zeros_like(xs)
-            if 'S' in label and p.I_0>0 and p.k_S>0:
-                loss=p.m_S+p.m_SM*M
-                valid=(loss>0)&(loss<p.mu_S)
-                with np.errstate(divide='ignore',invalid='ignore'):
-                    required=p.K_I_S*loss/(p.mu_S-loss)
-                    raw=(np.log(p.I_0/required)-p.H*(p.kw+p.k_P*P)-p.k_M*M)/p.k_S
-                S=np.where(valid&np.isfinite(raw),np.maximum(raw,0.),0.)
+            S=seagrass_biomass_grid(M,P,p) if 'S' in label else np.zeros_like(xs)
             return growth_expressions(M,S,P,p,np.exp)[0]
         for x in scalar_roots(residual,lo,hi,grid_points=grid_points,
                               refinement_levels=refinement_levels,grid_evaluator=grid_residual):

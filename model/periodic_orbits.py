@@ -14,7 +14,7 @@ import time
 
 import numpy as np
 
-from model.shared_eqn import solve_equilibria
+from model.shared_eqn import solve_equilibria, grazing_P
 from model.periodic_config import periodic_options
 from model.periodic_math import (
     admissible_msp,
@@ -41,27 +41,8 @@ def orbit_exclusion(p, margin=1e-10):
     if p.N_wc <= 0:
         return 'No nitrogen inventory available for M and P'
 
-    # Upper bounds over the entire physically admissible state space.
-    N = p.N_wc / p.H
-    I_M = p.I_0 * np.exp(-p.H * p.kw)
-    I_S = I_M
-    I_P = p.I_0 * np.exp(-p.H * p.kw / 2)
-    growth = {
-        'M': (
-            p.mu_M * I_M / (p.K_I_M + I_M)
-            * N / (p.K_N_M + N)
-            - p.m_M
-        ),
-        'S': (
-            p.mu_S * I_S / (p.K_I_S + I_S)
-            - p.m_S
-        ),
-        'P': (
-            p.mu_P * I_P / (p.K_I_P + I_P)
-            * N / (p.K_N_P + N)
-            - p.m_P - p.g_P
-        ),
-    }
+    from model.shared_eqn import growth_upper_bounds
+    growth = dict(zip('MSP', growth_upper_bounds(p, np.exp)))
     for species, maximum in growth.items():
         if maximum < -margin:
             return (

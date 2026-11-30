@@ -4,6 +4,7 @@ from dataclasses import asdict
 import tkinter as tk
 from tkinter import ttk, messagebox
 from app.parameter_inspection import seed_parameters
+from app.analysis_layout import equal_panels, scroll_panel, wrap_labels
 from model.shared_eqn import Parameters
 from model.parameter_metadata import GROUPS
 from model.continuation_config import parse_job
@@ -71,11 +72,7 @@ class ContinuationForm(tk.Frame):
         draft_button.pack(side='left', padx=px(6))
         queue_button = button(bottom, 'Create & queue', lambda: self.save(True), primary=True)
         queue_button.pack(side='left')
-        split = tk.PanedWindow(self, orient='horizontal', bg=C['line'], sashwidth=px(7), bd=0)
-        split.pack(fill='both', expand=True)
-        left, right = (tk.Frame(split,bg='white') for _ in range(2))
-        split.add(left, minsize=px(280), width=px(400))
-        split.add(right, minsize=px(300))
+        left, right = equal_panels(self, background='white', divider=C['line'], gap=px(7))
         header = tk.Frame(left,bg='white'); header.pack(fill='x', padx=px(10), pady=px(8))
         label(header,'Model parameters',12,True).pack(side='left')
         button(header,'Reset defaults',self.reset).pack(side='right')
@@ -84,11 +81,14 @@ class ContinuationForm(tk.Frame):
             label(form,group,11,True).pack(anchor='w',padx=px(10),pady=(px(12),px(4)))
             for key, description, unit in items:
                 row=tk.Frame(form,bg='white');row.pack(fill='x',padx=px(10),pady=px(4))
+                self.add_input(row,key,width=10).pack(side='right',padx=(px(6),0))
                 caption=tk.Frame(row,bg='white');caption.pack(side='left',fill='x',expand=True)
-                label(caption,f'{key} · {description}',9).pack(anchor='w')
-                label(caption,unit,8,muted=True).pack(anchor='w')
-                self.add_input(row,key,width=10).pack(side='right')
-        label(right,'Basin-volume scan settings' if self.is_basin_scan else 'Time-series settings' if self.is_timeseries else 'Continuation settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
+                desc_label=label(caption,f'{key} · {description}',9,anchor='w',justify='left',wraplength=px(180))
+                desc_label.pack(fill='x')
+                unit_label=label(caption,unit,8,muted=True,anchor='w',justify='left',wraplength=px(180))
+                unit_label.pack(fill='x')
+                wrap_labels(caption,desc_label,unit_label)
+        label(right,'Run settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
         tasks=self.scroll_panel(right)
         # Display task controls in logical groups, using the registered schema
         # as the single source of defaults, choices and supported settings.
@@ -130,8 +130,10 @@ class ContinuationForm(tk.Frame):
                 caption = (meta.get('description', key) if self.is_timeseries else
                            CONTINUATION_LABELS.get(key, key.replace('_', ' ').capitalize()))
                 if self.is_basin_scan and key=='x_resolution':caption='Control range intervals (intervals + 1 points)'
-                label(row,caption,9,wraplength=px(340),justify='left').pack(anchor='w')
-                self.add_input(row,key,width=27).pack(fill='x',pady=(px(3),0))
+                caption_label=label(row,caption,9,wraplength=px(250),justify='left',anchor='w')
+                caption_label.pack(fill='x')
+                wrap_labels(row,caption_label)
+                self.add_input(row,key,width=10).pack(fill='x',pady=(px(3),0))
                 shown.add(key)
 
         for title,keys in groups:
@@ -185,8 +187,10 @@ class ContinuationForm(tk.Frame):
         if self.dimensions == 2 and 'depth_workers' in self.controls:
             help_text += ('\nWorkers ≤ depth count. Native reuse: off initially. '
                           'Step factor 1: original step limit.')
-        label(tasks,help_text,9,muted=True,justify='left',
-              wraplength=px(340)).pack(anchor='w',padx=px(12),pady=px(12))
+        help_row=tk.Frame(tasks,bg='white');help_row.pack(fill='x',padx=px(12),pady=px(12))
+        help_label=label(help_row,help_text,9,muted=True,justify='left',anchor='w',wraplength=px(250))
+        help_label.pack(fill='x')
+        wrap_labels(help_row,help_label)
         for key in ('x_parameter','y_parameter'):
             if key in self.controls:self.controls[key].trace_add('write',self.update_disabled)
         self.controls['depth_count'].trace_add('write',self.depth_layout)
@@ -204,14 +208,7 @@ class ContinuationForm(tk.Frame):
         )
 
     def scroll_panel(self,parent):
-        canvas=tk.Canvas(parent,bg='white',highlightthickness=0)
-        bar=ttk.Scrollbar(parent,orient='vertical',command=canvas.yview)
-        canvas.configure(yscrollcommand=bar.set)
-        bar.pack(side='right',fill='y');canvas.pack(side='left',fill='both',expand=True)
-        inner=tk.Frame(canvas,bg='white');window=canvas.create_window((0,0),window=inner,anchor='nw')
-        inner.bind('<Configure>',lambda e:canvas.configure(scrollregion=canvas.bbox('all')))
-        canvas.bind('<Configure>',lambda e:canvas.itemconfigure(window,width=e.width))
-        return inner
+        return scroll_panel(parent)
 
     def add_input(self,parent,key,width):
         meta=self.spec.parameters[key]

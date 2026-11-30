@@ -1,7 +1,9 @@
 """Pure numerical helpers for deterministic periodic guesses and certification."""
 import numpy as np
 from scipy.optimize import linear_sum_assignment
-from model.shared_eqn import jacobian, per_capita, growth_expressions
+from model.shared_eqn import (jacobian, per_capita, growth_expressions, phyto_loss, phyto_capacity,
+    phyto_required_nitrogen, macroalgae_from_nitrogen, seagrass_loss,
+    seagrass_required_light, seagrass_from_light, production_rate, light_limited_rate, nutrient_factor, resource_expressions, grazing)
 
 
 def admissible_msp(row,p,tolerance=1e-7):
@@ -18,46 +20,46 @@ def absence_certificate(p, intervals=1024):
     finite root search. Bounds include every M,S,P satisfying F_P=F_S=0.
     Floating bounds are padded; near-degenerate cases return inconclusive.
     """
-    if min(p.k_S,p.m_S,p.m_M,p.m_P+p.g_P)<=0:return None
-    light=p.I_0*np.exp(-p.H*p.kw/2)
-    loss=p.m_P+p.g_P
+    if min(p.k_S,p.m_S,p.m_M,phyto_loss(0,p))<=0:return None
+    loss=phyto_loss(0,p)
     margin=1e-10
-    if p.mu_P*light/(p.K_I_P+light)-loss < -margin:
+    if phyto_capacity(0.,p,np.exp)-loss < -margin:
         return 'Maximum possible phytoplankton growth is below its loss rate'
-    lightS=p.I_0*np.exp(-p.H*p.kw)
-    if p.mu_S*lightS/(p.K_I_S+lightS)-p.m_S < -margin:
+    lightS=resource_expressions(0.,0.,0.,p,np.exp)[0][1]
+    if light_limited_rate(p.mu_S,lightS,p.K_I_S)-p.m_S < -margin:
         return 'Maximum possible seagrass growth is below its loss rate'
     if p.N_wc<=0:return 'Zero available nitrogen inventory'
     # Cover the entire P inventory interval, not only brackets found by discovery.
     edges=np.linspace(0,p.N_wc/p.H,intervals+1)
     plo,phi=edges[:-1],edges[1:]
-    iplo=p.I_0*np.exp(-p.H*(p.kw+p.k_P*phi)/2)
-    iphi=p.I_0*np.exp(-p.H*(p.kw+p.k_P*plo)/2)
-    dlo=p.mu_P*iplo/(p.K_I_P+iplo)-loss
-    dhi=p.mu_P*iphi/(p.K_I_P+iphi)-loss
+    caplo=phyto_capacity(phi,p,np.exp)
+    caphi=phyto_capacity(plo,p,np.exp)
+    losslo=phyto_loss(plo,p)
+    losshi=phyto_loss(phi,p)
+    dlo=caplo-losshi
+    dhi=caphi-losslo
     feasible=dhi>0
     with np.errstate(divide='ignore',invalid='ignore',over='ignore'):
-        nlo=p.K_N_P*loss/dhi
-        nhi=np.where(dlo>0,p.K_N_P*loss/dlo,np.inf)
-        mlo=np.maximum(0,p.N_wc-p.H*(phi+nhi))
-        mhi=p.N_wc-p.H*(plo+nlo)
+        nlo=phyto_required_nitrogen(losslo,caphi,p)
+        nhi=np.where(dlo>0,phyto_required_nitrogen(losshi,caplo,p),np.inf)
+        mlo=np.maximum(0,macroalgae_from_nitrogen(phi,nhi,p))
+        mhi=macroalgae_from_nitrogen(plo,nlo,p)
         feasible &= mhi>0
         mhi=np.maximum(mhi,0)
-        slo_loss=p.m_S+p.m_SM*mlo
-        shi_loss=p.m_S+p.m_SM*mhi
+        slo_loss=seagrass_loss(mlo,p)
+        shi_loss=seagrass_loss(mhi,p)
         feasible &= slo_loss<p.mu_S
-        reqlo=p.K_I_S*slo_loss/(p.mu_S-slo_loss)
-        reqhi=np.where(shi_loss<p.mu_S,p.K_I_S*shi_loss/(p.mu_S-shi_loss),np.inf)
-        slo=np.maximum(0,(np.log(p.I_0/reqhi)-p.H*(p.kw+p.k_P*phi)-p.k_M*mhi)/p.k_S)
-        shi=(np.log(p.I_0/reqlo)-p.H*(p.kw+p.k_P*plo)-p.k_M*mlo)/p.k_S
+        reqlo=seagrass_required_light(slo_loss,p)
+        reqhi=np.where(shi_loss<p.mu_S,seagrass_required_light(shi_loss,p),np.inf)
+        slo=np.maximum(0,seagrass_from_light(mhi,phi,reqhi,p,np.log))
+        shi=seagrass_from_light(mlo,plo,reqlo,p,np.log)
         feasible &= shi>0
         shi=np.maximum(shi,0)
-        imlo=p.I_0*np.exp(-p.H*(p.kw+p.k_P*phi)-p.k_M*mhi/2)
-        imhi=p.I_0*np.exp(-p.H*(p.kw+p.k_P*plo)-p.k_M*mlo/2)
-        from model.shared_eqn import grazing
-        flo=p.mu_M*imlo/(p.K_I_M+imlo)*nlo/(p.K_N_M+nlo)-p.m_M-grazing(shi,p)
-        nfrac=np.where(np.isinf(nhi),1,nhi/(p.K_N_M+nhi))
-        fhi=p.mu_M*imhi/(p.K_I_M+imhi)*nfrac-p.m_M-grazing(slo,p)
+        imlo=resource_expressions(mhi,0.,phi,p,np.exp)[0][0]
+        imhi=resource_expressions(mlo,0.,plo,p,np.exp)[0][0]
+        flo=production_rate(p.mu_M,imlo,p.K_I_M,nlo,p.K_N_M)-p.m_M-grazing(shi,p)
+        nfrac=np.where(np.isinf(nhi),1,nutrient_factor(nhi,p.K_N_M))
+        fhi=light_limited_rate(p.mu_M,imhi,p.K_I_M)*nfrac-p.m_M-grazing(slo,p)
     ruled_out=(flo>margin)|(fhi < -margin)
     if np.all(~feasible | ruled_out):return f'MSP reduced residual excluded on {intervals} covering intervals'
     return None

@@ -138,7 +138,7 @@ class Application(tk.Tk):
         if not self.page_canvas.winfo_exists(): return
         width=max(1,self.page_canvas.winfo_width())
         height=(self.page_canvas.winfo_height() if self.page=='Parameter inspection' or
-                (self.page=='Create job' and self.selected_analysis and self.selected_analysis.form in ('continuation_1d','continuation_2d','timeseries','sensitivity','basin_scan'))
+                (self.page=='Create job' and self.selected_analysis is not None)
                 else max(self.body.winfo_reqheight(),self.page_canvas.winfo_height()))
         self.page_canvas.itemconfigure(self._body_window,width=width,height=height)
         self.page_canvas.configure(scrollregion=(0,0,width,height))
@@ -332,6 +332,7 @@ class Application(tk.Tk):
         for child in self.body.winfo_children():child.destroy()
         self.page_canvas.yview_moveto(0)
         self.head_title.configure(text='Create job  /  '+spec.name)
+        self.after_idle(self._resize_page)
         if spec.form == 'sensitivity':
             from app.sensitivity_form import SensitivityForm
             SensitivityForm(self.body,self,spec,seed_id).pack(fill='both',expand=True)
@@ -367,48 +368,64 @@ class Application(tk.Tk):
         for key,p in spec.parameters.items():
             if p.get('type')=='seed':self.controls[key]=self.job_seed_var
 
-        outer=card(self.body);outer.pack(fill='both',expand=True)
-        canvas=tk.Canvas(outer,bg=C['card'],bd=0,highlightthickness=0,height=400)
-        vscroll=ttk.Scrollbar(outer,orient='vertical',command=canvas.yview)
-        canvas.configure(yscrollcommand=vscroll.set)
-        vscroll.pack(side='right',fill='y');canvas.pack(side='left',fill='both',expand=True)
-        form=tk.Frame(canvas,bg=C['card'])
-        window=canvas.create_window((0,0),window=form,anchor='nw')
-        form.bind('<Configure>',lambda e:canvas.configure(scrollregion=canvas.bbox('all')))
-        canvas.bind('<Configure>',lambda e:canvas.itemconfigure(window,width=e.width))
+        # Use the shared layout, including for the fixed-parameter basin analysis.
+        from app.analysis_layout import equal_panels, scroll_panel, wrap_labels
+        from model.parameter_metadata import GROUPS
+        model_keys={key for _,items in GROUPS for key,_,_ in items}
+        left,right=equal_panels(self.body,background=C['card'],divider=C['line'],gap=px(7))
+        label(left,'Model parameters',12,True).pack(anchor='w',padx=px(12),pady=px(12))
+        label(right,'Run settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
+        model_form=scroll_panel(left,C['card'])
+        run_form=scroll_panel(right,C['card'])
         groups={}
         for key,p in spec.parameters.items():
-            if p.get('type')!='seed':
-                groups.setdefault(p.get('category','Parameters'),[]).append((key,p))
-        for group,fields in groups.items():
-            block=tk.Frame(form,bg=C['card']);block.pack(fill='x',padx=22,pady=(13,4))
-            label(block,group.upper(),9,True,muted=True).pack(anchor='w',pady=(5,7))
+            if p.get('type')=='seed':
+                continue
+            # Explicit section metadata permits custom manifest parameters to be
+            # classified without changing the job payload or numeric validator.
+            section=str(p.get('section','')).strip().lower()
+            is_model=(section=='model' or (section!='run' and key in model_keys))
+            panel=model_form if is_model else run_form
+            groups.setdefault((panel,p.get('category','Parameters' if is_model else 'Settings')),[]).append((key,p))
+        for (panel,group),fields in groups.items():
+            block=tk.Frame(panel,bg=C['card']);block.pack(fill='x',padx=px(12),pady=(px(10),px(4)))
+            group_label=label(block,group,11,True,anchor='w',justify='left',wraplength=px(220))
+            group_label.pack(fill='x',pady=(px(4),px(5)))
+            wrap_labels(block,group_label)
             for key,p in fields:
-                line=tk.Frame(block,bg=C['card']);line.pack(fill='x',pady=4)
+                line=tk.Frame(block,bg=C['card']);line.pack(fill='x',pady=px(5))
                 desc=key.replace('_',' ')
                 if p.get('unit'):desc+=f"  [{p['unit']}]"
-                label(line,desc,10,bold=True,width=31,anchor='w').pack(side='left')
+                caption=label(line,desc,10,bold=True,anchor='w',justify='left',wraplength=px(220))
+                caption.pack(fill='x')
                 default=p.get('default','')
                 var=tk.StringVar(value=str(default).lower() if isinstance(default,bool) else str(default))
                 typ=p.get('type','float')
                 if typ=='choice':
-                    w=ttk.Combobox(line,textvariable=var,values=[str(x) for x in p.get('options',[])],state='readonly',width=34)
+                    w=ttk.Combobox(line,textvariable=var,values=[str(x) for x in p.get('options',[])],state='readonly',width=10)
                 elif typ=='boolean':
-                    w=ttk.Combobox(line,textvariable=var,values=['true','false'],state='readonly',width=34)
-                else:w=ttk.Entry(line,textvariable=var,width=37)
-                w.pack(side='left',padx=8)
+                    w=ttk.Combobox(line,textvariable=var,values=['true','false'],state='readonly',width=10)
+                elif key in model_keys and key in ('gamma','beta') and typ=='integer':
+                    w=ttk.Combobox(line,textvariable=var,values=[0,1] if key=='gamma' else [1,2],state='readonly',width=10)
+                else:w=ttk.Entry(line,textvariable=var,width=10)
+                w.pack(fill='x',pady=(px(3),0))
+                captions=[caption]
                 if p.get('description'):
-                    label(line,p['description'],9,muted=True,wraplength=390,justify='left').pack(side='left',padx=8)
+                    help_label=label(line,p['description'],9,muted=True,wraplength=px(220),justify='left',anchor='w')
+                    help_label.pack(fill='x',pady=(px(2),0));captions.append(help_label)
+                wrap_labels(line,*captions)
                 self.controls[key]=var
-        # Seed fields absent from this analysis manifest are still visible and editable.
-        self.seed_extra_section=tk.Frame(form,bg=C['card'])
-        self.seed_extra_section.pack(fill='x',padx=22,pady=(9,12))
+        # Seed fields absent from this analysis manifest remain visible/editable.
+        self.seed_extra_section=tk.Frame(model_form,bg=C['card'])
+        self.seed_extra_section.pack(fill='x',padx=px(12),pady=(px(9),px(12)))
         self.extra_seed_caption=label(self.seed_extra_section,
             'ADDITIONAL SEED PARAMETERS · NONE SELECTED',9,True,muted=True)
-        self.extra_seed_caption.pack(anchor='w',pady=(5,5))
+        self.extra_seed_caption.configure(anchor='w',justify='left',wraplength=px(220))
+        self.extra_seed_caption.pack(fill='x',pady=(px(5),px(5)))
+        wrap_labels(self.seed_extra_section,self.extra_seed_caption)
         self.extra_seed_fields=tk.Frame(self.seed_extra_section,bg=C['card'])
         self.extra_seed_fields.pack(fill='x')
-        bottom=card(self.body);bottom.pack(fill='x',pady=(12,0))
+        bottom=card(self.body);bottom.pack(side='bottom',fill='x',pady=(px(12),0),before=left.master)
         label(bottom,'Run name (required)',11,True).pack(side='left',padx=(17,8),pady=16)
         self.job_name_var=tk.StringVar(value='')
         ttk.Entry(bottom,textvariable=self.job_name_var,width=28).pack(side='left',padx=(0,14))
@@ -485,13 +502,17 @@ class Application(tk.Tk):
         self.seed_original_values=extras
         for key,value in sorted(extras.items()):
             row=tk.Frame(self.extra_seed_fields,bg=C['card']);row.pack(fill='x',pady=3)
-            label(row,key.replace('_',' '),10,bold=True,width=31,anchor='w').pack(side='left')
+            from app.analysis_layout import wrap_labels
+            caption=label(row,key.replace('_',' '),10,bold=True,anchor='w',justify='left',wraplength=px(220))
+            caption.pack(fill='x')
+            wrap_labels(row,caption)
             var=tk.StringVar(value=self._string_value(value))
             if isinstance(value,bool):
-                entry=ttk.Combobox(row,textvariable=var,values=['true','false'],state='readonly',width=34)
-            else: entry=ttk.Entry(row,textvariable=var,width=37)
-            entry.pack(side='left',padx=8)
-            label(row,'Inherited from selected seed · editable',9,muted=True).pack(side='left',padx=8)
+                entry=ttk.Combobox(row,textvariable=var,values=['true','false'],state='readonly',width=10)
+            else: entry=ttk.Entry(row,textvariable=var,width=10)
+            entry.pack(fill='x',pady=(px(3),0))
+            note=label(row,'Inherited from selected seed · editable',9,muted=True,anchor='w',justify='left',wraplength=px(220))
+            note.pack(fill='x');wrap_labels(row,note)
             self.extra_seed_controls[key]=var
         self.extra_seed_caption.configure(text=f'ADDITIONAL SEED PARAMETERS · {len(extras)} EDITABLE')
         self.seed_note.configure(text=f'Selected {seed_id} from “{seed["source_name"]}”. '

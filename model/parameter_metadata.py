@@ -19,7 +19,9 @@ GROUPS = (
     ('Background losses', tuple((f'm_{s}', n, '1/day') for s, n in
                                [('M', 'Macroalgae'), ('S', 'Seagrass'), ('P', 'Phytoplankton')])),
     ('Grazing and interference', (
-        ('g_P', 'Phytoplankton grazing', '1/day'), ('g_M', 'Macroalgal grazing', '1/day'),
+        ('g_P', 'Phytoplankton grazing at reference biomass', '1/day'),
+        ('alpha_G', 'Quadratic grazing fraction', '0–1'),
+        ('P_ref', 'Reference phytoplankton biomass', 'mmol N/m³'), ('g_M', 'Macroalgal grazing', '1/day'),
         ('K_G_S', 'Reference seagrass biomass', 'mmol N/m²'),
         ('gamma', 'Grazing saturation γ', '0 or 1'), ('beta', 'Grazing shape β', '1 or 2'),
         ('m_SM', 'Macroalgal interference', 'm²/mmol N/day'))),
@@ -30,5 +32,6 @@ CONTINUATION_PARAMETERS = tuple(k for k in asdict(Parameters()) if k not in ('H'
 def parameter_schema():
     defaults = asdict(Parameters())
     return {name: dict(type='integer' if name in ('gamma','beta') else 'float',
-                      default=defaults[name], min=0, category=group, unit=unit, description=description)
+                      default=defaults[name], min=0, category=group, unit=unit, description=description,
+                      **({'max': 1} if name == 'alpha_G' else {}))
             for group, items in GROUPS for name, description, unit in items}

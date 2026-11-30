@@ -6,55 +6,40 @@ from scipy.integrate import solve_ivp
 from model.shared_eqn import per_capita, jacobian
 from scripts.phase_space import init_worker, classify_seed
 
-KEYS = ('H','N_wc','I_0','kw','k_P','k_M','k_S','mu_M','mu_S','mu_P',
-        'K_I_M','K_I_S','K_I_P','K_N_M','K_N_P','m_M','m_S','m_P','g_P',
-        'g_M','K_G_S','gamma','beta')
+from collections import namedtuple
+from dataclasses import fields
+from model import shared_eqn as eq
+
+KEYS = tuple(f.name for f in fields(eq.Parameters))
+KernelParameters = namedtuple('KernelParameters', KEYS)
 
 
 def coefficients(p):
-    return np.array([getattr(p,k) for k in KEYS]+[p.m_SM], dtype=float)
+    return KernelParameters(*(float(getattr(p,k)) for k in KEYS))
 
 
-def scalar_rhs(z, a):
-    H,Nwc,I0,kw,kp,km,ks,um,us,up,kim,kis,kip,knm,knp,mm,ms,mp,gp,gm,kg,gamma,beta,msm=a
+def scalar_rhs(z, p):
     M,S,P=math.exp(z[0]),math.exp(z[1]),math.exp(z[2])
-    att=H*(kw+kp*P)
-    IM=I0*math.exp(-att-km*M/2)
-    IS=I0*math.exp(-att-km*M-ks*S)
-    IP=I0*math.exp(-att/2)
-    N=(Nwc-M)/H-P
-    x=S/kg; xb=x**beta
-    g=gm*(1+gamma)*xb/(2*(1+gamma*xb))
-    return np.array((um*IM/(kim+IM)*N/(knm+N)-mm-g,
-                     us*IS/(kis+IS)-ms-msm*M,
-                     up*IP/(kip+IP)*N/(knp+N)-mp-gp))
+    return np.array(eq.growth_expressions(M,S,P,p,np.exp))
 
 
-def scalar_jac(z, a):
-    # J_log = D F(y) diag(y); no division by tiny biomasses.
-    H,Nwc,I0,kw,kp,km,ks,um,us,up,kim,kis,kip,knm,knp,mm,ms,mp,gp,gm,kg,gamma,beta,msm=a
+def scalar_jac(z, p):
     M,S,P=math.exp(z[0]),math.exp(z[1]),math.exp(z[2])
-    att=H*(kw+kp*P)
-    IM=I0*math.exp(-att-km*M/2)
-    IS=I0*math.exp(-att-km*M-ks*S)
-    IP=I0*math.exp(-att/2)
-    N=(Nwc-M)/H-P
-    lm,ls,lp=IM/(kim+IM),IS/(kis+IS),IP/(kip+IP)
-    dlm=kim*IM/(kim+IM)**2; dls=kis*IS/(kis+IS)**2; dlp=kip*IP/(kip+IP)**2
-    am=um*N/(knm+N)*dlm; bm=um*lm*knm/(knm+N)**2
-    ap=up*N/(knp+N)*dlp; bp=up*lp*knp/(knp+N)**2
-    x=S/kg
-    dg=gm*(1+gamma)*beta*x**(beta-1)/(2*kg*(1+gamma*x**beta)**2)
-    return np.array(((-M*(am*km/2+bm/H),-S*dg,-P*(am*H*kp+bm)),
-                     (-M*(us*dls*km+msm),-S*us*dls*ks,-P*us*dls*H*kp),
-                     (-M*bp/H,0.,-P*(ap*H*kp/2+bp))))
+    DF=eq.growth_derivative(M,S,P,p,np.exp)
+    return DF*np.array([M,S,P])
 
 
 # Optional acceleration. No fastmath, no changed precision or equations.
 try:
     from numba import njit
-    compiled_rhs=njit(cache=True)(scalar_rhs)
-    compiled_jac=njit(cache=True)(scalar_jac)
+    from numba.extending import register_jitable
+    for name in ('nutrient_inventory','water_column_attenuation','resource_expressions','grazing',
+                 'grazing_derivative','grazing_P','grazing_P_derivative',
+                 'light_limited_rate','production_rate','production_expressions','background_losses','macroalgal_interference',
+                 'interaction_losses','growth_expressions','growth_derivative'):
+        register_jitable(getattr(eq,name))
+    compiled_rhs=njit(cache=False)(scalar_rhs)
+    compiled_jac=njit(cache=False)(scalar_jac)
 except Exception:
     compiled_rhs=compiled_jac=None
 

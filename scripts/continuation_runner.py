@@ -382,20 +382,8 @@ def analytical_cycle_exclusion(p):
     if p.N_wc <= 0:
         return 'Zero available nitrogen inventory'
 
-    Nmax = p.N_wc / p.H
-
-    # Maximum available light, attained without biological shading.
-    I_bottom = p.I_0 * np.exp(-p.kw * p.H)
-    I_water = p.I_0 * np.exp(-p.kw * p.H / 2)
-
-    # Upper bounds on per-capita growth.
-    # Grazing and interspecific mortality are nonnegative and
-    # can therefore be omitted when constructing upper bounds.
-    F_M_max = (p.mu_M * I_bottom / (p.K_I_M + I_bottom) * Nmax / (p.K_N_M + Nmax) - p.m_M)
-    F_S_max = (p.mu_S * I_bottom / (p.K_I_S + I_bottom) - p.m_S)
-    F_P_max = (p.mu_P * I_water / (p.K_I_P + I_water) * Nmax / (p.K_N_P + Nmax) - p.m_P - p.g_P)
-    bounds = {'M': F_M_max, 'S': F_S_max, 'P': F_P_max,}
-
+    from model.shared_eqn import growth_upper_bounds
+    bounds = dict(zip('MSP', growth_upper_bounds(p, np.exp)))
     # Keep a conservative numerical margin.
     for species, upper in bounds.items():
         if upper < -1e-10:

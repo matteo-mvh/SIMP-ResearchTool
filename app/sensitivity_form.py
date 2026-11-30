@@ -7,6 +7,7 @@ from model.shared_eqn import Parameters
 from model.parameter_metadata import GROUPS
 from model.sensitivity_config import default_ranges,parse_job
 from app.continuation_form import ContinuationForm
+from app.analysis_layout import equal_panels
 from app.core.job_eta import (bind_creation_estimate, sensitivity_values,)
 
 
@@ -26,27 +27,7 @@ class SensitivityForm(tk.Frame):
         draft_button.pack(side='left',padx=6)
         queue_button = button(bottom,'Create & queue',lambda:self.save(True),primary=True)
         queue_button.pack(side='left')
-        # Split the available form width equally (excluding the draggable sash).
-        sash_width=px(7)
-        split=tk.PanedWindow(self,orient='horizontal',sashwidth=sash_width,
-                             sashpad=0,bd=0,bg=C['line'])
-        split.pack(fill='both',expand=True)
-        left=tk.Frame(split,bg='white');right=tk.Frame(split,bg='white')
-        split.add(left,minsize=px(120),stretch='always')
-        split.add(right,minsize=px(120),stretch='always')
-        self._split_width=0
-        def size_panels(event):
-            # Centre on first display and on width changes; manual dragging
-            # remains possible without a resize immediately undoing it.
-            width=event.width
-            if width<=sash_width or width==self._split_width:return
-            self._split_width=width
-            position=(width-sash_width)//2
-            def centre():
-                if split.winfo_exists() and split.winfo_width()==width:
-                    split.sash_place(0,position,0)
-            split.after_idle(centre)
-        split.bind('<Configure>',size_panels)
+        left,right=equal_panels(self,background='white',divider=C['line'],gap=px(7))
         label(left,'Model parameters',12,True).pack(anchor='w',padx=px(10),pady=(px(10),0))
         button(left,'Reset model defaults and ranges',self.reset).pack(anchor='w',padx=px(10),pady=px(8))
         fields=self.scroll_panel(left)
@@ -67,7 +48,7 @@ class SensitivityForm(tk.Frame):
                 row.bind('<Configure>',wrap_caption)
                 included=tk.BooleanVar(value=key in ranges)
                 fixed=tk.StringVar(value=str(defaults[key]))
-                lo,hi=ranges.get(key,(0,1) if key=='gamma' else (1,2))
+                lo,hi=ranges.get(key,(0,1) if key in ('gamma','alpha_G') else (2,10) if key=='P_ref' else (1,2))
                 low,high=tk.StringVar(value=str(lo)),tk.StringVar(value=str(hi))
                 controls=tk.Frame(row,bg='white');controls.pack(fill='x',pady=(px(3),px(2)))
                 toggle=button(controls,'',lambda k=key:self.toggle(k),width=7)
@@ -76,7 +57,7 @@ class SensitivityForm(tk.Frame):
                 self.rows[key]=(included,fixed,low,high,inputs,toggle)
                 self.render(key)
                 tk.Frame(row,bg=C['line'],height=px(1)).pack(fill='x',pady=(px(5),0))
-        label(right,'LHS settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
+        label(right,'Run settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
         # Independently scroll settings at small window heights or high DPI.
         tasks=self.scroll_panel(right)
         for key in ('sample_count','random_seed','workers','accuracy'):
@@ -132,7 +113,7 @@ class SensitivityForm(tk.Frame):
         defaults=asdict(Parameters());ranges=default_ranges()
         for k,(enabled,fixed,low,high,_,_) in self.rows.items():
             fixed.set(str(defaults[k]));enabled.set(k in ranges)
-            a,b=ranges.get(k,(0,1) if k=='gamma' else (1,2));low.set(str(a));high.set(str(b));self.render(k)
+            a,b=ranges.get(k,(0,1) if k in ('gamma','alpha_G') else (2,10) if k=='P_ref' else (1,2));low.set(str(a));high.set(str(b));self.render(k)
 
     def save(self,queue):
         from app.core.discovery import validate
