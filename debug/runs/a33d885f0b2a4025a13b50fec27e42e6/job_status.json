@@ -10,7 +10,7 @@
   "created_at": "2026-11-29T12:47:14+00:00",
   "started_at": "2026-11-29T17:23:06+00:00",
   "ended_at": null,
-  "exported_at": 1795981931.9462295,
+  "exported_at": 1796025188.2900655,
   "final_snapshot": false,
   "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
   "worker_exception": null,
