@@ -1,6 +1,8 @@
 """Lightweight Tk dashboard for the shared model and sequential worker."""
 import tkinter as tk
 from datetime import datetime
+from math import cos, sin, tau
+from time import monotonic
 
 from app.core.paths import ROOT
 from app.core.runtime_estimates import duration
@@ -58,12 +60,33 @@ class Overview(tk.Frame):
         self.wheel=w=tk.Canvas(body,width=px(118),height=px(118),bg=C['card'],highlightthickness=0)
         w.pack(side='left',padx=(0,px(16)))
         bounds=(px(9),px(9),px(109),px(109))
-        w.create_oval(*bounds,fill='#E4F3EE',outline='#CDE5DD',width=px(5))
+        w.create_oval(*bounds,fill='#FFF5D9',outline='')
+        w.create_arc(*bounds,start=180,extent=180,fill='#B5DFDC',outline='')
+        w.create_line(px(9),px(59),px(109),px(59),fill='#58A9AB',width=px(1))
+        for left,right,level in ((19,35,63),(73,91,66),(39,53,85)):
+            w.create_line(px(left),px(level),px(right),px(level),fill='#DAEFEB',capstyle='round')
+        w.create_oval(*bounds,outline='#CDE5DD',width=px(4))
         self.arc=w.create_arc(*bounds,style='arc',outline='#208675',width=px(5),start=90,extent=0)
-        seaweed(w,px(56),px(91),px(100)/260,'#7FB9A2')
-        self.percent=w.create_text(px(59),px(47),text='—',fill=C['text'],font=('Segoe UI',18,'bold'))
-        self.current=w.create_arc(*bounds,style='arc',outline='#70C8C2',width=px(3),extent=19,state='hidden')
-        self.angle=90
+        self.percent=w.create_text(px(59),px(48),text='—',fill=C['text'],font=('Segoe UI',16,'bold'))
+        # A forked wrack blade with an olive edge, gold midrib and paired bladders.
+        # Retain these paths and transform only their coordinates during playback.
+        self.frond=[]
+        for color,wet_color,points in (
+            ('#365B37','#347166', ((0,13),(-2,7),(-5,4),(-10,1),(-12,-5),(-9,-5),(-7,-1),(-5,0),(-7,-6),(-6,-10),(-3,-8),(-3,-4),(0,0),(2,-4),(0,-9),(0,-13),(3,-12),(5,-7),(7,-10),(10,-11),(10,-8),(6,-3),(4,3),(1,7),(2,12))),
+            ('#82934A','#81A779', ((0,9),(-1,5),(-6,0),(-10,-3),(-7,1),(-3,4),(0,6),(4,0),(5,-5),(9,-9),(5,-7),(3,-4),(1,1))),
+            ('#DAC57A','#AEC49B', ((-6,0),(-8,-2),(-8,-4),(-6,-4),(-5,-2))),
+            ('#C6B462','#A3C29B', ((2,-3),(1,-6),(2,-8),(4,-7),(4,-5)))):
+            item=w.create_polygon(0,0,0,0,0,0,smooth=True,splinesteps=4,fill=color)
+            self.frond.append((item,points,color,wet_color))
+        self.submerged=None
+        w.tag_raise(self.percent)
+        self.drops=[w.create_oval(0,0,0,0,fill=c,outline='',state='hidden',tags='splash')
+                    for c in ('#5BA7AC','#82C1C0','#4E969D')]
+        self.ripple=w.create_oval(0,0,0,0,outline='#50999B',state='hidden',tags='splash')
+        self.splash_visible=False
+        self.cycle=.23
+        self.last_frame=None
+        self.draw_orbit()
         self.timer=None
         self.spinning=False
         w.bind('<Map>',lambda _:self.animate())
@@ -117,6 +140,7 @@ class Overview(tk.Frame):
         button(notes,'Open model documentation',lambda:app.open_folder(ROOT/'model'/'README.md')).pack(anchor='w')
 
     def stop_animation(self):
+        self.last_frame=None
         if self.timer is not None:
             self.after_cancel(self.timer)
             self.timer=None
@@ -124,12 +148,45 @@ class Overview(tk.Frame):
     def animate(self):
         if self.timer is not None or not self.spinning or not self.wheel.winfo_ismapped():
             return
-        self.angle=(self.angle-12)%360
-        self.wheel.itemconfigure(self.current,start=self.angle)
+        now=monotonic()
+        if self.last_frame is not None:
+            self.cycle=(self.cycle+(now-self.last_frame)/3.2)%1
+        self.last_frame=now
+        self.draw_orbit()
         def tick():
             self.timer=None
             self.animate()
-        self.timer=self.after(180,tick)
+        self.timer=self.after(33,tick)
+
+    def draw_orbit(self):
+        """Positive y is underwater. The right-hand crossing starts the splash."""
+        angle=tau*self.cycle
+        scale=px(118)/118
+        x=59+35*cos(angle)
+        y=59+35*sin(angle)
+        rotation=angle+.45*sin(2*angle)
+        c,s=cos(rotation)*scale,sin(rotation)*scale
+        underwater=self.cycle<.5
+        for item,points,color,wet_color in self.frond:
+            if underwater!=self.submerged:
+                self.wheel.itemconfigure(item,fill=wet_color if underwater else color)
+            coords=[]
+            for u,v in points:
+                coords.extend((x*scale+u*c-v*s,y*scale+u*s+v*c))
+            self.wheel.coords(item,*coords)
+        self.submerged=underwater
+        t=self.cycle/.14
+        visible=t<1
+        if visible!=self.splash_visible:
+            self.wheel.itemconfigure('splash',state='normal' if visible else 'hidden')
+            self.splash_visible=visible
+        if visible:
+            for drop,spread,height in zip(self.drops,(-11,2,10),(7,12,8)):
+                dx,dy=94+spread*t,59-4*height*t*(1-t)
+                r=1.5-.75*t
+                self.wheel.coords(drop,(dx-r)*scale,(dy-r)*scale,(dx+r)*scale,(dy+r)*scale)
+            r=1+10*t
+            self.wheel.coords(self.ripple,(94-r)*scale,(59-2*t)*scale,(94+r)*scale,(59+2*t)*scale)
 
     def display(self, job, waiting, count, online, paused, eta, detail, analysis):
         state='Worker offline' if not online else 'Paused' if paused else 'Running' if job else 'Worker idle'
@@ -157,6 +214,5 @@ class Overview(tk.Frame):
         self.wheel.itemconfigure(self.percent,text=f'{progress:.0f}%' if job else '—')
         self.wheel.itemconfigure(self.arc,extent=-min(359.99,3.6*progress))
         self.spinning=bool(online and job and not paused)
-        self.wheel.itemconfigure(self.current,state='normal' if self.spinning else 'hidden')
         if self.spinning:self.animate()
         else:self.stop_animation()
