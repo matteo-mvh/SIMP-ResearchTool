@@ -1,4 +1,5 @@
 """Split continuation job editor, with model parameters and task controls."""
+import json
 from dataclasses import asdict
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -50,7 +51,7 @@ class ContinuationForm(tk.Frame):
         self.dimensions = 0 if self.is_timeseries else 1 if spec.form in ('continuation_1d','basin_scan') else 2
         self.controls, self.widgets = {}, {}
         self.seed = tk.StringVar(value='')
-        self.name = tk.StringVar(value=spec.name)
+        self.name = tk.StringVar()
         top = tk.Frame(self, bg=C['bg']); top.pack(fill='x', pady=(0, px(6)))
         button(top, '← Analyses', lambda: app.navigate('Create job')).pack(side='left')
         label(top, 'Seed', bg=C['bg']).pack(side='left', padx=px(8))
@@ -64,7 +65,7 @@ class ContinuationForm(tk.Frame):
         label(self, '', 9, muted=True, bg=C['bg'], textvariable=self.note,
               wraplength=px(900), justify='left').pack(anchor='w', pady=(0, px(8)))
         bottom = tk.Frame(self, bg='white'); bottom.pack(side='bottom', fill='x', pady=(px(8),0))
-        label(bottom, 'Run name', 10, True).pack(side='left', padx=px(8))
+        label(bottom, 'Run name (required)', 10, True).pack(side='left', padx=px(8))
         ttk.Entry(bottom, textvariable=self.name, width=25).pack(side='left', fill='x', expand=True)
         draft_button = button(bottom, 'Create draft', lambda: self.save(False))
         draft_button.pack(side='left', padx=px(6))
@@ -143,23 +144,26 @@ class ContinuationForm(tk.Frame):
             card.pack(fill='x',padx=px(12),pady=px(8))
             scenario_note=tk.StringVar(value='No interventions — standard time integration')
             def configure_scenario():
-                import json
                 try:duration=float(self.controls['duration'].get())
                 except ValueError:
                     messagebox.showerror('Invalid duration','Enter a valid simulation duration first.',parent=self);return False
                 result=edit_scenario(self,self.controls['scenario_actions'].get(),duration)
                 if result is None:return False
                 self.controls['scenario_actions'].set(result)
-                scenario_note.set(f'{len(json.loads(result))} configured intervention(s)')
                 return True
             def toggle_scenario():
                 enabled=self.controls['scenario_enabled']
                 if enabled.get():
                     if not configure_scenario():enabled.set(False)
-                if not enabled.get():scenario_note.set('No interventions — standard time integration')
-                scenario_button.configure(state='normal' if enabled.get() else 'disabled')
+            def refresh_scenario(*_):
+                enabled=self.controls['scenario_enabled'].get()
+                count=len(json.loads(self.controls['scenario_actions'].get() or '[]'))
+                scenario_note.set(f'{count} configured intervention(s)' if enabled else 'No interventions')
+                scenario_button.configure(state='normal' if enabled else 'disabled')
             ttk.Checkbutton(card,text='Enable scenario',variable=self.controls['scenario_enabled'],command=toggle_scenario).pack(anchor='w')
             scenario_button=ttk.Button(card,text='Open scenario catalogue',command=configure_scenario,state='disabled')
+            for key in ('scenario_enabled','scenario_actions'):
+                self.controls[key].trace_add('write',refresh_scenario)
             scenario_button.pack(fill='x',pady=4)
             ttk.Label(card,textvariable=scenario_note,wraplength=px(320)).pack(anchor='w')
         # Automatically expose future task settings declared by continuation_config.
@@ -239,7 +243,7 @@ class ContinuationForm(tk.Frame):
         record=self.app.repo.get_seed(self.seed.get().strip())
         if record is None:
             messagebox.showerror('Seed not found','Choose a saved Seed-ID.',parent=self);return False
-        try:values,applied,ignored=seed_parameters(record)
+        try:values,_,_=seed_parameters(record)
         except (ValueError,KeyError,TypeError) as exc:
             messagebox.showerror('Cannot load seed',str(exc),parent=self);return False
         for key,value in values.items():
@@ -248,9 +252,14 @@ class ContinuationForm(tk.Frame):
         # A saved depth is a useful starting scenario; the user can then add panels.
         self.controls['depth_count'].set('1')
         self.controls['depths'].set(str(values['H']))
-        self.note.set(f'Loaded {record["seed_id"]}: {len(applied)} model inputs; missing values use defaults. '
-                      + ('Time-series initial biomasses are set on the right.' if self.is_timeseries else 'Selected axes use the ranges on the right.') +
-                      (' Ignored task/non-model fields: '+', '.join(ignored) if ignored else ''))
+        settings=self.app.repo.seed_run_settings(record,self.spec.id)
+        for key in self.controls:
+            if key in settings and key not in values and key != 'depths':
+                self.controls[key].set(self.app._string_value(settings[key]))
+        if 'depths' in settings:
+            self.controls['depths'].set(settings['depths'])
+        name=record.get('seed_name') or record['seed_id']
+        self.note.set(f'Loaded {name} with its run settings.' if settings else f'Loaded model parameters from {name}.')
         return True
 
     def browse(self):

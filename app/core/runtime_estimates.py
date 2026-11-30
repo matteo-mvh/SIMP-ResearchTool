@@ -752,10 +752,11 @@ def generic_live_label(job, history, data, paused):
     return (f'{prefix}ETA ≈ {duration(remaining)}{suffix}' f' · {source}')
 
 
-def live_label(job, history, paused=False):
+def live_label(job, history, paused=False, data=None):
     """Public interface used by Repository.runtime_label()."""
     output = job.get('output_dir')
-    data = read_json(Path(output)/'progress.json') if output else {}
+    if data is None:
+        data = read_json(Path(output)/'progress.json') if output else {}
     if job['analysis_id'] in CONTINUATION:
         return continuation_label(job, history, data, paused)
 

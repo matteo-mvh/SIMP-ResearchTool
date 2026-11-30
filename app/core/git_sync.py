@@ -6,6 +6,19 @@ import subprocess
 from .paths import ROOT, RUNS
 
 
+def run_is_synced(folder, root=ROOT):
+    """Check the last known origin branch without a network call."""
+    try:
+        path = Path(folder).resolve().relative_to(root.resolve()).as_posix()
+        options = dict(cwd=root, stderr=subprocess.DEVNULL, timeout=5,
+                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        branch = subprocess.check_output(['git', 'branch', '--show-current'], text=True, **options).strip()
+        return subprocess.run(['git', 'cat-file', '-e', f'refs/remotes/origin/{branch}:{path}'],
+                              **options).returncode == 0
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return False
+
+
 def sync(file=None, *, remove=False, root=ROOT, runs=RUNS):
     """Publish the project, a run folder, or an individual result file."""
     def git(*args):

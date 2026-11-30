@@ -3,12 +3,13 @@ from __future__ import annotations
 import json
 import math
 import os
+import sqlite3
 import subprocess
 import sys
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatchcase
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, simpledialog
 from pathlib import Path
 from datetime import datetime
 
@@ -19,8 +20,9 @@ from app.core.dpi import get_dpi_for_window
 
 from app.core.discovery import discover, validate
 from app.core.storage import Repository, dump_json
-from app.core.git_sync import sync
-from app.core.job_eta import (bind_creation_estimate, queue_columns,)
+from app.core.git_sync import sync, run_is_synced
+from app.core.job_eta import bind_creation_estimate, queue_columns, get_history
+from app.core.runtime_estimates import read_json, live_label
 from app.core.worker import request, start_worker, worker_is_alive
 from app.core.paths import ROOT, DATA_ROOT, RESULTS, STATE, ASSETS
 
@@ -89,6 +91,8 @@ class Application(tk.Tk):
         self.minsize(min(px(1040), width), min(px(660), height))
         self.configure(bg=C['bg'])
         self.repo=Repository()
+        self.worker_reader=ThreadPoolExecutor(max_workers=1)
+        self.worker_status=None
         self.git_executor = ThreadPoolExecutor(max_workers=1)
         self.git_task = None
         self.git_status = {}
@@ -116,7 +120,7 @@ class Application(tk.Tk):
         self.bind_all('<MouseWheel>', self._on_mousewheel, add='+')
         self.bind_all('<Button-4>', self._on_mousewheel, add='+')
         self.bind_all('<Button-5>', self._on_mousewheel, add='+')
-        self.after(700,self.heartbeat)
+        self.after_idle(self.heartbeat)
 
     def _set_window_icon(self):
         """Set window, taskbar and Alt-Tab identity (Windows icon + cross-platform PNG)."""
@@ -273,42 +277,10 @@ class Application(tk.Tk):
         if subtitle:label(parent,subtitle,10,muted=True,bg=C['bg'],wraplength=950,justify='left').pack(anchor='w',pady=(0,17))
 
     def show_overview(self):
-        jobs=self.repo.list_jobs()
-        self.heading(self.body,'Research workspace',
-                     'Create experiments, run one computation at a time, and review figures without leaving the app.')
-        counters=tk.Frame(self.body,bg=C['bg']); counters.pack(fill='x',pady=(4,22))
-        n={s:sum(j['status']==s for j in jobs) for s in ('draft','queued','running','paused','completed','failed')}
-        for text,value,desc in [('Created',n['draft'],'Ready to schedule'),
-                                ('Waiting',n['queued'],'Queued for execution'),
-                                ('Running',n['running']+n['paused'],'Maximum one'),
-                                ('Completed',n['completed'],'Available in results')]:
-            panel=card(counters);panel.pack(side='left',expand=True,fill='both',padx=(0,12))
-            label(panel,text.upper(),9,True,muted=True).pack(anchor='w',padx=18,pady=(16,5))
-            label(panel,str(value),25,True).pack(anchor='w',padx=18)
-            label(panel,desc,9,muted=True).pack(anchor='w',padx=18,pady=(1,17))
-        quick=tk.Frame(self.body,bg=C['bg']);quick.pack(fill='x',pady=(0,15))
-        for i,(title,description,page) in enumerate([
-           ('＋  Create a new job','Choose analysis and configure parameters','Create job'),
-           ('◉  Browse saved seeds','Reuse parameters from any completed analysis','Seed library'),
-           ('▤  Explore results','Open plots and browse previous run folders','Results')]):
-            pane=card(quick,cursor='hand2',height=86)
-            pane.grid(row=i//2,column=i%2,sticky='nsew',padx=(0,12),pady=(0,9))
-            pane.grid_propagate(False)
-            t=label(pane,title,11,True);t.pack(anchor='w',padx=17,pady=(9,5))
-            u=label(pane,description,9,muted=True,wraplength=350,justify='left');u.pack(anchor='w',padx=17)
-            for widget in (pane,t,u):widget.bind('<Button-1>',lambda e,p=page:self.navigate(p))
-        quick.columnconfigure(0,weight=1)
-        quick.columnconfigure(1,weight=1)
-        section=card(self.body);section.pack(fill='both',expand=True)
-        top=tk.Frame(section,bg=C['card']);top.pack(fill='x',padx=16,pady=(14,8))
-        label(top,'Recent jobs',13,True).pack(side='left')
-        self.git_controls(top).pack(side='right',padx=8)
-        button(top,'View all results',lambda:self.navigate('Results')).pack(side='right')
-        self.add_tree(section,('name','type','status','created'),
-                      ('Job','Analysis','Status','Created'),(240,210,135,140),height=5,
-                      data=[(j['id'],(j['name'],self.analysis_name(j['analysis_id']),
-                                           j['status'].upper(),human_date(j['created_at']))) for j in jobs[:13]],
-                      on_open=lambda ident:self.open_result(ident))
+        from app.overview import Overview
+        self.overview=Overview(self.body,self)
+        self.overview.pack(fill='x')
+        if self.worker_status:self.display_worker(*self.worker_status)
 
     def add_tree(self,parent,cols,titles,widths,height,data=None,on_open=None):
         holder=tk.Frame(parent,bg=C['card']);holder.pack(fill='both',expand=True,padx=15,pady=(0,13))
@@ -359,7 +331,7 @@ class Application(tk.Tk):
         self.head_title.configure(text='Create job  /  '+spec.name)
         if spec.form == 'sensitivity':
             from app.sensitivity_form import SensitivityForm
-            SensitivityForm(self.body,self,spec).pack(fill='both',expand=True)
+            SensitivityForm(self.body,self,spec,seed_id).pack(fill='both',expand=True)
             return
         if spec.form in ('continuation_1d', 'continuation_2d', 'timeseries', 'basin_scan'):
             from app.continuation_form import ContinuationForm
@@ -434,8 +406,8 @@ class Application(tk.Tk):
         self.extra_seed_fields=tk.Frame(self.seed_extra_section,bg=C['card'])
         self.extra_seed_fields.pack(fill='x')
         bottom=card(self.body);bottom.pack(fill='x',pady=(12,0))
-        label(bottom,'Run name',11,True).pack(side='left',padx=(17,8),pady=16)
-        self.job_name_var=tk.StringVar(value=spec.name+' test')
+        label(bottom,'Run name (required)',11,True).pack(side='left',padx=(17,8),pady=16)
+        self.job_name_var=tk.StringVar(value='')
         ttk.Entry(bottom,textvariable=self.job_name_var,width=28).pack(side='left',padx=(0,14))
         draft_button = button(bottom,'Create (do not run)',lambda:self.save_job(False))
         draft_button.pack(side='right',padx=(7,15))
@@ -499,8 +471,9 @@ class Application(tk.Tk):
             return
         self.job_seed_var.set(seed_id)
         values=json.loads(seed['values_json'])
+        settings=self.repo.seed_run_settings(seed,self.selected_analysis.id)
         matching=0
-        for key,value in values.items():
+        for key,value in {**settings, **values}.items():
             if key in self.controls and key!='seed_id':
                 self.controls[key].set(self._string_value(value))
                 matching+=1
@@ -657,7 +630,7 @@ class Application(tk.Tk):
             self.repo.delete_draft(ids);self.navigate('Job queue')
 
     def running(self):
-        return next((j for j in self.repo.list_jobs() if j['status'] in ('running','paused')),None)
+        return self.repo.worker_jobs()[0]
 
     def job_action(self,action):
         j=self.running()
@@ -681,7 +654,10 @@ class Application(tk.Tk):
         self.seed_browser.pack(fill='both',expand=True)
         if source_id:self.seed_browser.set_source(source_id)
 
-    def use_seed_from_library(self,record,which='continuation_1d'):
+    def use_seed_from_library(self,record,which=None):
+        if which is None:
+            source=self.repo.get_job(record['source_job_id'])
+            which=source['analysis_id'] if source else 'continuation_1d'
         spec=self.analyses.get(which)
         if spec is None:
             messagebox.showinfo('Analysis unavailable','Analysis is unavailable.',parent=self)
@@ -750,17 +726,14 @@ class Application(tk.Tk):
               9,muted=True).pack(anchor='w',pady=(0,12))
         tools=tk.Frame(outer,bg=C['card']);tools.pack(fill='x',pady=(0,10))
         button(tools,'Open folder',lambda:self.open_folder(Path(job['output_dir']))).pack(side='left')
-        button(tools,'View config',lambda:self.open_config(job)).pack(side='left',padx=8)
+        folder=Path(job['output_dir'])
+        self.git_controls(tools,folder).pack(side='left',padx=5)
+        if self.repo.seed_count(ident):
+            button(tools,'View seed',lambda:self.open_seeds_from_result(ident)).pack(side='left',padx=(0,5))
         delete = button(tools,'Delete result',lambda:self.delete_result(ident))
         delete.pack(side='left')
         if job['status'] not in ('completed','failed','stopped','interrupted'):
             delete.configure(state='disabled')
-        count=self.repo.seed_count(ident)
-        if count:
-            seedrow=tk.Frame(outer,bg=C['blue2']);seedrow.pack(fill='x',pady=(1,8))
-            label(seedrow,f'{count:,} saved parameter seeds',10,True,bg=C['blue2']).pack(side='left',padx=10,pady=9)
-            button(seedrow,'Browse seeds',lambda:self.open_seeds_from_result(ident)).pack(side='right',padx=9,pady=4)
-        folder=Path(job['output_dir'])
         if job['analysis_id']=='continuation_1d' and job['status'] in ('completed','stopped','failed','interrupted'):
             phasebar=tk.Frame(outer,bg=C['card']); phasebar.pack(fill='x',pady=(0,8))
             button(phasebar,'Open 3D phase space',lambda:self.open_phase_space(job)).pack(side='left')
@@ -780,28 +753,20 @@ class Application(tk.Tk):
         else:
             label(outer,'No figures yet. Completed jobs save PNG plots here.',
                   10,muted=True,wraplength=410,justify='left').pack(anchor='w',pady=(20,10))
-        files=sorted(p.name for p in folder.glob('*') if p.is_file() and p.name.endswith(('.csv','.log','.json')))
-        label(outer,'OUTPUT FILES',9,True,muted=True).pack(anchor='w',pady=(13,5))
-        self.git_controls(outer, folder).pack(anchor='w')
-        label(outer,'    ·    '.join(files)[:270] or 'No files',9,muted=True,wraplength=475,justify='left').pack(anchor='w')
 
     def git_controls(self, parent, folder=None):
-        row = tk.Frame(parent, bg=C['card'])
         if folder not in self.git_status:
-            self.git_status[folder] = tk.StringVar(master=self)
+            initial = '✓ Unsync' if folder and run_is_synced(folder) else 'Sync' if folder else 'Sync to Git'
+            self.git_status[folder] = tk.StringVar(master=self, value=initial)
         status = self.git_status[folder]
-        button(row, 'Sync run to Git' if folder else 'Sync to Git',
-               lambda: self.sync_git(folder)).pack(side='left', padx=(0, 6))
-        if folder:
-            button(row, 'Unsync run', lambda: self.sync_git(folder, True)).pack(side='left')
-        label(row, '', 10, True, textvariable=status).pack(side='left', padx=6)
-        return row
+        return button(parent, '', lambda:self.sync_git(folder, status.get() == '✓ Unsync'), textvariable=status)
 
     def sync_git(self, folder=None, remove=False):
         if self.git_task is not None:
             messagebox.showinfo('Git sync','A sync is in progress.',parent=self)
             return
         status = self.git_status[folder]
+        previous = status.get()
         action = 'Unsyncing' if remove else 'Syncing'
         self.git_task = self.git_executor.submit(sync, folder, remove=remove)
 
@@ -813,9 +778,10 @@ class Application(tk.Tk):
                 return
             task, self.git_task = self.git_task, None
             try:
-                status.set('\u2713 ' + task.result())
+                task.result()
+                status.set('✓ Sync to Git' if folder is None else '✓ Sync' if remove else '✓ Unsync')
             except (ValueError, OSError, subprocess.SubprocessError) as exc:
-                status.set('Sync failed')
+                status.set(previous)
                 messagebox.showerror('Git sync',str(exc),parent=self)
         poll()
 
@@ -911,16 +877,7 @@ class Application(tk.Tk):
 
     def open_seeds_from_result(self,job_id):
         self.navigate('Seed library')
-        self.seed_browser.set_source(job_id)
-
-    def open_config(self,job):
-        win=tk.Toplevel(self);win.title('Run configuration — '+job['name']);win.geometry(f'{min(px(650),self.winfo_screenwidth()-px(50))}x{min(px(520),self.winfo_screenheight()-px(90))}');self._set_child_icon(win)
-        raw=Path(job['output_dir'])/'config.json'
-        area=tk.Text(win,font=('Consolas',10),wrap='none',padx=12,pady=12)
-        area.pack(fill='both',expand=True)
-        try:area.insert('1.0',raw.read_text(encoding='utf-8'))
-        except OSError as exc:area.insert('1.0',str(exc))
-        area.configure(state='disabled')
+        self.seed_browser.set_source(job_id, select_run=True)
 
     def open_folder(self,path):
         try:
@@ -967,30 +924,50 @@ class Application(tk.Tk):
                         'A non-cooperative scientific script cannot be paused safely without adapting it.',
               10,muted=True,bg=C['bg'],justify='left').pack(anchor='w',pady=16)
 
+    def read_worker(self):
+        job, waiting, count = self.repo.worker_jobs()
+        online = worker_is_alive()
+        paused = bool(job and (job['status']=='paused' or (Path(job['output_dir'])/'pause.request').exists()))
+        target = job or waiting
+        detail = read_json(Path(job['output_dir'])/'progress.json') if job else {}
+        if not isinstance(detail,dict):detail={}
+        eta = live_label(target,get_history(self.repo,target['analysis_id'])[:30],paused,detail) if target else ''
+        return job, waiting, count, online, paused, eta, detail
+
+    def display_worker(self,job,waiting,count,online,paused,eta,detail):
+        progress = job['progress'] or 0 if job else 0
+        self.footer_job.configure(text=job['name'][:32] if job else 'No job currently running')
+        self.footer_progress['value']=progress
+        self.footer_pause.configure(text='Resume' if paused else 'Pause',state='normal' if job else 'disabled')
+        self.footer_stop.configure(state='normal' if job else 'disabled')
+        phase=f"{progress:.0f}% · {job['phase'][:30] or 'Running'}" if job else 'Worker online' if online else 'Worker offline'
+        self.footer_phase.configure(text=phase)
+        self.footer_eta.configure(text=('Next run: ' if waiting and not job else '')+eta)
+        if self.page=='Overview':
+            analysis=self.analysis_name(job['analysis_id']) if job else ''
+            self.overview.display(job,waiting,count,online,paused,eta,detail,analysis)
+
     def heartbeat(self):
-        try:
-            j=self.running()
-            if j:
-                self.footer_job.configure(text=j['name'][:32]);self.footer_progress['value']=j.get('progress') or 0
-                paused=(Path(j['output_dir'])/'pause.request').exists()
-                self.footer_pause.configure(text='Resume' if paused else 'Pause',state='normal')
-                self.footer_stop.configure(state='normal')
-                self.footer_phase.configure(text=f"{j['progress']:.0f}% · {j['phase'][:30] or 'Running'}")
-                self.footer_eta.configure(text=self.repo.runtime_label(j,paused))
-            else:
-                self.footer_job.configure(text='No job currently running')
-                self.footer_phase.configure(text='Worker online' if worker_is_alive() else 'Worker offline')
-                self.footer_progress['value']=0
-                waiting=next((job for job in self.repo.list_jobs() if job['status']=='queued'),None)
-                if waiting:
-                    self.footer_eta.configure(text='Next run: '+self.repo.runtime_label(waiting))
-                else:self.footer_eta.configure(text='')
-                self.footer_pause.configure(state='disabled');self.footer_stop.configure(state='disabled')
-        except (OSError,ValueError):pass
-        if self.page=='Job queue':
-            try:self.sync_queue_view()
-            except (OSError,ValueError):pass
-        self.after(900,self.heartbeat)
+        # One background read at a time. Disk waits never block Tk or the wheel.
+        task=self.worker_reader.submit(self.read_worker)
+        def receive():
+            if not task.done():
+                self.after(100,receive)
+                return
+            try:
+                self.worker_status=task.result()
+                self.display_worker(*self.worker_status)
+            except (OSError,ValueError,sqlite3.Error):
+                self.footer_phase.configure(text='Worker status unavailable')
+                if self.page=='Overview':
+                    self.overview.spinning=False
+                    self.overview.stop_animation()
+                    self.overview.fields[0].configure(text='Status unavailable · last reported values')
+            if self.page=='Job queue':
+                try:self.sync_queue_view()
+                except (OSError,ValueError,sqlite3.Error):pass
+            self.after(900,self.heartbeat)
+        receive()
 
 
 class SeedBrowser(tk.Frame):
@@ -1025,7 +1002,7 @@ class SeedBrowser(tk.Frame):
                            values=list(self.source_labels),width=53)
         self.source_combo.grid(row=1,column=0,sticky='ew',padx=(0,12))
         self.source_combo.bind('<<ComboboxSelected>>',lambda e:self.search())
-        label(filters,'Find Seed-ID',9,True).grid(row=0,column=1,sticky='w',padx=(0,8))
+        label(filters,'Find seed name or ID',9,True).grid(row=0,column=1,sticky='w',padx=(0,8))
         entry=ttk.Entry(filters,textvariable=self.query,width=25)
         entry.grid(row=1,column=1,sticky='ew',padx=(0,12))
         entry.bind('<Return>',lambda e:self.search())
@@ -1051,8 +1028,9 @@ class SeedBrowser(tk.Frame):
             button(actions,'Use in time series',lambda:self.select('timeseries')).pack(side='right',padx=(7,0))
         else:
             button(actions,'Use selected Seed-ID',self.select,primary=True).pack(side='right')
-        label(actions,'Samples and snapshots from all analyses are reusable. Select then edit parameters.',
-              9,muted=True,bg=C['bg']).pack(side='left')
+        button(actions,'Name seed',self.name_seed).pack(side='left')
+        if self.show_continuation_options:
+            button(actions,'Repeat source analysis',self.select).pack(side='left',padx=5)
 
         detail=card(self);detail.pack(side='bottom',fill='x',pady=(0,6))
         label(detail,'SELECTED SEED · PARAMETERS & RESULTS',9,True,muted=True).pack(anchor='w',padx=14,pady=(12,5))
@@ -1069,7 +1047,7 @@ class SeedBrowser(tk.Frame):
         tableframe=card(self);tableframe.pack(fill='both',expand=True)
         self.table=ttk.Treeview(tableframe,columns=('id','source','bistability','delta'),
                                show='headings',height=9,selectmode='browse')
-        for col,title,width in [('id','Seed-ID',205),('source','Source analysis / run',250),
+        for col,title,width in [('id','Seed name / ID',205),('source','Source analysis / run',250),
                                 ('bistability','Bistable?',95),('delta','ΔS (demo)',115)]:
             self.table.heading(col,text=title)
             self.table.column(col,width=width,minwidth=80,stretch=True)
@@ -1079,12 +1057,38 @@ class SeedBrowser(tk.Frame):
         scroll.pack(side='right',fill='y',padx=(0,9),pady=12)
         self.table.bind('<<TreeviewSelect>>',lambda e:self.preview())
         self.table.bind('<Double-1>',lambda e:self.select())
-    def set_source(self,source_job_id):
+    def name_seed(self):
+        picked=self.table.selection()
+        if not picked:
+            messagebox.showinfo('Name seed','Select a seed first.',parent=self)
+            return
+        key=picked[0]
+        name=simpledialog.askstring('Name seed','Seed name (optional)',initialvalue=self.rows[key]['seed_name'],parent=self)
+        if name is not None:
+            self.repo.rename_seed(key,name)
+            self.reload()
+            if self.table.exists(key):self.table.selection_set(key)
+
+    def set_source(self,source_job_id,select_run=False):
         for key,value in self.source_labels.items():
             if value==source_job_id:
                 self.source_var.set(key)
                 break
+        else:
+            job=self.repo.get_job(source_job_id)
+            title=f"{job['name']} [{source_job_id}]" if job else source_job_id
+            self.source_labels[title]=source_job_id
+            self.source_combo.configure(values=list(self.source_labels))
+            self.source_var.set(title)
+        key='RUN-'+source_job_id
+        if select_run and self.repo.get_seed(key):
+            self.seed_kind.set('Completed runs')
         self.search()
+        if select_run and self.rows:
+            key=key if key in self.rows else next(iter(self.rows))
+            self.table.selection_set(key)
+            self.table.focus(key)
+            self.preview()
 
     def search(self):
         self.offset=0
@@ -1105,7 +1109,7 @@ class SeedBrowser(tk.Frame):
             b={1:'Yes',0:'No',None:'—'}.get(row.get('bistable'),'—')
             delta='—' if row.get('delta_s') is None else f"{row['delta_s']:.3g}"
             self.table.insert('','end',iid=row['seed_id'],values=(
-                row['seed_id'],row['source_name'],b,delta))
+                row['seed_name'] or row['seed_id'],row['source_name'],b,delta))
         start=self.offset+1 if items else 0
         self.counter.set(f'{self.total:,} matching seeds · Showing {start:,}–{self.offset+len(items):,} '
                          f'(page size {self.PAGE_SIZE})')

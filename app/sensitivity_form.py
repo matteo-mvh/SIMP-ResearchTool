@@ -13,12 +13,14 @@ from app.core.job_eta import (bind_creation_estimate, sensitivity_values,)
 class SensitivityForm(tk.Frame):
     scroll_panel=ContinuationForm.scroll_panel
 
-    def __init__(self,parent,app,spec):
+    def __init__(self,parent,app,spec,seed_id=None):
         from app.ui import C,label,button,px
         super().__init__(parent,bg=C['bg'])
         self.app,self.spec=app,spec
-        self.rows={};self.settings={};self.name=tk.StringVar(value=spec.name)
+        self.rows={};self.settings={};self.name=tk.StringVar()
+        self.seed_id=seed_id
         bottom=tk.Frame(self,bg='white');bottom.pack(side='bottom',fill='x',pady=8)
+        label(bottom,'Run name (required)',10,True).pack(side='left',padx=6)
         ttk.Entry(bottom,textvariable=self.name).pack(side='left',fill='x',expand=True)
         draft_button = button(bottom,'Create draft',lambda:self.save(False))
         draft_button.pack(side='left',padx=6)
@@ -85,6 +87,19 @@ class SensitivityForm(tk.Frame):
         help_label=label(tasks,'Uniform, independent LHS sampling.\nStarting ranges are 50–150% of model defaults; these are editable suggestions, not thesis uncertainty bounds.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nStandard / Thorough: 257 / 513 root-grid points with refinement. Finite root searches can miss narrow branches.\n\nAll samples become seeds. Figures: PNG + PDF.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
         help_label.pack(fill='x',padx=px(12),pady=px(15))
         tasks.bind('<Configure>',lambda e:help_label.configure(wraplength=max(1,e.width-px(24))),add='+')
+        if seed_id:
+            seed=app.repo.get_seed(seed_id)
+            values={**app.repo.seed_run_settings(seed,spec.id), **json.loads(seed['values_json'])}
+            ranges=json.loads(values.get('ranges',spec.parameters['ranges']['default']))
+            for key,var in self.settings.items():
+                if key in values:var.set(values[key])
+            for key,(enabled,fixed,low,high,_,_) in self.rows.items():
+                if key in values:fixed.set(values[key])
+                enabled.set(key in ranges)
+                if key in ranges:
+                    low.set(ranges[key][0])
+                    high.set(ranges[key][1])
+                self.render(key)
         bind_creation_estimate(
             self,
             app.repo,
@@ -129,7 +144,7 @@ class SensitivityForm(tk.Frame):
                 if enabled.get():ranges[k]=[float(low.get()),float(high.get())]
             values['ranges']=json.dumps(ranges)
             values=validate(self.spec,values);parse_job(values)
-            job=self.app.repo.create_job(self.name.get(),self.spec,values)
+            job=self.app.repo.create_job(self.name.get(),self.spec,values,seed_id=self.seed_id)
             if queue:self.app.repo.enqueue([job['id']]);start_worker()
             self.app.navigate('Job queue')
         except (ValueError,TypeError,OSError) as exc:messagebox.showerror('Cannot create sensitivity run',str(exc),parent=self)

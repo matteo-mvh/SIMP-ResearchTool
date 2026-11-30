@@ -81,7 +81,7 @@ class Repository:
             # Non-destructive migration of the database shipped in version 1.
             cols = {row['name'] for row in db.execute('PRAGMA table_info(seeds)')}
             for column, declaration in [('metrics_json', "TEXT NOT NULL DEFAULT '{}'"),
-                                        ('bistable', 'INTEGER'), ('delta_s', 'REAL'),
+                                        ('seed_name', "TEXT NOT NULL DEFAULT ''"), ('bistable', 'INTEGER'), ('delta_s', 'REAL'),
                                         ('seed_kind', "TEXT NOT NULL DEFAULT 'generated'")]:
                 if column not in cols:
                     db.execute(f'ALTER TABLE seeds ADD COLUMN {column} {declaration}')
@@ -159,6 +159,8 @@ class Repository:
         """
         name = name.strip()
         if not name or len(name) > 100: raise ValueError('Job name must contain 1–100 characters')
+        if name.casefold() == analysis.name.strip().casefold():
+            raise ValueError('Give this run a specific name that distinguishes it from the analysis type.')
         selected_id = seed_id if seed_id is not None else parameters.get('seed_id', '')
         seed = None
         if selected_id:
@@ -240,6 +242,15 @@ class Repository:
         with self.connect() as db:
             rows = db.execute('SELECT * FROM jobs ORDER BY created_at DESC, rowid DESC LIMIT ?', (limit,)).fetchall()
         return [dict(x) for x in rows]
+
+    def worker_jobs(self):
+        """Read one consistent snapshot in the same FIFO order as claim_next."""
+        with self.connect() as db:
+            db.execute('BEGIN')
+            active = db.execute("SELECT * FROM jobs WHERE status IN ('running','paused') ORDER BY started_at LIMIT 1").fetchone()
+            waiting = db.execute("SELECT * FROM jobs WHERE status='queued' ORDER BY created_at,rowid LIMIT 1").fetchone()
+            count = db.execute("SELECT count(*) FROM jobs WHERE status='queued'").fetchone()[0]
+        return dict(active) if active else None, dict(waiting) if waiting else None, count
 
     def enqueue(self, ids):
         with self.connect() as db:
@@ -360,6 +371,16 @@ class Repository:
                 count += cur.rowcount
         return count
 
+    def rename_seed(self, seed_id, name):
+        with self.connect() as db:
+            db.execute('UPDATE seeds SET seed_name=? WHERE seed_id=?', (name.strip(), seed_id))
+
+    def seed_run_settings(self, seed, analysis_id):
+        source = self.get_job(seed['source_job_id'])
+        if source and source['analysis_id'] == analysis_id:
+            return json.loads(source['config_json'])['parameters']
+        return {}
+
     def get_seed(self, seed_id):
         with self.connect() as db:
             row = db.execute('''SELECT s.*, COALESCE(j.name,'(archived source)') AS source_name
@@ -391,7 +412,7 @@ class Repository:
         if source_job_id:
             where.append('s.source_job_id=?');args.append(source_job_id)
         if query.strip():
-            where.append('(s.seed_id LIKE ?)');args.append('%'+query.strip()+'%')
+            where.append('(s.seed_id LIKE ? OR s.seed_name LIKE ?)');args.extend(['%'+query.strip()+'%']*2)
         if bistability in ('yes','no'):
             where.append('s.bistable=?');args.append(1 if bistability=='yes' else 0)
         if seed_kind in ('run','generated'):
