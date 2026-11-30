@@ -7,7 +7,7 @@ from .paths import ROOT, RUNS
 
 
 def sync(file=None, *, remove=False, root=ROOT, runs=RUNS):
-    """Publish the project, or change tracking for one local run output."""
+    """Publish the project, a run folder, or an individual result file."""
     def git(*args):
         result = subprocess.run(
             ['git', '--literal-pathspecs', *args], cwd=root, capture_output=True,
@@ -26,18 +26,19 @@ def sync(file=None, *, remove=False, root=ROOT, runs=RUNS):
         message = 'Sync SIMP workspace'
     else:
         path = Path(file).resolve(strict=True)
-        if not path.is_file() or not path.is_relative_to(runs.resolve()) or not path.is_relative_to(root.resolve()):
+        run_dir = path.is_dir() and path.parent == runs.resolve()
+        if not (run_dir or path.is_file()) or not path.is_relative_to(runs.resolve()) or not path.is_relative_to(root.resolve()):
             raise ValueError('Select a run output inside this Git checkout.')
         name = path.relative_to(root).as_posix()
-        staged = git('diff', '--cached', '--name-only', '-z').split('\0')
-        if any(entry and entry != name for entry in staged):
-            raise ValueError('Other files are staged. Commit or unstage them before syncing a single result.')
+        staged = git('diff', '--cached', '--no-renames', '--name-only', '-z').split('\0')
+        if any(entry and entry != name and not (run_dir and entry.startswith(name + '/')) for entry in staged):
+            raise ValueError('Other files are staged. Commit or unstage them before syncing this result.')
         if remove:
-            git('rm', '--cached', '--ignore-unmatch', '--', name)
+            git('rm', '-r', '--cached', '--ignore-unmatch', '--', name)
         else:
             git('add', '--force', '--', name)
         message = f'{"Untrack" if remove else "Sync"} {name}'
     if git('diff', '--cached', '--name-only'):
         git('commit', '-m', message)
     git('push', 'origin', f'HEAD:refs/heads/{branch}')
-    return f'Synced to origin/{branch}.'
+    return 'Unsynced' if remove else 'Synced'

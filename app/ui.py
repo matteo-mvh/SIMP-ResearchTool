@@ -8,7 +8,7 @@ import sys
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatchcase
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox
 from pathlib import Path
 from datetime import datetime
 
@@ -91,6 +91,7 @@ class Application(tk.Tk):
         self.repo=Repository()
         self.git_executor = ThreadPoolExecutor(max_workers=1)
         self.git_task = None
+        self.git_status = {}
         self.preview_setting = STATE / 'first_plot.json'
         try:
             pattern = json.loads(self.preview_setting.read_text(encoding='utf-8'))
@@ -301,7 +302,7 @@ class Application(tk.Tk):
         section=card(self.body);section.pack(fill='both',expand=True)
         top=tk.Frame(section,bg=C['card']);top.pack(fill='x',padx=16,pady=(14,8))
         label(top,'Recent jobs',13,True).pack(side='left')
-        button(top,'Sync to Git',self.sync_git).pack(side='right',padx=8)
+        self.git_controls(top).pack(side='right',padx=8)
         button(top,'View all results',lambda:self.navigate('Results')).pack(side='right')
         self.add_tree(section,('name','type','status','created'),
                       ('Job','Analysis','Status','Created'),(240,210,135,140),height=5,
@@ -781,38 +782,42 @@ class Application(tk.Tk):
                   10,muted=True,wraplength=410,justify='left').pack(anchor='w',pady=(20,10))
         files=sorted(p.name for p in folder.glob('*') if p.is_file() and p.name.endswith(('.csv','.log','.json')))
         label(outer,'OUTPUT FILES',9,True,muted=True).pack(anchor='w',pady=(13,5))
-        actions = tk.Frame(outer,bg=C['card'])
-        actions.pack(anchor='w')
-        for title, remove in [('Sync file to Git',False), ('Unsync file',True)]:
-            button(actions,title,lambda r=remove:self.sync_git(folder,r)).pack(side='left',padx=(0,6))
+        self.git_controls(outer, folder).pack(anchor='w')
         label(outer,'    ·    '.join(files)[:270] or 'No files',9,muted=True,wraplength=475,justify='left').pack(anchor='w')
+
+    def git_controls(self, parent, folder=None):
+        row = tk.Frame(parent, bg=C['card'])
+        if folder not in self.git_status:
+            self.git_status[folder] = tk.StringVar(master=self)
+        status = self.git_status[folder]
+        button(row, 'Sync run to Git' if folder else 'Sync to Git',
+               lambda: self.sync_git(folder)).pack(side='left', padx=(0, 6))
+        if folder:
+            button(row, 'Unsync run', lambda: self.sync_git(folder, True)).pack(side='left')
+        label(row, '', 10, True, textvariable=status).pack(side='left', padx=6)
+        return row
 
     def sync_git(self, folder=None, remove=False):
         if self.git_task is not None:
             messagebox.showinfo('Git sync','A sync is in progress.',parent=self)
             return
-        file = None
-        if folder is not None:
-            file = filedialog.askopenfilename(parent=self,initialdir=folder,
-                title='Untrack file and keep local copy' if remove else 'Select result file to sync')
-            if not file:
-                return
-            if not Path(file).resolve().is_relative_to(folder.resolve()):
-                messagebox.showerror('Git sync','Choose a file from this run.',parent=self)
-                return
-        self.git_task = self.git_executor.submit(sync,file,remove=remove)
-        def finish():
+        status = self.git_status[folder]
+        action = 'Unsyncing' if remove else 'Syncing'
+        self.git_task = self.git_executor.submit(sync, folder, remove=remove)
+
+        def poll(frame=0):
             if not self.git_task.done():
-                self.after(200,finish)
+                wheel = '\u25d0\u25d3\u25d1\u25d2'
+                status.set(f'{wheel[frame % len(wheel)]} {action}')
+                self.after(120, poll, frame + 1)
                 return
             task, self.git_task = self.git_task, None
             try:
-                message = task.result()
-            except (ValueError,OSError,subprocess.SubprocessError) as exc:
+                status.set('\u2713 ' + task.result())
+            except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                status.set('Sync failed')
                 messagebox.showerror('Git sync',str(exc),parent=self)
-                return
-            messagebox.showinfo('Git sync',message,parent=self)
-        finish()
+        poll()
 
     def open_phase_space(self, job, rebuild=False):
         """Build the standalone phase-space viewer off the Tk event thread."""
