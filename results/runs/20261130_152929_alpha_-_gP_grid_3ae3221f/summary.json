@@ -1,0 +1,50 @@
+{
+  "method": "Independent shared equilibrium solver",
+  "grid_points": 20402,
+  "shape": [
+    2,
+    101,
+    101
+  ],
+  "axes": [
+    {
+      "name": "alpha_G",
+      "low": 0.0,
+      "high": 1.0,
+      "resolution": 101
+    },
+    {
+      "name": "g_P",
+      "low": 0.0,
+      "high": 1.0,
+      "resolution": 101
+    }
+  ],
+  "depths": [
+    4.0,
+    8.0
+  ],
+  "root_grid_points": 257,
+  "workers_used": 16,
+  "compute_seconds": 199.13876410003286,
+  "counts": {
+    "monostable": 20400,
+    "bistable": 2
+  },
+  "per_depth": [
+    {
+      "H": 4.0,
+      "counts": {
+        "monostable": 10201
+      }
+    },
+    {
+      "H": 8.0,
+      "counts": {
+        "monostable": 10199,
+        "bistable": 2
+      }
+    }
+  ],
+  "limitations": "Finite root search; monostability means one detected strictly stable equilibrium with no marginal roots. No periodic attractors or basin probabilities. Marginal cells are unresolved, even if multiple stable roots were found; strict stable counts remain exported. No stable equilibrium found is not proof of no attractor."
+}
