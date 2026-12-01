@@ -1,0 +1,20 @@
+{
+  "run_id": "8e86879a8b564605bfae58f6b016cfda",
+  "analysis_id": "sensitivity",
+  "created_at": "2026-12-01T10:50:35+00:00",
+  "started_at": "2026-12-01T10:50:35+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\sensitivity\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261201_115035_Run_D_Linear_Linear_8e86879a\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261201_115035_Run_D_Linear_Linear_8e86879a"
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-01T11:01:02+00:00",
+  "exit_code": 0,
+  "registered_seeds": 50000
+}
