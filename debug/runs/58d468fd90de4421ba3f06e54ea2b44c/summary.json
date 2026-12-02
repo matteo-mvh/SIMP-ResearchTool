@@ -8,42 +8,42 @@
   ],
   "axes": [
     {
-      "name": "alpha_G",
+      "name": "m_SM",
       "low": 0.0,
-      "high": 1.0,
+      "high": 0.05,
       "resolution": 101
     },
     {
-      "name": "kw",
-      "low": 0.1,
-      "high": 1.0,
+      "name": "g_M",
+      "low": 0.0,
+      "high": 0.5,
       "resolution": 101
     }
   ],
   "depths": [
-    4.0,
-    8.0
+    2.0,
+    4.0
   ],
   "root_grid_points": 257,
   "workers_used": 16,
-  "compute_seconds": 185.4696756999474,
+  "compute_seconds": 266.75757150002755,
   "counts": {
-    "monostable": 20274,
-    "bistable": 128
+    "monostable": 7201,
+    "bistable": 13201
   },
   "per_depth": [
     {
-      "H": 4.0,
+      "H": 2.0,
       "counts": {
-        "monostable": 10190,
-        "bistable": 11
+        "monostable": 3001,
+        "bistable": 7200
       }
     },
     {
-      "H": 8.0,
+      "H": 4.0,
       "counts": {
-        "monostable": 10084,
-        "bistable": 117
+        "monostable": 4200,
+        "bistable": 6001
       }
     }
   ],

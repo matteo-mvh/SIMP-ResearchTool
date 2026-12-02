@@ -1,0 +1,20 @@
+{
+  "run_id": "3c4c440b55134d20897f2c51a21a670e",
+  "analysis_id": "equilibrium_grid",
+  "created_at": "2026-12-02T12:50:40+00:00",
+  "started_at": "2026-12-02T12:50:42+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\equilibrium_grid\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261202_135040_invasion_threshold_N_20_3c4c440b\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261202_135040_invasion_threshold_N_20_3c4c440b"
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-02T12:54:27+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
+}

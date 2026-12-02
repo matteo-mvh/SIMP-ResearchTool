@@ -1,8 +1,8 @@
 {
   "method": "Independent shared equilibrium solver",
-  "grid_points": 10201,
+  "grid_points": 20402,
   "shape": [
-    1,
+    2,
     101,
     101
   ],
@@ -10,32 +10,40 @@
     {
       "name": "m_SM",
       "low": 0.0,
-      "high": 0.1,
+      "high": 0.05,
       "resolution": 101
     },
     {
       "name": "g_M",
       "low": 0.0,
-      "high": 0.7,
+      "high": 0.5,
       "resolution": 101
     }
   ],
   "depths": [
+    2.0,
     4.0
   ],
   "root_grid_points": 257,
-  "workers_used": 4,
-  "compute_seconds": 275.46256320003886,
+  "workers_used": 16,
+  "compute_seconds": 283.2476284999866,
   "counts": {
-    "monostable": 796,
-    "bistable": 9405
+    "monostable": 7738,
+    "bistable": 12664
   },
   "per_depth": [
     {
+      "H": 2.0,
+      "counts": {
+        "monostable": 3092,
+        "bistable": 7109
+      }
+    },
+    {
       "H": 4.0,
       "counts": {
-        "monostable": 796,
-        "bistable": 9405
+        "monostable": 4646,
+        "bistable": 5555
       }
     }
   ],
