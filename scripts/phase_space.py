@@ -250,7 +250,11 @@ def choose_frames(axis, locations, events, count):
     return sorted(u for u in chosen if 0<=u<=1),existing
 
 
-def build(folder, n=5, frames=21, days=20000., workers=2):
+def build(folder, n=5, frames=21, days=20000., workers=None):
+    if workers is None:
+        from app.core.worker_tuning import load_profile, recommend
+        profile = load_profile()
+        workers = recommend(profile, "phase_space", {"grid": n}, range(1, 9)) if profile else 2
     config = load(folder/'config.json',{})
     if config.get('analysis_id')!='continuation_1d':
         raise ValueError('Select a 1D continuation result folder')
@@ -348,7 +352,7 @@ def main():
     parser.add_argument('--grid',type=int,default=5,choices=range(3,13))
     parser.add_argument('--frames',type=int,default=21,choices=range(5,101))
     parser.add_argument('--days',type=float,default=20000.)
-    parser.add_argument('--workers',type=int,default=2,choices=range(1,9))
+    parser.add_argument('--workers',type=int,default=None,choices=range(1,9))
     args=parser.parse_args()
     if not 100<=args.days<=1000000: parser.error('--days must be between 100 and 1000000')
     build(args.folder,args.grid,args.frames,args.days,args.workers)

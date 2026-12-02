@@ -137,7 +137,7 @@ def clean(value):
     return value
 
 
-def analyze_stable_attractors_2d(data, base, axes, options, checkpoint, folder):
+def analyze_stable_attractors_2d(data, base, axes, options, checkpoint, folder, seed_pool=None):
     from model.shared_eqn import solve_equilibria
     from model.periodic_orbits import orbit_exclusion
     from scripts.continuation_runner import (parameters_at, search_location,
@@ -207,7 +207,7 @@ def analyze_stable_attractors_2d(data, base, axes, options, checkpoint, folder):
                 if time.monotonic()-last_save>=10: save()
             found=search_location(p,uv[0],equilibria,warm,
                 checkpoint=lambda msg:checkpoint(prefix+' · '+msg),record_attempt=record,
-                hopf_guesses=hopf_guesses(data,axes,uv,p,equilibria),live=live)
+                hopf_guesses=hopf_guesses(data,axes,uv,p,equilibria),live=live, seed_pool=seed_pool)
         row=dict(H=float(base.H),u=uv[0],v=uv[1],uv=list(uv),
             x=float(axes[0].physical(uv[0])),y=float(axes[1].physical(uv[1])),
             stable_equilibria='+'.join(sorted({e.community for e in stable_eq})),

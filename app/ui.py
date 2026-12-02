@@ -18,6 +18,7 @@ from datetime import datetime
 from PIL import Image, ImageTk
 from app.core.dpi import get_dpi_for_window
 
+from app.core.worker_tuning import bind_defaults
 from app.core.discovery import discover, validate
 from app.core.storage import Repository, dump_json
 from app.core.git_sync import sync, run_is_synced
@@ -433,6 +434,7 @@ class Application(tk.Tk):
         draft_button.pack(side='right',padx=(7,15))
         queue_button = button(bottom,'Create & queue',lambda:self.save_job(True),primary=True)
         queue_button.pack(side='right')
+        bind_defaults(spec.form,self.controls,spec.parameters)
         if seed_id:self.apply_seed_id(seed_id)
         bind_creation_estimate(
             bottom,
@@ -822,9 +824,12 @@ class Application(tk.Tk):
         tk.Label(body,text='Precompute sampled basins and trajectories.\nThe browser viewer runs offline; generation can take time.',justify='left').grid(row=0,column=0,columnspan=2,sticky='w',pady=(0,10))
         fields=[('Basin grid subdivisions','5'),('Base parameter frames','21'),('Maximum simulated days','20000'),('Parallel processes','2')]
         entries=[]
+        phase_vars={}
         for i,(name,default) in enumerate(fields,1):
             tk.Label(body,text=name).grid(row=i,column=0,sticky='w',pady=3)
-            entry=ttk.Entry(body,width=12); entry.insert(0,default); entry.grid(row=i,column=1,sticky='ew',padx=(12,0)); entries.append(entry)
+            var=tk.StringVar(value=default); phase_vars[("grid","frames","days","workers")[i-1]]=var
+            entry=ttk.Entry(body,width=12,textvariable=var); entry.grid(row=i,column=1,sticky='ew',padx=(12,0)); entries.append(entry)
+        bind_defaults('phase_space',phase_vars,{'workers':{'max':8}})
         status=tk.StringVar(value='Verified periodic locations and Hopf points are included where available.')
         tk.Label(body,textvariable=status,wraplength=410,justify='left').grid(row=5,column=0,columnspan=2,sticky='w',pady=10)
         def launch():
@@ -914,9 +919,11 @@ class Application(tk.Tk):
         self.heading(self.body,'Environment & project settings',
                      'The GUI is read-only with respect to scripts. Change manifests or analysis code using your regular editor.')
         p=card(self.body);p.pack(fill='x',pady=(2,15))
+        from app.worker_settings import worker_settings
+        worker_settings(self,p)
         for title,value in [('Project source folder',str(ROOT)),('Results folder',str(RESULTS)),
                             ('Job database',str(STATE/'jobs.sqlite')),('Python executable',sys.executable),
-                            ('Parallel computation','Disabled: maximum one running analysis'),
+                            ('Job queue','One analysis at a time; each analysis can use multiple workers'),
                             ('Display scale',f'{self.dpi_scale*100:.0f}% (DPI-aware GUI; text is rendered natively)')]:
             block=tk.Frame(p,bg=C['card']);block.pack(fill='x',padx=20,pady=11)
             label(block,title,10,True,width=24,anchor='w').pack(side='left')

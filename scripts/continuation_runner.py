@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 from collections import Counter
+from contextlib import nullcontext
 
 import csv
 import json
@@ -883,8 +884,19 @@ def adaptive_refinement_coordinates(results, axis):
 # Search for a stable attractor at one parameter location
 # ==============================================================
 
+def _seed_trajectory(args):
+    p, state, equilibria = args
+    diagnostic = {}
+    started = time.monotonic()
+    try:
+        guess = trajectory_guess(p, state, equilibria, diagnostic)
+        return guess, diagnostic, time.monotonic()-started, None
+    except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError) as exc:
+        return None, diagnostic, time.monotonic()-started, str(exc)
+
+
 def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
-                    hopf_guesses=None, live=None, at_hopf=False):
+                    hopf_guesses=None, live=None, at_hopf=False, seed_pool=None):
     """Try recurrent trajectories first, then correct only unresolved candidates."""
     tasks, fallback = [], []
     if warm_seed is not None:
@@ -894,7 +906,7 @@ def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
                      for g in hopf_guesses or [])
     tasks.extend(('manual', state, None, None) for state in initial_states(p, equilibria))
 
-    def attempt(kind, state, period, parent, guess=None):
+    def attempt(kind, state, period, parent, guess=None, prepared=None):
         diagnostic = dict(kind=kind, uv=[float(u)])
         started = time.monotonic()
         diagnostic.update(guess_seconds=0., correction_seconds=0., verification_seconds=0.)
@@ -909,8 +921,15 @@ def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
             heartbeat(diagnostic)
             if guess is None:
                 before = time.monotonic()
-                guess = trajectory_guess(p, state, equilibria, diagnostic, heartbeat, period)
-                diagnostic['guess_seconds'] = time.monotonic()-before
+                if prepared is None:
+                    guess = trajectory_guess(p, state, equilibria, diagnostic, heartbeat, period)
+                    diagnostic['guess_seconds'] = time.monotonic()-before
+                else:
+                    guess, details, elapsed, error = prepared
+                    diagnostic.update(details, guess_seconds=elapsed)
+                    started -= elapsed
+                    if error is not None:
+                        raise RuntimeError(error)
                 if guess and guess['converged']:
                     before = time.monotonic()
                     found = verify_cycle(p, dict(guess, method='poincare_return'), diagnostic, heartbeat)
@@ -947,10 +966,28 @@ def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
                                 shooting_evaluations=diagnostic['shooting_evaluations'])
         return found
 
+    manual = []
     for kind, state, period, parent in tasks:
+        if seed_pool and kind == 'manual':
+            manual.append(state)
+            continue
         found = attempt(kind, state, period, parent)
         if found:
             return found
+    if manual:
+        # Only the independent integrations leave the parent. Verification and
+        # deduplication consume results in the same order as the serial search.
+        pool, width = seed_pool
+        for start in range(0, len(manual), width):
+            wave = manual[start:start + width]
+            pending = pool.map_async(_seed_trajectory, [(p, state, equilibria) for state in wave], 1)
+            while not pending.ready():
+                checkpoint(f'Integrating cycle starts {start+1}-{start+len(wave)} of {len(manual)}')
+                pending.wait(.25)
+            for state, result in zip(wave, pending.get()):
+                found = attempt('manual', state, None, None, prepared=result)
+                if found:
+                    return found
     # All independent trajectories have been tested before expensive correction.
     # Most recurrent candidates are attempted first; no global attempt cap.
     for kind, parent, guess in sorted(fallback, key=lambda entry: entry[2]['recurrence']):
@@ -963,7 +1000,7 @@ def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
 # Lightweight 1D periodic-attractor scan
 # ==============================================================
 
-def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None,):
+def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None, seed_pool=None):
     from model.shared_eqn import solve_equilibria
     options = options or {}
     folder = Path(folder)
@@ -1183,7 +1220,7 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
                         ),
                         record_attempt=record_attempt,
                         hopf_guesses=hopf_guesses,
-                        live=live_attempt,
+                        live=live_attempt, seed_pool=seed_pool,
                         at_hopf=any(e.get('kind') == 'hopf' and e.get('community') == 'MSP'
                                     and e.get('classification_status') == 'verified'
                                     and abs(float(e['u'])-u) < 1e-8
@@ -1492,6 +1529,13 @@ def _run_depth(p, axes, options, dimensions, folder, report):
         native_session,
     )
     from model.continuation_refinement import (refine_regions,)
+    seed_workers = options.get('_seed_workers', 1)
+
+    def seed_context():
+        if seed_workers > 1:
+            return mp.get_context('spawn').Pool(seed_workers)
+        return nullcontext(None)
+
     depth = p.H
     started = time.monotonic()
     local_progress = 0.
@@ -1779,20 +1823,17 @@ def _run_depth(p, axes, options, dimensions, folder, report):
 
             # Lightweight stable-attractor detection.
             # No PyOOMPH periodic mesh or periodic branch tracking.
-            analyze_stable_attractors(
-                data,
-                p,
-                axes[0],
-                periodic_checkpoint,
-                folder,
-                options=options,
-            )
+            with seed_context() as pool:
+                analyze_stable_attractors(data, p, axes[0], periodic_checkpoint, folder,
+                                         options=options, seed_pool=(pool, seed_workers) if pool else None)
 
         else:
             strategy = options.get('cycle_strategy', 'stable')
             if strategy == 'stable':
                 from model.stable_attractors_2d import analyze_stable_attractors_2d
-                analyze_stable_attractors_2d(data, p, axes, options, periodic_checkpoint, folder)
+                with seed_context() as pool:
+                    analyze_stable_attractors_2d(data, p, axes, options, periodic_checkpoint, folder,
+                                                 seed_pool=(pool, seed_workers) if pool else None)
             elif strategy == 'off':
                 from model.periodic_orbits import export_periodic
                 data['stable_orbits'] = []
@@ -2006,7 +2047,9 @@ def run(values, ctx, dimensions):
     ctx.checkpoint(0, 'Preparing continuation', force=True,)
     base, depths, axes, options = parse_job(values, dimensions)
     started = time.monotonic()
-    workers = (min(len(depths), int(options.get('depth_workers', 1)),) if dimensions == 2 else 1)
+    budget = int(options.get('depth_workers', 1))
+    workers = min(len(depths), budget) if dimensions == 2 else 1
+    options['_seed_workers'] = budget if workers == 1 else 1
     if workers > 1:
         datasets = _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,)
 
@@ -2081,6 +2124,7 @@ def run(values, ctx, dimensions):
             for d in datasets
         ),
         depth_workers=workers,
+        seed_workers=options["_seed_workers"],
         performance={
             str(d['H']): d['performance']
             for d in datasets

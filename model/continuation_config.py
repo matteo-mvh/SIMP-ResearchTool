@@ -47,6 +47,10 @@ def job_schema(dimensions):
         ),
     })
 
+    schema['depth_workers'] = dict(type='choice', default='2' if dimensions == 2 else '1',
+        options=['1', '2', '4', '6', '8', '12', '16'],
+        description='Worker budget for depth panels or independent cycle starting states')
+
     # Periodic settings are deliberately absent from the GUI schema.
     # They are automatically added in parse_job().
     if dimensions == 2:
@@ -67,11 +71,6 @@ def job_schema(dimensions):
             'y_resolution': dict(
                 type='integer', default=100, min=8, max=2000,
                 description='Second axis resolution',
-            ),
-            'depth_workers': dict(
-                type='choice', default='2',
-                options=['1', '2', '4'],
-                description='Independent depth worker processes',
             ),
             'reuse_native': dict(
                 type='choice', default='off',
@@ -213,9 +212,11 @@ def parse_job(values, dimensions):
         if key in v and not lo <= int(v[key]) <= hi:
             raise ValueError(f'{key} must be between {lo} and {hi}')
 
+    if str(v["depth_workers"]) not in job_schema(dimensions)["depth_workers"]["options"]:
+        raise ValueError("Invalid continuation worker count")
+
     if dimensions == 2:
         choices = (
-            ('depth_workers', ('1', '2', '4')),
             ('cycle_strategy', ('stable', 'hopf_native', 'full_native', 'off')),
             ('reuse_native', ('off', 'on')),
             ('adaptive_step_factor', ('1', '2', '3')),

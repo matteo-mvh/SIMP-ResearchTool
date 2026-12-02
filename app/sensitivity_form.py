@@ -68,6 +68,8 @@ class SensitivityForm(tk.Frame):
         help_label=label(tasks,'Uniform LHS for continuous parameters; gamma and beta are jointly sampled over the three supported response types.\nStarting ranges follow thesis Table 3.4 and environmental controls. H and I_0 are fixed initially; H has an editable thesis range. alpha_G and P_ref are fixed unless enabled.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nStandard / Thorough: 257 / 513 root-grid points with refinement. Finite root searches can miss narrow branches.\n\nAll samples become seeds. Figures: PNG + PDF.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
         help_label.pack(fill='x',padx=px(12),pady=px(15))
         tasks.bind('<Configure>',lambda e:help_label.configure(wraplength=max(1,e.width-px(24))),add='+')
+        from app.core.worker_tuning import bind_defaults
+        bind_defaults(spec.form,self.settings,spec.parameters)
         if seed_id:
             seed=app.repo.get_seed(seed_id)
             values={**app.repo.seed_run_settings(seed,spec.id), **json.loads(seed['values_json'])}

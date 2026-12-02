@@ -71,9 +71,11 @@ def recommend(profile, analysis, v, allowed):
         from model.equation_sensitivity_config import parse_job
         *_, tasks = parse_job(v)
         seconds = tasks * integer('root_grid_points') / (257 * rate)
-    elif analysis == 'continuation_2d':
-        # Each depth is a long, sequential continuation. Use sustained throughput.
-        tasks = integer('depth_count')
+    elif analysis in ('continuation_1d', 'continuation_2d'):
+        tasks = integer('depth_count') if analysis == 'continuation_2d' else 1
+        if tasks == 1 and v.get('cycle_strategy', 'stable') == 'stable':
+            # Two generic seeds plus opposite perturbations of an MSP equilibrium.
+            tasks = 4
         seconds = math.inf
     elif analysis in ('basin', 'basin_scan', 'phase_space'):
         if analysis == 'phase_space':
