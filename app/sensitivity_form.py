@@ -31,7 +31,8 @@ class SensitivityForm(tk.Frame):
         label(left,'Model parameters',12,True).pack(anchor='w',padx=px(10),pady=(px(10),0))
         button(left,'Reset model defaults and ranges',self.reset).pack(anchor='w',padx=px(10),pady=px(8))
         fields=self.scroll_panel(left)
-        defaults=asdict(Parameters());ranges=default_ranges()
+        from model.user_defaults import default_values
+        defaults=default_values();ranges=default_ranges()
         for group,items in GROUPS:
             label(fields,group,11,True).pack(anchor='w',padx=px(10),pady=(px(12),px(4)))
             for key,description,unit in items:
@@ -112,7 +113,8 @@ class SensitivityForm(tk.Frame):
         button.configure(text='Exclude' if enabled.get() else 'Include')
 
     def reset(self):
-        defaults=asdict(Parameters());ranges=default_ranges()
+        from model.user_defaults import default_values
+        defaults=default_values();ranges=default_ranges()
         for k,(enabled,fixed,low,high,_,_) in self.rows.items():
             fixed.set(str(defaults[k]));enabled.set(k in ranges)
             a,b=ranges.get(k,suggested_range(k));low.set(str(a));high.set(str(b));self.render(k)

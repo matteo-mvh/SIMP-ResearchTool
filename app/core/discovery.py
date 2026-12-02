@@ -82,6 +82,8 @@ def discover(directory=None) -> dict[str, Analysis]:
                 pars = {**file_parameters, **pars}
             if any(not isinstance(v,dict) or not isinstance(k,str) or not k.isidentifier() for k,v in pars.items()):
                 continue
+            from model.user_defaults import apply_schema
+            pars = apply_schema(pars)
             found[ident] = Analysis(
                 ident, str(spec.get('name', ident)), str(spec.get('group', 'Other')),
                 str(spec.get('description', '')), manifest.parent, script, pars, form

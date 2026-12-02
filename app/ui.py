@@ -138,7 +138,7 @@ class Application(tk.Tk):
         """Keep content full-width, but make it scroll if its natural height overflows."""
         if not self.page_canvas.winfo_exists(): return
         width=max(1,self.page_canvas.winfo_width())
-        height=(self.page_canvas.winfo_height() if self.page=='Parameter inspection' or
+        height=(self.page_canvas.winfo_height() if self.page in ('Parameter inspection', 'Settings') or
                 (self.page=='Create job' and self.selected_analysis is not None)
                 else max(self.body.winfo_reqheight(),self.page_canvas.winfo_height()))
         self.page_canvas.itemconfigure(self._body_window,width=width,height=height)
@@ -164,7 +164,8 @@ class Application(tk.Tk):
         current=under
         target=self.page_canvas
         while current is not None and current is not self.right:
-            if isinstance(current,tk.Canvas) and current is not self.page_canvas:
+            if (isinstance(current,tk.Canvas) and current is not self.page_canvas
+                    and current.cget('scrollregion')):
                 target=current;break
             current=getattr(current,'master',None)
         delta = (-1 if event.num == 4 else 1) if event.num in (4,5) else (-int(event.delta/120) if abs(event.delta)>=120 else (-1 if event.delta>0 else 1))
@@ -248,6 +249,8 @@ class Application(tk.Tk):
         self.page_canvas.bind('<Configure>',self._resize_page)
 
     def navigate(self,page):
+        from app.settings_pages import detach
+        detach(self)
         self.page=page
         if page=='Overview':
             self.footer.pack_forget()
@@ -325,6 +328,8 @@ class Application(tk.Tk):
                 for widget in (p,title,desc):widget.bind('<Button-1>',lambda e,s=spec:self.show_job_form(s))
 
     def show_job_form(self,spec,seed_id=None):
+        from app.settings_pages import detach
+        detach(self)
         self.selected_analysis=spec
         self.page='Create job'
         for item,control in self.nav.items():
@@ -435,6 +440,10 @@ class Application(tk.Tk):
         queue_button = button(bottom,'Create & queue',lambda:self.save_job(True),primary=True)
         queue_button.pack(side='right')
         bind_defaults(spec.form,self.controls,spec.parameters)
+        from app.settings_pages import bind_axis_defaults
+        bind_axis_defaults(self.controls)
+        if spec.form in ('basin', 'equation_sensitivity'):
+            bind_defaults(spec.form,self.controls,spec.parameters)
         if seed_id:self.apply_seed_id(seed_id)
         bind_creation_estimate(
             bottom,
@@ -495,7 +504,9 @@ class Application(tk.Tk):
         values=json.loads(seed['values_json'])
         settings=self.repo.seed_run_settings(seed,self.selected_analysis.id)
         matching=0
-        for key,value in {**settings, **values}.items():
+        combined = {**settings, **values}
+        for key in sorted(combined, key=lambda k: k not in ('x_parameter', 'y_parameter')):
+            value = combined[key]
             if key in self.controls and key!='seed_id':
                 self.controls[key].set(self._string_value(value))
                 matching+=1
@@ -916,11 +927,13 @@ class Application(tk.Tk):
         except (OSError,AttributeError) as exc:messagebox.showerror('Cannot open folder',str(exc),parent=self)
 
     def show_settings(self):
+        from app.settings_pages import show
+        show(self)
+
+    def _show_environment_settings(self):
         self.heading(self.body,'Environment & project settings',
                      'The GUI is read-only with respect to scripts. Change manifests or analysis code using your regular editor.')
         p=card(self.body);p.pack(fill='x',pady=(2,15))
-        from app.worker_settings import worker_settings
-        worker_settings(self,p)
         for title,value in [('Project source folder',str(ROOT)),('Results folder',str(RESULTS)),
                             ('Job database',str(STATE/'jobs.sqlite')),('Python executable',sys.executable),
                             ('Job queue','One analysis at a time; each analysis can use multiple workers'),

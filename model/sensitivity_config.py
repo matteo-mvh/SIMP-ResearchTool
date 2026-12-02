@@ -39,12 +39,16 @@ GRAZING_PAIRS = ((0, 1), (1, 1), (1, 2))
 
 def default_ranges():
     """Return a fresh dictionary; depth is fixed unless explicitly included."""
-    return {key: list(bounds) for key, bounds in THESIS_RANGES.items()
+    from model.user_defaults import range_override
+    return {key: list(range_override(key) or bounds) for key, bounds in THESIS_RANGES.items()
             if key != 'H'}
 
 
 def suggested_range(key):
     """Prefill optional ranges without treating non-thesis values as evidence."""
+    from model.user_defaults import range_override
+    override = range_override(key)
+    if override is not None: return override
     if key in THESIS_RANGES:
         return THESIS_RANGES[key]
     if key == 'alpha_G':

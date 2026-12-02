@@ -18,7 +18,8 @@ def job_schema():
         'initial_S':dict(type='float',default=1.,min=0,description='Initial S (mmol N/m²)'),
         'initial_P':dict(type='float',default=1.,min=0,description='Initial P (mmol N/m²)'),
     })
-    return schema
+    from model.user_defaults import apply_schema
+    return apply_schema(schema)
 
 
 def parse_job(values):

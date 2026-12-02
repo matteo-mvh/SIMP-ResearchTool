@@ -257,7 +257,8 @@ def run(values, ctx, job_id):
     # Columns: bistability, delta S, stable count, marginal count.
     outputs[:] = np.nan
     requested_workers = int(v['workers'])
-    workers = min(requested_workers, (n + BATCH_SIZE - 1) // BATCH_SIZE)
+    from app.core.worker_tuning import effective_workers
+    workers = effective_workers(requested_workers, (n + BATCH_SIZE - 1) // BATCH_SIZE)
     grid = 257 if v['accuracy'] == 'Standard' else 513
     started = time.monotonic()
     done = errors = marginals = 0

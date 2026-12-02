@@ -356,7 +356,7 @@ def trace_branch(base, axis, seed, max_steps, checkpoint):
     return join_arms(arms, 1), diagnostics
 
 
-def continue_1d(base, axis, discovery_points=17, max_steps=1200, checkpoint=lambda _: None):
+def continue_1d(base, axis, discovery_points=17, max_steps=1200, checkpoint=lambda _: None, branch_workers=1):
     scan = []
     coordinates=discovery_coordinates(discovery_points)
     for i, u in enumerate(coordinates):
@@ -367,12 +367,22 @@ def continue_1d(base, axis, discovery_points=17, max_steps=1200, checkpoint=lamb
     paths.append([r for r in scan if r['community']=='0'])
     seeds = sorted((r for r in scan if r['community']!='0'),
                    key=lambda r:(abs(r['u']-.5), r['community']))
-    for i, seed in enumerate(seeds):
-        checkpoint(f'Checking start {i+1}/{len(seeds)}')
-        if covered(seed, paths, [axis]):continue
-        path, notes = trace_branch(base,axis,seed,max_steps,checkpoint)
-        diagnostics.extend(notes)
-        if path:paths.append(path)
+    if branch_workers > 1 and len(seeds) > 1:
+        def consume(seed, result, already):
+            _, path, notes, _ = result
+            diagnostics.extend(notes)
+            if path and not already: paths.append(path)
+        _start_waves(seeds, branch_workers, lambda s:s['community'],
+                     lambda s:covered(s,paths,[axis]),
+                     lambda s:('branch',base,[axis],s,None,max_steps,False,1.),
+                     consume,checkpoint)
+    else:
+        for i, seed in enumerate(seeds):
+            checkpoint(f'Checking start {i+1}/{len(seeds)}')
+            if covered(seed, paths, [axis]):continue
+            path, notes = trace_branch(base,axis,seed,max_steps,checkpoint)
+            diagnostics.extend(notes)
+            if path:paths.append(path)
     # Mark starts with no native representation instead of silently treating scan points as continuation.
     for row in scan:
         if row['community']!='0' and not covered(row,paths,[axis]):
@@ -676,7 +686,7 @@ def trace_event(base,axes,seed,max_steps,checkpoint):
 
 
 def continue_2d(base,axes,discovery_points=17,transects=5,max_steps=1200,
-                checkpoint=lambda _:None,discovery_refinement=5):
+                checkpoint=lambda _:None,discovery_refinement=5,branch_workers=1):
     events,notes,cache,curves,prepared=[],[],{},[],[]
     def process(guess,bounds):
         if event_covered(guess,curves,axes):
@@ -712,13 +722,112 @@ def continue_2d(base,axes,discovery_points=17,transects=5,max_steps=1200,
     # Prefer central starts; keep alternate charts and retries when a trace fails.
     prepared.sort(key=lambda item:(item[0]['kind']=='fold',item[0]['kind']=='hopf',
                                    abs(item[0]['u']-.5)+abs(item[0]['v']-.5)))
-    for guess,bounds in prepared:
-        try:
-            event=process(guess,bounds)
-            if event is not None:events.append(event)
-        except (RuntimeError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
-            notes.append(dict(kind=guess['kind'],community=guess['community'],invader=guess['invader'],
-                              solved_axis=guess['solved_axis'],seed_coordinates=[guess['u'],guess['v']],
-                              seed_biomass=list(map(float,state_of(guess))),reason=str(exc).splitlines()[0][:240]))
+    if branch_workers > 1 and len(prepared) > 1:
+        reuse = _session.reuse if _session else False
+        factor = _session.step_factor if _session else 1.
+        def consume(item, result, already):
+            event, curve, diagnostics, _ = result
+            notes.extend(diagnostics)
+            if event is not None and len(curve)>=2 and not already:
+                curves.append(curve); events.append(event)
+        _start_waves(prepared, branch_workers,
+                     lambda item:(item[0]['kind'],item[0]['community'],item[0]['invader']),
+                     lambda item:event_covered(item[0],curves,axes),
+                     lambda item:('event',base,axes,item[0],item[1],max_steps,reuse,factor),
+                     consume,checkpoint)
+    else:
+        for guess,bounds in prepared:
+            try:
+                event=process(guess,bounds)
+                if event is not None:events.append(event)
+            except (RuntimeError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
+                notes.append(dict(kind=guess['kind'],community=guess['community'],invader=guess['invader'],
+                                  solved_axis=guess['solved_axis'],seed_coordinates=[guess['u'],guess['v']],
+                                  seed_biomass=list(map(float,state_of(guess))),reason=str(exc).splitlines()[0][:240]))
     return dict(H=base.H,curves=curves,events=events,diagnostics=notes,
                 scan=[r for rows in cache.values() for r in rows])
+
+
+
+def _native_start_task(task):
+    kind, base, axes, seed, bounds, max_steps, reuse, factor = task
+    with native_session(reuse=reuse, step_factor=factor) as stats:
+        try:
+            if kind == 'branch':
+                path, notes = trace_branch(base, axes[0], seed, max_steps, lambda _: None)
+                event = None
+            else:
+                event = correct_event(base, axes, seed, seed['kind'], seed['invader'],
+                                      seed['solved_axis'], bounds, prepared=True)
+                path, notes = trace_event(base, axes, event, max_steps, lambda _: None)
+            return event, path, notes, dict(stats)
+        except (RuntimeError, ValueError, ArithmeticError, np.linalg.LinAlgError) as exc:
+            note = dict(community=seed['community'], reason=str(exc).splitlines()[0][:240])
+            if kind == 'event':
+                note.update(kind=seed['kind'], invader=seed['invader'], solved_axis=seed['solved_axis'],
+                            seed_coordinates=[seed['u'],seed['v']], seed_biomass=list(map(float,state_of(seed))))
+            return None, [], [note], dict(stats)
+
+
+def _native_start_process(task, destination):
+    import pickle
+    from pathlib import Path
+    target = Path(destination)
+    result = _native_start_task(task)
+    temp = target.with_suffix('.tmp')
+    temp.write_bytes(pickle.dumps(result, protocol=pickle.HIGHEST_PROTOCOL))
+    temp.replace(target)
+
+
+def _start_waves(items, width, signature, is_covered, task_for, consume, checkpoint):
+    """Bound speculative work. One start per branch/event family per wave.
+    Other starts remain eligible when a trace misses a disconnected branch.
+    Merge in submission order, rechecking coverage before adding a curve.
+    Each native task is crash-isolated: a dead child cannot lose a pool future.
+    """
+    import multiprocessing as mp
+    import pickle
+    import time
+    from pathlib import Path
+    waiting = list(items)
+    if not waiting: return
+    width = min(max(1, int(width)), len(waiting))
+    ctx = mp.get_context('spawn')
+    with TemporaryDirectory(prefix='simp_native_starts_') as folder:
+        counter = 0
+        while waiting:
+            from app.core.worker_tuning import select_start_wave
+            wave, waiting, skipped = select_start_wave(waiting,width,signature,is_covered)
+            if _session: _session.stats['covered_seeds'] += skipped
+            if not wave: break
+            active = []; results = []
+            try:
+                for item in wave:
+                    task = task_for(item)
+                    destination = Path(folder)/f'{counter}.pkl'; counter += 1
+                    process = ctx.Process(target=_native_start_process,args=(task,str(destination)))
+                    process.start(); active.append((item,task,process,destination))
+                while any(process.is_alive() for _,_,process,_ in active):
+                    checkpoint(f'Native parallel starts · {sum(p.is_alive() for _,_,p,_ in active)} active · {len(waiting)} candidates remaining')
+                    time.sleep(.25)
+                for item,task,process,destination in active:
+                    process.join()
+                    if process.exitcode == 0 and destination.is_file():
+                        result = pickle.loads(destination.read_bytes())
+                    else:
+                        seed = task[3]
+                        note = dict(community=seed['community'], reason=f'native_start_worker_exit_{process.exitcode}')
+                        if task[0] == 'event': note.update(kind=seed['kind'],invader=seed['invader'],solved_axis=seed['solved_axis'],seed_coordinates=[seed['u'],seed['v']])
+                        result = (None, [], [note], {})
+                    results.append((item,result))
+            finally:
+                for _,_,process,_ in active:
+                    if process.is_alive(): process.terminate()
+                    process.join(timeout=3)
+                    if process.is_alive(): process.kill(); process.join()
+                    process.close()
+            for item, result in results:
+                if _session:
+                    for key, value in result[3].items():
+                        _session.stats[key] = _session.stats.get(key, 0) + value
+                consume(item, result, is_covered(item))

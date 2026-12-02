@@ -30,7 +30,8 @@ GROUPS = (
 CONTINUATION_PARAMETERS = tuple(k for k in asdict(Parameters()) if k not in ('H', 'gamma', 'beta'))
 
 def parameter_schema():
-    defaults = asdict(Parameters())
+    from model.user_defaults import default_values
+    defaults = default_values()
     return {name: dict(type='integer' if name in ('gamma','beta') else 'float',
                       default=defaults[name], min=0, category=group, unit=unit, description=description,
                       **({'max': 1} if name == 'alpha_G' else {}))

@@ -12,7 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 
 # Prevent oversubscription when basin trajectories are parallelized.
-for _key in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
+for _key in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS','BLIS_NUM_THREADS','NUMEXPR_NUM_THREADS','VECLIB_MAXIMUM_THREADS'):
     os.environ[_key] = '1'
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -255,6 +255,8 @@ def build(folder, n=5, frames=21, days=20000., workers=None):
         from app.core.worker_tuning import load_profile, recommend
         profile = load_profile()
         workers = recommend(profile, "phase_space", {"grid": n}, range(1, 9)) if profile else 2
+    from app.core.worker_tuning import effective_workers
+    workers = effective_workers(workers)
     config = load(folder/'config.json',{})
     if config.get('analysis_id')!='continuation_1d':
         raise ValueError('Select a 1D continuation result folder')
@@ -321,7 +323,7 @@ def build(folder, n=5, frames=21, days=20000., workers=None):
             samples=[]
             report(f'Integrating {len(seeds)} initial conditions')
             if workers>1 and seeds:
-                with ProcessPoolExecutor(max_workers=workers,initializer=init_worker,
+                with ProcessPoolExecutor(max_workers=min(workers,len(seeds)),initializer=init_worker,
                                          initargs=(p,targets,days)) as pool:
                     for sample in pool.map(classify_seed,seeds,chunksize=2):
                         samples.append(sample)

@@ -27,7 +27,8 @@ def run(values,ctx):
     base,depths,axes,v=parse_grid(values)
     x,y=[np.linspace(a.low,a.high,a.resolution) for a in axes]
     nx,ny=len(x),len(y); shape=(len(depths),ny,nx); n=int(np.prod(shape))
-    workers=min(int(v['workers']),(n+BATCH-1)//BATCH)
+    from app.core.worker_tuning import effective_workers
+    workers=effective_workers(v['workers'],(n+BATCH-1)//BATCH)
     grid=257 if v['accuracy']=='Standard' else 513
     folder=Path(ctx.folder); folder.mkdir(parents=True,exist_ok=True)
     ids=np.lib.format.open_memmap(folder/'signature_codes.npy',mode='w+',dtype='int32',shape=shape); ids[:]=-1

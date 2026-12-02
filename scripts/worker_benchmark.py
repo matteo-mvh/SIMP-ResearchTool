@@ -1,11 +1,19 @@
 """Quick laptop calibration using the same subprocess and solver as grid jobs."""
-from concurrent.futures import ThreadPoolExecutor
+import os
+for _key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','BLIS_NUM_THREADS','NUMEXPR_NUM_THREADS','VECLIB_MAXIMUM_THREADS'):
+    os.environ[_key] = '1'
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 from contextlib import ExitStack
 from dataclasses import asdict
 from statistics import median
 from time import perf_counter
 
 from app.core.worker_tuning import cpu_limit, save_profile
+
+
+def _trajectory_task(seed):
+    from scripts.phase_space import classify_seed
+    return classify_seed(seed, keep_path=False)
 
 
 def measure():
@@ -57,9 +65,25 @@ def measure():
 
     targets = make_targets(p, solve_equilibria(p), None, None)
     init_worker(p, targets, 20000)
-    trajectory = median(timed(lambda: classify_seed(seed, keep_path=False))
-                        for seed in list(initial_grid(p, 100, 2))[::2])
-    return dict(version=1, timings=rows, trajectory_seconds=trajectory)
+    # Benchmark a bounded representative mix of initial conditions, rather than
+    # transferring equilibrium speedups to integration-heavy work.
+    from multiprocessing import get_context
+    seeds = list(initial_grid(p, 100, 3))
+    seeds = seeds[::max(1, len(seeds)//12)][:12]
+    if not seeds: raise RuntimeError('No trajectory calibration seeds')
+    serial_trajectory = timed(lambda: [_trajectory_task(seed) for seed in seeds])
+    trajectory = max(serial_trajectory/len(seeds), 1e-9)
+    trajectory_rows = [dict(workers=1, startup=0., rate=1/trajectory)]
+    for count in [r['workers'] for r in rows[1:] if r['workers'] <= len(seeds)]:
+        print(f'Testing {count} trajectory workers...', flush=True)
+        with ProcessPoolExecutor(max_workers=count, mp_context=get_context('spawn'),
+                                 initializer=init_worker, initargs=(p,targets,20000)) as pool:
+            start=perf_counter()
+            list(pool.map(_trajectory_task, seeds[:count], chunksize=1))
+            startup=perf_counter()-start
+            elapsed=timed(lambda: list(pool.map(_trajectory_task,seeds,chunksize=1)))
+        trajectory_rows.append(dict(workers=count,startup=startup,rate=len(seeds)/max(elapsed,1e-9)))
+    return dict(version=1, timings=rows, trajectory_seconds=trajectory, trajectory_timings=trajectory_rows)
 
 
 if __name__ == '__main__':

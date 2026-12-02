@@ -97,7 +97,8 @@ class ParameterInspection(tk.Frame):
         button(top, 'Reset defaults', self.reset).pack(side='right')
         form = self.scroll_panel(left)
         self.variables = {}
-        defaults = asdict(Parameters())
+        from model.user_defaults import default_values
+        defaults = default_values()
         for group, items in GROUPS:
             label(form, group, 11, True).pack(anchor='w', padx=px(10), pady=(px(14), px(4)))
             for name, description, unit in items:
@@ -115,11 +116,60 @@ class ParameterInspection(tk.Frame):
                 entry.pack(side='right', padx=(px(5), 0))
                 var.trace_add('write', self.changed)
         label(form, 'Grazing pairs: (γ, β) = (0,1), (1,1), (1,2).\n'
-              'Defaults: Table 3.4 and reference environment §3.4.',
+              'Defaults: Settings → Parameter settings (or thesis reference).',
               9, muted=True, justify='left').pack(anchor='w', padx=px(10), pady=px(12))
-        self.results = self.scroll_panel(right)
+        self._build_inspection_tabs(right)
         self.changed()
         self.poll_id = self.after(60, self.poll)
+
+    def _build_inspection_tabs(self, right):
+        self._inspection_rows = None
+        self._inspection_params = None
+        self._resource_selection = None
+        self._inspection_notebook = ttk.Notebook(right)
+        self._inspection_notebook.pack(fill='both', expand=True)
+        self._inspection_pages = {}
+        for mode, caption in (('stability', 'Stability'), ('nutrients', 'Nutrients'), ('light', 'Light')):
+            page = tk.Frame(self._inspection_notebook, bg='white')
+            self._inspection_notebook.add(page, text=caption)
+            if mode == "stability":
+                self._inspection_pages[mode] = self.scroll_panel(page)
+            else:
+                page.pack_propagate(False)
+                self._inspection_pages[mode] = page
+        self.results = self._inspection_pages['stability']
+        self._inspection_notebook.bind('<<NotebookTabChanged>>', self._switch_inspection)
+
+    def _clear_inspection_pages(self):
+        for panel in self._inspection_pages.values():
+            for child in panel.winfo_children(): child.destroy()
+
+    def _switch_inspection(self, event=None):
+        if self.closed or not self._inspection_notebook.winfo_exists(): return
+        self._clear_inspection_pages()
+        index = self._inspection_notebook.index('current')
+        mode = ('stability','nutrients','light')[index]
+        self.results = self._inspection_pages[mode]
+        if event is not None and mode == "stability":
+            self.results.master.yview_moveto(0)
+        if self._inspection_rows is None: return
+        try:
+            if mode == 'stability':
+                self.render(self._inspection_rows)
+            else:
+                from app.resource_inspection_view import render_resource_page
+                render_resource_page(self, self._inspection_rows, self._inspection_params, mode)
+        except Exception as exc:
+            self._clear_inspection_pages()
+            self.label(self.results, f'Cannot display inspection: {exc}', 10,
+                       justify='left', wraplength=self.px(300)).pack(anchor='w', padx=self.px(10), pady=self.px(10))
+
+    def _render_inspection(self, rows):
+        # Only the current accepted revision reaches this method. Tab switches
+        # and equilibrium selection reuse the result, without running a solver.
+        self._inspection_params = Parameters.from_mapping({k: float(v.get()) for k,v in self.variables.items()})
+        self._inspection_rows = rows
+        self._switch_inspection()
 
     def scroll_panel(self, parent):
         canvas = tk.Canvas(parent, bg='white', bd=0, highlightthickness=0)
@@ -141,7 +191,9 @@ class ParameterInspection(tk.Frame):
         self.status.set('Parameters changed — recalculating…')
         self.status_label.configure(fg=self.C['muted'])
         # Do not display previous equilibria as though they match edited parameters.
-        for child in self.results.winfo_children(): child.destroy()
+        self._inspection_rows = None
+        self._inspection_params = None
+        self._clear_inspection_pages()
         self.debounce = self.after(300, self._ready)
 
     def _ready(self):
@@ -150,8 +202,9 @@ class ParameterInspection(tk.Frame):
 
     def reset(self):
         self.seed_id.set('')
-        self.seed_note.set('Thesis defaults restored.')
-        for name, value in asdict(Parameters()).items():
+        from model.user_defaults import default_values
+        self.seed_note.set('Configured defaults restored.')
+        for name, value in default_values().items():
             self.variables[name].set(str(value))
 
     def load_seed_id(self):
@@ -202,7 +255,7 @@ class ParameterInspection(tk.Frame):
             if revision == self.revision:
                 try:
                     rows = future.result()
-                    self.render(rows)
+                    self._render_inspection(rows)
                     self.status.set(f'{len(rows)} equilibria found · '
                                     f'{sum(e.stability.classification == "stable" for e, _ in rows)} stable')
                     self.status_label.configure(fg=self.C['good'])

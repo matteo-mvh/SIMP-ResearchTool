@@ -121,7 +121,8 @@ def job_schema(dimensions):
             ),
         })
 
-    return schema
+    from model.user_defaults import apply_schema
+    return apply_schema(schema)
 
 
 @dataclass(frozen=True)

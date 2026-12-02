@@ -38,7 +38,8 @@ def job_schema():
     })
     for k in schema:
         if k not in asdict(Parameters()): schema[k].update(section='run',category='Equation comparison' if k in ('comparison','alpha_values','include_ablations') else 'Scan settings')
-    return schema
+    from model.user_defaults import apply_schema
+    return apply_schema(schema)
 
 
 def boolean(v):

@@ -1530,6 +1530,7 @@ def _run_depth(p, axes, options, dimensions, folder, report):
     )
     from model.continuation_refinement import (refine_regions,)
     seed_workers = options.get('_seed_workers', 1)
+    branch_workers = options.get('_branch_workers', 1)
 
     def seed_context():
         if seed_workers > 1:
@@ -1592,6 +1593,7 @@ def _run_depth(p, axes, options, dimensions, folder, report):
             ),
             checkpoint=checkpoint,
         )
+        common['branch_workers'] = branch_workers
         if dimensions == 1:
             data = continue_1d(p, axes[0], **common)
             if (
@@ -1914,6 +1916,9 @@ def _child(p, axes, options, dimensions, folder, work, index,):
 
     def report(progress, phase):
         nonlocal last
+        if (work/'stop.request').exists():
+            from app.core.control import StopRequested
+            raise StopRequested('Parallel depth stopped')
         now = time.monotonic()
         if now-last >= .5 or progress == 1.:
             _atomic_bytes(work/f'{index}.progress', json.dumps([progress, phase]).encode('utf-8'),)
@@ -2025,9 +2030,19 @@ def _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,):
                     time.sleep(.25)
 
         finally:
+            if active:
+                (work/'stop.request').touch()
+                deadline = time.monotonic()+3
+                for process in active.values():
+                    process.join(timeout=max(0.,deadline-time.monotonic()))
             for process in active.values():
                 if process.is_alive():
-                    process.terminate()
+                    # Windows: terminate the entire depth process tree, including native starts.
+                    if os.name == 'nt':
+                        import subprocess
+                        try: subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=8,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                        except (OSError,subprocess.TimeoutExpired): pass
+                    if process.is_alive(): process.terminate()
 
                 process.join(timeout=3)
                 if process.is_alive():
@@ -2047,9 +2062,11 @@ def run(values, ctx, dimensions):
     ctx.checkpoint(0, 'Preparing continuation', force=True,)
     base, depths, axes, options = parse_job(values, dimensions)
     started = time.monotonic()
+    from app.core.worker_tuning import continuation_allocation
     budget = int(options.get('depth_workers', 1))
-    workers = min(len(depths), budget) if dimensions == 2 else 1
-    options['_seed_workers'] = budget if workers == 1 else 1
+    workers, per_depth = continuation_allocation(budget, len(depths))
+    options['_seed_workers'] = per_depth
+    options['_branch_workers'] = per_depth
     if workers > 1:
         datasets = _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,)
 
@@ -2125,6 +2142,7 @@ def run(values, ctx, dimensions):
         ),
         depth_workers=workers,
         seed_workers=options["_seed_workers"],
+        branch_workers=options["_branch_workers"],
         performance={
             str(d['H']): d['performance']
             for d in datasets

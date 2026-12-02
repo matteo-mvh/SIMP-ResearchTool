@@ -18,9 +18,9 @@ def worker_settings(app, parent):
           wraplength=680, justify='left').pack(anchor='w')
     status = label(panel, '', muted=True, justify='left', wraplength=680)
     status.pack(anchor='w', pady=5)
-    table = ttk.Treeview(panel, columns=('workers', 'startup', 'rate', 'speedup'),
+    table = ttk.Treeview(panel, columns=('workers', 'startup', 'rate', 'speedup', 'trajectory'),
                          show='headings', height=1)
-    for col, title in zip(table['columns'], ('Workers', 'Pool startup', 'Solves / second', 'Speedup')):
+    for col, title in zip(table['columns'], ('Workers', 'Pool startup', 'Solves / second', 'Speedup', 'Trajectories/s')):
         table.heading(col, text=title)
         table.column(col, width=100, anchor='center')
     table.pack(fill='x', pady=5)
@@ -31,9 +31,11 @@ def worker_settings(app, parent):
         if profile:
             rows = profile['timings']
             table.configure(height=len(rows))
+            trajectory = {r['workers']: r['rate'] for r in profile.get('trajectory_timings', [])}
             for r in rows:
                 table.insert('', 'end', values=(r['workers'], f"{r['startup']:.2f} s",
-                             f"{r['rate']:.1f}", f"{r['rate']/rows[0]['rate']:.2f}x"))
+                             f"{r['rate']:.1f}", f"{r['rate']/rows[0]['rate']:.2f}x",
+                             f"{trajectory[r['workers']]:.2f}" if r['workers'] in trajectory else '—'))
         return profile
 
     def poll():
@@ -49,7 +51,8 @@ def worker_settings(app, parent):
             render()
 
     def run():
-        if app.repo.worker_jobs()[0] or any(p.poll() is None for p in getattr(app, '_phase_space_jobs', {}).values()):
+        running, waiting, *_ = app.repo.worker_jobs()
+        if running or waiting or any(p.poll() is None for p in getattr(app, '_phase_space_jobs', {}).values()):
             status.configure(text='An analysis is active. Run calibration once it finishes.')
             return
         def measure():

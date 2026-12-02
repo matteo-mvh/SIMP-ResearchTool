@@ -21,7 +21,7 @@ CONTINUATION_LABELS = {
     'basin_cycles': 'Search for stable periodic attractors',
     'basin_samples': 'Volume audit samples per parameter point',
     'depths': 'Depths (m)',
-    'depth_workers': 'Workers (depths or cycle starts)',
+    'depth_workers': 'Workers (depths / native / cycles)',
     'cycle_strategy': 'Periodic analysis method',
     'cycle_grid': 'Stable attractors: coarse grid per axis',
     'cycle_budget': 'Stable attractors: max locations per depth',
@@ -202,7 +202,7 @@ class ContinuationForm(tk.Frame):
                          'Workers operate across grid points, including at a single depth. '
                          'No native continuation, periodic analysis or interpolation. PNG, PDF and CSV output.')
         if self.dimensions == 2 and 'depth_workers' in self.controls:
-            help_text += ('\nWorkers share depth panels or independent cycle starts. Native reuse: off initially. '
+            help_text += ('\nWorkers share depth panels, native starts and cycle starts. Native reuse: off initially. '
                           'Step factor 1: original step limit.')
         help_row=tk.Frame(tasks,bg='white');help_row.pack(fill='x',padx=px(12),pady=px(12))
         help_label=label(help_row,help_text,9,muted=True,justify='left',anchor='w',wraplength=px(250))
@@ -214,6 +214,8 @@ class ContinuationForm(tk.Frame):
         self.update_disabled()
         from app.core.worker_tuning import bind_defaults
         bind_defaults(spec.form,self.controls,spec.parameters)
+        from app.settings_pages import bind_axis_defaults
+        bind_axis_defaults(self.controls)
         if seed_id:self.seed.set(seed_id);self.load_seed()
         bind_creation_estimate(
             self,
@@ -252,7 +254,8 @@ class ContinuationForm(tk.Frame):
         self.controls['depths'].set(', '.join(candidates[:count]))
 
     def reset(self):
-        for key,value in asdict(Parameters()).items():self.controls[key].set(str(value))
+        from model.user_defaults import default_values
+        for key,value in default_values().items():self.controls[key].set(str(value))
         self.seed.set('');self.note.set('Model defaults restored; task settings retained.')
 
     def load_seed(self):

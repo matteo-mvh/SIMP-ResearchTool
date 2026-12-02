@@ -200,7 +200,8 @@ def run(values, ctx, *, make_plots=True):
     if p.N_wc <= 0:
         raise ValueError('Positive N_wc required for a nonzero 3D sampling volume')
     n=int(values.get('basin_samples',256)); days=float(values.get('basin_days',20000.))
-    workers=min(int(values.get('basin_workers',4)), os.cpu_count() or 1,n)
+    from app.core.worker_tuning import effective_workers
+    workers=effective_workers(values.get('basin_workers',4),n)
     seed=int(values.get('basin_seed',42))
     if not (n>=16 and days>=500 and workers>=1 and seed>=0): raise ValueError('Invalid basin sampling settings')
     eq=solve_equilibria(p)

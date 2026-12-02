@@ -1047,6 +1047,8 @@ def summarize(rows):
 def run(values, ctx):
 
     base, variants, depths, v, total = parse_job(values)
+    from app.core.worker_tuning import effective_workers
+    v = dict(v, workers=effective_workers(v['workers'],total))
 
     folder = Path(ctx.folder)
     folder.mkdir(parents=True, exist_ok=True)
