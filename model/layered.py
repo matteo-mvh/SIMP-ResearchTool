@@ -262,5 +262,11 @@ class LayeredBackend:
             if with_S and not possible_S: continue
             seeds=[(p.N_wc*m,c*(1-m)*f*s) for m in (.05,.3,.65,.9) for f in (.1,.6) for s in shapes[:2]]
             seeds.extend((p.N_wc*m,P*(1-m)) for P in phyto for m in (.05,.35,.75))
+            # Slow recycling can store most available N in D, leaving P far
+            # below the original trial fractions. Add low-P coexistence seeds
+            # before expensive high-P trials; retain the old coverage.
+            if self.det:
+                seeds=[(p.N_wc*m,np.full(L,c*(1-m)*f))
+                       for m in (.65,.5,.8) for f in (.08,.035)]+seeds
             solve_face(True,with_S,seeds)
         return out

@@ -4,6 +4,7 @@ Uses the actual backend dynamics and full conservative Jacobian. Searches are
 heuristic: a negative result never excludes periodic or other attractors.
 """
 from dataclasses import dataclass
+from types import SimpleNamespace
 from time import monotonic
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -69,6 +70,37 @@ def _integrate(b, y, duration, cancel, deadline, *, dense=True, rtol=2e-8, scale
     return sol,scale
 
 
+def _layered_log_integrate(b, y, duration, cancel, deadline, *, rtol=2e-8, scale=None, restart=None):
+    """Use exactly the time-series log field; carry log coordinates across chunks."""
+    from scripts.layered_timeseries import coordinates
+    if restart is None:
+        z,decode,field,jac=coordinates(b,np.asarray(y,float))
+    else:
+        z,decode,field,jac=restart
+    scale=_scale(b,y) if scale is None else scale
+    def fun(t,q):
+        _guard(cancel,deadline)
+        return field(t,q)
+    def derivative(t,q):
+        _guard(cancel,deadline)
+        return jac(t,q)
+    for method in ('LSODA','BDF'):
+        try:
+            sol=solve_ivp(fun,(0.,duration),z,method=method,jac=derivative,
+                          rtol=rtol,atol=rtol*.015,dense_output=True)
+            if not sol.success: raise ArithmeticError(sol.message)
+            states=decode(sol.y)
+            if not _physical(b,states.T): raise ArithmeticError('Nonphysical trajectory')
+            def dense(t):
+                values=decode(sol.sol(t))
+                return values/scale.reshape((-1,)+(1,)*(values.ndim-1))
+            wrapped=SimpleNamespace(sol=dense,y=states/scale[:,None])
+            return wrapped,scale,(sol.y[:,-1].copy(),decode,field,jac)
+        except (ArithmeticError,ValueError,FloatingPointError,np.linalg.LinAlgError,RuntimeError) as exc:
+            error=exc
+    raise ArithmeticError(str(error))
+
+
 def _physical(b, states, tol=1e-6):
     return all(b.physical(y,tol=tol*max(1.,b.p.N_wc)) for y in np.atleast_2d(states))
 
@@ -112,7 +144,10 @@ def verify_cycle(b,y,period,cancel=None,deadline=float('inf')):
     _guard(cancel,deadline)
     if not np.isfinite(period) or period<=0: return None
     y=np.asarray(y,dtype=float); n=len(y); scale=_scale(b,y)
-    sol,_=_integrate(b,y,period,cancel,deadline,rtol=2e-10,scale=scale)
+    if hasattr(b,'L'):
+        sol,_,_=_layered_log_integrate(b,y,period,cancel,deadline,rtol=2e-10,scale=scale)
+    else:
+        sol,_=_integrate(b,y,period,cancel,deadline,rtol=2e-10,scale=scale)
     states=sol.sol(np.linspace(0.,period,193)).T*scale
     norm=np.maximum(scale,np.max(np.abs(states),axis=0))
     closure=float(np.max(np.abs(states[-1]-states[0])/norm))
@@ -173,7 +208,7 @@ def candidates(b,equilibria,broad=False):
             for sign in (1.,-1.):
                 for factor in (.05,.015,.003,.0003):
                     trial=y.copy(); trial[ids]+=sign*factor*direction
-                    if b.physical(trial,tol=1e-12):
+                    if b.physical(trial,tol=0.) and np.all(trial[ids]>=0.):
                         seeds.append((float(v.real),trial,hint,face)); break
                 else:
                     continue
@@ -215,12 +250,19 @@ def search_orbits(backend,equilibria,*,broad=False,cancel=None,progress=None,wal
         try:
             _guard(cancel,deadline); attempts+=1
             if progress: progress(f'Checking {face} seed {attempts}/{len(seeds)} · {len(found)} verified')
-            y=initial; elapsed=0.; finished=False
+            y=initial; elapsed=0.; finished=False; restart=None
             cap=20000. if broad else 8000.
-            for k in range(7 if broad else 5):
-                duration=min(cap-elapsed,max(40.,12*hint)*(1.5**min(k,3)))
+            # Continue until the actual simulated-day cap, rather than a fixed
+            # number of short chunks (short period hints used to end too early).
+            k=0
+            while elapsed<cap:
+                duration=min(cap-elapsed,max(40.,12*hint)*(1.5**min(k,6)))
+                k+=1
                 if duration<=0: break
-                sol,scale=_integrate(backend,y,duration,cancel,deadline)
+                if hasattr(backend,'L'):
+                    sol,scale,restart=_layered_log_integrate(backend,y,duration,cancel,deadline,restart=restart)
+                else:
+                    sol,scale=_integrate(backend,y,duration,cancel,deadline)
                 elapsed+=duration; y=sol.y[:,-1]*scale
                 if not _physical(backend,y): break
                 if _near_stable(backend,y,equilibria): finished=True; break

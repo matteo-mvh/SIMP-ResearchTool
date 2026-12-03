@@ -110,7 +110,7 @@ def integrate_layered(p,initial,duration,samples,n_layers,K_z,checkpoint=lambda 
                     _,prof=area_profiles(b,data)
                     if not np.all(np.isfinite(data)) or min(data.min(),prof['N'].min(),prof['D'].min()) < -tol:
                         raise ArithmeticError('Nonphysical concentration during integration')
-                accepted=(sol,saved); messages.append(dict(method=method,status='ok',nfev=sol.nfev,njev=sol.njev)); break
+                accepted=(sol,saved); messages.append(dict(method=method,status='ok',nfev=int(sol.nfev),njev=int(sol.njev))); break
             except (ArithmeticError,ValueError,FloatingPointError,np.linalg.LinAlgError,RuntimeError) as exc:
                 messages.append(dict(method=method,status='failed',message=str(exc)))
         records.append(dict(start=float(t[last]),end=float(t[end]),attempts=messages))

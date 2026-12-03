@@ -1,0 +1,17 @@
+{
+  "seconds": 33.43745329999365,
+  "depths": [
+    4.0
+  ],
+  "plot_groups": [
+    "MS",
+    "P",
+    "N"
+  ],
+  "scenario_enabled": false,
+  "scenario_summary": {},
+  "equation_source": "model/layered.py",
+  "n_layers": 5,
+  "K_z": 0.0001,
+  "units": "mmol N/m\u00b2"
+}
