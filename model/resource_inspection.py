@@ -79,9 +79,6 @@ def light_diagnostics(y, p):
     components = np.column_stack([np.asarray(a).reshape(3, -1)[:, 0]
                                   for a in attenuation_components(M, S, np.array([P]), p)])
     water, phyto, macro, seagrass = components[1]
-    detrital=p.H*p.k_P*y[3] if p.tau_D else 0.
-    if p.tau_D:
-        components=np.column_stack((components,detrital*np.array([1.,1.,.5])))
     stages = [LightStage('Surface', float(p.I_0), (0.,)*components.shape[1])]
     for label, terms in (
         ('Half water column (P)', (water/2, phyto/2, 0., 0.)),
@@ -90,8 +87,6 @@ def light_diagnostics(y, p):
         ('Full macroalgal canopy', (0., 0., macro/2, 0.)),
         ('Seagrass canopy (S)', (0., 0., 0., seagrass)),
     ):
-        if p.tau_D:
-            terms=(*terms,detrital/2 if label in ("Half water column (P)","Full water column") else 0.)
         incoming = stages[-1].irradiance
         tau = math.fsum(terms)
         outgoing = incoming * math.exp(-tau)

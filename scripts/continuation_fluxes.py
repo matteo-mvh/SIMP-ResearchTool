@@ -6,7 +6,7 @@ from dataclasses import replace
 import csv
 from pathlib import Path
 import numpy as np
-from model.shared_eqn import resource_expressions, production_expressions, background_losses, interaction_losses, light_factor, nutrient_factor, growth_expressions, attenuation_components
+from model.shared_eqn import resource_expressions, detritus_resource_expressions, production_expressions, background_losses, interaction_losses, light_factor, nutrient_factor, growth_expressions, attenuation_components
 
 SPECIES = ('M', 'S', 'P')
 NAMES = ('Macroalgae', 'Eelgrass', 'Phytoplankton')
@@ -27,7 +27,7 @@ def evaluate_fluxes(states, p, detritus=0.):
     if y.ndim != 2 or y.shape[0] != 3 or not np.isfinite(y).all():
         raise ValueError('Expected finite SIMP state array (3,n)')
     M,S,P = y
-    light,N = resource_expressions(M,S,P+detritus,p,np.exp)
+    light,N = detritus_resource_expressions(M,S,P,detritus,p,np.exp) if p.tau_D else resource_expressions(M,S,P,p,np.exp)
     I = np.asarray(light)
     L = light_factor(I,np.array([p.K_I_M,p.K_I_S,p.K_I_P])[:,None])
     F = np.array([nutrient_factor(N,p.K_N_M),np.full_like(N,np.nan),nutrient_factor(N,p.K_N_P)])
@@ -38,7 +38,7 @@ def evaluate_fluxes(states, p, detritus=0.):
     net = prod+mort+inter if p.tau_D else np.asarray(growth_expressions(M,S,P,p,np.exp))
     biomass = y*np.array([1.,1.,p.H])[:,None]
     water,phyto,macro,seagrass = attenuation_components(M,S,P,p)
-    detrital_shade = np.array([1.,1.,.5])[:,None]*p.k_P*p.H*detritus
+    detrital_shade = np.zeros_like(y)  # retained as a zero-valued CSV diagnostic
     data = dict(zip(KEYS,(biomass,np.broadcast_to(N,y.shape),I,L,F,combined,
         prod,mort,inter,net,prod*biomass,mort*biomass,inter*biomass,net*biomass,
         water,phyto,macro,seagrass,water+phyto+macro+seagrass+detrital_shade)))

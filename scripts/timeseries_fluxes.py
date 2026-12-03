@@ -38,8 +38,6 @@ def export_fluxes(folder,h,t,y,parameters,history=None,events=()):
             if j==2:ax.set_ylim(-.03,1.03)
             for key,label,color in panel_spec(i,j):ax.plot(t,data[key][i],color=color,lw=1.3,label=label)
             if j==3:
-                if 'atten_detritus' in data:
-                    ax.plot(t,data['atten_detritus'][i],label='Detritus',color='#876644')
                 ax.set_ylim(bottom=0)
             for e in events:
                 if 'start_day' not in e:continue

@@ -53,3 +53,19 @@ Initial biomasses must be nonnegative and satisfy M+H*P <= N_wc. Equations are n
 Declare editable inputs in `analysis.toml` or its linked parameter file using these exact names. Continuation manifests opt into the shared schema with `form = "continuation_1d"` or `"continuation_2d"`. The GUI does not import the pyoomph runner or run scripts; the worker passes effective values after seed overrides. Existing demo scripts remain synthetic.
 
 `growth_expressions` and `resource_expressions` provide the same equation algebra to NumPy and pyoomph. Native stationary correction and pseudo-arclength continuation live in `pyoomph_continuation.py`; region checks live in `continuation_regions.py`. The shared analytical Jacobian supplies the full stability classification, including invasion eigenvalues. See the main README for task settings, exports, validation and limitations.
+
+### Recyclable organic nitrogen (non-shading formulation)
+
+For positive `tau_D`, the state is `(M, S, P, D)` and the water-column
+inventory is `N_wc = M + H*(P + D + N)`. D is a lumped, biologically
+unavailable organic nitrogen pool (mmol N/m³), not a suspended-particle
+optical class. All M and P losses enter D; D returns to DIN at `D/tau_D`.
+Eelgrass retains the original separate nutrient assumption. Attenuation
+is exactly the original `kw + k_P*P`; D has no direct shading effect.
+The equilibrium search uses analytic DIN inversion on the P nullcline,
+analytic eelgrass reconstruction, and a vectorized monotone-interval
+macroalgal inventory solve for MSP. Tau_D=0 retains the original
+three-state equations and solver. The prior shading-detritus run results
+remain historical and are not directly comparable at the same tau_D.
+Periodic-orbit discovery remains the existing finite four-state screen;
+its completeness and basin D=0 restriction are unchanged.

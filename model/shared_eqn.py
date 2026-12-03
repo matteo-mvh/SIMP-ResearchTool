@@ -1,7 +1,8 @@
 """SIMP equations and reduced equilibria (thesis 3.8-3.14, Appendix A.3).
 
 State order is (M, S, P) at tau_D=0 and (M, S, P, D) otherwise; time is days. M and S are mmol N/m²,
-P and dissolved N are mmol N/m³; N_wc is an areal inventory.
+P, D (recyclable organic N), and dissolved N are mmol N/m³; N_wc is an areal inventory.
+SIMP organic nitrogen: optically inactive; D changes available N only.
 No GUI, filesystem, random state, or plotting dependencies live here.
 """
 from __future__ import annotations
@@ -43,7 +44,7 @@ class Parameters:
     alpha_G: float = 0.0  # fraction of grazing that is quadratic
     P_ref: float = 5.0   # mmol N/m³; provisional comparison biomass
 
-    tau_D: float = 0.0  # detritus turnover time (days); zero is instantaneous recycling
+    tau_D: float = 0.0  # organic N remineralisation time (days); zero is instantaneous recycling
 
     def __post_init__(self):
         for f in fields(self):
@@ -96,11 +97,17 @@ def resource_expressions(M, S, P, p, exp):
             p.I_0*exp(-attenuation/2)), nutrient_inventory(M,P,p)
 
 
+def detritus_resource_expressions(M, S, P, D, p, exp):
+    """The organic N pool affects DIN, never optical attenuation."""
+    light, N = resource_expressions(M, S, P, p, exp)
+    return light, N-D
+
+
 def grazing_P(P, p):
     """Per-capita P grazing, with constant and density-dependent components.
 
     No branching on alpha_G: compatible with symbolic continuation parameters.
-    Multiplication by P gives the grazing flux; all losses recycle to N.
+    Multiplication by P gives the grazing flux; losses recycle directly at tau_D=0, otherwise through D.
     """
     return p.g_P * (1 - p.alpha_G + p.alpha_G * P / p.P_ref)
 
@@ -182,7 +189,7 @@ def resources(y, p: Parameters):
     """Return ((I_M, I_S, I_P), N), without clipping the equations."""
     if p.tau_D:
         M, S, P, D = _detritus_state(y)
-        light, N = resource_expressions(M, S, P+D, p, np.exp)
+        light, N = detritus_resource_expressions(M, S, P, D, p, np.exp)
     else:
         light, N = resource_expressions(*_state(y), p, np.exp)
     return np.asarray(light), N
@@ -206,7 +213,7 @@ def per_capita(y, p: Parameters):
 
 
 def detritus_growth(M,S,P,D,p,exp):
-    light,N = resource_expressions(M,S,P+D,p,exp)
+    light,N = detritus_resource_expressions(M,S,P,D,p,exp)
     production = production_expressions(light,N,p)
     interactions = interaction_losses(M,S,P,p)
     return tuple(a-b-c for a,b,c in zip(production,background_losses(p),interactions))
@@ -226,9 +233,10 @@ def rhs(t, y, p: Parameters):
     return y * np.asarray(growth_expressions(*y, p, np.exp), dtype=float)
 
 
-def growth_derivative(M, S, P, p, exp):
-    """Analytical D F for per-capita growth; shared by all numerical solvers."""
+def growth_derivative(M, S, P, p, exp, D=0.):
+    """Analytical D F in M,S,P at fixed organic N; D defaults to zero."""
     light, N = resource_expressions(M,S,P,p,exp)
+    N -= D
     I = np.array(light)
     K = np.array([p.K_I_M, p.K_I_S, p.K_I_P])
     L = I/(K+I)
@@ -250,11 +258,14 @@ def jacobian(y, p: Parameters):
     """Full biomass Jacobian, including absent-species invasion rates."""
     if p.tau_D:
         M, S, P, D = _detritus_state(y)
-        df = growth_derivative(M, S, P+D, p, np.exp)
+        df = growth_derivative(M, S, P, p, np.exp, D)
         J = np.empty((4,4))
         J[:3,:3] = np.diag(per_capita(y,p)) + np.array([M,S,P])[:,None]*df
-        # D shares the resource effects of P, but does not increase grazing on P.
-        J[:3,3] = np.array([M,S,P])*(df[:,2]+[0.,0.,grazing_P_derivative(p)])
+        # D affects nutrient limitation of M and P, not light or grazing.
+        I, N = detritus_resource_expressions(M,S,P,D,p,np.exp)
+        J[:3,3] = (-M*light_limited_rate(p.mu_M,I[0],p.K_I_M)*p.K_N_M/(p.K_N_M+N)**2,
+                   0.,
+                   -P*light_limited_rate(p.mu_P,I[2],p.K_I_P)*p.K_N_P/(p.K_N_P+N)**2)
         J[3] = ((p.m_M+grazing(S,p))/p.H, M*grazing_derivative(S,p)/p.H,
                 phyto_loss(P,p)+P*grazing_P_derivative(p), -1/p.tau_D)
         return J
