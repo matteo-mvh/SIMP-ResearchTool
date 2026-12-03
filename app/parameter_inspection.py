@@ -8,21 +8,20 @@ from tkinter import ttk, messagebox
 from model.shared_eqn import Parameters, solve_equilibria, per_capita
 
 from model.parameter_metadata import GROUPS
+from app.layered_inspection import DEFAULTS as LAYER_DEFAULTS, split_values, render_profiles
 
 
 def inspect_parameters(values):
     """Pure worker entry point; no Tk access."""
-    p = Parameters.from_mapping({k: float(v) for k, v in values.items()})
-    result = []
-    for eq in solve_equilibria(p):
-        rates = per_capita(eq.biomass, p)
-        result.append((eq, tuple(float(rates[i]) if eq.biomass[i] == 0 else None
-                                 for i in range(3))))
-    return result
+    p, backend = split_values(values)
+    return [(e, backend.invasion(e.biomass,e.community)) for e in backend.solve_equilibria()]
 
 
-def biomass_summary(eq, depth):
+def biomass_summary(eq, depth, backend=None):
     """Display resident biomasses and dissolved nitrogen on an areal basis."""
+    if backend is not None and backend.n > 4:
+        t=backend.totals(eq.biomass)
+        return '   '.join(f'{k.removesuffix("_area")} = {v:.7g}' for k,v in t.items())+' mmol N/m²'
     values = [f'{species} = {biomass * (depth if species == "P" else 1):.7g}'
               for species, biomass in zip('MSP', eq.biomass)
               if species in eq.community]
@@ -120,6 +119,15 @@ class ParameterInspection(tk.Frame):
         label(form, 'Grazing pairs: (γ, β) = (0,1), (1,1), (1,2).\n'
               'Defaults: Settings → Parameter settings (or thesis reference).',
               9, muted=True, justify='left').pack(anchor='w', padx=px(10), pady=px(12))
+        label(form, 'Water-column layers (inspection only)', 11, True).pack(anchor='w', padx=px(10), pady=(px(14),px(4)))
+        for name, description in (('n_layers','Layers (1 = original mixed box)'),('K_z','Vertical diffusivity (m²/s)'),('w_D','Organic N sinking (m/day)')):
+            row=tk.Frame(form,bg='white'); row.pack(fill='x',padx=px(10),pady=px(4))
+            label(row,description,9).pack(side='left')
+            var=tk.StringVar(value=saved.get(name,str(LAYER_DEFAULTS[name])))
+            self.variables[name]=var
+            ttk.Entry(row,textvariable=var,width=10).pack(side='right')
+            var.trace_add('write',self.changed)
+        label(form,'Layered equilibrium search is experimental. Analysis jobs remain well-mixed.',9,muted=True,wraplength=px(270),justify='left').pack(anchor='w',padx=px(10),pady=px(6))
         self._build_inspection_tabs(right)
         self.changed()
         self.poll_id = self.after(60, self.poll)
@@ -160,7 +168,10 @@ class ParameterInspection(tk.Frame):
                 self.render(self._inspection_rows)
             else:
                 from app.resource_inspection_view import render_resource_page
-                render_resource_page(self, self._inspection_rows, self._inspection_params, mode)
+                if self._inspection_backend.n > 4:
+                    render_profiles(self,self._inspection_rows,self._inspection_params,mode,self._inspection_backend)
+                else:
+                    render_resource_page(self, self._inspection_rows, self._inspection_params, mode)
         except Exception as exc:
             self._clear_inspection_pages()
             self.label(self.results, f'Cannot display inspection: {exc}', 10,
@@ -169,7 +180,7 @@ class ParameterInspection(tk.Frame):
     def _render_inspection(self, rows):
         # Only the current accepted revision reaches this method. Tab switches
         # and equilibrium selection reuse the result, without running a solver.
-        self._inspection_params = Parameters.from_mapping({k: float(v.get()) for k,v in self.variables.items()})
+        self._inspection_params, self._inspection_backend = split_values({k:v.get() for k,v in self.variables.items()})
         self._inspection_rows = rows
         self._switch_inspection()
 
@@ -206,7 +217,7 @@ class ParameterInspection(tk.Frame):
         self.seed_id.set('')
         from model.user_defaults import default_values
         self.seed_note.set('Configured defaults restored.')
-        for name, value in default_values().items():
+        for name, value in {**default_values(),**LAYER_DEFAULTS}.items():
             self.variables[name].set(str(value))
 
     def load_seed_id(self):
@@ -223,7 +234,7 @@ class ParameterInspection(tk.Frame):
             messagebox.showerror('Cannot load seed', str(exc), parent=self)
             return False
         self.seed_id.set(record['seed_id'])
-        for name, value in values.items():
+        for name, value in {**values,**LAYER_DEFAULTS}.items():
             if name in ('gamma', 'beta') and isinstance(value, (int, float)) and value in (0, 1, 2):
                 value = int(value)
             self.variables[name].set(str(value))
@@ -259,7 +270,7 @@ class ParameterInspection(tk.Frame):
                     rows = future.result()
                     self._render_inspection(rows)
                     self.status.set(f'{len(rows)} equilibria found · '
-                                    f'{sum(e.stability.classification == "stable" for e, _ in rows)} stable')
+                                    f'{sum(e.stability.classification == "stable" for e, _ in rows)} stable' + (' · Layered multistart (not exhaustive)' if self._inspection_backend.n>4 else ''))
                     self.status_label.configure(fg=self.C['good'])
                 except Exception as exc:
                     self.status.set(f'Cannot calculate: {exc}')
@@ -297,7 +308,7 @@ class ParameterInspection(tk.Frame):
                     widget.pack(fill='x', padx=px(8), pady=px(2))
                     block.bind('<Configure>', lambda e, w=widget: w.configure(wraplength=max(100, e.width-px(20))), add='+')
                 line(eq.community, True, size=12)
-                line(biomass_summary(eq, float(self.variables['H'].get())))
+                line(biomass_summary(eq, float(self.variables['H'].get()),self._inspection_backend))
                 line('Invasion rates (1/day): ' + '   '.join(
                     f'{s}: {v:+.6g}' if v is not None else f'{s}: resident'
                     for s, v in zip('MSP', rates)))
