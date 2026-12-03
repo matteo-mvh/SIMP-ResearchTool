@@ -7,6 +7,8 @@ from model.shared_eqn import Parameters
 def job_schema():
     schema=parameter_schema()
     schema.update({
+        'n_layers':dict(type='integer',default=1,min=1,max=40,description='Water layers (1 = well mixed)'),
+        'K_z':dict(type='float',default=1e-4,min=1e-12,description='Vertical diffusivity (m²/s)'),
         'scenario_enabled':dict(type='boolean',default=False,description='Enable scenario interventions'),
         'scenario_actions':dict(type='string',default='[]',description='Scenario catalogue actions (JSON)'),
         'depth_count':dict(type='choice',default='1',options=['1','2','4'],description='Depth panels'),
@@ -46,6 +48,11 @@ def parse_job(values):
         initial.append(d)
     if initial[0]+initial[2]+d>p.N_wc:
         raise ValueError('Initial M + P + D must not exceed the water-column inventory N_wc (areal units)')
+    from model.backend import LayerSettings
+    layer = LayerSettings(v['n_layers'],float(v['K_z']))
+    v['n_layers'],v['K_z']=layer.n_layers,layer.K_z
+    if layer.n_layers>1 and str(v.get('scenario_enabled',False)).lower() in ('true','1','yes'):
+        raise ValueError('Scenario interventions are not yet supported for layered time series')
     from model.scenario_config import parse_scenario
     parse_scenario(v)
     return p,depths,groups,initial,v

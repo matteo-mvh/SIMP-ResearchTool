@@ -112,7 +112,8 @@ class ContinuationForm(tk.Frame):
             ]
         elif self.is_timeseries:
             groups = [('Time series', ('depth_count','depths','duration','samples',
-                                       'initial_M','initial_S','initial_P','plot_groups'))]
+                                       'initial_M','initial_S','initial_P','initial_D','plot_groups')),
+                      ('Water column', ('n_layers','K_z'))]
         else:
             groups = [
                 ('Depth and workers', ('depth_count','depths','depth_workers')),
@@ -188,6 +189,7 @@ class ContinuationForm(tk.Frame):
         help_text=('MS, S, P creates three figures: M and S together, S alone, P alone.\n'
                    'N is available too. Initial biomasses and all plots use mmol N/m².\n'
                    'The same areal initial biomasses apply at every depth.\n'
+                   'Layered runs start with uniform water-column concentrations. Scenarios require one layer.\n'
                    '1 / 2 / 4 depths use one / two / 2×2 panels per figure.\n'
                    'Plots are saved as PNG and vector PDF.' if self.is_timeseries else
                    '1 depth → one panel · 2 → side by side · 4 → 2×2\n'

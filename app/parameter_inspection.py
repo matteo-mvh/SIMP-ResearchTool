@@ -8,6 +8,7 @@ from tkinter import ttk, messagebox
 from model.shared_eqn import Parameters, solve_equilibria, per_capita
 
 from model.parameter_metadata import GROUPS
+from app.orbit_inspection import OrbitInspection
 from app.layered_inspection import DEFAULTS as LAYER_DEFAULTS, split_values, render_profiles
 
 
@@ -120,7 +121,7 @@ class ParameterInspection(tk.Frame):
               'Defaults: Settings → Parameter settings (or thesis reference).',
               9, muted=True, justify='left').pack(anchor='w', padx=px(10), pady=px(12))
         label(form, 'Water-column layers (inspection only)', 11, True).pack(anchor='w', padx=px(10), pady=(px(14),px(4)))
-        for name, description in (('n_layers','Layers (1 = original mixed box)'),('K_z','Vertical diffusivity (m²/s)'),('w_D','Organic N sinking (m/day)')):
+        for name, description in (('n_layers','Layers (1 = original mixed box)'),('K_z','Vertical diffusivity (m²/s)')):
             row=tk.Frame(form,bg='white'); row.pack(fill='x',padx=px(10),pady=px(4))
             label(row,description,9).pack(side='left')
             var=tk.StringVar(value=saved.get(name,str(LAYER_DEFAULTS[name])))
@@ -136,10 +137,11 @@ class ParameterInspection(tk.Frame):
         self._inspection_rows = None
         self._inspection_params = None
         self._resource_selection = None
+        self._orbit_inspection = OrbitInspection(self)
         self._inspection_notebook = ttk.Notebook(right)
         self._inspection_notebook.pack(fill='both', expand=True)
         self._inspection_pages = {}
-        for mode, caption in (('stability', 'Stability'), ('nutrients', 'Nutrients'), ('light', 'Light')):
+        for mode, caption in (('stability', 'Stability'), ('nutrients', 'Nutrients'), ('light', 'Light'), ('orbits', 'Orbits')):
             page = tk.Frame(self._inspection_notebook, bg='white')
             self._inspection_notebook.add(page, text=caption)
             if mode == "stability":
@@ -158,7 +160,7 @@ class ParameterInspection(tk.Frame):
         if self.closed or not self._inspection_notebook.winfo_exists(): return
         self._clear_inspection_pages()
         index = self._inspection_notebook.index('current')
-        mode = ('stability','nutrients','light')[index]
+        mode = ('stability','nutrients','light','orbits')[index]
         self.results = self._inspection_pages[mode]
         if event is not None and mode == "stability":
             self.results.master.yview_moveto(0)
@@ -166,6 +168,8 @@ class ParameterInspection(tk.Frame):
         try:
             if mode == 'stability':
                 self.render(self._inspection_rows)
+            elif mode == 'orbits':
+                self._orbit_inspection.render()
             else:
                 from app.resource_inspection_view import render_resource_page
                 if self._inspection_backend.n > 4:
@@ -206,6 +210,7 @@ class ParameterInspection(tk.Frame):
         # Do not display previous equilibria as though they match edited parameters.
         self._inspection_rows = None
         self._inspection_params = None
+        self._orbit_inspection.invalidate()
         self._clear_inspection_pages()
         self.debounce = self.after(300, self._ready)
 
@@ -262,6 +267,7 @@ class ParameterInspection(tk.Frame):
 
     def poll(self):
         if self.closed: return
+        self._orbit_inspection.poll()
         if self.future is not None and self.future.done():
             future, revision = self.future, self.submitted
             self.future = None
@@ -346,4 +352,5 @@ class ParameterInspection(tk.Frame):
         self.closed = True
         for ident in (self.debounce, self.poll_id):
             if ident: self.after_cancel(ident)
+        self._orbit_inspection.stop()
         self.executor.shutdown(wait=False, cancel_futures=True)

@@ -1,0 +1,20 @@
+{
+  "run_id": "1f29595e657e41009e89509399fc613a",
+  "analysis_id": "timeseries",
+  "created_at": "2026-12-03T13:04:18+00:00",
+  "started_at": "2026-12-03T13:04:20+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\timeseries\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261203_140418_time_series_1f29595e\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261203_140418_time_series_1f29595e"
+  ],
+  "status": "failed",
+  "ended_at": "2026-12-03T13:04:33+00:00",
+  "exit_code": 1,
+  "registered_seeds": 0
+}

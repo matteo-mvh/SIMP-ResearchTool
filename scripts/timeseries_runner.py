@@ -112,6 +112,11 @@ def run(values,ctx):
     from scripts.scenario_runner import run_scenario
     from scripts.timeseries_fluxes import export_fluxes
     actions=parse_scenario(v)
+    layered = v['n_layers']>1
+    if layered:
+        from model.backend import LayerSettings
+        from scripts.layered_timeseries import integrate_layered, export_layered
+        settings=LayerSettings(v['n_layers'],v['K_z'])
     started=time.monotonic();datasets=[];event_summaries={}
     for i,h in enumerate(depths):
         partial=ctx.folder/f'timeseries_partial_H{h:g}.csv'
@@ -127,6 +132,9 @@ def run(values,ctx):
             t,y,parameters,history,events=run_scenario(ph,initial,float(v['duration']),int(v['samples']),actions,progress,report)
             _write_output(ctx.folder/f'scenario_events_H{h:g}.json',lambda tmp:tmp.write_text(json.dumps(events,indent=2,allow_nan=False),encoding='utf-8'))
             event_summaries[str(h)]=dict(completed=sum(e['status']=='completed' for e in events),not_completed=sum(e['status']!='completed' for e in events))
+        elif layered:
+            t,y,profiles,states,info=integrate_layered(ph,initial,float(v['duration']),int(v['samples']),settings.n_layers,settings.K_z,progress,report=report)
+            events=[]
         else:
             t,y=integrate(ph,initial,float(v['duration']),int(v['samples']),progress,report=report)
             parameters=[ph]*len(t);history=None;events=[]
@@ -135,7 +143,10 @@ def run(values,ctx):
                       header='time_days,M_area,S_area,P_area,N_area'+(',D_area' if p.tau_D else ''),comments=''))
         _remove_partial(partial)
         ctx.checkpoint(85*(i+1)/len(depths),f'Flux diagnostics at {h:g} m',force=True)
-        export_fluxes(ctx.folder,h,t,y,parameters,history,events)
+        if layered:
+            export_layered(ctx.folder,h,t,profiles,states,ph,settings)
+        else:
+            export_fluxes(ctx.folder,h,t,y,parameters,history,events)
     for index,group in enumerate(groups):
         ctx.checkpoint(85+14*index/len(groups),f'Plotting {group}',force=True)
         rows=2 if len(depths)==4 else 1;cols=2 if len(depths)>1 else 1
@@ -157,7 +168,7 @@ def run(values,ctx):
             ax.grid(alpha=.2);ax.legend(frameon=False)
         fig.tight_layout();save(fig,ctx.folder/'figures',f'timeseries_{index+1:02d}_{group}')
     _write_output(ctx.folder/'summary.json',lambda tmp:tmp.write_text(json.dumps({'seconds':time.monotonic()-started,
-        'depths':depths,'plot_groups':groups,'scenario_enabled':bool(actions),'scenario_summary':event_summaries,'equation_source':'model/shared_eqn.py','units':'mmol N/m²'},indent=2),encoding='utf-8'))
+        'depths':depths,'plot_groups':groups,'scenario_enabled':bool(actions),'scenario_summary':event_summaries,'equation_source':'model/layered.py' if layered else 'model/shared_eqn.py','n_layers':v['n_layers'],'K_z':v['K_z'],'units':'mmol N/m²'},indent=2),encoding='utf-8'))
     ctx.checkpoint(100,'Completed time series',force=True)
 
 

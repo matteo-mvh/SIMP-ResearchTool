@@ -2,11 +2,12 @@
 from model.backend import get_backend
 from model.shared_eqn import Parameters
 
-DEFAULTS={'n_layers':1,'K_z':1e-4,'w_D':0.}
+DEFAULTS={'n_layers':1,'K_z':1e-4}
 
 
 def split_values(values):
     values={k:float(v) for k,v in values.items()}
+    values.pop('w_D',None)  # discard legacy inspection setting
     settings={k:values.pop(k,v) for k,v in DEFAULTS.items()}
     p=Parameters.from_mapping(values)
     return p, get_backend(p,**settings)

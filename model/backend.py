@@ -8,7 +8,6 @@ import math
 class LayerSettings:
     n_layers: int = 1
     K_z: float = 1e-4  # m²/s
-    w_D: float = 0.0   # m/day
 
     def __post_init__(self):
         n = float(self.n_layers)
@@ -17,8 +16,6 @@ class LayerSettings:
         object.__setattr__(self, 'n_layers', int(n))
         if not math.isfinite(self.K_z) or self.K_z <= 0:
             raise ValueError('K_z must be finite and positive')
-        if not math.isfinite(self.w_D) or self.w_D < 0:
-            raise ValueError('Sinking velocity must be finite and nonnegative')
 
 
 
@@ -42,9 +39,9 @@ class MixedBackend:
         return bool(np.all(np.isfinite(y)) and min(y)>=-tol and eq.resources(y,self.p)[1]>=-tol)
 
 
-def get_backend(p,n_layers=1,K_z=1e-4,w_D=0.):
+def get_backend(p,n_layers=1,K_z=1e-4):
     # The existing default is a direct wrapper, without loading layered SciPy machinery.
-    settings=LayerSettings(n_layers,K_z,w_D)
-    if settings.n_layers==1: return MixedBackend(p)  # closed bottom, no internal sinking interface
+    settings=LayerSettings(n_layers,K_z)
+    if settings.n_layers==1: return MixedBackend(p)
     from model.layered import LayeredBackend
     return LayeredBackend(p,settings)

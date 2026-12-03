@@ -1,0 +1,7 @@
+# Layered time series
+
+Select Time series analysis and enter `n_layers` and `K_z` on the right. One layer uses the original time integrator and flux exports unchanged. More layers call the mixing-only backend with full dynamic DIN, optional optically inactive organic nitrogen and no sinking. Initial M, S, P and D are areal amounts; water-column pools start uniform. Scenario interventions are currently rejected for multiple layers.
+
+Layered living biomasses use logarithmic coordinates for positive populations, preserving rare-species recovery and exact absent populations. Detritus and independent DIN coordinates are linear; the final DIN layer follows nitrogen conservation. Mixing of P is included in log growth; the solver does not impose uniform total nitrogen at intermediate times. LSODA uses a transformed Jacobian, with BDF retry and nonnegative-domain auditing. Partial aggregate CSV and diagnostic JSON survive numerical failure. Successful runs retain aggregate plots, vertical profile and benthic light plots, long-form profile CSV, and full-state NPZ. Well-mixed flux diagnostics are not applied to layered averages.
+
+Tail diagnostics are descriptive, not proofs of attractor existence or stability. For long transients use at least 10,000–20,000 days and sufficient saved samples (e.g. 10,001 or more). If oscillations persist, check repeated full-state returns and Floquet stability separately. Only time-series analysis is enabled for layers in this patch; the other analysis scripts remain unchanged.
