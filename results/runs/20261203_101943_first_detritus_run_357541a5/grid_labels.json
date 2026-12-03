@@ -1,0 +1,25 @@
+{
+  "signatures": [
+    "SP",
+    "MSP",
+    "MP",
+    "MP+MP",
+    "MP+MSP",
+    "MP+P",
+    "P",
+    "MSP+P"
+  ],
+  "class_codes": {
+    "error": 0,
+    "marginal": 1,
+    "no_stable_found": 2,
+    "monostable": 3,
+    "bistable": 4,
+    "multistable": 5
+  },
+  "axis_order": [
+    "depth",
+    "y",
+    "x"
+  ]
+}
