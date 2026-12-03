@@ -46,8 +46,10 @@ def default_ranges():
 
 def suggested_range(key):
     """Prefill optional ranges without treating non-thesis values as evidence."""
+    if key == 'K_z': return (1e-6, 1e-3)
     from model.user_defaults import range_override
     override = range_override(key)
+    if key == 'tau_D' and override is None: return (1., 30.)  # exploratory, not a calibrated range
     if override is not None: return override
     if key in THESIS_RANGES:
         return THESIS_RANGES[key]
@@ -88,6 +90,8 @@ def grazing_pairs(ranges, base=None):
 def job_schema():
     schema = parameter_schema()
     schema.update({
+        'n_layers': dict(type='integer',default=1,min=1,max=40,description='Water layers (1 = well-mixed)'),
+        'K_z': dict(type='float',default=1e-4,min=1e-12,description='Vertical diffusivity; logarithmic LHS when varied (m²/s)',unit='m²/s',category='Water column'),
         'ranges': dict(type='string', default=json.dumps(default_ranges()),
                        description='Included parameter ranges (thesis Table 3.4)'),
         'sample_count': dict(type='integer', default=1000, min=2, max=10000000,
@@ -109,15 +113,22 @@ def parse_job(values):
     ranges = json.loads(v['ranges'])
     if not isinstance(ranges, dict):
         raise ValueError('Ranges must be a parameter mapping')
+    from model.backend import LayerSettings
+    layer = LayerSettings(float(v['n_layers']),float(v['K_z']))
+    v.update(n_layers=layer.n_layers,K_z=layer.K_z)
+    if layer.n_layers==1 and 'K_z' in ranges:
+        raise ValueError('Vary K_z only when using more than one water layer')
     base = asdict(p)
     for k, bounds in ranges.items():
-        if k not in base or not isinstance(bounds, (list, tuple)) or len(bounds) != 2:
+        if (k not in base and k != 'K_z') or not isinstance(bounds, (list, tuple)) or len(bounds) != 2:
             raise ValueError(f'Invalid range: {k}')
         lo, hi = map(float, bounds)
         if not all(math.isfinite(x) for x in (lo, hi)) or not 0 <= lo < hi:
             raise ValueError(f'{k}: require 0 ≤ minimum < maximum')
         # Grazing switches must be validated jointly, not one endpoint at a time.
-        if k not in ('gamma', 'beta'):
+        if k == 'K_z':
+            if lo <= 0: raise ValueError('K_z range must be strictly positive for log sampling')
+        elif k not in ('gamma', 'beta'):
             for endpoint in (lo, hi):
                 Parameters(**{**base, k: endpoint})
         if k in ('k_S', 'm_S', 'm_M') and lo <= 0:
@@ -125,7 +136,7 @@ def parse_job(values):
         ranges[k] = [lo, hi]
     pairs = grazing_pairs(ranges, p)
     # Use an admissible structural pair in the combined lower-bound check.
-    lower = {**base, **{k: b[0] for k, b in ranges.items()},
+    lower = {**base, **{k: b[0] for k, b in ranges.items() if k != 'K_z'},
              'gamma': pairs[0][0], 'beta': pairs[0][1]}
     worst_loss = Parameters(**{**lower,
         'alpha_G': ranges.get('alpha_G', [p.alpha_G, p.alpha_G])[1]})

@@ -19,13 +19,17 @@ def plot_results(x,y,keys,ranges,reservoir,summary,ctx,seed):
         figure_count+=1
         ctx.checkpoint(min(99,85+14*figure_count/(8+2*len(keys))),f'Plotting {name}',force=True)
     idx=np.sort(np.asarray(reservoir,dtype=int));sx=np.asarray(x[idx]);sy=np.asarray(y[idx])
+    raw_ranges=ranges; ranges=dict(ranges)
+    if 'K_z' in keys:
+        j=keys.index('K_z'); sx[:,j]=np.log10(sx[:,j]); ranges['K_z']=tuple(np.log10(raw_ranges['K_z']))
+    def axis_name(k): return 'log10(K_z / (m²/s))' if k=='K_z' else k
     valid=np.isfinite(sy[:,0]);b=sy[:,0]==1
     fig,axes=plt.subplots(1,2,figsize=(11,4))
     counts=[summary['eligible_samples']-summary['bistable_samples'],summary['bistable_samples'],summary['marginal_samples'],summary['solver_errors']]
-    axes[0].bar(['<2 stable','≥2 stable','Marginal','Error'],counts,color=['#608aab','#c84d43','#d9aa40','#666666'])
+    axes[0].bar(['<2 detected','≥2 stable','Unresolved','Error'],counts,color=['#608aab','#c84d43','#d9aa40','#666666'])
     probability=summary['bistability_probability']
     caption=f'{probability:.1%} detected bistability' if probability is not None else 'No classifiable samples'
-    axes[0].set(ylabel='Parameter sets',title=caption+'\n(all eligible samples; marginal/errors shown separately)')
+    axes[0].set(ylabel='Parameter sets',title=caption+'\n(all eligible samples; unresolved/errors shown separately)')
     eligible=np.isfinite(y[:,0]);cum=np.cumsum(eligible);wins=np.cumsum(np.nan_to_num(y[:,0]))
     take=np.unique(np.linspace(0,len(y)-1,min(2000,len(y)),dtype=int))
     axes[1].plot(take+1,np.divide(wins[take],cum[take],out=np.full(len(take),np.nan),where=cum[take]>0))
@@ -49,14 +53,15 @@ def plot_results(x,y,keys,ranges,reservoir,summary,ctx,seed):
         writer=csv.writer(stream);writer.writerow(['parameter','lower','upper','eligible','bistable','probability','mean_delta_S_bistable'])
         for j,key in enumerate(keys):
             lo,hi=ranges[key];edges=np.linspace(lo,hi,bins+1)
-            column=np.asarray(x[:,j]);indices=np.minimum(bins-1,np.maximum(0,((column-lo)/(hi-lo)*bins).astype(int)))
+            column=np.asarray(x[:,j]); column=np.log10(column) if key=='K_z' else column;indices=np.minimum(bins-1,np.maximum(0,((column-lo)/(hi-lo)*bins).astype(int)))
             ok=np.isfinite(y[:,0]);bi=y[:,0]==1
             counts=np.bincount(indices[ok],minlength=bins);hits=np.bincount(indices[bi],minlength=bins)
             sums=np.bincount(indices[bi],weights=y[bi,1],minlength=bins)
             rate=np.divide(hits,counts,out=np.full(bins,np.nan),where=counts>0)
             delta=np.divide(sums,hits,out=np.full(bins,np.nan),where=hits>0)
             rates.append(rate);mean_delta.append(delta);support.append(counts)
-            for k in range(bins):writer.writerow([key,edges[k],edges[k+1],counts[k],hits[k],rate[k],delta[k]])
+            physical_edges=10**edges if key=='K_z' else edges
+            for k in range(bins):writer.writerow([key,physical_edges[k],physical_edges[k+1],counts[k],hits[k],rate[k],delta[k]])
             fig,axes=plt.subplots(2,2,figsize=(10,7))
             centers=(edges[1:]+edges[:-1])/2
             axes[0,0].plot(centers,rate,'o-',color='#b72535');axes[0,0].set(ylabel='P(detected bistability | bin)',ylim=(0,1))
@@ -67,7 +72,7 @@ def plot_results(x,y,keys,ranges,reservoir,summary,ctx,seed):
                 subset=sx[sy[:,0]==value,j]
                 if len(subset):axes[1,1].hist(subset,bins=edges,density=True,histtype='step',label=label,color=color)
             axes[1,1].legend();axes[1,1].set(ylabel='Conditional input density (representative)')
-            for ax in axes.flat:ax.set_xlabel(key);ax.grid(alpha=.15)
+            for ax in axes.flat:ax.set_xlabel(axis_name(key));ax.grid(alpha=.15)
             fig.suptitle(key+' — marginal effects; other sampled parameters averaged out')
             save(fig,f'parameter_{key}')
     for name,matrix,cmap,title in [('bistability_strips',rates,'Reds','Bistability probability (all eligible samples)'),
@@ -76,7 +81,7 @@ def plot_results(x,y,keys,ranges,reservoir,summary,ctx,seed):
         fig,ax=plt.subplots(figsize=(11,max(3,.38*len(keys))))
         image=ax.imshow(np.ma.masked_invalid(matrix),aspect='auto',cmap=cmap,
                         vmin=0,vmax=1 if name=='bistability_strips' else None,extent=(0,1,len(keys)-.5,-.5))
-        ax.set_yticks(range(len(keys)),[f'{k}  [{ranges[k][0]:g} … {ranges[k][1]:g}]' for k in keys])
+        ax.set_yticks(range(len(keys)),[f'{k}  [{raw_ranges[k][0]:g} … {raw_ranges[k][1]:g}]'+(' log' if k=='K_z' else '') for k in keys])
         ax.set(xlabel='Position within each parameter range: minimum → maximum',title=title)
         fig.colorbar(image,ax=ax);save(fig,name)
     # Predictive sensitivity: held-out permutation importance, not causal effects/Sobol indices.
@@ -130,6 +135,6 @@ def plot_results(x,y,keys,ranges,reservoir,summary,ctx,seed):
                                     gridsize=12,mincnt=1,cmap=cmap)
                     fig.colorbar(image,ax=ax)
                 else:ax.text(.5,.5,'No eligible samples',ha='center',transform=ax.transAxes)
-                ax.set(xlabel=keys[i],ylabel=keys[j],title=title+'\n(representative sample; sparse cells uncertain)')
+                ax.set(xlabel=axis_name(keys[i]),ylabel=axis_name(keys[j]),title=title+'\n(representative sample; sparse cells uncertain)')
             save(fig,f'pair_{keys[i]}_{keys[j]}')
     summary['figure_count']=figure_count

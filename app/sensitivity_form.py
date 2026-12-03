@@ -6,6 +6,8 @@ from dataclasses import asdict
 from model.shared_eqn import Parameters
 from model.parameter_metadata import GROUPS
 from model.sensitivity_config import default_ranges,parse_job,suggested_range
+
+INSPECTION_GROUPS=GROUPS+(('Water column', (('K_z','Vertical diffusivity (logarithmic sampling)','m²/s'),)),)
 from app.continuation_form import ContinuationForm
 from app.analysis_layout import equal_panels
 from app.core.job_eta import (bind_creation_estimate, sensitivity_values,)
@@ -32,8 +34,8 @@ class SensitivityForm(tk.Frame):
         button(left,'Reset model defaults and ranges',self.reset).pack(anchor='w',padx=px(10),pady=px(8))
         fields=self.scroll_panel(left)
         from model.user_defaults import default_values
-        defaults=default_values();ranges=default_ranges()
-        for group,items in GROUPS:
+        defaults={**default_values(),'K_z':spec.parameters['K_z']['default']};ranges=default_ranges()
+        for group,items in INSPECTION_GROUPS:
             label(fields,group,11,True).pack(anchor='w',padx=px(10),pady=(px(12),px(4)))
             for key,description,unit in items:
                 row=tk.Frame(fields,bg='white');row.pack(fill='x',padx=px(10),pady=px(5))
@@ -61,12 +63,12 @@ class SensitivityForm(tk.Frame):
         label(right,'Run settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
         # Independently scroll settings at small window heights or high DPI.
         tasks=self.scroll_panel(right)
-        for key in ('sample_count','random_seed','workers','accuracy'):
+        for key in ('n_layers','sample_count','random_seed','workers','accuracy'):
             meta=spec.parameters[key];var=tk.StringVar(value=str(meta['default']));self.settings[key]=var
             label(tasks,meta['description'],10).pack(anchor='w',padx=px(12),pady=(px(10),px(3)))
             widget=ttk.Combobox(tasks,textvariable=var,values=meta['options'],state='readonly') if 'options' in meta else ttk.Entry(tasks,textvariable=var)
             widget.pack(fill='x',padx=px(12))
-        help_label=label(tasks,'Uniform LHS for continuous parameters; gamma and beta are jointly sampled over the three supported response types.\nStarting ranges follow thesis Table 3.4 and environmental controls. H and I_0 are fixed initially; H has an editable thesis range. alpha_G and P_ref are fixed unless enabled.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nStandard / Thorough: 257 / 513 root-grid points with refinement. Finite root searches can miss narrow branches.\n\nAll samples become seeds. Figures: PNG + PDF.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
+        help_label=label(tasks,'Uniform LHS for continuous parameters; K_z is logarithmic when included (layers > 1). gamma and beta are jointly sampled over the three supported response types.\nStarting ranges follow thesis Table 3.4 and environmental controls. H and I_0 are fixed initially; H has an editable thesis range. alpha_G and P_ref are fixed unless enabled.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nStandard / Thorough: 257 / 513 root-grid points with refinement. Finite root searches can miss narrow branches.\n\nRun configuration becomes a seed immediately; generated samples are indexed at completion. Figures: PNG + PDF. Layered roots use finite multistart; no stable root is unresolved. Orbits are not searched.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
         help_label.pack(fill='x',padx=px(12),pady=px(15))
         tasks.bind('<Configure>',lambda e:help_label.configure(wraplength=max(1,e.width-px(24))),add='+')
         from app.core.worker_tuning import bind_defaults
@@ -114,7 +116,8 @@ class SensitivityForm(tk.Frame):
 
     def reset(self):
         from model.user_defaults import default_values
-        defaults=default_values();ranges=default_ranges()
+        defaults={**default_values(),'K_z':self.spec.parameters['K_z']['default']};ranges=default_ranges()
+        self.settings['n_layers'].set(str(self.spec.parameters['n_layers']['default']))
         for k,(enabled,fixed,low,high,_,_) in self.rows.items():
             fixed.set(str(defaults[k]));enabled.set(k in ranges)
             a,b=ranges.get(k,suggested_range(k));low.set(str(a));high.set(str(b));self.render(k)

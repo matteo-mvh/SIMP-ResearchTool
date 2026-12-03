@@ -166,7 +166,7 @@ def sensitivity_workers(parameters):
     """The solver submits batches containing up to 16 samples."""
     samples = max(2, int(number(parameters.get('sample_count'), 1000)))
     workers = max(1, int(number(parameters.get('workers'), 1)))
-    batches = math.ceil(samples/16)
+    batches = math.ceil(samples/(2 if number(parameters.get('n_layers'),1)>1 else 16))
     return min(workers, batches)
 
 
@@ -189,6 +189,11 @@ def sensitivity_forecast(parameters, history):
     for row in history:
         old = decode(row.get('parameters_json'))
         stages = decode(row.get('stages_json'))
+        if number(old.get('n_layers'),1)!=number(parameters.get('n_layers'),1): continue
+        def det_mode(x):
+            ranges=decode(x.get('ranges'))
+            return 'varied' if 'tau_D' in ranges else ('positive' if number(x.get('tau_D'))>0 else 'off')
+        if det_mode(old)!=det_mode(parameters): continue
         old_effort = sensitivity_effort(old)
         measured = number(stages.get('compute'))
         if measured <= 0:
@@ -219,7 +224,9 @@ def sensitivity_forecast(parameters, history):
         # Initial provisional assumption inherited from the original
         # ETA model: 60 seconds per 1000 single-worker samples.
         # This is not a benchmark measured on the user's computer.
-        initial = .06*effort
+        layers=number(parameters.get('n_layers'),1)
+        # Provisional only until measured history for this layer count exists.
+        initial = (.06 if layers==1 else 1.5*(layers/5)**.55)*effort
         bounds = (max(1., .25*initial), max(1., 4.*initial),)
         broad = True
 
@@ -294,7 +301,8 @@ def workload_text(parameters, analysis):
     if analysis in ('sensitivity', 'sensitivity_demo'):
         samples = int(number(parameters.get('sample_count'), 1000))
         workers = sensitivity_workers(parameters)
-        return f'{samples:,} samples / {workers} workers'
+        layers=int(number(parameters.get('n_layers'),1))
+        return f'{samples:,} samples / {workers} workers' + (f' / {layers} layers' if layers>1 else '')
 
     if analysis in CONTINUATION or analysis == 'timeseries':
         count = len(depth_values(parameters))

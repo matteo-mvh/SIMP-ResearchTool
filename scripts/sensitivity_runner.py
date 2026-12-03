@@ -37,7 +37,7 @@ def lhs_file(path, n, ranges, seed):
     rng = np.random.default_rng(seed)
     joint = 'gamma' in ranges and 'beta' in ranges
     for j, key in enumerate(keys):
-        if joint and key in ('gamma', 'beta'):
+        if key in ('K_z','tau_D') or (joint and key in ('gamma', 'beta')):
             continue
         lo, hi = ranges[key]
         u = (rng.permutation(n) + rng.random(n)) / n
@@ -52,34 +52,44 @@ def lhs_file(path, n, ranges, seed):
         category = np.minimum(len(pairs)-1, np.floor(u * len(pairs)).astype(int))
         x[:, keys.index('gamma')] = pairs[category, 0]
         x[:, keys.index('beta')] = pairs[category, 1]
+    for key, stream in (('K_z', 19231), ('tau_D', 19232)):
+        if key not in ranges: continue
+        lo,hi=ranges[key]
+        optional=np.random.default_rng(np.random.SeedSequence([seed,stream]))
+        u=(optional.permutation(n)+optional.random(n))/n
+        x[:,keys.index(key)]=np.exp(np.log(lo)+u*(np.log(hi)-np.log(lo))) if key=='K_z' else lo+u*(hi-lo)
     x.flush()
     return x
 
 
 def evaluate(index, values, grid):
     try:
-        eq = solve_equilibria(Parameters(**values), grid_points=grid)
+        from model.backend import get_backend, LayerSettings
+        biological={k:v for k,v in values.items() if k not in ('n_layers','K_z')}
+        p=Parameters(**biological)
+        settings=LayerSettings(values.get('n_layers',1),values.get('K_z',1e-4))
+        backend=get_backend(p,settings.n_layers,settings.K_z) if settings.n_layers>1 else None
+        eq=backend.solve_equilibria(grid_points=grid) if backend is not None else solve_equilibria(p,grid_points=grid)
         stable = [e for e in eq if e.stability.classification == 'stable']
         marginal = sum(e.stability.classification == 'nonhyperbolic' for e in eq)
         # Two strict stable states prove detected bistability even with marginal extras.
-        status = 'ok' if not marginal or len(stable) >= 2 else 'marginal'
+        unresolved = not stable and (backend is not None or p.tau_D>0)
+        status = 'ok' if (not marginal and not unresolved) or len(stable)>=2 else 'marginal'
         s = [e.biomass[1] for e in stable]
         delta = max(s) - min(s) if len(s) >= 2 else None
         states = [
             {
                 'community': e.community,
-                'M': e.biomass[0],
-                'S': e.biomass[1],
-                'P_area': e.biomass[2] * values['H'],
-                **({'D_area': e.biomass[3]*values['H']} if len(e.biomass)==4 else {}),
-                'N_area': e.nitrogen * values['H'],
+                **({k:float(v) for k,v in backend.totals(e.biomass).items()} if backend is not None else {
+                    'M':e.biomass[0], 'S':e.biomass[1], 'P_area':e.biomass[2]*p.H,
+                    **({'D_area':e.biomass[3]*p.H} if p.tau_D else {}), 'N_area':e.nitrogen*p.H}),
                 'max_real_eigenvalue': e.stability.spectral_abscissa,
             }
             for e in stable
         ]
         return (
             index, values, status, int(len(stable) >= 2) if status == 'ok' else None,
-            delta, len(stable), marginal, states, '',
+            delta, len(stable), marginal, states, 'No stable equilibrium found; attractor unresolved' if unresolved else '',
         )
     except (ValueError, FloatingPointError, OverflowError, np.linalg.LinAlgError) as exc:
         return index, values, 'error', None, None, 0, 0, [], str(exc)
@@ -248,7 +258,7 @@ def run_parallel(batches, grid, workers, record, checkpoint):
 def run(values, ctx, job_id):
     ctx.checkpoint(0, 'Preparing LHS samples', force=True)
     base, ranges, v = parse_job(values)
-    base = asdict(base)
+    base = {**asdict(base),'n_layers':v['n_layers'],'K_z':v['K_z']}
     n = int(v['sample_count'])
     keys = list(ranges)
     x = lhs_file(ctx.folder / 'lhs.npy', n, ranges, int(v['random_seed']))
@@ -259,18 +269,22 @@ def run(values, ctx, job_id):
     outputs[:] = np.nan
     requested_workers = int(v['workers'])
     from app.core.worker_tuning import effective_workers
-    workers = effective_workers(requested_workers, (n + BATCH_SIZE - 1) // BATCH_SIZE)
+    batch_size=2 if v['n_layers']>1 else BATCH_SIZE
+    workers = effective_workers(requested_workers, (n + batch_size - 1) // batch_size)
     grid = 257 if v['accuracy'] == 'Standard' else 513
     started = time.monotonic()
     done = errors = marginals = 0
+    no_stable=0
+    community_counts={}
+    stable_combinations={}
     rng = np.random.default_rng(int(v['random_seed']) + 1)
     reservoir = rng.choice(n, size=min(n, 20000), replace=False).tolist()
 
     def batches():
-        for start in range(0, n, BATCH_SIZE):
+        for start in range(0, n, batch_size):
             yield [
                 (i, {**base, **dict(zip(keys, map(float, x[i])))})
-                for i in range(start, min(n, start + BATCH_SIZE))
+                for i in range(start, min(n, start + batch_size))
             ]
 
     fields = [
@@ -288,7 +302,7 @@ def run(values, ctx, job_id):
             writer.writeheader()
 
             def record(results):
-                nonlocal done, errors, marginals
+                nonlocal done, errors, marginals, no_stable
                 for i, p, status, b, delta, count, margin, states, error in results:
                     ident = f'S-{job_id}-{i + 1:09d}'
                     writer.writerow({
@@ -304,9 +318,17 @@ def run(values, ctx, job_id):
                         np.nan if b is None else b,
                         np.nan if delta is None else delta, count, margin,
                     ]
+                    if status!='error':
+                        no_stable+=count==0
+                        combination='+'.join(sorted(x['community'] for x in states)) or 'none found'
+                        stable_combinations[combination]=stable_combinations.get(combination,0)+1
+                        for c in set(x['community'] for x in states):
+                            community_counts[c]=community_counts.get(c,0)+1
                     errors += status == 'error'
                     marginals += status == 'marginal'
                     done += 1
+                if done%256 < len(results) or done==n:
+                    sf.flush(); ef.flush(); outputs.flush()
                 checkpoint()
 
             if workers == 1:
@@ -327,12 +349,16 @@ def run(values, ctx, job_id):
     summary = {
         'sample_count': n, 'eligible_samples': eligible,
         'bistable_samples': bistable, 'solver_errors': errors,
-        'marginal_samples': marginals,
+        'marginal_samples': marginals, 'no_stable_equilibrium_samples':no_stable,
+        'stable_community_sample_counts':community_counts,
+        'stable_community_combinations':stable_combinations,
+        'n_layers':v['n_layers'], 'K_z':v['K_z'], 'tau_D':v['tau_D'],
+        'random_seed':int(v['random_seed']), 'sampling_version':'paired_optional_dimensions_v1',
         'bistability_probability': bistable / eligible if eligible else None,
         'bistability_fraction_bounds': [bistable / n, (bistable + errors + marginals) / n],
         'delta_S_definition': 'max(S) - min(S) among strictly stable equilibria, mmol N/m²; undefined otherwise',
-        'sampling': 'Uniform randomized LHS for continuous parameters; grazing switches jointly stratified over admissible pairs when both vary',
-        'limitations': 'Detected equilibrium bistability, not basin probability. Finite root search may miss roots. Marginal/error samples excluded from probability denominator. Bounds only account for flagged samples, not missed roots.',
+        'sampling': 'Randomized LHS; K_z sampled uniformly in log space, tau_D and K_z use independent streams, grazing pairs jointly stratified; identical remaining ranges/order and sample count/seed match biological samples',
+        'limitations': 'Detected equilibrium bistability only, no periodic orbit search. Finite root searches may miss roots, including layered multistart. Marginal/error and no-stable layered or detritus samples excluded. Bounds cover flagged samples only, not missed roots. Single detected stable state does not prove monostability.',
         'compute_seconds': time.monotonic() - started,
         'ranges': ranges, 'plot_sample_size': len(reservoir),
         'requested_workers': requested_workers, 'workers_used': workers,

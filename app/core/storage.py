@@ -181,6 +181,8 @@ class Repository:
         effective = dict(original)
         effective.update({key: value for key, value in pars.items() if key != 'seed_id'})
         effective.update(extras)
+        if float(effective.get('n_layers',1))>1 and analysis.id not in ('timeseries','sensitivity'):
+            raise ValueError('This analysis does not yet support layered SIMP; choose a mixed configuration')
         if 'seed_id' in analysis.parameters:
             effective['seed_id'] = selected_id or ''
         ident = uuid.uuid4().hex
@@ -203,6 +205,7 @@ class Repository:
               (id,name,analysis_id,status,config_json,output_dir,created_at,batch_id)
               VALUES (?,?,?,'draft',?,?,?,?)''',
               (ident,name,analysis.id,json.dumps(config),str(output),now(),batch_id))
+            self._insert_configuration_seed(db,ident,analysis.id,config,config['created_at'])
         return self.get_job(ident)
 
     def get_job(self, ident):
@@ -260,6 +263,7 @@ class Repository:
     def delete_draft(self, ids):
         with self.connect() as db:
             for ident in ids:
+                db.execute("DELETE FROM seeds WHERE source_job_id=? AND EXISTS (SELECT 1 FROM jobs WHERE id=? AND status='draft')", (ident,ident))
                 db.execute("DELETE FROM jobs WHERE id=? AND status='draft'", (ident,))
 
     def claim_next(self):
@@ -331,45 +335,44 @@ class Repository:
                 vals[key] = value
         return vals
 
-    def register_run_seed(self, job_id: str) -> bool:
-        """Every *completed* analysis becomes a reusable seed, regardless of type.
+    @staticmethod
+    def _insert_configuration_seed(db, ident, analysis_id, config, created, completed=False):
+        params=Repository._run_seed_values(config)
+        if not params: return False
+        meta={'source_analysis':analysis_id,'origin':'completed_run' if completed else 'run_configuration'}
+        cur=db.execute("""INSERT OR IGNORE INTO seeds
+            (seed_id,source_job_id,values_json,created_at,metrics_json,bistable,delta_s,seed_kind)
+            VALUES (?,?,?,?,?,NULL,NULL,'run')""",
+            ('RUN-'+ident,ident,json.dumps(params),created,json.dumps(meta)))
+        return cur.rowcount==1
 
-        Deterministic ID ensures repeated app launches never duplicate it.
-        """
+    def register_run_seed(self, job_id: str) -> bool:
+        """Idempotent configuration seed; completion updates provenance, not inputs/name."""
         with self.connect() as db:
-            job = db.execute("SELECT * FROM jobs WHERE id=? AND status='completed'",(job_id,)).fetchone()
+            job=db.execute('SELECT * FROM jobs WHERE id=?',(job_id,)).fetchone()
             if not job: return False
-            config = json.loads(job['config_json'])
-            params = self._run_seed_values(config)
-            if not params: return False
-            metrics = {'source_analysis': job['analysis_id'], 'origin': 'completed_run'}
-            cur = db.execute("""INSERT OR IGNORE INTO seeds
-                 (seed_id,source_job_id,values_json,created_at,metrics_json,bistable,delta_s,seed_kind)
-                 VALUES (?,?,?,?,?,NULL,NULL,'run')""",
-                 ('RUN-'+job_id,job_id,json.dumps(params),job['ended_at'] or job['created_at'],json.dumps(metrics)))
-            return cur.rowcount == 1
+            completed=job['status']=='completed'
+            added=self._insert_configuration_seed(db,job_id,job['analysis_id'],json.loads(job['config_json']),job['created_at'],completed)
+            if completed:
+                row=db.execute('SELECT metrics_json FROM seeds WHERE seed_id=? AND source_job_id=?',('RUN-'+job_id,job_id)).fetchone()
+                if row:
+                    meta=json.loads(row['metrics_json'] or '{}');meta.update(source_analysis=job['analysis_id'],origin='completed_run')
+                    db.execute('UPDATE seeds SET metrics_json=? WHERE seed_id=? AND source_job_id=?',(json.dumps(meta),'RUN-'+job_id,job_id))
+            return added
 
     def backfill_completed_run_seeds(self) -> int:
-        """Index earlier completed jobs, preserving existing seeds and settings."""
+        """Index all earlier configurations (including queued/running) once."""
         with self.connect() as db:
-            rows = db.execute("""SELECT j.id,j.analysis_id,j.config_json,j.created_at,j.ended_at
+            rows=db.execute("""SELECT j.id,j.analysis_id,j.config_json,j.created_at,j.status
                 FROM jobs j LEFT JOIN seeds s ON s.seed_id=('RUN-' || j.id)
-                WHERE j.status='completed' AND s.seed_id IS NULL""").fetchall()
-            count = 0
+                WHERE s.seed_id IS NULL""").fetchall()
+            count=0
             for job in rows:
                 try:
-                    params = self._run_seed_values(json.loads(job['config_json']))
+                    count+=self._insert_configuration_seed(db,job['id'],job['analysis_id'],json.loads(job['config_json']),job['created_at'],job['status']=='completed')
                 except (ValueError,TypeError,AttributeError):
                     continue
-                if not params: continue
-                meta = {'source_analysis':job['analysis_id'], 'origin':'completed_run'}
-                cur = db.execute("""INSERT OR IGNORE INTO seeds
-                     (seed_id,source_job_id,values_json,created_at,metrics_json,bistable,delta_s,seed_kind)
-                     VALUES (?,?,?,?,?,NULL,NULL,'run')""",
-                     ('RUN-'+job['id'],job['id'],json.dumps(params),
-                      job['ended_at'] or job['created_at'],json.dumps(meta)))
-                count += cur.rowcount
-        return count
+            return count
 
     def rename_seed(self, seed_id, name):
         with self.connect() as db:

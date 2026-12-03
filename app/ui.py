@@ -1052,7 +1052,7 @@ class SeedBrowser(tk.Frame):
         entry.bind('<Return>',lambda e:self.search())
         label(filters,'Seed origin',9,True).grid(row=0,column=2,sticky='w')
         origin=ttk.Combobox(filters,textvariable=self.seed_kind,state='readonly',
-                           values=['All seeds','Generated samples','Completed runs'],width=19)
+                           values=['All seeds','Generated samples','Run configurations'],width=19)
         origin.grid(row=1,column=2,sticky='w',padx=(0,10))
         origin.bind('<<ComboboxSelected>>',lambda e:self.search())
         label(filters,'Bistability',9,True).grid(row=0,column=3,sticky='w')
@@ -1126,7 +1126,7 @@ class SeedBrowser(tk.Frame):
             self.source_var.set(title)
         key='RUN-'+source_job_id
         if select_run and self.repo.get_seed(key):
-            self.seed_kind.set('Completed runs')
+            self.seed_kind.set('Run configurations')
         self.search()
         if select_run and self.rows:
             key=key if key in self.rows else next(iter(self.rows))
@@ -1145,7 +1145,7 @@ class SeedBrowser(tk.Frame):
         self.total,items=self.repo.find_seeds(
             source_job_id=self.source_labels.get(self.source_var.get()),
             query=self.query.get(),bistability=self._outcome(),
-            seed_kind={'Generated samples':'generated','Completed runs':'run'}.get(self.seed_kind.get(),'all'),
+            seed_kind={'Generated samples':'generated','Run configurations':'run'}.get(self.seed_kind.get(),'all'),
             limit=self.PAGE_SIZE,offset=self.offset)
         self.rows={row['seed_id']:row for row in items}
         for key in self.table.get_children():self.table.delete(key)

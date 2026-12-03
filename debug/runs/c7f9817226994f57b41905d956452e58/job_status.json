@@ -1,0 +1,18 @@
+{
+  "id": "c7f9817226994f57b41905d956452e58",
+  "name": "Layering study E layered variable D fixed mixing (n=4000)",
+  "analysis_id": "sensitivity",
+  "status": "running",
+  "progress": 0.34,
+  "phase": "Equilibria 16/4,000 \u00b7 4 workers",
+  "error": "",
+  "exit_code": null,
+  "created_at": "2026-12-03T14:24:42+00:00",
+  "started_at": "2026-12-03T14:25:54+00:00",
+  "ended_at": null,
+  "exported_at": 1796308169.2819495,
+  "final_snapshot": false,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": []
+}
