@@ -95,6 +95,7 @@ def evaluate(task):
                 S=e.biomass[1],
                 P=e.biomass[2],
                 N=e.nitrogen,
+                **({"D": e.biomass[3]} if len(e.biomass)==4 else {}),
                 max_real_eigenvalue=e.stability.spectral_abscissa,
                 residual=e.residual_norm,
             )

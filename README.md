@@ -99,38 +99,23 @@ linear bifurcations. MSP periodic-orbit analysis now follows continuation
 (see below). These are research computations,
 not a claim that every parameter choice is globally resolved.
 
-### MSP periodic orbits (no time integration)
+### MSP periodic attractors
 
-The accepted fast equilibrium source is archived and described in
-[the working baseline](docs/WORKING_BASELINE.md). A separate periodic BVP stage
-uses pyoomph orthogonal collocation or periodic B-splines, never time integration.
-Only parameter combinations with a verified positive MSP equilibrium are
-investigated, including stable equilibria. Lower-dimensional communities are
-analytically excluded for this formulation. Existing equilibria and Hopf events
-are reused; empty numerical searches are not treated as certificates of absence.
+1D and the default 2D stable mode share the log-coordinate Poincare-return
+search, shooting correction and independent closure/Floquet verification.
+The optional 2D native modes instead trace periodic BVP branches (including
+unstable segments); equilibrium-only mode disables the cycle stage.
 
-Hopf switching computes the first Lyapunov coefficient. Independently, periodic
-guesses around MSP equilibria use Jacobian modes, several amplitudes and periods,
-including real-mode planes when no complex pair exists. Discovered orbits are
-continued in both arclength directions, through unstable segments and parameter
-turning points. Floquet classification removes exactly one trivial multiplier;
-near-unit or mesh-sensitive results remain nonhyperbolic or unresolved.
+Only detected positive MSP equilibria seed new orbit searches, including stable
+MSP roots. Missing roots and unsuccessful finite searches remain unresolved;
+strict growth bounds and structural feedback exclusions are separate. A verified
+stable cycle can coexist with stable equilibria. 2D pointwise samples do not
+certify the extent of an entire periodic region. See
+[periodic analysis details](docs/PERIODIC_ORBITS.md) for methods and outputs.
 
-In 1D, stable cycle envelopes are filled in the existing colors; unstable
-envelopes are dashed. Continuation order preserves folds. In 2D, verified stable
-cycle locations use circles, including `M + ○(MSP)` for coexistence with a stable
-M equilibrium. Unstable/unresolved cycles use open triangles. Equilibrium maps
-remain intact; no entire polygon is assigned a cycle from local evidence.
-
-`periodic_H*.json` and `periodic_branches_H*.csv` contain periods, biomass
-minima/maxima/means, Floquet spectra, stability, mesh/physical checks, Hopf
-classifications, search outcomes and continuation stop reasons. Worker folders
-retain requests, native logs and reusable orbit samples. Each native attempt
-runs in its own process with a timeout; verified points are checkpointed before
-the next step. Coarse discovery and targeted refinement have explicit limits,
-and unvisited locations are reported. Configure the `periodic_*` controls or
-turn `periodic_analysis` off for equilibrium-only runs. See
-[periodic analysis details](docs/PERIODIC_ORBITS.md) for validation and limitations.
+Basin sweeps call the fixed-parameter basin runner and share a bounded process
+executor across sweep points; workers reinitialize their parameter and attractor
+context for each point and backend. The scan uses a common seagrass ceiling.
 
 The 2D state legend lists only regions visible at the figure's display scale;
 subpixel slivers remain in the data. `M+P` means alternative stable M and P

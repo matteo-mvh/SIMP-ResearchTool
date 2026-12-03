@@ -144,6 +144,20 @@ def replot(folder):
 
 
 def run(values,ctx):
+    """Use one lazily started executor for independent fixed-parameter points."""
+    from concurrent.futures import ProcessPoolExecutor
+    from contextlib import nullcontext
+    from app.core.worker_tuning import effective_workers
+    v={k:s['default'] for k,s in job_schema().items()}; v.update(values)
+    capacity=max(int(v['basin_samples']),int(v.get('basin_manifold_audit',64)))
+    workers=effective_workers(v.get('basin_workers',4),capacity)
+    pool=ProcessPoolExecutor(max_workers=workers) if workers>1 else nullcontext(None)
+    with pool as executor:
+        return _run_scan(v,ctx,executor)
+
+
+def _run_scan(values,ctx,executor):
+    from concurrent.futures.process import BrokenProcessPool
     started=time.monotonic()
     v={k:s['default'] for k,s in job_schema().items()};v.update(values)
     base,depths,axis=parse_scan(v)
@@ -152,7 +166,10 @@ def run(values,ctx):
     upper_s=common_ceiling([p for _,_,p in jobs],float(v['basin_S_max']))
     records=[]; details=[]; fields=['H','x','status','method','seconds','S_max','cycle_discovery','reason',*ORDER]
     ctx.checkpoint(0,'Preparing basin-volume scan',force=True)
+    warm_cycles=(); previous_depth=None
     for i,(H,x,p) in enumerate(jobs):
+        if H!=previous_depth: warm_cycles=()
+        previous_depth=H
         folder=ctx.folder/'points'/f'H{H:g}'/f'{i%len(xs):04d}'
         point=PointContext(ctx,folder,i,len(jobs),f'H={H:g} m · {axis.name}={x:.6g} ({i+1}/{len(jobs)})')
         pv={**v,**asdict(p),'basin_S_max':upper_s}
@@ -160,7 +177,9 @@ def run(values,ctx):
         t=time.monotonic(); point.checkpoint(0,'Starting',force=True)
         record=dict(H=H,x=x,status='failed',method='',S_max=upper_s,cycle_discovery='',reason='')
         try:
-            run_basin(pv,point,make_plots=False)
+            run_basin(pv,point,make_plots=False,executor=executor,warm_cycles=warm_cycles)
+            target_data=json.loads((folder/'basin_targets.json').read_text(encoding='utf-8'))
+            warm_cycles=tuple(t['cycle_seed'] for t in target_data['targets'] if t.get('kind')=='cycle' and 'cycle_seed' in t)
             summary=json.loads((folder/'summary.json').read_text(encoding='utf-8'))
             fractions=read_fractions(summary)
             record.update(status='completed',method=summary['sampling_mode'],cycle_discovery=summary.get('cycle_discovery',''),**fractions)
@@ -170,9 +189,10 @@ def run(values,ctx):
                 record['cycle_discovery']=target_data.get('cycle_discovery',{}).get('status','')
             for row in summary['fractions']:
                 details.append(dict(H=H,x=x,scan_method=record['method'],**row))
-        except StopRequested:
+        except (StopRequested,BrokenProcessPool):
             raise
         except (ValueError,RuntimeError,ArithmeticError,np.linalg.LinAlgError) as exc:
+            warm_cycles=()
             record['reason']=str(exc); print(f'{point.label}: {exc}',flush=True)
         record['seconds']=time.monotonic()-t
         records.append(record)

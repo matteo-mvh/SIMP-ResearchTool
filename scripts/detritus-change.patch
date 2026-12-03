@@ -1,0 +1,1179 @@
+diff --git a/model/shared_eqn.py b/model/shared_eqn.py
+--- a/model/shared_eqn.py
++++ b/model/shared_eqn.py
+@@ -1,6 +1,6 @@
+ """SIMP equations and reduced equilibria (thesis 3.8-3.14, Appendix A.3).
+ 
+-State order is always (M, S, P); time is days. M and S are mmol N/m²,
++State order is (M, S, P) at tau_D=0 and (M, S, P, D) otherwise; time is days. M and S are mmol N/m²,
+ P and dissolved N are mmol N/m³; N_wc is an areal inventory.
+ No GUI, filesystem, random state, or plotting dependencies live here.
+ """
+@@ -43,6 +43,8 @@
+     alpha_G: float = 0.0  # fraction of grazing that is quadratic
+     P_ref: float = 5.0   # mmol N/m³; provisional comparison biomass
+ 
++    tau_D: float = 0.0  # detritus turnover time (days); zero is instantaneous recycling
++
+     def __post_init__(self):
+         for f in fields(self):
+             value = getattr(self, f.name)
+@@ -169,9 +171,20 @@
+     return growth_expressions(0.,0.,0.,p,exp)
+ 
+ 
++def _detritus_state(y):
++    y = np.asarray(y, dtype=float)
++    if y.shape != (4,) or not np.isfinite(y).all():
++        raise ValueError("Positive tau_D requires a finite (M, S, P, D) state")
++    return y
++
++
+ def resources(y, p: Parameters):
+     """Return ((I_M, I_S, I_P), N), without clipping the equations."""
+-    light, N = resource_expressions(*_state(y), p, np.exp)
++    if p.tau_D:
++        M, S, P, D = _detritus_state(y)
++        light, N = resource_expressions(M, S, P+D, p, np.exp)
++    else:
++        light, N = resource_expressions(*_state(y), p, np.exp)
+     return np.asarray(light), N
+ 
+ 
+@@ -186,11 +199,29 @@
+ 
+ 
+ def per_capita(y, p: Parameters):
++    if p.tau_D:
++        M, S, P, D = _detritus_state(y)
++        return np.asarray(detritus_growth(M,S,P,D,p,np.exp))
+     return np.asarray(growth_expressions(*_state(y), p, np.exp), dtype=float)
++
++
++def detritus_growth(M,S,P,D,p,exp):
++    light,N = resource_expressions(M,S,P+D,p,exp)
++    production = production_expressions(light,N,p)
++    interactions = interaction_losses(M,S,P,p)
++    return tuple(a-b-c for a,b,c in zip(production,background_losses(p),interactions))
++
++
++def detritus_source(M,S,P,p):
++    return (p.m_M+grazing(S,p))*M/p.H + phyto_loss(P,p)*P
+ 
+ 
+ def rhs(t, y, p: Parameters):
+     """ODE callback compatible with solve_ivp(..., args=(p,))."""
++    if p.tau_D:
++        M, S, P, D = _detritus_state(y)
++        source = detritus_source(M,S,P,p)
++        return np.r_[np.asarray([M,S,P])*per_capita(y,p), source-D/p.tau_D]
+     y = _state(y)
+     return y * np.asarray(growth_expressions(*y, p, np.exp), dtype=float)
+ 
+@@ -217,6 +248,16 @@
+ 
+ def jacobian(y, p: Parameters):
+     """Full biomass Jacobian, including absent-species invasion rates."""
++    if p.tau_D:
++        M, S, P, D = _detritus_state(y)
++        df = growth_derivative(M, S, P+D, p, np.exp)
++        J = np.empty((4,4))
++        J[:3,:3] = np.diag(per_capita(y,p)) + np.array([M,S,P])[:,None]*df
++        # D shares the resource effects of P, but does not increase grazing on P.
++        J[:3,3] = np.array([M,S,P])*(df[:,2]+[0.,0.,grazing_P_derivative(p)])
++        J[3] = ((p.m_M+grazing(S,p))/p.H, M*grazing_derivative(S,p)/p.H,
++                phyto_loss(P,p)+P*grazing_P_derivative(p), -1/p.tau_D)
++        return J
+     y = _state(y)
+     DF = growth_derivative(*y,p,np.exp)
+     return np.diag(per_capita(y, p)) + y[:, None]*DF
+@@ -355,7 +396,7 @@
+ @dataclass(frozen=True)
+ class Equilibrium:
+     community: str
+-    biomass: tuple[float, float, float]
++    biomass: tuple[float, ...]
+     nitrogen: float
+     stability: Stability
+     residual_norm: float
+@@ -377,6 +418,10 @@
+             raise ValueError('Solver tolerances must be finite and positive')
+     if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or phyto_loss(0, p) <= 0:
+         raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P*(1-alpha_G) > 0')
++    if p.tau_D:
++        from model.detritus import equilibria_with_detritus
++        return equilibria_with_detritus(p, grid_points, refinement_levels, growth_tol,
++                                        ode_tol, biomass_tol, eigenvalue_tol)
+     equilibria = []
+     def accept(label, y):
+         y = np.asarray(y, dtype=float)
+diff --git a/model/parameter_metadata.py b/model/parameter_metadata.py
+--- a/model/parameter_metadata.py
++++ b/model/parameter_metadata.py
+@@ -16,6 +16,7 @@
+                                  ('K_N_P', 'Phytoplankton', 'mmol N/m³'))),
+     ('Biomass shading', tuple((f'k_{s}', n, 'm²/mmol N') for s, n in
+                              [('M', 'Macroalgae'), ('S', 'Seagrass'), ('P', 'Phytoplankton')])),
++    ('Detritus', (('tau_D', 'Detritus turnover time (0 = instantaneous recycling)', 'days'),)),
+     ('Background losses', tuple((f'm_{s}', n, '1/day') for s, n in
+                                [('M', 'Macroalgae'), ('S', 'Seagrass'), ('P', 'Phytoplankton')])),
+     ('Grazing and interference', (
+diff --git a/model/timeseries_config.py b/model/timeseries_config.py
+--- a/model/timeseries_config.py
++++ b/model/timeseries_config.py
+@@ -13,7 +13,8 @@
+         'depths':dict(type='string',default='4',description='Depths (m), comma separated'),
+         'duration':dict(type='float',default=1000.,min=.001,description='Simulation duration (days)'),
+         'samples':dict(type='integer',default=1001,min=2,max=100000,description='Saved time samples'),
+-        'plot_groups':dict(type='string',default='MS, P, N',description='Plot groups: e.g. MS, S, P (letters M, S, P, N)'),
++        'plot_groups':dict(type='string',default='MS, P, N',description='Plot groups: e.g. MS, S, P (letters M, S, P, N, D)'),
++        'initial_D':dict(type='float',default=0.,min=0,description='Initial detritus (areal mmol N/m2)'),
+         'initial_M':dict(type='float',default=1.,min=0,description='Initial M (mmol N/m²)'),
+         'initial_S':dict(type='float',default=1.,min=0,description='Initial S (mmol N/m²)'),
+         'initial_P':dict(type='float',default=1.,min=0,description='Initial P (mmol N/m²)'),
+@@ -30,16 +31,21 @@
+     if len(set(depths))!=len(depths) or any(not math.isfinite(h) or h<=0 for h in depths):
+         raise ValueError('Depths must be distinct positive finite numbers')
+     groups=[g.strip().upper() for g in str(v['plot_groups']).split(',')]
+-    if not groups or any(not g or set(g)-set('MSPN') or len(set(g))!=len(g) for g in groups):
+-        raise ValueError('Use comma-separated groups of M, S, P, N, e.g. MS, S, P')
++    if not groups or any(not g or set(g)-set('MSPND') or len(set(g))!=len(g) for g in groups):
++        raise ValueError('Use comma-separated groups of M, S, P, N, D, e.g. MS, S, P')
+     if not math.isfinite(float(v['duration'])) or float(v['duration'])<=0:
+         raise ValueError('Duration must be finite and positive')
+     if not 2<=int(v['samples'])<=100000: raise ValueError('Samples must be between 2 and 100000')
+     initial=[float(v['initial_'+k]) for k in 'MSP']
+     if any(not math.isfinite(x) or x<0 for x in initial):raise ValueError('Initial biomasses must be finite and nonnegative')
+     p=Parameters.from_mapping({**v,'H':depths[0]},allow_extra=True)
+-    if initial[0]+initial[2]>p.N_wc:
+-        raise ValueError('Initial M + P must not exceed the water-column inventory N_wc (areal units)')
++    d = float(v['initial_D'])
++    if not math.isfinite(d) or d<0 or (d and not p.tau_D):
++        raise ValueError('Initial D must be finite and nonnegative; positive D requires positive tau_D')
++    if p.tau_D:
++        initial.append(d)
++    if initial[0]+initial[2]+d>p.N_wc:
++        raise ValueError('Initial M + P + D must not exceed the water-column inventory N_wc (areal units)')
+     from model.scenario_config import parse_scenario
+     parse_scenario(v)
+     return p,depths,groups,initial,v
+diff --git a/scripts/continuation_fluxes.py b/scripts/continuation_fluxes.py
+--- a/scripts/continuation_fluxes.py
++++ b/scripts/continuation_fluxes.py
+@@ -17,7 +17,7 @@
+         'atten_water', 'atten_phyto', 'atten_macro', 'atten_seagrass', 'atten_total')
+ 
+ 
+-def evaluate_fluxes(states, p):
++def evaluate_fluxes(states, p, detritus=0.):
+     """Evaluate arrays in model order M,S,P (P volumetric); accepts (3,n).
+     Losses are signed negative. Eelgrass has no modeled N limitation (NaN).
+     Rates remain defined at zero biomass, where net rate is invasion growth.
+@@ -27,7 +27,7 @@
+     if y.ndim != 2 or y.shape[0] != 3 or not np.isfinite(y).all():
+         raise ValueError('Expected finite SIMP state array (3,n)')
+     M,S,P = y
+-    light,N = resource_expressions(M,S,P,p,np.exp)
++    light,N = resource_expressions(M,S,P+detritus,p,np.exp)
+     I = np.asarray(light)
+     L = light_factor(I,np.array([p.K_I_M,p.K_I_S,p.K_I_P])[:,None])
+     F = np.array([nutrient_factor(N,p.K_N_M),np.full_like(N,np.nan),nutrient_factor(N,p.K_N_P)])
+@@ -35,12 +35,16 @@
+     prod = np.asarray(production_expressions(I,N,p))
+     mort = -np.broadcast_to(np.asarray(background_losses(p))[:,None],y.shape)
+     inter = -np.asarray(interaction_losses(M,S,P,p))
+-    net = np.asarray(growth_expressions(M,S,P,p,np.exp))
++    net = prod+mort+inter if p.tau_D else np.asarray(growth_expressions(M,S,P,p,np.exp))
+     biomass = y*np.array([1.,1.,p.H])[:,None]
+     water,phyto,macro,seagrass = attenuation_components(M,S,P,p)
+-    return dict(zip(KEYS,(biomass,np.broadcast_to(N,y.shape),I,L,F,combined,
++    detrital_shade = np.array([1.,1.,.5])[:,None]*p.k_P*p.H*detritus
++    data = dict(zip(KEYS,(biomass,np.broadcast_to(N,y.shape),I,L,F,combined,
+         prod,mort,inter,net,prod*biomass,mort*biomass,inter*biomass,net*biomass,
+-        water,phyto,macro,seagrass,water+phyto+macro+seagrass)))
++        water,phyto,macro,seagrass,water+phyto+macro+seagrass+detrital_shade)))
++    if p.tau_D:
++        data["atten_detritus"] = np.broadcast_to(detrital_shade,y.shape)
++    return data
+ 
+ 
+ def cycle_flux_statistics(states,p):
+@@ -49,7 +53,7 @@
+     """
+     if np.asarray(states).ndim != 2 or np.asarray(states).shape[1]<2:
+         raise ValueError('Cycle must contain at least two time samples')
+-    data = evaluate_fluxes(states,p)
++    data = evaluate_fluxes(states[:3],p,states[3] if p.tau_D else 0.)
+     rows=[]
+     for i,c in enumerate(SPECIES):
+         row={'species':c}
+@@ -79,7 +83,7 @@
+         rows=[]
+         for i,r in enumerate(path):
+             p=replace(base,H=float(data['H']),**{axis.name:float(r['x'])})
+-            vals=evaluate_fluxes([r[c] for c in SPECIES],p)
++            vals=evaluate_fluxes([r[c] for c in SPECIES],p,r.get('D',0.))
+             for j,c in enumerate(SPECIES):
+                 row=dict(H=p.H,x=float(r['x']),u=float(r['u']),branch=branch,point=i,
+                          community=r['community'],stability=r['stability'],species=c,
+diff --git a/scripts/timeseries_fluxes.py b/scripts/timeseries_fluxes.py
+--- a/scripts/timeseries_fluxes.py
++++ b/scripts/timeseries_fluxes.py
+@@ -14,7 +14,7 @@
+     while start<len(t):
+         p=parameters[start];end=start+1
+         while end<len(t) and parameters[end]==p:end+=1
+-        vals=evaluate_fluxes(y[:3,start:end]/np.array([1.,1.,h])[:,None],p)
++        vals=evaluate_fluxes(y[:3,start:end]/np.array([1.,1.,h])[:,None],p, y[4,start:end]/h if p.tau_D else 0.)
+         for k,v in vals.items():data.setdefault(k,np.empty((3,len(t))))[:,start:end]=v
+         start=end
+     with (folder/f'timeseries_fluxes_H{h:g}.csv').open('w',newline='',encoding='utf-8') as f:
+@@ -37,7 +37,10 @@
+             if j<=1:ax.axhline(0,color='.6',lw=.6)
+             if j==2:ax.set_ylim(-.03,1.03)
+             for key,label,color in panel_spec(i,j):ax.plot(t,data[key][i],color=color,lw=1.3,label=label)
+-            if j==3:ax.set_ylim(bottom=0)
++            if j==3:
++                if 'atten_detritus' in data:
++                    ax.plot(t,data['atten_detritus'][i],label='Detritus',color='#876644')
++                ax.set_ylim(bottom=0)
+             for e in events:
+                 if 'start_day' not in e:continue
+                 ax.axvline(e['start_day'],color='.4',ls='--',lw=.7)
+diff --git a/scripts/timeseries_runner.py b/scripts/timeseries_runner.py
+--- a/scripts/timeseries_runner.py
++++ b/scripts/timeseries_runner.py
+@@ -57,18 +57,29 @@
+     """Positive biomass coordinates, exact invariant zero-species faces."""
+     from scripts.log_integration import decode, integrate_segment, physical
+     initial=np.asarray(initial,dtype=float)
+-    state=initial/np.array([1.,1.,p.H])
++    if p.tau_D and initial.size == 3:
++        initial = np.r_[initial,0.]
++    scale = np.array([1.,1.,p.H,p.H] if p.tau_D else [1.,1.,p.H])
++    state=initial/scale
+     if not physical(state,p): raise ValueError('Initial state is outside the physical domain')
+     active=state>0
+     times=np.linspace(0,duration,samples)
+-    z=np.log(state[active]); last=0; chunks=[state[:,None]]; attempts=[]
+-    min_log=np.full(3,np.nan);min_log[active]=z
++    if p.tau_D:
++        active[3] = True
++        z = np.r_[np.log(state[:3][active[:3]]), state[3]]
++    else:
++        z = np.log(state[active])
++    last=0; chunks=[state[:,None]]; attempts=[]
++    min_log=np.full(len(active),np.nan);min_log[active]=z
+     def snapshot(status):
+         y=np.concatenate(chunks,axis=1)
+         area=np.vstack((y[0],y[1],y[2]*p.H,p.N_wc-y[0]-y[2]*p.H))
++        if p.tau_D:
++            area[3] -= y[3]*p.H
++            area = np.vstack((area,y[3]*p.H))
+         diag=dict(status=status,coordinates='log biomass; zero species invariant',
+                   last_valid_day=float(times[last]),last_state_area=area[:,-1].tolist(),
+-                  minimum_log_biomass=[float(x) if np.isfinite(x) else None for x in min_log],
++                  minimum_log_biomass=[float(x) if np.isfinite(x) else None for x in min_log[:3]],
+                   retry_count=sum(max(0,len(a['attempts'])-1) for a in attempts),segments=attempts)
+         if report is not None:report(times[:last+1],area,diag)
+         return area
+@@ -107,7 +118,7 @@
+         diagnostic=ctx.folder/f'timeseries_diagnostics_H{h:g}.json'
+         def report(t,y,info):
+             _write_output(partial,lambda tmp:np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
+-                          header='time_days,M_area,S_area,P_area,N_area',comments=''),optional=True)
++                          header='time_days,M_area,S_area,P_area,N_area'+(',D_area' if p.tau_D else ''),comments=''),optional=True)
+             _write_output(diagnostic,lambda tmp:tmp.write_text(json.dumps(info,indent=2,allow_nan=False),
+                           encoding='utf-8'),optional=True)
+         ph=replace(p,H=h)
+@@ -121,7 +132,7 @@
+             parameters=[ph]*len(t);history=None;events=[]
+         datasets.append((h,t,y,events))
+         _write_output(ctx.folder/f'timeseries_H{h:g}.csv',lambda tmp:np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
+-                      header='time_days,M_area,S_area,P_area,N_area',comments=''))
++                      header='time_days,M_area,S_area,P_area,N_area'+(',D_area' if p.tau_D else ''),comments=''))
+         _remove_partial(partial)
+         ctx.checkpoint(85*(i+1)/len(depths),f'Flux diagnostics at {h:g} m',force=True)
+         export_fluxes(ctx.folder,h,t,y,parameters,history,events)
+@@ -131,7 +142,13 @@
+         fig,axes=plt.subplots(rows,cols,figsize=(6*cols,4*rows),squeeze=False,sharex=True,sharey=True)
+         for ax,(h,t,y,events) in zip(axes.flat,datasets):
+             for key in group:
+-                ax.plot(t,y['MSPN'.index(key)],label=key,color=VARIABLE_COLORS[key if key in 'MS' else key+'_area'])
++                if key=='D':
++                    series=y[4] if len(y)==5 else np.zeros_like(t)
++                    color='#876644'
++                else:
++                    series=y['MSPN'.index(key)]
++                    color=VARIABLE_COLORS[key if key in 'MS' else key+'_area']
++                ax.plot(t,series,label=key,color=color)
+             for e in events:
+                 if 'start_day' not in e:continue
+                 ax.axvline(e['start_day'],color='.4',ls='--',lw=.8)
+diff --git a/scripts/scenario_runner.py b/scripts/scenario_runner.py
+--- a/scripts/scenario_runner.py
++++ b/scripts/scenario_runner.py
+@@ -1,22 +1,29 @@
+ """Sequential interventions. Ramps are explicitly discretized, never silently clipped."""
+ from dataclasses import replace, asdict
+ import numpy as np
+-from model.shared_eqn import solve_equilibria, per_capita
++from model.shared_eqn import solve_equilibria, rhs
+ from model.scenario_config import target_value
+ from scripts.log_integration import decode, physical, integrate_segment
+ 
+ 
+ def run_scenario(p, initial, duration, samples, actions, checkpoint=lambda f:None, report=None):
+-    scale=np.array([1.,1.,p.H]); state=np.asarray(initial,float)/scale
++    if p.tau_D and len(initial)==3:
++        initial = [*initial,0.]
++    scale=np.array([1.,1.,p.H,p.H] if p.tau_D else [1.,1.,p.H]); state=np.asarray(initial,float)/scale
+     if not physical(state,p):raise ValueError('Initial state outside physical domain')
+-    active=state>0;z=np.log(state[active]);t=0.;grid=np.linspace(0,duration,samples);idx=1
+-    times=[];states=[];params=[];events=[];attempts=[];timeline=[];history=[];min_log=np.full(3,np.inf);min_log[active]=z
++    active=state>0
++    z=np.log(state[:3][active[:3]])
++    if p.tau_D:
++        active[3]=True
++        z=np.r_[z,state[3]]
++    t=0.;grid=np.linspace(0,duration,samples);idx=1
++    times=[];states=[];params=[];events=[];attempts=[];timeline=[];history=[];min_log=np.full(len(scale),np.inf);min_log[active]=z
+     def store(day,y,par,side='sample'):
+-        times.append(float(day));states.append(np.r_[y*scale,par.N_wc-y[0]-par.H*y[2]]);params.append(par);history.append(side)
++        times.append(float(day));states.append(np.r_[y[:3]*scale[:3],par.N_wc-y[0]-par.H*(y[2]+(y[3] if par.tau_D else 0.)),y[3:]*par.H]);params.append(par);history.append(side)
+     def snapshot(status):
+         y=np.asarray(states).T
+         info=dict(status=status,last_valid_day=float(t),last_state_area=y[:,-1].tolist(),scenario_events=events,
+-                  minimum_log_biomass=[float(v) if np.isfinite(v) else None for v in min_log],
++                  minimum_log_biomass=[float(v) if np.isfinite(v) else None for v in min_log[:3]],
+                   retry_count=sum(max(0,len(a['attempts'])-1) for a in attempts),segments=attempts)
+         if report:report(np.asarray(times),y,info)
+         return np.asarray(times),y,params,history,events
+@@ -52,7 +59,7 @@
+             k='MSP'.index(target);new=max(0.,old+delta) if absolute_target is None else absolute_target
+             actual=new-old
+             # Preserve log coordinates of all untouched species, even underflowed ones.
+-            logs=np.full(3,-np.inf);logs[active]=z
++            logs=np.full(len(scale),-np.inf);logs[active]=z
+             if new>0:logs[k]=np.log(new/scale[k])
+             elif delta!=0 or absolute_target is not None:logs[k]=-np.inf
+             newactive=np.isfinite(logs);newz=logs[newactive];newstate=decode(newz,newactive)
+@@ -62,6 +69,8 @@
+             min_log[active]=np.minimum(min_log[active],z)
+             return actual
+         new=old+delta if absolute_target is None else absolute_target
++        if target=='tau_D' and bool(new)!=bool(p.tau_D):
++            raise ValueError('Switching between three- and four-state models during a scenario requires separate runs.')
+         newp=replace(p,**{target:new})
+         if not physical(state,newp):raise ValueError('Nutrient reduction would make dissolved N negative; reduce the requested change or use a longer ramp')
+         p=newp;return new-old
+@@ -82,7 +91,7 @@
+                     end=min(duration,t+25.);dt=end-t;matches=[]
+                     def audit(ys):
+                         yy=ys*scale[:,None]
+-                        speed=np.max(np.abs(np.array([per_capita(y,p)*y*scale for y in ys.T])),axis=0)
++                        speed=np.max(np.abs(np.array([rhs(0.,y,p)*scale for y in ys.T])),axis=0)
+                         for i,q in enumerate(eq):
+                             norm=np.maximum(np.abs(q),1.)
+                             if np.max(np.abs(yy-q[:,None])/norm[:,None])<=2e-4 and np.max(speed/norm)<=1e-6:matches.append(i)
+diff --git a/scripts/log_integration.py b/scripts/log_integration.py
+--- a/scripts/log_integration.py
++++ b/scripts/log_integration.py
+@@ -2,21 +2,28 @@
+ from __future__ import annotations
+ import numpy as np
+ from scipy.integrate import solve_ivp
+-from model.shared_eqn import per_capita
++from model.shared_eqn import per_capita, rhs
+ 
+ 
+ def physical(y, p, *, tolerance=1e-7):
+     y = np.asarray(y)
++    if y.shape[0] != (4 if p.tau_D else 3):
++        return False
++    detritus = y[3] if p.tau_D else 0.
+     return (np.isfinite(y).all() and np.min(y) >= 0 and
+-            np.max(y[0] + p.H*y[2] - p.N_wc) <= tolerance*max(1.,p.N_wc))
++            np.max(y[0] + p.H*(y[2]+detritus) - p.N_wc) <= tolerance*max(1.,p.N_wc))
+ 
+ 
+ def decode(z, active):
+     """Do not floor rare populations or introduce absent species."""
+     z = np.asarray(z)
+-    y = np.zeros((3,) + z.shape[1:])
++    y = np.zeros((len(active),) + z.shape[1:])
+     with np.errstate(over='raise', invalid='raise', under='ignore'):
+-        y[active] = np.exp(z)
++        if len(active) == 4:
++            y[:3][active[:3]] = np.exp(z[:-1])
++            y[3] = z[-1]
++        else:
++            y[active] = np.exp(z)
+     return y
+ 
+ 
+@@ -24,7 +31,10 @@
+     def field(t,z):
+         y = decode(z,active)
+         with np.errstate(over='raise', invalid='raise', divide='raise'):
+-            f = per_capita(y,p)[active]
++            if p.tau_D:
++                f = np.r_[per_capita(y,p)[active[:3]], rhs(t,y,p)[3]]
++            else:
++                f = per_capita(y,p)[active]
+         if not np.all(np.isfinite(f)):
+             raise ValueError('Nonfinite log-coordinate derivative')
+         return f
+diff --git a/model/pyoomph_continuation.py b/model/pyoomph_continuation.py
+--- a/model/pyoomph_continuation.py
++++ b/model/pyoomph_continuation.py
+@@ -15,7 +15,7 @@
+ from scipy.optimize import linear_sum_assignment, least_squares, brentq
+ from pyoomph import Problem, ODEEquations, InitialCondition
+ from pyoomph.expressions import exp, partial_t, var_and_test
+-from model.shared_eqn import (Parameters, growth_expressions, per_capita, rhs,
++from model.shared_eqn import (Parameters, growth_expressions, detritus_growth, detritus_source, per_capita, rhs,
+                               resources, jacobian, classify_stability, solve_equilibria)
+ from model.native_compiler import QuietTCCCompiler
+ 
+@@ -36,10 +36,15 @@
+         control, test = var_and_test('event_control') if p.kind == 'invasion' else (None, None)
+         parameters = p.symbolic_parameters(control)
+         state = [exp(fields[c][0]) if c in fields else 0 for c in 'MSP']
+-        growth = growth_expressions(*state, parameters, exp)
++        if p.base.tau_D:
++            D = fields['D'][0] if 'D' in fields else 0
++            growth = detritus_growth(*state,D,parameters,exp)
++        else:
++            growth = growth_expressions(*state, parameters, exp)
+         for c in p.active:
+             u, v = fields[c]
+-            residual = growth['MSP'.index(c)]
++            residual = (detritus_source(*state,parameters)-u/parameters.tau_D
++                        if c=='D' else growth['MSP'.index(c)])
+             self.add_residual((residual if p.kind == 'invasion' else partial_t(u)-residual)*v)
+         if p.kind == 'invasion':
+             self.add_residual(growth['MSP'.index(p.invader)]*test)
+@@ -51,6 +56,8 @@
+         self.base, self.axes = base, axes
+         self.ignore_command_line = True
+         self.active = tuple(c for c in 'MSP' if c in face)
++        if base.tau_D and ('M' in face or 'P' in face):
++            self.active += ('D',)
+         self.face, self.kind, self.invader, self.solved_axis = face, kind, invader, solved_axis
+         self.controls = [self.define_global_parameter(**{f'control_{i}': float(t)})
+                          for i, t in enumerate(coordinates)]
+@@ -76,7 +83,7 @@
+         return SimpleNamespace(**values)
+ 
+     def define_problem(self):
+-        initial = {c: float(np.log(max(self.initial_state['MSP'.index(c)], 1e-12))) for c in self.active}
++        initial = {c: self.initial_state[3] if c=='D' else float(np.log(max(self.initial_state['MSP'.index(c)], 1e-12))) for c in self.active}
+         if self.kind == 'invasion': initial['event_control'] = self.initial_coordinates[self.solved_axis]
+         self.add_equations((ResidentEquations(self)+InitialCondition(**initial)) @ 'ecosystem')
+ 
+@@ -84,6 +91,8 @@
+         ode = self.get_ode('ecosystem')
+         state = np.array([np.exp(float(ode.get_value(c, as_float=True))) if c in self.active else 0.
+                           for c in 'MSP'])
++        if self.base.tau_D:
++            state=np.r_[state, float(ode.get_value('D',as_float=True)) if 'D' in self.active else 0.]
+         coordinates = np.array([float(c.value) for c in self.controls])
+         if self.kind == 'invasion':
+             coordinates[self.solved_axis] = float(ode.get_value('event_control', as_float=True))
+@@ -96,7 +105,7 @@
+         self.reset_arc_length_parameters()
+         for control, value in zip(self.controls, coordinates):
+             control.value = float(value)
+-        values = {c: float(np.log(max(state['MSP'.index(c)], 1e-12))) for c in self.active}
++        values = {c: state[3] if c=='D' else float(np.log(max(state['MSP'.index(c)], 1e-12))) for c in self.active}
+         if self.kind == 'invasion': values['event_control'] = float(coordinates[self.solved_axis])
+         self.get_ode('ecosystem').set_value(**values)
+         self.invalidate_eigendata()
+@@ -206,7 +215,7 @@
+         raise ValueError('Resident biomass reached a presence boundary')
+     _, N = resources(state, p)
+     growth = per_capita(state, p)
+-    residual = float(np.max(np.abs(state*growth)))
++    residual = float(np.max(np.abs(rhs(0.,state,p))))
+     if N < -1e-8 or residual > 1e-7 or (present and max(abs(growth[present])) > 1e-8):
+         raise ValueError('Point failed physical-domain/stationarity checks')
+     matrix=jacobian(state,p) if event is not None and event[0]!='invasion' else None
+@@ -215,6 +224,9 @@
+                   P=float(state[2]), N=float(N), P_area=float(state[2]*p.H), N_area=float(N*p.H),
+                   stability=stability.classification, max_real=stability.spectral_abscissa,
+                   residual=residual)
++    if p.tau_D:
++        if state[3]<-1e-9: raise ValueError('Negative detritus')
++        record.update(D=float(state[3]), D_area=float(state[3]*p.H))
+     for i, (axis, t) in enumerate(zip(axes, coordinates)):
+         record['xy'[i]] = float(axis.physical(t)); record['uv'[i]] = float(t)
+     for i, eigenvalue in enumerate(stability.eigenvalues, 1):
+@@ -239,7 +251,7 @@
+ 
+ 
+ def state_of(row):
+-    return np.array([row[c] for c in 'MSP'])
++    return np.array([row[c] for c in ('MSPD' if 'D' in row else 'MSP')])
+ 
+ 
+ def match_roots(before, after):
+@@ -392,6 +404,7 @@
+ 
+ def resident_matrix(y,p,face):
+     ids=[i for i,c in enumerate('MSP') if c in face]
++    if p.tau_D and ('M' in face or 'P' in face): ids.append(3)
+     return ids,jacobian(y,p)[np.ix_(ids,ids)]
+ 
+ 
+@@ -399,16 +412,24 @@
+     F=per_capita(y,p)
+     if kind=='invasion':return float(F['MSP'.index(invader)])
+     ids=[i for i,c in enumerate('MSP') if c in face]
++    if p.tau_D and ('M' in face or 'P' in face): ids.append(3)
+     A=jacobian(y,p)[np.ix_(ids,ids)] if matrix is None else matrix[np.ix_(ids,ids)]
+     if kind=='fold':
+         # Remove the biomass factor: a species approaching zero is not a
+         # resident saddle-node merely because det(J) approaches zero.
+-        D=(A-np.diag(F[ids]))/y[ids,None]
++        D=A.copy()
++        for row,i in enumerate(ids):
++            if i<3:
++                D[row,row]-=F[i]
++                D[row]/=y[i]
+         return float(np.linalg.det(D/np.maximum(np.linalg.norm(D,axis=1),1e-30)[:,None]))
+     # Continuous Hopf test, including intervals whose endpoint eigenvalues
+     # are real. A 3D pair is imaginary when a1*a2=a3 and a2>0.
+     scale=max(.01,float(np.max(np.abs(A))))
+     coeff=np.poly(A/scale)
++    if len(ids)==4:
++        _,a,b,c,d=coeff
++        return float(a*b*c-c*c-a*a*d)
+     return float(coeff[1] if len(ids)==2 else coeff[1]*coeff[2]-coeff[3])
+ 
+ 
+@@ -424,6 +445,7 @@
+     if kind=='invasion':return abs(row['invasion_'+invader])<1e-7 if row.get('invasion_'+invader) is not None else abs(event_test(y,p,row['community'],kind,invader))<1e-7
+     if matrix is None:matrix=jacobian(y,p)
+     ids=[i for i,c in enumerate('MSP') if c in row['community']]
++    if p.tau_D and ('M' in row['community'] or 'P' in row['community']): ids.append(3)
+     eig=np.linalg.eigvals(matrix[np.ix_(ids,ids)])
+     if kind=='hopf':
+         return (sum(abs(v.real)<1e-7 and abs(v.imag)>1e-6 for v in eig)==2
+@@ -446,7 +468,10 @@
+     if hi<=lo:raise ValueError('Empty event bracket')
+     def unpack(z):
+         y=np.zeros(3);y[ids]=np.exp(z[:-1]);t=coords.copy();t[solved_axis]=z[-1]
+-        return y,t,parameters_at(base,axes,t)
++        par=parameters_at(base,axes,t)
++        if par.tau_D:
++            y=np.r_[y,par.tau_D*detritus_source(*y,par)]
++        return y,t,par
+     def fun(z):
+         y,t,p=unpack(z)
+         _,N=resources(y,p)
+@@ -454,8 +479,8 @@
+         # near the Monod poles instead of permitting false singular roots.
+         if N<0:
+             # Evaluate at a feasible trial with the same relative M/P share.
+-            yy=y.copy();inventory=y[0]+p.H*y[2]
+-            if inventory>0:yy[[0,2]]*=p.N_wc/inventory
++            yy=y.copy();inventory=y[0]+p.H*(y[2]+(y[3] if p.tau_D else 0.))
++            if inventory>0:yy[[0,2,3] if p.tau_D else [0,2]]*=p.N_wc/inventory
+             F=per_capita(yy,p)[ids]
+             return np.r_[F/.1+min(100.,-N),1.+min(100.,-N)]
+         try:
+@@ -505,7 +530,7 @@
+         face=a['community']
+         kinds=[('invasion',c) for c in 'MSP' if c not in face]
+         # Scalar/competitive planar faces cannot support nonconstant cycles.
+-        if face=='MSP':kinds.append(('hopf',''))
++        if face=='MSP' or (base.tau_D and len(face)>=2):kinds.append(('hopf',''))
+         if len(face)>=2:kinds.append(('fold',''))
+         for kind,invader in kinds:
+             va,vb=value(a,kind,invader),value(b,kind,invader)
+@@ -662,6 +687,7 @@
+     mid=(uva+uvb)/2
+     y=np.expm1((np.log1p(state_of(a))+np.log1p(state_of(b)))/2)
+     guess=dict(a,u=mid[0],v=mid[1],M=y[0],S=y[1],P=y[2])
++    if len(y)==4: guess.update(D=y[3])
+     try:
+         test=precondition_event(base,axes,guess,a['kind'],a['invader'],1-held)
+     except (ValueError,RuntimeError,ArithmeticError,np.linalg.LinAlgError):return False
+diff --git a/scripts/continuation_runner.py b/scripts/continuation_runner.py
+--- a/scripts/continuation_runner.py
++++ b/scripts/continuation_runner.py
+@@ -1755,7 +1755,8 @@
+     report(.74, f'H={depth:g} m · Preparing equilibrium previews',)
+     try:
+         from scripts.continuation_preflight import (prepare_equilibrium_results,)
+-        prepare_equilibrium_results(data, p, axes, folder,)
++        if not p.tau_D:
++            prepare_equilibrium_results(data, p, axes, folder,)
+ 
+     except StopRequested:
+         raise
+@@ -1807,7 +1808,10 @@
+ 
+     periodic_checkpoint('Starting automatic periodic analysis')
+     try:
+-        if dimensions == 1:
++        if p.tau_D:
++            from model.detritus_orbits import scan_cycles
++            scan_cycles(data,p,axes,options,periodic_checkpoint,folder)
++        elif dimensions == 1:
+ 
+             # Lightweight stable-attractor detection.
+             # No PyOOMPH periodic mesh or periodic branch tracking.
+@@ -2098,7 +2102,7 @@
+ 
+     summary = dict(
+         engine='pyoomph native pseudo-arclength',
+-        periodic_engine=(
++        periodic_engine='four_state_return_and_floquet' if base.tau_D else (
+             'adaptive_ode_shooting'
+             if dimensions == 1
+             else {'stable':'adaptive_ode_shooting_2d', 'off':'disabled',
+diff --git a/scripts/basin_runner.py b/scripts/basin_runner.py
+--- a/scripts/basin_runner.py
++++ b/scripts/basin_runner.py
+@@ -70,6 +70,9 @@
+ 
+ def discover_targets(p, eq, enabled, checkpoint, **kwargs):
+     """Use shared MSP search plus independent recurrence-discovery pilots."""
++    if p.tau_D:
++        from model.detritus_orbits import basin_targets
++        return basin_targets(p,eq,enabled)
+     from scripts.basin_cycle_discovery import discover_cycles
+     return discover_cycles(p, eq, enabled, checkpoint, **kwargs)
+ 
+@@ -186,7 +189,7 @@
+     if not (n>=16 and days>=500 and workers>=1 and seed>=0): raise ValueError('Invalid basin sampling settings')
+     eq=solve_equilibria(p)
+     requested_days=days
+-    cap=max(days,100000.)
++    cap=days if p.tau_D else max(days,100000.)
+     (ctx.folder/'basin_horizon.json').write_text(json.dumps(dict(requested_days=requested_days,
+         effective_days=cap,rule='Extend only unresolved trajectories at the horizon, doubling up to the cap; resume the last log state.'),indent=2),encoding='utf-8')
+     upper_s=float(values.get('basin_S_max',0.))
+@@ -211,7 +214,7 @@
+     if requested not in ('hybrid','adaptive','uniform'):
+         raise ValueError('Unknown basin sampling mode')
+     manifold_report={}
+-    if requested=='hybrid':
++    if requested=='hybrid' and not p.tau_D:
+         from scripts.basin_manifold import run_manifold
+         if run_manifold(p,upper_s,eq,targets,discovery,values,ctx,target_seconds=target_seconds,make_plots=make_plots,executor=executor):
+             return
+@@ -273,6 +276,10 @@
+                  convergence_days_median=float(np.median([r['days'] for r in results.values()])),
+                  limitations='Finite-time numerical classification; intervals describe sampling uncertainty, not missed attractors or numerical error. Independent finite MSP cycle-discovery pilots precede the volume audit; missed cycles remain possible. Unresolved samples remain in denominator.')
+     (ctx.folder/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False),encoding='utf-8')
++    if p.tau_D:
++        summary.update(distribution=summary['distribution']+', initial D=0',max_days=days,
++                       limitations='Four-state integrations on the initial D=0 slice. Unconfirmed attractors remain unresolved.')
++        (ctx.folder/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf8')
+     if make_plots:
+         ctx.checkpoint(92,'Plotting basin fractions',force=True)
+         plots(ctx.folder/'figures',p,upper_s,area_states,labels,targets,rows,adaptive=adaptive)
+diff --git a/model/resource_inspection.py b/model/resource_inspection.py
+--- a/model/resource_inspection.py
++++ b/model/resource_inspection.py
+@@ -69,17 +69,20 @@
+     label: str
+     irradiance: float
+     # Lost downwelling irradiance attributed to the four optical terms.
+-    losses: tuple[float, float, float, float]
++    losses: tuple[float, ...]
+ 
+ 
+ def light_diagnostics(y, p):
+     """Decompose effective light levels using the shared optical-depth terms."""
+-    M, S, P = map(float, y)
++    M, S, P = map(float, y[:3])
+     light, nitrogen = resources(y, p)
+     components = np.column_stack([np.asarray(a).reshape(3, -1)[:, 0]
+                                   for a in attenuation_components(M, S, np.array([P]), p)])
+     water, phyto, macro, seagrass = components[1]
+-    stages = [LightStage('Surface', float(p.I_0), (0., 0., 0., 0.))]
++    detrital=p.H*p.k_P*y[3] if p.tau_D else 0.
++    if p.tau_D:
++        components=np.column_stack((components,detrital*np.array([1.,1.,.5])))
++    stages = [LightStage('Surface', float(p.I_0), (0.,)*components.shape[1])]
+     for label, terms in (
+         ('Half water column (P)', (water/2, phyto/2, 0., 0.)),
+         ('Full water column', (water/2, phyto/2, 0., 0.)),
+@@ -87,6 +90,8 @@
+         ('Full macroalgal canopy', (0., 0., macro/2, 0.)),
+         ('Seagrass canopy (S)', (0., 0., 0., seagrass)),
+     ):
++        if p.tau_D:
++            terms=(*terms,detrital/2 if label in ("Half water column (P)","Full water column") else 0.)
+         incoming = stages[-1].irradiance
+         tau = math.fsum(terms)
+         outgoing = incoming * math.exp(-tau)
+diff --git a/scripts/sensitivity_runner.py b/scripts/sensitivity_runner.py
+--- a/scripts/sensitivity_runner.py
++++ b/scripts/sensitivity_runner.py
+@@ -71,6 +71,7 @@
+                 'M': e.biomass[0],
+                 'S': e.biomass[1],
+                 'P_area': e.biomass[2] * values['H'],
++                **({'D_area': e.biomass[3]*values['H']} if len(e.biomass)==4 else {}),
+                 'N_area': e.nitrogen * values['H'],
+                 'max_real_eigenvalue': e.stability.spectral_abscissa,
+             }
+diff --git a/model/continuation_config.py b/model/continuation_config.py
+--- a/model/continuation_config.py
++++ b/model/continuation_config.py
+@@ -186,6 +186,8 @@
+     model['H'] = depths[0]
+     p = Parameters(**model)
+ 
++    if any(axis.name=='tau_D' and axis.low==0 for axis in axes):
++        raise ValueError('Native continuation in tau_D needs a positive lower bound. Run the exact zero case separately or include zero in an equilibrium grid.')
+     # Reject degenerate reduced-solver endpoints.
+     for axis in axes:
+         for endpoint in (axis.low, axis.high):
+diff --git a/scripts/equation_sensitivity_runner.py b/scripts/equation_sensitivity_runner.py
+--- a/scripts/equation_sensitivity_runner.py
++++ b/scripts/equation_sensitivity_runner.py
+@@ -95,6 +95,7 @@
+                 S=e.biomass[1],
+                 P=e.biomass[2],
+                 N=e.nitrogen,
++                **({"D": e.biomass[3]} if len(e.biomass)==4 else {}),
+                 max_real_eigenvalue=e.stability.spectral_abscissa,
+                 residual=e.residual_norm,
+             )
+diff --git a/scripts/basin_fast.py b/scripts/basin_fast.py
+--- a/scripts/basin_fast.py
++++ b/scripts/basin_fast.py
+@@ -73,14 +73,23 @@
+ _CONTEXT=None
+ 
+ 
++_detritus_job = None
++
+ def init_basin(p,targets,days,mode):
+     global _CONTEXT
++    global _detritus_job
++    _detritus_job = (p,targets,days) if p.tau_D else None
++    if _detritus_job:
++        return
+     init_worker(p,targets,days,extension_days=max(days,100000.))
+     _CONTEXT=make_kernel(p) if mode!='reference' else None
+ 
+ 
+ def evaluate_basin(item):
+     i,state=item
++    if _detritus_job:
++        from model.detritus_orbits import classify_basin
++        return i,classify_basin(*_detritus_job,state)
+     if _CONTEXT is None:
+         row=classify_seed((tuple(state),0,0),keep_path=False)
+         backend='reference_lsoda'
+diff --git a/app/resource_inspection_view.py b/app/resource_inspection_view.py
+--- a/app/resource_inspection_view.py
++++ b/app/resource_inspection_view.py
+@@ -261,7 +261,7 @@
+     cx.set_title('Optical depth τ', loc='left', fontsize=7)
+     vals = d['optical_depths']
+     left = np.zeros(3)
+-    for j, c in enumerate(SHADE):
++    for j, c in enumerate((*SHADE,'#876644') if p.tau_D else SHADE):
+         cx.barh(['M', 'S', 'P'], vals[:, j], left=left, color=c, height=.42)
+         left += vals[:, j]
+     cx.invert_yaxis()
+@@ -275,7 +275,7 @@
+     d = light_diagnostics(y, p)
+     legend = tk.Frame(parent, bg='white')
+     legend.pack(fill='x', padx=view.px(6), pady=(0, view.px(1)))
+-    for i, (c, n) in enumerate(zip(SHADE, ('Background', 'Phyto', 'Macro', 'Seagrass'))):
++    for i, (c, n) in enumerate(zip((*SHADE,'#876644') if p.tau_D else SHADE, ('Background', 'Phyto', 'Macro', 'Seagrass','Detritus'))):
+         cell = tk.Frame(legend, bg='white')
+         cell.grid(row=0, column=i, sticky='w', padx=view.px(3))
+         tk.Label(cell, text='■', fg=c, bg='white', font=('Segoe UI', 7)).pack(side='left')
+diff --git a/app/parameter_inspection.py b/app/parameter_inspection.py
+--- a/app/parameter_inspection.py
++++ b/app/parameter_inspection.py
+@@ -26,6 +26,8 @@
+     values = [f'{species} = {biomass * (depth if species == "P" else 1):.7g}'
+               for species, biomass in zip('MSP', eq.biomass)
+               if species in eq.community]
++    if len(eq.biomass)==4:
++        values.append(f'D = {eq.biomass[3]*depth:.7g}')
+     values.append(f'N = {eq.nitrogen * depth:.7g}')
+     return '   '.join(values) + ' mmol N/m²'
+ 
+diff --git a/model/detritus.py b/model/detritus.py
+new file mode 100644
+--- /dev/null
++++ b/model/detritus.py
+@@ -0,0 +1,91 @@
++"""Scalar equilibrium search with full recycling and suspended detritus."""
++import numpy as np
++from scipy.optimize import brentq
++
++from model.shared_eqn import (
++    Equilibrium, classify_stability, detritus_source, grazing, grazing_P_derivative, per_capita,
++    phyto_loss, production_rate, rhs, scalar_roots, seagrass_biomass_grid,
++)
++
++
++def reconstruct(M, with_phyto, p):
++    """Solve for Q=P+D at fixed M. Grid bisections operate on whole arrays."""
++    top = (p.N_wc - M) / p.H
++    light_m = p.I_0 * np.exp(-p.kw*p.H - p.k_M*M/2)
++    light_p = p.I_0 * np.exp(-p.kw*p.H/2)
++    linear = 1 + p.tau_D*phyto_loss(0., p)
++    quadratic = p.tau_D*grazing_P_derivative(p)
++
++    def evaluate(q):
++        transmission = np.exp(-p.H*p.k_P*q/2)
++        n = top-q
++        growth_m = production_rate(p.mu_M, light_m*transmission**2, p.K_I_M, n, p.K_N_M)
++        x = q - p.tau_D*M*growth_m/p.H
++        if not with_phyto:
++            return -x, np.zeros_like(q), growth_m
++        # The stable quadratic formula also covers purely linear grazing.
++        x_pos = np.maximum(0., x)
++        P = 2*x_pos/(linear + np.sqrt(linear**2 + 4*quadratic*x_pos))
++        growth_p = production_rate(p.mu_P, light_p*transmission, p.K_I_P, n, p.K_N_P)
++        # Both arguments decrease with q. Outside the positive P domain,
++        # continue along P=0 so an extinction boundary never breaks a bracket.
++        return np.maximum(-x, growth_p-phyto_loss(P,p)), P, growth_m
++
++    if np.ndim(M):
++        lo, hi = np.zeros_like(M), top.copy()
++        for _ in range(52):
++            mid = (lo+hi)/2
++            above = evaluate(mid)[0] > 0
++            lo, hi = np.where(above, mid, lo), np.where(above, hi, mid)
++        q = (lo+hi)/2
++    else:
++        q = brentq(lambda value: evaluate(value)[0], 0., top, xtol=1e-14)
++    _, P, growth_m = evaluate(q)
++    return q, P, growth_m
++
++
++def equilibria_with_detritus(p, grid_points, refinement_levels, growth_tol,
++                             ode_tol, biomass_tol, eigenvalue_tol):
++    results = []
++
++    def accept(label, M, S, P):
++        D = p.tau_D*detritus_source(M,S,P,p)
++        state = np.array([M,S,P,D], dtype=float)
++        active = np.array([c in label for c in 'MSP'])
++        if np.any(state < 0) or np.any(state[:3][active] <= biomass_tol):
++            return
++        nitrogen = (p.N_wc-M)/p.H-P-D
++        residual = float(np.max(np.abs(rhs(0., state, p))))
++        growth = float(np.max(np.abs(per_capita(state,p)[active]), initial=0.))
++        if nitrogen < -biomass_tol or residual > ode_tol or growth > growth_tol:
++            return
++        results.append(Equilibrium(label, tuple(state), nitrogen,
++                       classify_stability(state,p,eigenvalue_tol=eigenvalue_tol), residual, growth))
++
++    for with_phyto in (False, True):
++        q, P, _ = reconstruct(0., with_phyto, p)
++        suffix = 'P' if with_phyto else ''
++        accept(suffix or '0', 0., 0., P)
++        accept('S'+suffix, 0., seagrass_biomass_grid(0.,q,p), P)
++        if p.N_wc == 0:
++            continue
++        grid_m = np.linspace(0.,p.N_wc,(grid_points-1)*2**refinement_levels+1)
++        grid_q, _, grid_growth = reconstruct(grid_m, with_phyto, p)
++        for with_seagrass in (False, True):
++            def macro_residual(M, q, growth):
++                S = seagrass_biomass_grid(M,q,p) if with_seagrass else 0.
++                return growth - p.m_M - grazing(S,p)
++
++            def residual(M):
++                q, _, growth = reconstruct(M,with_phyto,p)
++                return macro_residual(M,q,growth)
++
++            values = macro_residual(grid_m, grid_q, grid_growth)
++            roots = scalar_roots(residual,0.,p.N_wc,grid_points=grid_points,
++                                 refinement_levels=refinement_levels,
++                                 grid_evaluator=lambda _: values)
++            for M in roots:
++                q, P, _ = reconstruct(M,with_phyto,p)
++                S = seagrass_biomass_grid(M,q,p) if with_seagrass else 0.
++                accept('M'+('S' if with_seagrass else '')+suffix, M,S,P)
++    return results
+diff --git a/model/detritus_orbits.py b/model/detritus_orbits.py
+new file mode 100644
+--- /dev/null
++++ b/model/detritus_orbits.py
+@@ -0,0 +1,184 @@
++"""Small trajectory-based orbit screen for positive detritus turnover."""
++import numpy as np
++from scipy.integrate import solve_ivp
++from scipy.optimize import brentq
++from model.shared_eqn import per_capita, rhs, jacobian
++from scripts.log_integration import decode, integrate_segment
++
++
++def trajectory(p, state, days):
++    active = np.r_[state[:3]>0,True]
++    initial = np.r_[np.log(state[:3][active[:3]]),state[3]]
++    sol, notes = integrate_segment(p,initial,(0.,days),active=active)
++    if sol is None:
++        raise ArithmeticError(notes[-1]['message'])
++    return lambda t:decode(sol.sol(t),active)
++
++
++def check_return(p, sample, days, period_hint):
++    """Check repeated returns, full-state closure and transverse stability."""
++    t = np.linspace(max(0.,days-6*period_hint),days,481)
++    states = sample(t)
++    scale = np.maximum(1.,states.max(axis=1))
++    species = int(np.argmax(np.ptp(states[:3],axis=1)/scale[:3]))
++    component = states[species]
++    if np.ptp(component) < 1e-4*scale[species]:
++        return None
++    peaks = np.flatnonzero((component[1:-1]>component[:-2]) &
++                           (component[1:-1]>component[2:]))+1
++    if len(peaks)<4:
++        return None
++    def slope(day):
++        return per_capita(sample(day),p)[species]
++    times = []
++    for i in peaks[-4:]:
++        if slope(t[i-1])*slope(t[i+1])>0:
++            return None
++        times.append(brentq(slope,t[i-1],t[i+1]))
++    periods = np.diff(times)
++    if np.ptp(periods)>2e-4*periods[-1]:
++        return None
++    returns = sample(np.array(times))
++    if np.max(np.ptp(returns,axis=1)/scale)>2e-5:
++        return None
++    a,b=times[-2:]
++    def variation(day, flat):
++        return (jacobian(sample(day),p) @ flat.reshape(4,4)).ravel()
++    sol=solve_ivp(variation,(a,b),np.eye(4).ravel(),method='LSODA',rtol=1e-9,atol=1e-11)
++    if not sol.success:
++        return None
++    eig=np.linalg.eigvals(sol.y[:,-1].reshape(4,4))
++    trivial=np.argmin(abs(eig-1))
++    if abs(eig[trivial]-1)>2e-4 or max(abs(np.delete(eig,trivial)))>=1-2e-4:
++        return None
++    path=sample(np.linspace(a,b,129)).T
++    return dict(period=float(b-a), state=path[0].tolist(), path=path.tolist(),
++                floquet=[[float(z.real),float(z.imag)] for z in eig])
++
++
++def find_cycles(p, equilibria):
++    """One deterministic perturbation per unstable resident complex pair."""
++    found=[]
++    for e in equilibria:
++        state=np.array(e.biomass)
++        ids=np.flatnonzero(state>0)
++        if len(ids)<2:
++            continue
++        ev, vectors=np.linalg.eig(jacobian(state,p)[np.ix_(ids,ids)])
++        for k,z in enumerate(ev):
++            if z.real<=0 or z.imag<=1e-7:
++                continue
++            period=2*np.pi/z.imag
++            days=min(20000.,max(25*period,8/z.real))
++            if days<6*period:
++                continue
++            perturb=vectors[:,k].real/np.maximum(state[ids],1e-12)
++            initial=state.copy()
++            initial[ids]*=np.exp(.05*perturb/max(abs(perturb)))
++            if initial[0]+p.H*(initial[2]+initial[3])>=p.N_wc:
++                initial[ids]=state[ids]*.98
++            sample=trajectory(p,initial,days)
++            orbit=check_return(p,sample,days,period)
++            if orbit is None:
++                # Weakly unstable foci can take thousands of days to approach
++                # their cycle. Resume once without rerunning the transient.
++                sample=trajectory(p,sample(days),days)
++                orbit=check_return(p,sample,days,period)
++            if orbit:
++                found.append(dict(orbit,community=e.community))
++    return found
++
++def scan_cycles(data, base, axes, options, report, folder):
++    from dataclasses import replace
++    from itertools import product
++    from model.shared_eqn import solve_equilibria
++    from scripts.continuation_runner import write_csv,write_json
++    from scripts.continuation_fluxes import cycle_flux_statistics
++    dim=len(axes)
++    count=int(options['discovery_points'] if dim==1 else options['cycle_grid'])
++    grid=list(product(np.linspace(0,1,count),repeat=dim))
++    if dim==2 and options.get('cycle_strategy')=='off':
++        grid=[]
++    locations=[]
++    cycles=[]
++    for i,coords in enumerate(grid):
++        report(f'Detritus orbit screen {i+1}/{len(grid)}')
++        par=replace(base,**{ax.name:ax.physical(v) for ax,v in zip(axes,coords)})
++        eq=solve_equilibria(par)
++        stable='+'.join(e.community for e in eq if e.stability.classification=='stable')
++        point=dict(zip('uv',coords))
++        point.update(zip('xy',[ax.physical(v) for ax,v in zip(axes,coords)]))
++        point.update(stable_equilibria=stable)
++        try:
++            found=find_cycles(par,eq)
++            status='verified_periodic' if found else 'cycle_not_confirmed'
++        except (ArithmeticError,ValueError,np.linalg.LinAlgError) as error:
++            status='integration_unresolved'
++            point['error']=str(error)
++            found=[]
++        location=dict(point,status=status,stable_cycle_found=bool(found),stable_equilibrium_count=sum(
++            e.stability.classification=='stable' for e in eq))
++        location['attractor_class']=('coexistence' if stable else 'stable_cycle_no_stable_equilibrium_found') if found else (
++            'stable_equilibrium_cycle_not_confirmed' if stable else 'unresolved')
++        locations.append(location)
++        for orbit in found:
++            path=np.array(orbit.pop('path')).T
++            row=dict(point,**orbit,status=status,stable_cycle_found=True,stability='stable',
++                     coexistence_eq_and_cycle=bool(stable),flux_statistics=cycle_flux_statistics(path,par))
++            amounts=[path[0],path[1],par.H*path[2],par.H*path[3],par.N_wc-path[0]-par.H*(path[2]+path[3])]
++            for name,values in zip(('M','S','P_area','D_area','N_area'),amounts):
++                row.update({name+'_min':float(min(values)),name+'_max':float(max(values)),
++                            name+'_mean':float(np.mean((values[1:]+values[:-1])/2))})
++            cycles.append(row)
++            if 'period' not in location:
++                location.update(row)
++    data['stable_orbits']=data['oscillations']=cycles
++    payload=dict(status='completed' if grid else 'disabled',method='resident mode perturbation and full-state returns',
++                 locations=locations,coverage=dict(checked_locations=len(grid)),branches=[],hopf=[],attempts=[])
++    if dim==1:
++        payload['sampling_coordinates']=[float(u) for (u,) in grid]
++    data['periodic_analysis']=payload
++    write_csv(folder/f'stable_orbit_scan_H{base.H:g}.csv',locations)
++    write_json(folder/f'periodic_H{base.H:g}.json',dict(payload,cycles=cycles))
++
++
++def basin_targets(p, eq, enabled):
++    from scripts.phase_space import COLORS
++    targets=[]
++    for e in eq:
++        n=1+sum(t.get('community')==e.community for t in targets)
++        y=np.array(e.biomass)
++        targets.append(dict(id=e.community+(f' {n}' if n>1 else ''),community=e.community,
++                            kind='equilibrium',color=COLORS[e.community],stable=e.stability.classification,
++                            state=(y[:3]*[1,1,p.H]).tolist(),full_state=y.tolist()))
++    for i,orbit in enumerate(find_cycles(p,eq) if enabled else ()):
++        path=np.array(orbit['path'])
++        targets.append(dict(id=f'Verified cycle {i+1}',kind='cycle',stable='stable',color='#c03985',
++                            full_path=path.tolist(),path=(path[:,:3]*[1,1,p.H]).tolist(),period=orbit['period']))
++    return targets,dict(status='resident mode screen' if enabled else 'disabled')
++
++
++def classify_basin(p, targets, days, state):
++    sample=trajectory(p,np.r_[state,0.],days)
++    end=sample(days)
++    matches=[]
++    for i,target in enumerate(targets):
++        if target['stable']!='stable':
++            continue
++        if target['kind']=='equilibrium':
++            y=np.array(target['full_state'])
++            scale=np.maximum(1.,y)
++            tail=sample(np.linspace(.95*days,days,9))
++            if np.max(abs(tail-y[:,None])/scale[:,None])<2e-4 and max(abs(rhs(days,end,p))/scale)<1e-6:
++                matches.append(i)
++        elif days>=6*target['period']:
++            orbit=check_return(p,sample,days,target['period'])
++            if orbit and abs(orbit['period']/target['period']-1)<.002:
++                old=np.array(target['full_path'])
++                new=np.array(orbit['path'])
++                scale=np.maximum(1.,old.max(axis=0))
++                if np.max(abs(old-new)/scale)<.01:
++                    matches.append(i)
++    return dict(label=matches[0] if len(matches)==1 else -1,days=days,
++                reason='matched attractor' if len(matches)==1 else 'unresolved at horizon',
++                last_state_area=(end*[1,1,p.H,p.H]).tolist(),backend='four_state_lsoda')
+diff --git a/tests/test_detritus.py b/tests/test_detritus.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_detritus.py
+@@ -0,0 +1,81 @@
++"""Regression landmarks from pre-detritus SIMP and independent four-state checks."""
++import unittest
++from dataclasses import replace
++import numpy as np
++from scipy.integrate import solve_ivp
++from model.shared_eqn import (Parameters, detritus_source, grazing, phyto_loss,
++                              jacobian, resources, rhs, solve_equilibria)
++from model.detritus import reconstruct
++from scripts.timeseries_runner import integrate
++
++
++class DetritusTests(unittest.TestCase):
++    def test_instant_recycling_archived_cycle_and_equilibria(self):
++        # Archived 1D nitrogen scan, pre-change three-state RHS. Frozen samples
++        # at half and one period prevent a shared regression in both code paths.
++        p=Parameters(N_wc=70.767707888,tau_D=0.)
++        state=np.exp([3.904698865827917,4.419605090050801,1.5476656355432141])
++        period=457.2363557822668
++        sol=solve_ivp(rhs,(0,period),state,args=(p,),t_eval=[period/2,period],
++                      rtol=1e-10,atol=1e-12)
++        expected=[[51.3385525762,49.6351307812],[85.2244161140,83.0634763083],
++                  [4.28033382869,4.70048473209]]
++        np.testing.assert_allclose(sol.y,expected,rtol=1e-8)
++        np.testing.assert_allclose(sol.y[:,-1],state,rtol=1e-6)
++        roots=solve_equilibria(p)
++        self.assertEqual([e.community for e in roots],['0','S','M','P','MS','MSP'])
++        self.assertTrue(all(e.stability.classification=='unstable' for e in roots))
++        np.testing.assert_allclose(roots[-1].biomass,[50.4844675907,84.1271683933,4.49104146185])
++        self.assertEqual(jacobian(state,p).shape,(3,3))
++
++    def test_budget_shading_and_jacobian(self):
++        y=np.array([21.,45.,1.5,2.])
++        for gamma,beta in [(0,1),(1,1),(1,2)]:
++            for alpha in (0.,.5,1.):
++                p=Parameters(tau_D=7,N_wc=120,gamma=gamma,beta=beta,alpha_G=alpha)
++                M,S,P,D=y
++                source=(p.m_M+grazing(S,p))*M/p.H+phyto_loss(P,p)*P
++                self.assertAlmostEqual(rhs(0,y,p)[3],source-D/p.tau_D)
++                old=replace(p,tau_D=0.)
++                ref=resources([M,S,P+D],old)
++                light,N=resources(y,p)
++                np.testing.assert_allclose(light,ref[0])
++                self.assertAlmostEqual(M+p.H*(P+D+N),p.N_wc)
++                h=1e-5
++                numeric=np.column_stack([(rhs(0,y+h*v,p)-rhs(0,y-h*v,p))/(2*h) for v in np.eye(4)])
++                np.testing.assert_allclose(numeric,jacobian(y,p),atol=2e-9,rtol=1e-6)
++
++    def test_scalar_reconstruction_and_full_equations(self):
++        for alpha in (0.,.5,1.):
++            p=Parameters(N_wc=160,g_M=.3,tau_D=7,alpha_G=alpha)
++            trial=np.linspace(0,p.N_wc,29)
++            for with_phyto in (False,True):
++                vector=reconstruct(trial,with_phyto,p)
++                scalar=np.array([reconstruct(x,with_phyto,p) for x in trial]).T
++                np.testing.assert_allclose(vector,scalar,atol=1e-12)
++            roots=solve_equilibria(p)
++            self.assertIn('MSP',{e.community for e in roots})
++            for e in roots:
++                M,S,P,D=e.biomass
++                self.assertAlmostEqual(D,p.tau_D*detritus_source(M,S,P,p))
++                np.testing.assert_allclose(rhs(0,e.biomass,p),0,atol=2e-8)
++                self.assertEqual(len(e.stability.eigenvalues),4)
++
++    def test_zero_detritus_initial_state_and_invariant_face(self):
++        p=Parameters(tau_D=5,N_wc=80)
++        t,y=integrate(p,[15.,0.,6.,0.],35,40)
++        sol=solve_ivp(rhs,(0.,35.),[15.,0.,6./p.H,0.],args=(p,),t_eval=t,rtol=1e-10,atol=1e-12)
++        np.testing.assert_allclose(y[[0,1,2,4]],sol.y*np.array([1.,1.,p.H,p.H])[:,None],rtol=2e-6,atol=1e-7)
++        np.testing.assert_allclose(y[0]+y[2]+y[3]+y[4],p.N_wc)
++        self.assertGreater(y[4,1],0.)
++        self.assertTrue(np.all(y[1]==0.))
++
++    def test_four_state_cycle_returns_with_transverse_stability(self):
++        from model.detritus_orbits import find_cycles
++        p=Parameters(tau_D=.1,N_wc=80.)
++        cycles=find_cycles(p,solve_equilibria(p))
++        self.assertEqual(len(cycles),1)
++        self.assertAlmostEqual(cycles[0]['period'],454.193,delta=.1)
++        multipliers=sorted(abs(complex(*v)) for v in cycles[0]['floquet'])
++        self.assertAlmostEqual(multipliers[-1],1.,delta=2e-4)
++        self.assertLess(multipliers[-2],.75)

@@ -6,6 +6,29 @@ from model.shared_eqn import (jacobian, per_capita, growth_expressions, phyto_lo
     seagrass_required_light, seagrass_from_light, production_rate, light_limited_rate, nutrient_factor, resource_expressions, grazing)
 
 
+def orbit_exclusion(p, margin=1e-10):
+    """Sufficient exclusions for strictly positive MSP cycles, not root tests."""
+    from model.shared_eqn import growth_upper_bounds
+    if p.N_wc <= 0:
+        return 'No nitrogen inventory available for M and P'
+    for species, upper in zip('MSP', growth_upper_bounds(p, np.exp)):
+        if upper < -margin:
+            return f'{species}: maximum possible per-capita growth is negative ({upper:.8g} d^-1)'
+    # With either feedback path removed, a scalar equation or competitive
+    # planar subsystem is autonomous; the remaining subsystem cannot cycle.
+    if p.g_M == 0:
+        return 'No S-to-M feedback; autonomous competitive M-P subsystem'
+    if p.k_M == 0 and p.k_P == 0 and p.m_SM == 0:
+        return 'S is independent; remaining subsystem is competitive'
+    return None
+
+
+def msp_roots(equilibria):
+    """Positive interior equilibrium seeds, including stable and unstable roots."""
+    return [e for e in equilibria if e.community == 'MSP'
+            and np.all(np.isfinite(e.biomass)) and min(e.biomass) > 0.]
+
+
 def admissible_msp(row,p,tolerance=1e-7):
     if row.get('community')!='MSP':return False
     y=np.array([row[c] for c in 'MSP'],float)

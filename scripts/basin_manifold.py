@@ -218,7 +218,7 @@ def save_json(path,data):
     path.write_text(json.dumps(data,indent=2,allow_nan=False),encoding='utf-8')
 
 
-def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,make_plots=True):
+def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,make_plots=True,executor=None):
     """Return True after a successful conditional geometry result, else fall back."""
     from scripts.basin_runner import sample_initial,fractions,export_rows
     from scripts.basin_fast import BasinPool
@@ -240,7 +240,9 @@ def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,m
         return fail('Nonhyperbolic equilibrium: use general sampling near bifurcations')
     if len(stable)!=2 or any(t['kind']!='equilibrium' for t in stable):
         return fail('Requires exactly two detected stable equilibria and no verified stable cycle')
-    if discovery.get('status') not in ('not_confirmed','analytically_excluded_MSP'):
+    # A skipped MSP search is inconclusive, like an unsuccessful finite search.
+    # The geometry still requires independent forward classification audits.
+    if discovery.get('status') not in ('not_confirmed','analytically_excluded_MSP','not_searched_no_msp'):
         return fail('Cycle discovery must be enabled and completed without a detected cycle')
     # Specialized, deliberately restricted first implementation: MP is on
     # S=0 and its stable subspace must enter S>0. Reject competing interior
@@ -274,12 +276,13 @@ def run_manifold(p,upper_s,eq,targets,discovery,values,ctx,*,target_seconds=0.,m
         delta=abs(a['upper_fraction']-b['upper_fraction']);report['refinement_difference']=delta
         if delta>.003:return fail('Volume changed by >0.3 percentage points on refinement; increase resolution')
         states=sample_initial(p,upper_s,audit_n,int(values.get('basin_seed',42))+117)
-        workers=min(int(values.get('basin_workers',4)),audit_n)
+        from app.core.worker_tuning import effective_workers
+        workers=effective_workers(values.get('basin_workers',4),audit_n)
         # Reference backend avoids Numba startup and audits the authoritative RHS.
         def check(done,stage,seconds):
             check_deadline()
             ctx.checkpoint(65+20*min(1,done/(audit_n+16)),f'{stage} · {done} integrations')
-        with BasinPool(p,targets,days,workers,'reference',check) as pool:
+        with BasinPool(p,targets,days,workers,'reference',check,executor=executor) as pool:
             check_result=audit(b,p,upper_s,targets,states,pool.evaluate)
         check_deadline()
         lower,upper=check_result['lower'],check_result['upper'];actual=check_result['actual'];pred=check_result['predicted']

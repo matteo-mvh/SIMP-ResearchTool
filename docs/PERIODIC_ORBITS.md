@@ -1,8 +1,15 @@
 # MSP periodic-orbit analysis
 
-This replaces the earlier integration screen. No IVP integration or shooting
-is used in the continuation pipeline. The separate time-series analysis remains
-available for its existing purpose.
+The default stable-attractor search (1D and 2D stable mode) uses shared
+log-coordinate ODE integration, Poincare-return shooting and independent
+Floquet verification. Optional 2D native modes use the BVP workflow described
+below. These methods share the ecological equations in `model/shared_eqn.py`.
+
+A pointwise stable search requires a detected positive MSP equilibrium. Both
+stable and unstable MSP roots are eligible; no-MSP locations are explicitly
+marked `not_searched_no_msp`, not analytically excluded. Existing verified
+cycles provide nearby guesses. The stable search reports at most one verified
+attracting cycle per location; finite searches do not establish global absence.
 
 ## Modules and search
 
@@ -18,9 +25,9 @@ result specified for this SIMP formulation; revisit that assumption if the
 equations change. Existing overview/region roots and traced MSP branches are
 reused. Every discovered MSP equilibrium at a selected location is investigated.
 
-Maximum growth bounds or covering interval bounds of the reduced MSP residual
-provide sufficient absence certificates. An empty finite root scan is
-`msp_not_found`, not a proof. Exceptions are `equilibrium_discovery_failed`.
+Maximum growth bounds and structural feedback exclusions can rule out MSP
+cycles. Covering interval bounds of the reduced residual concern MSP roots,
+not global cycle absence. An empty finite root scan is `msp_not_found`, not a proof. Exceptions are `equilibrium_discovery_failed`.
 Successful orbit corrections are `verified_periodic`; unsuccessful attempts
 never imply absence of cycles.
 
@@ -76,8 +83,8 @@ computed by quadrature along the already-solved periodic curve: it evaluates
 the ODE residual and does not advance a state or solve an IVP. A finite-difference
 differential defect is exported diagnostically; interpolation at collocation
 knots can give it larger artifacts than the integral balance defect. The balance
-defect is the independent acceptance criterion. An admissible MSP equilibrium
-must also exist at each accepted continuation point.
+defect is the independent acceptance criterion. New discovery requires an MSP seed; an already verified native branch
+can be traced through locations with unresolved equilibrium searches.
 
 These are numerical checks, not interval proofs for every phase of an orbit.
 No unstable or mesh-sensitive cycle is labeled stable. Stationary collapse,
@@ -118,5 +125,5 @@ same parameters. The 2D biomass maps continue to depict equilibria only.
 - [Manual orbit initialization](https://pyoomph.readthedocs.io/en/latest/tutorial/temporal/orbit/manual_orbit.html)
 - [API source](https://pyoomph.readthedocs.io/en/latest/_modules/pyoomph/generic/problem.html)
 
-The installed pyoomph build is the execution authority. Unsupported APIs fail
-explicitly; there is no fallback to time integration.
+The installed pyoomph build is the native-mode execution authority. Unsupported
+APIs fail explicitly; the separate stable mode uses the shared IVP workflow.

@@ -68,36 +68,19 @@ def fractions(labels, targets, volume):
     return rows
 
 
-def discover_targets(p, eq, enabled, checkpoint):
-    """Reuse existing verified cycle search; never infer a cycle from extrema."""
-    from scripts.continuation_runner import analytical_cycle_exclusion, search_location
-    exclusion = analytical_cycle_exclusion(p)
-    attempts = []
-    orbit, period = None, None
-    status = 'disabled'
-    if exclusion:
-        status = 'analytically_excluded_MSP'
-    elif enabled:
-        status = 'not_confirmed'
-        try:
-            found = search_location(p, 0., eq, None, checkpoint, attempts.append)
-            if found:
-                orbit = orbit_samples(p, found['seed'])
-                if orbit is not None:
-                    period = float(found['seed']['period'])
-                    status = 'verified'
-                else:
-                    status = 'geometry_unavailable'
-        except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError) as exc:
-            status = 'search_failed'
-            attempts.append(dict(reason=str(exc)))
-    return make_targets(p, eq, orbit, period), dict(status=status, exclusion=exclusion, attempts=attempts)
+def discover_targets(p, eq, enabled, checkpoint, **kwargs):
+    """Use shared MSP search plus independent recurrence-discovery pilots."""
+    if p.tau_D:
+        from model.detritus_orbits import basin_targets
+        return basin_targets(p,eq,enabled)
+    from scripts.basin_cycle_discovery import discover_cycles
+    return discover_cycles(p, eq, enabled, checkpoint, **kwargs)
 
 
 def evaluate(item):
     """Avoid storing dense trajectories for a volume-only estimate."""
     index, state = item
-    row = classify_seed((tuple(state), 0, 0))
+    row = classify_seed((tuple(state), 0, 0), keep_path=False)
     row.pop('path', None)
     row.pop('s_layer', None)
     row.pop('p_layer', None)
@@ -194,7 +177,7 @@ def plots(folder, p, upper_s, states, labels, targets, rows, adaptive=False):
     save(fig,folder,'basin_projected_slabs')
 
 
-def run(values, ctx, *, make_plots=True):
+def run(values, ctx, *, make_plots=True, executor=None, warm_cycles=()):
     started = time.monotonic()
     p = Parameters.from_mapping(values, allow_extra=True)
     if p.N_wc <= 0:
@@ -206,7 +189,7 @@ def run(values, ctx, *, make_plots=True):
     if not (n>=16 and days>=500 and workers>=1 and seed>=0): raise ValueError('Invalid basin sampling settings')
     eq=solve_equilibria(p)
     requested_days=days
-    cap=max(days,100000.)
+    cap=days if p.tau_D else max(days,100000.)
     (ctx.folder/'basin_horizon.json').write_text(json.dumps(dict(requested_days=requested_days,
         effective_days=cap,rule='Extend only unresolved trajectories at the horizon, doubling up to the cap; resume the last log state.'),indent=2),encoding='utf-8')
     upper_s=float(values.get('basin_S_max',0.))
@@ -217,16 +200,23 @@ def run(values, ctx, *, make_plots=True):
     ctx.checkpoint(1,'Discovering stable attractors',force=True)
     enabled=values.get('basin_cycles',True) in (True,'true','True',1,'1')
     target_start=time.monotonic()
-    targets, discovery=discover_targets(p,eq,enabled,lambda msg:ctx.checkpoint(2,'Cycle discovery · '+msg))
+    pilot_count=int(values.get('basin_cycle_pilots',12))
+    if not 0<=pilot_count<=256: raise ValueError('Invalid cycle pilot count')
+    # Independent random stream: never include discovery starts in volume estimates.
+    pilot_seed=int(np.random.SeedSequence([seed,731903]).generate_state(1)[0])
+    pilot_states=sample_initial(p,upper_s,pilot_count,pilot_seed) if enabled and pilot_count else ()
+    targets, discovery=discover_targets(p,eq,enabled,lambda msg:ctx.checkpoint(2,'Cycle discovery · '+msg),
+        states=pilot_states,days=min(days,20000.),workers=min(workers,max(1,pilot_count)),
+        executor=executor,warm_cycles=warm_cycles)
     target_seconds=time.monotonic()-target_start
     (ctx.folder/'basin_targets.json').write_text(json.dumps(dict(targets=targets,cycle_discovery=discovery),indent=2,allow_nan=False),encoding='utf-8')
     requested=str(values.get('basin_sampling_mode','hybrid'))
     if requested not in ('hybrid','adaptive','uniform'):
         raise ValueError('Unknown basin sampling mode')
     manifold_report={}
-    if requested=='hybrid':
+    if requested=='hybrid' and not p.tau_D:
         from scripts.basin_manifold import run_manifold
-        if run_manifold(p,upper_s,eq,targets,discovery,values,ctx,target_seconds=target_seconds,make_plots=make_plots):
+        if run_manifold(p,upper_s,eq,targets,discovery,values,ctx,target_seconds=target_seconds,make_plots=make_plots,executor=executor):
             return
         report_path=ctx.folder/'basin_manifold.json'
         if report_path.is_file():manifold_report=json.loads(report_path.read_text(encoding='utf-8'))
@@ -240,7 +230,7 @@ def run(values, ctx, *, make_plots=True):
     def checkpoint(done,stage,seconds):
         ctx.checkpoint(5+85*min(1.,(done_before+done)/maximum_work),f'{stage} · {done_before+done} integrations · {seconds:.0f} s')
     sampling={}; ids=np.full(n,-1,int)
-    with BasinPool(p,targets,days,workers,mode,checkpoint) as pool:
+    with BasinPool(p,targets,days,workers,mode,checkpoint,executor=executor) as pool:
         if adaptive:
             states,result_rows,weights,ids,sampling=adaptive_samples(p,upper_s,n,budget,depth,seed,pool.evaluate)
         else:
@@ -255,7 +245,7 @@ def run(values, ctx, *, make_plots=True):
     comparison={}
     if compare:
         ref_start=time.monotonic()
-        with BasinPool(p,targets,days,workers,'reference',checkpoint) as pool:
+        with BasinPool(p,targets,days,workers,'reference',checkpoint,executor=executor) as pool:
             reference=pool.evaluate(states,'Reference verification')
         ref_seconds=time.monotonic()-ref_start
         ref_labels=np.array([r['label'] for r in reference]); different=labels!=ref_labels
@@ -284,8 +274,12 @@ def run(values, ctx, *, make_plots=True):
                  backends=dict(Counter(r['backend'] for r in result_rows)),reference_comparison=comparison,
                  confidence_method='conditional weighted Hoeffding' if adaptive else 'Wilson',
                  convergence_days_median=float(np.median([r['days'] for r in results.values()])),
-                 limitations='Finite-time numerical classification; intervals describe sampling uncertainty, not missed attractors or numerical error. At most one stable interior cycle is searched for; unresolved samples remain in denominator.')
+                 limitations='Finite-time numerical classification; intervals describe sampling uncertainty, not missed attractors or numerical error. Independent finite MSP cycle-discovery pilots precede the volume audit; missed cycles remain possible. Unresolved samples remain in denominator.')
     (ctx.folder/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False),encoding='utf-8')
+    if p.tau_D:
+        summary.update(distribution=summary['distribution']+', initial D=0',max_days=days,
+                       limitations='Four-state integrations on the initial D=0 slice. Unconfirmed attractors remain unresolved.')
+        (ctx.folder/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf8')
     if make_plots:
         ctx.checkpoint(92,'Plotting basin fractions',force=True)
         plots(ctx.folder/'figures',p,upper_s,area_states,labels,targets,rows,adaptive=adaptive)

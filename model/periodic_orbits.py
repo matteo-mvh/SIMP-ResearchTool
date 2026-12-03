@@ -32,47 +32,18 @@ def parameters_at(base, axes, uv):
     })
 
 
-def orbit_exclusion(p, margin=1e-10):
-    """Sufficient conditions excluding strictly positive MSP cycles.
-
-    A positive periodic orbit requires zero average per-capita growth
-    for every resident species over a complete period.
-    """
-    if p.N_wc <= 0:
-        return 'No nitrogen inventory available for M and P'
-
-    from model.shared_eqn import growth_upper_bounds
-    growth = dict(zip('MSP', growth_upper_bounds(p, np.exp)))
-    for species, maximum in growth.items():
-        if maximum < -margin:
-            return (
-                f'{species}: maximum possible per-capita '
-                f'growth is negative ({maximum:.8g} d^-1)'
-            )
-
-    # Without feedback from S to M, the M-P subsystem is autonomous.
-    # It is competitive and cannot support nonconstant periodic orbits.
-    # Once M and P are constant, S follows a scalar autonomous ODE.
-    if p.g_M == 0:
-        return 'No S-to-M feedback; autonomous competitive M-P subsystem'
-
-    # Without incoming feedback to S, S is an autonomous scalar ODE.
-    if p.k_M == 0 and p.k_P == 0 and p.m_SM == 0:
-        return 'S is independent; remaining subsystem is competitive'
-
-    return None
+from model.periodic_math import orbit_exclusion
 
 
 def equilibrium_evidence(p, known=None):
     """Distinguish rigorous orbit exclusion from missing equilibrium seeds."""
+    exclusion = orbit_exclusion(p)
+    if exclusion:
+        return dict(status='msp_absent_certified', roots=known or [], msp=[], reason=exclusion,)
     if known is not None:
         roots = [row for row in known if admissible_msp(row, p)]
         if roots:
             return dict(status='msp_present', roots=known, msp=roots, source='reused_equilibria',)
-
-    exclusion = orbit_exclusion(p)
-    if exclusion:
-        return dict(status='msp_absent_certified', roots=known or [], msp=[], reason=exclusion,)
 
     # The reduced equilibrium certificate is useful information,
     # but is not used as an unconditional global orbit exclusion.
@@ -416,7 +387,8 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
         method='Native PyOOMPH periodic boundary-value problems',
         settings=options,
         excluded_communities=['0', 'M', 'S', 'P', 'MS', 'MP', 'SP'],
-        exclusion_reason='Competitive lower-dimensional SIMP subsystems',
+        exclusion_reason='Scalar or competitive planar SIMP faces',
+        msp_seed_policy='New orbit searches require a detected positive MSP root; missing roots are unresolved.',
         locations=[],
         branches=[],
         hopf=[],
@@ -495,6 +467,7 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
             incomplete_arms=incomplete_arms,
             limit_reached=bool(
                 scheduled-completed or pending_traces or incomplete_arms
+                or any(r['status']=='not_searched_no_msp' for r in locations.values())
             ),
         )
         export_periodic(data, folder, base.H)
@@ -666,6 +639,10 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
         location, evidence = get_location(uv, round_index)
         if uv in completed:
             return location
+        if not evidence['msp']:
+            location['status'] = 'not_searched_no_msp'
+            completed.add(uv); save()
+            return location
 
         p = parameters_at(base, axes, uv)
         tasks = []
@@ -720,6 +697,10 @@ def analyze_periodic(data, base, axes, values, checkpoint, folder):
             checkpoint(f'Periodic Hopf seeds {index}/{len(hopf_items)}')
             location, evidence = get_location(uv)
             if evidence['status'] == 'msp_absent_certified':
+                continue
+            if not evidence['msp']:
+                location['status'] = 'not_searched_no_msp'
+                completed.add(uv); save()
                 continue
 
             for row in roots:

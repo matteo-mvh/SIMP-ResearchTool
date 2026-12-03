@@ -2,21 +2,28 @@
 from __future__ import annotations
 import numpy as np
 from scipy.integrate import solve_ivp
-from model.shared_eqn import per_capita
+from model.shared_eqn import per_capita, rhs
 
 
-def physical(y, p):
+def physical(y, p, *, tolerance=1e-7):
     y = np.asarray(y)
+    if y.shape[0] != (4 if p.tau_D else 3):
+        return False
+    detritus = y[3] if p.tau_D else 0.
     return (np.isfinite(y).all() and np.min(y) >= 0 and
-            np.max(y[0] + p.H*y[2] - p.N_wc) <= 1e-7*max(1.,p.N_wc))
+            np.max(y[0] + p.H*(y[2]+detritus) - p.N_wc) <= tolerance*max(1.,p.N_wc))
 
 
 def decode(z, active):
     """Do not floor rare populations or introduce absent species."""
     z = np.asarray(z)
-    y = np.zeros((3,) + z.shape[1:])
+    y = np.zeros((len(active),) + z.shape[1:])
     with np.errstate(over='raise', invalid='raise', under='ignore'):
-        y[active] = np.exp(z)
+        if len(active) == 4:
+            y[:3][active[:3]] = np.exp(z[:-1])
+            y[3] = z[-1]
+        else:
+            y[active] = np.exp(z)
     return y
 
 
@@ -24,7 +31,10 @@ def field_for(p, active):
     def field(t,z):
         y = decode(z,active)
         with np.errstate(over='raise', invalid='raise', divide='raise'):
-            f = per_capita(y,p)[active]
+            if p.tau_D:
+                f = np.r_[per_capita(y,p)[active[:3]], rhs(t,y,p)[3]]
+            else:
+                f = per_capita(y,p)[active]
         if not np.all(np.isfinite(f)):
             raise ValueError('Nonfinite log-coordinate derivative')
         return f

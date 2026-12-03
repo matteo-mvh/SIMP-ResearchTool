@@ -186,6 +186,8 @@ def parse_job(values, dimensions):
     model['H'] = depths[0]
     p = Parameters(**model)
 
+    if any(axis.name=='tau_D' and axis.low==0 for axis in axes):
+        raise ValueError('Native continuation in tau_D needs a positive lower bound. Run the exact zero case separately or include zero in an equilibrium grid.')
     # Reject degenerate reduced-solver endpoints.
     for axis in axes:
         for endpoint in (axis.low, axis.high):

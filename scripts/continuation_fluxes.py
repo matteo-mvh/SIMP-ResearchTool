@@ -17,7 +17,7 @@ KEYS = ('biomass_area', 'N', 'I', 'light_factor', 'nutrient_factor', 'combined_f
         'atten_water', 'atten_phyto', 'atten_macro', 'atten_seagrass', 'atten_total')
 
 
-def evaluate_fluxes(states, p):
+def evaluate_fluxes(states, p, detritus=0.):
     """Evaluate arrays in model order M,S,P (P volumetric); accepts (3,n).
     Losses are signed negative. Eelgrass has no modeled N limitation (NaN).
     Rates remain defined at zero biomass, where net rate is invasion growth.
@@ -27,7 +27,7 @@ def evaluate_fluxes(states, p):
     if y.ndim != 2 or y.shape[0] != 3 or not np.isfinite(y).all():
         raise ValueError('Expected finite SIMP state array (3,n)')
     M,S,P = y
-    light,N = resource_expressions(M,S,P,p,np.exp)
+    light,N = resource_expressions(M,S,P+detritus,p,np.exp)
     I = np.asarray(light)
     L = light_factor(I,np.array([p.K_I_M,p.K_I_S,p.K_I_P])[:,None])
     F = np.array([nutrient_factor(N,p.K_N_M),np.full_like(N,np.nan),nutrient_factor(N,p.K_N_P)])
@@ -35,12 +35,16 @@ def evaluate_fluxes(states, p):
     prod = np.asarray(production_expressions(I,N,p))
     mort = -np.broadcast_to(np.asarray(background_losses(p))[:,None],y.shape)
     inter = -np.asarray(interaction_losses(M,S,P,p))
-    net = np.asarray(growth_expressions(M,S,P,p,np.exp))
+    net = prod+mort+inter if p.tau_D else np.asarray(growth_expressions(M,S,P,p,np.exp))
     biomass = y*np.array([1.,1.,p.H])[:,None]
     water,phyto,macro,seagrass = attenuation_components(M,S,P,p)
-    return dict(zip(KEYS,(biomass,np.broadcast_to(N,y.shape),I,L,F,combined,
+    detrital_shade = np.array([1.,1.,.5])[:,None]*p.k_P*p.H*detritus
+    data = dict(zip(KEYS,(biomass,np.broadcast_to(N,y.shape),I,L,F,combined,
         prod,mort,inter,net,prod*biomass,mort*biomass,inter*biomass,net*biomass,
-        water,phyto,macro,seagrass,water+phyto+macro+seagrass)))
+        water,phyto,macro,seagrass,water+phyto+macro+seagrass+detrital_shade)))
+    if p.tau_D:
+        data["atten_detritus"] = np.broadcast_to(detrital_shade,y.shape)
+    return data
 
 
 def cycle_flux_statistics(states,p):
@@ -49,7 +53,7 @@ def cycle_flux_statistics(states,p):
     """
     if np.asarray(states).ndim != 2 or np.asarray(states).shape[1]<2:
         raise ValueError('Cycle must contain at least two time samples')
-    data = evaluate_fluxes(states,p)
+    data = evaluate_fluxes(states[:3],p,states[3] if p.tau_D else 0.)
     rows=[]
     for i,c in enumerate(SPECIES):
         row={'species':c}
@@ -79,7 +83,7 @@ def equilibrium_diagnostics(data,base,axis):
         rows=[]
         for i,r in enumerate(path):
             p=replace(base,H=float(data['H']),**{axis.name:float(r['x'])})
-            vals=evaluate_fluxes([r[c] for c in SPECIES],p)
+            vals=evaluate_fluxes([r[c] for c in SPECIES],p,r.get('D',0.))
             for j,c in enumerate(SPECIES):
                 row=dict(H=p.H,x=float(r['x']),u=float(r['u']),branch=branch,point=i,
                          community=r['community'],stability=r['stability'],species=c,

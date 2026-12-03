@@ -71,6 +71,7 @@ def evaluate(index, values, grid):
                 'M': e.biomass[0],
                 'S': e.biomass[1],
                 'P_area': e.biomass[2] * values['H'],
+                **({'D_area': e.biomass[3]*values['H']} if len(e.biomass)==4 else {}),
                 'N_area': e.nitrogen * values['H'],
                 'max_real_eigenvalue': e.stability.spectral_abscissa,
             }

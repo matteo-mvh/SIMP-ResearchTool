@@ -1,14 +1,6 @@
-"""Native equilibrium continuation with lightweight stable-cycle detection.
-
-1D:
-    Native equilibrium continuation and bifurcation classification.
-    Stable periodic attractors detected through adaptive ODE integration
-    and fixed-parameter shooting, without collocation meshes.
-
-2D:
-    Existing native equilibrium and periodic continuation workflow.
-
-All ecological equations are imported from model/shared_eqn.py.
+"""Shared 1D/2D native equilibrium workflow and verified MSP attractor search.
+2D supports pointwise stable cycles or native periodic continuation.
+All ecological equations originate in model.shared_eqn.
 """
 
 from __future__ import annotations
@@ -124,19 +116,9 @@ def parameters_at(base, axes, uv):
 
 
 def physical_trajectory(states, p):
+    from scripts.log_integration import physical
     states = np.asarray(states, dtype=float)
-    if states.ndim != 2 or states.shape[0] != 3:
-        return False
-
-    if not np.all(np.isfinite(states)):
-        return False
-
-    if np.min(states) < 0:
-        return False
-
-    nitrogen = (p.N_wc-states[0]-p.H*states[2])
-    tolerance = 1e-8*max(1., p.N_wc)
-    return bool(np.min(nitrogen) >= -tolerance)
+    return states.ndim == 2 and states.shape[0] == 3 and physical(states, p, tolerance=1e-8)
 
 
 def feasible_seed(state, p):
@@ -177,15 +159,12 @@ def log_rhs(t, z, p):
 
 
 def log_jacobian(z, p):
-    """Jacobian of dz/dt = f(exp(z))/exp(z)."""
-    from model.shared_eqn import jacobian, per_capita
+    """D_z F(exp(z)) = D_y F(y) diag(y), using the shared derivative."""
+    from model.shared_eqn import growth_derivative
     y = np.exp(z)
-    if np.min(y) <= 1e-15:
-        raise ValueError('Biomass too small for logarithmic Jacobian')
-
-    F = per_capita(y, p)
-    J = jacobian(y, p)
-    return ((J-np.diag(F)) * y[None, :] / y[:, None])
+    if not np.all(np.isfinite(y)) or np.min(y) <= 0.:
+        raise ValueError('Nonpositive or nonfinite logarithmic biomass')
+    return growth_derivative(*y, p, np.exp) * y[None, :]
 
 
 
@@ -292,6 +271,37 @@ def profiled_ivp(fun, span, y0, diagnostic, stage, heartbeat=None, **kwargs):
         diagnostic.pop('active_ivp', None)
 
 
+def recurrence_guess(sol, diagnostic):
+    times, states = sol.t_events[0], sol.y_events[0]
+    mask = times > 1e-5
+    times, states = times[mask], states[mask]
+    diagnostic['peak_count'] = len(times)
+    if len(times) < 4:
+        diagnostic['trajectory_reason'] = 'insufficient_returns'
+        return None
+    periods = np.diff(times[-4:])
+    Tlast = float(periods[-1])
+    returns = np.max(np.abs(np.diff(states[-4:], axis=0)), axis=1)
+    sampled = np.exp(sol.sol(np.linspace(times[-2], times[-1], 257)))
+    amplitude = float(np.max(np.ptp(sampled, axis=1)/np.maximum(sampled.mean(axis=1), 1e-8)))
+    drift = float(np.max(np.abs(periods/Tlast-1))) if Tlast > 0 else 1.
+    diagnostic.update(return_errors=returns.tolist(), period_drift=drift,
+                      candidate_period=Tlast, candidate_amplitude=amplitude)
+    if not MIN_PERIOD <= Tlast <= MAX_PERIOD or drift > .2:
+        diagnostic['trajectory_reason'] = 'inconsistent_return_period'
+        return None
+    if amplitude < MIN_AMPLITUDE or np.min(sampled) <= 1e-8:
+        diagnostic['trajectory_reason'] = 'stationary_or_boundary_candidate'
+        return None
+    if returns[-1] > .5:
+        diagnostic['trajectory_reason'] = 'insufficient_recurrence'
+        return None
+    converged = bool(np.max(returns[-2:]) <= RETURN_TOL and drift <= 1e-5)
+    diagnostic['trajectory_reason'] = 'recurrent' if converged else 'approximate_return'
+    return dict(log_state=states[-1], period=Tlast, recurrence=float(returns[-1]),
+                converged=converged, amplitude=amplitude)
+
+
 def trajectory_guess(p, state, equilibria, diagnostic=None, heartbeat=None, period_hint=None):
     """Use successive downward crossings of dlog(P)/dt=0 (P maxima)."""
     diagnostic = {} if diagnostic is None else diagnostic
@@ -313,40 +323,14 @@ def trajectory_guess(p, state, equilibria, diagnostic=None, heartbeat=None, peri
         sol = profiled_ivp(lambda t, y: log_rhs(t, y, p), (0., days), z,
                            diagnostic, 'trajectory', heartbeat, method='LSODA',
                            rtol=VERIFY_RTOL, atol=VERIFY_ATOL, dense_output=True,
-                           events=peak, max_step=max(MIN_PERIOD, T/30))
+                           events=peak, max_step=max(MIN_PERIOD, T/30),
+                           jac=lambda t, z: log_jacobian(z, p))
         if not physical_trajectory(np.exp(sol.y), p):
             raise ValueError('nonphysical_trajectory')
         return sol
 
     def inspect(sol):
-        times, states = sol.t_events[0], sol.y_events[0]
-        mask = times > 1e-5
-        times, states = times[mask], states[mask]
-        diagnostic['peak_count'] = len(times)
-        if len(times) < 4:
-            diagnostic['trajectory_reason'] = 'insufficient_returns'
-            return None
-        periods = np.diff(times[-4:])
-        Tlast = float(periods[-1])
-        returns = np.max(np.abs(np.diff(states[-4:], axis=0)), axis=1)
-        sampled = np.exp(sol.sol(np.linspace(times[-2], times[-1], 257)))
-        amplitude = float(np.max(np.ptp(sampled, axis=1)/np.maximum(sampled.mean(axis=1), 1e-8)))
-        drift = float(np.max(np.abs(periods/Tlast-1))) if Tlast > 0 else 1.
-        diagnostic.update(return_errors=returns.tolist(), period_drift=drift,
-                          candidate_period=Tlast, candidate_amplitude=amplitude)
-        if not MIN_PERIOD <= Tlast <= MAX_PERIOD or drift > .2:
-            diagnostic['trajectory_reason'] = 'inconsistent_return_period'
-            return None
-        if amplitude < MIN_AMPLITUDE or np.min(sampled) <= 1e-8:
-            diagnostic['trajectory_reason'] = 'stationary_or_boundary_candidate'
-            return None
-        if returns[-1] > .5:
-            diagnostic['trajectory_reason'] = 'insufficient_recurrence'
-            return None
-        converged = bool(np.max(returns[-2:]) <= RETURN_TOL and drift <= 1e-5)
-        diagnostic['trajectory_reason'] = 'recurrent' if converged else 'approximate_return'
-        return dict(log_state=states[-1], period=Tlast, recurrence=float(returns[-1]),
-                    converged=converged, amplitude=amplitude)
+        return recurrence_guess(sol, diagnostic)
 
     sol = integrate(z, duration)
     guess = inspect(sol)
@@ -370,27 +354,9 @@ def trajectory_guess(p, state, equilibria, diagnostic=None, heartbeat=None, peri
 # ==============================================================
 
 def analytical_cycle_exclusion(p):
-    """Sufficient conditions excluding strictly positive MSP cycles.
-
-    A positive periodic biomass requires the mean per-capita
-    growth rate over one period to be zero.
-
-    If a species has strictly negative growth everywhere in
-    the physical domain, an MSP periodic orbit is impossible.
-
-    An empty result means inconclusive, NOT that a cycle exists.
-    """
-    if p.N_wc <= 0:
-        return 'Zero available nitrogen inventory'
-
-    from model.shared_eqn import growth_upper_bounds
-    bounds = dict(zip('MSP', growth_upper_bounds(p, np.exp)))
-    # Keep a conservative numerical margin.
-    for species, upper in bounds.items():
-        if upper < -1e-10:
-            return (f'{species}: maximum per-capita growth ' f'{upper:.8g} d^-1 is negative')
-
-    return None
+    """Compatibility alias for the shared MSP exclusion test."""
+    from model.periodic_math import orbit_exclusion
+    return orbit_exclusion(p)
 
 
 def hopf_initial_guesses(data, base, axis, u, equilibria):
@@ -563,7 +529,7 @@ def correct_cycle(p, guess, diagnostic=None, heartbeat=None):
         # Advance away from t=0 so the section event is a genuine return.
         advance = min(.01*T, .1)
         common = dict(method='LSODA', rtol=VERIFY_RTOL, atol=VERIFY_ATOL,
-                      max_step=max(MIN_PERIOD, T/40))
+                      max_step=max(MIN_PERIOD, T/40), jac=lambda t,z:log_jacobian(z,p))
         fun = lambda t, z: log_rhs(t, z, p)
         first = profiled_ivp(fun, (0., advance), z0, diagnostic, 'return_map', heartbeat, **common)
         sol = profiled_ivp(fun, (advance, 1.6*T), first.y[:, -1], diagnostic,
@@ -674,7 +640,7 @@ def verify_cycle(p, cycle, diagnostic=None, heartbeat=None):
             row['flux_error'] = str(exc)
             traceback.print_exc()
         diagnostic['verification_reason'] = 'verified_stable_cycle'
-        return dict(row=row, seed=dict(log_state=z0.tolist(), period=T))
+        return dict(row=row, seed=dict(log_state=z0.tolist(), period=T), samples_area=area[:3].T.tolist())
     except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError) as exc:
         return reject(str(exc))
 
@@ -683,14 +649,12 @@ def verify_cycle(p, cycle, diagnostic=None, heartbeat=None):
 # ==============================================================
 
 def initial_states(p, equilibria):
-    """Search near every discovered MSP equilibrium and
-    at several generic interior initial conditions.
-    """
+    """Perturb positive MSP roots; generic interior starts require an MSP root."""
+    from model.periodic_math import msp_roots
+    roots = msp_roots(equilibria)
+    if not roots: return []
     seeds = []
-    for e in equilibria:
-        if e.community != 'MSP':
-            continue
-
+    for e in roots:
         state = np.asarray(e.biomass)
 
         # Perturb the equilibrium in opposite directions.
@@ -898,6 +862,12 @@ def _seed_trajectory(args):
 def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
                     hopf_guesses=None, live=None, at_hopf=False, seed_pool=None):
     """Try recurrent trajectories first, then correct only unresolved candidates."""
+    from model.periodic_math import msp_roots
+    # This is an explicit discovery restriction, not a proof of absence.
+    if not msp_roots(equilibria):
+        record_attempt(dict(kind='not_searched_no_msp', uv=[float(u)], seconds=0.,
+                            reason='No positive MSP equilibrium detected; cycle search skipped'))
+        return None
     tasks, fallback = [], []
     if warm_seed is not None:
         tasks.append(('reuse', np.exp(warm_seed['log_state']), warm_seed['period'], warm_seed.get('source_u')))
@@ -966,6 +936,11 @@ def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
                                 shooting_evaluations=diagnostic['shooting_evaluations'])
         return found
 
+    # Nearby verified cycles already supply a local return-map guess.
+    # If correction fails, retain the original forward-trajectory search.
+    if warm_seed is not None and warm_seed.get('direct_shooting', False):
+        found = attempt('poincare_shooting_reuse', None, None, warm_seed.get('source_u'), guess=warm_seed)
+        if found: return found
     manual = []
     for kind, state, period, parent in tasks:
         if seed_pool and kind == 'manual':
@@ -1002,9 +977,10 @@ def search_location(p, u, equilibria, warm_seed, checkpoint, record_attempt,
 
 def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None, seed_pool=None):
     from model.shared_eqn import solve_equilibria
+    from model.periodic_math import msp_roots
     options = options or {}
     folder = Path(folder)
-    started = time.monotonic()
+    started = time.monotonic(); last_save = 0.
     coordinates = scan_coordinates(
         data,
         base,
@@ -1035,6 +1011,7 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
             hopf_normal_form_initialization=True,
             adaptive_sampling=True,
             generic_seeds=GENERIC_SEEDS,
+            msp_seed_policy='Require a detected positive MSP equilibrium; retain interior perturbations.',
             initial_cycles=INITIAL_CYCLES,
             max_initial_days=MAX_INITIAL_DAYS,
             rtol=RTOL,
@@ -1056,6 +1033,7 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
     suffix = f'H{base.H:g}'
 
     def save():
+        nonlocal last_save
         completed = len(results)
         confirmed = sum(row['stable_cycle_found'] for row in results)
         excluded = sum(bool(row['analytical_exclusion']) for row in results)
@@ -1074,7 +1052,8 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
             checked_locations=completed,
             completed_locations=completed,
             native_attempts=0,
-            search_attempts=len(attempts)-excluded,
+            search_attempts=sum(a['kind'] not in ('analytical_exclusion','not_searched_no_msp') for a in attempts),
+            msp_skipped_locations=sum(r.get('status')=='not_searched_no_msp' for r in results),
             shooting_attempts=sum(a.get('kind', '').startswith('poincare_shooting_') for a in attempts),
             direct_return_cycles=sum(r.get('method') == 'poincare_return' for r in results),
             analytical_exclusions=excluded,
@@ -1119,15 +1098,16 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
         data['oscillations'] = list(data['stable_orbits'])
         write_json(folder/f'periodic_{suffix}.json', payload,)
         write_csv(folder/f'stable_orbit_scan_{suffix}.csv', ordered,)
+        last_save = time.monotonic()
 
     def record_attempt(attempt):
         attempts.append(attempt)
         payload.pop('active_attempt', None)
-        save()
+        if time.monotonic()-last_save >= 5.: save()
 
     def live_attempt(attempt):
         payload['active_attempt'] = attempt
-        save()
+        if time.monotonic()-last_save >= 5.: save()
 
     save()
     try:
@@ -1179,6 +1159,7 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
                     )
                     for e in equilibria
                 )
+                msp_present = bool(msp_roots(equilibria))
                 found = None
                 if exclusion:
 
@@ -1191,8 +1172,10 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
                         reason=exclusion,
                     ))
 
+                elif not msp_present:
+                    attempts.append(dict(kind='not_searched_no_msp', uv=[float(u)], seconds=0.,
+                                         reason=equilibrium_error or 'No positive MSP equilibrium detected'))
                 else:
-
                     # ------------------------------------------
                     # Reuse neighboring verified cycles.
                     # ------------------------------------------
@@ -1200,7 +1183,8 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
                     if bank:
                         nearest = min(bank, key=lambda entry: abs(entry['u']-u),)
                         if abs(nearest['u']-u) <= max(.02, 3/axis.resolution,):
-                            warm_seed = dict(nearest['seed'], source_u=float(nearest['u']),)
+                            warm_seed = dict(nearest['seed'], source_u=float(nearest['u']),
+                                             direct_shooting=abs(nearest['u']-u)<=min(.025,2/axis.resolution))
 
                     # ------------------------------------------
                     # Construct local Hopf approximations.
@@ -1262,6 +1246,7 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
                         oscillatory_instability
                     ),
                     analytical_exclusion=exclusion,
+                    msp_equilibrium_found=msp_present,
                     stable_cycle_found=stable_cycle,
                     coexistence_eq_and_cycle=(
                         stable_cycle and stable_eq
@@ -1273,6 +1258,7 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
                         if stable_cycle
                         else 'analytically_excluded'
                         if exclusion
+                        else 'not_searched_no_msp' if not msp_present
                         else 'cycle_not_confirmed'
                     ),
                     seconds=(
@@ -1361,7 +1347,7 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
         seconds=time.monotonic()-started,
         limitations=(
             'Analytical exclusions apply to strictly positive '
-            'MSP periodic orbits. Other unsuccessful searches '
+            'MSP periodic orbits. Missing MSP seeds and unsuccessful searches '
             'are inconclusive. Coarse sampling can miss narrow '
             'disconnected periodic-attractor regions. '
             'Unstable cycles and exact periodic folds are not traced.'
@@ -1769,7 +1755,8 @@ def _run_depth(p, axes, options, dimensions, folder, report):
     report(.74, f'H={depth:g} m · Preparing equilibrium previews',)
     try:
         from scripts.continuation_preflight import (prepare_equilibrium_results,)
-        prepare_equilibrium_results(data, p, axes, folder,)
+        if not p.tau_D:
+            prepare_equilibrium_results(data, p, axes, folder,)
 
     except StopRequested:
         raise
@@ -1821,7 +1808,10 @@ def _run_depth(p, axes, options, dimensions, folder, report):
 
     periodic_checkpoint('Starting automatic periodic analysis')
     try:
-        if dimensions == 1:
+        if p.tau_D:
+            from model.detritus_orbits import scan_cycles
+            scan_cycles(data,p,axes,options,periodic_checkpoint,folder)
+        elif dimensions == 1:
 
             # Lightweight stable-attractor detection.
             # No PyOOMPH periodic mesh or periodic branch tracking.
@@ -2112,7 +2102,7 @@ def run(values, ctx, dimensions):
 
     summary = dict(
         engine='pyoomph native pseudo-arclength',
-        periodic_engine=(
+        periodic_engine='four_state_return_and_floquet' if base.tau_D else (
             'adaptive_ode_shooting'
             if dimensions == 1
             else {'stable':'adaptive_ode_shooting_2d', 'off':'disabled',

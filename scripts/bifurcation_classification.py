@@ -784,7 +784,7 @@ def audit_1d(branches, events, base, axis, hopf_diagnostics=None):
         if face != '0':
             kinds.append(('fold', ''))
 
-        if len(resident_indices(face)) >= 2:
+        if face == 'MSP':
             kinds.append(('hopf', ''))
 
         for kind, invader in kinds:

@@ -14,7 +14,7 @@ def export_fluxes(folder,h,t,y,parameters,history=None,events=()):
     while start<len(t):
         p=parameters[start];end=start+1
         while end<len(t) and parameters[end]==p:end+=1
-        vals=evaluate_fluxes(y[:3,start:end]/np.array([1.,1.,h])[:,None],p)
+        vals=evaluate_fluxes(y[:3,start:end]/np.array([1.,1.,h])[:,None],p, y[4,start:end]/h if p.tau_D else 0.)
         for k,v in vals.items():data.setdefault(k,np.empty((3,len(t))))[:,start:end]=v
         start=end
     with (folder/f'timeseries_fluxes_H{h:g}.csv').open('w',newline='',encoding='utf-8') as f:
@@ -37,7 +37,10 @@ def export_fluxes(folder,h,t,y,parameters,history=None,events=()):
             if j<=1:ax.axhline(0,color='.6',lw=.6)
             if j==2:ax.set_ylim(-.03,1.03)
             for key,label,color in panel_spec(i,j):ax.plot(t,data[key][i],color=color,lw=1.3,label=label)
-            if j==3:ax.set_ylim(bottom=0)
+            if j==3:
+                if 'atten_detritus' in data:
+                    ax.plot(t,data['atten_detritus'][i],label='Detritus',color='#876644')
+                ax.set_ylim(bottom=0)
             for e in events:
                 if 'start_day' not in e:continue
                 ax.axvline(e['start_day'],color='.4',ls='--',lw=.7)

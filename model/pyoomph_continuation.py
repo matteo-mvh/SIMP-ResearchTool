@@ -15,7 +15,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment, least_squares, brentq
 from pyoomph import Problem, ODEEquations, InitialCondition
 from pyoomph.expressions import exp, partial_t, var_and_test
-from model.shared_eqn import (Parameters, growth_expressions, per_capita, rhs,
+from model.shared_eqn import (Parameters, growth_expressions, detritus_growth, detritus_source, per_capita, rhs,
                               resources, jacobian, classify_stability, solve_equilibria)
 from model.native_compiler import QuietTCCCompiler
 
@@ -36,10 +36,15 @@ class ResidentEquations(ODEEquations):
         control, test = var_and_test('event_control') if p.kind == 'invasion' else (None, None)
         parameters = p.symbolic_parameters(control)
         state = [exp(fields[c][0]) if c in fields else 0 for c in 'MSP']
-        growth = growth_expressions(*state, parameters, exp)
+        if p.base.tau_D:
+            D = fields['D'][0] if 'D' in fields else 0
+            growth = detritus_growth(*state,D,parameters,exp)
+        else:
+            growth = growth_expressions(*state, parameters, exp)
         for c in p.active:
             u, v = fields[c]
-            residual = growth['MSP'.index(c)]
+            residual = (detritus_source(*state,parameters)-u/parameters.tau_D
+                        if c=='D' else growth['MSP'.index(c)])
             self.add_residual((residual if p.kind == 'invasion' else partial_t(u)-residual)*v)
         if p.kind == 'invasion':
             self.add_residual(growth['MSP'.index(p.invader)]*test)
@@ -51,6 +56,8 @@ class NativeProblem(Problem):
         self.base, self.axes = base, axes
         self.ignore_command_line = True
         self.active = tuple(c for c in 'MSP' if c in face)
+        if base.tau_D and ('M' in face or 'P' in face):
+            self.active += ('D',)
         self.face, self.kind, self.invader, self.solved_axis = face, kind, invader, solved_axis
         self.controls = [self.define_global_parameter(**{f'control_{i}': float(t)})
                          for i, t in enumerate(coordinates)]
@@ -76,7 +83,7 @@ class NativeProblem(Problem):
         return SimpleNamespace(**values)
 
     def define_problem(self):
-        initial = {c: float(np.log(max(self.initial_state['MSP'.index(c)], 1e-12))) for c in self.active}
+        initial = {c: self.initial_state[3] if c=='D' else float(np.log(max(self.initial_state['MSP'.index(c)], 1e-12))) for c in self.active}
         if self.kind == 'invasion': initial['event_control'] = self.initial_coordinates[self.solved_axis]
         self.add_equations((ResidentEquations(self)+InitialCondition(**initial)) @ 'ecosystem')
 
@@ -84,6 +91,8 @@ class NativeProblem(Problem):
         ode = self.get_ode('ecosystem')
         state = np.array([np.exp(float(ode.get_value(c, as_float=True))) if c in self.active else 0.
                           for c in 'MSP'])
+        if self.base.tau_D:
+            state=np.r_[state, float(ode.get_value('D',as_float=True)) if 'D' in self.active else 0.]
         coordinates = np.array([float(c.value) for c in self.controls])
         if self.kind == 'invasion':
             coordinates[self.solved_axis] = float(ode.get_value('event_control', as_float=True))
@@ -96,7 +105,7 @@ class NativeProblem(Problem):
         self.reset_arc_length_parameters()
         for control, value in zip(self.controls, coordinates):
             control.value = float(value)
-        values = {c: float(np.log(max(state['MSP'.index(c)], 1e-12))) for c in self.active}
+        values = {c: state[3] if c=='D' else float(np.log(max(state['MSP'.index(c)], 1e-12))) for c in self.active}
         if self.kind == 'invasion': values['event_control'] = float(coordinates[self.solved_axis])
         self.get_ode('ecosystem').set_value(**values)
         self.invalidate_eigendata()
@@ -206,7 +215,7 @@ def point_record(base, axes, coordinates, state, face, *, equilibrium=None, even
         raise ValueError('Resident biomass reached a presence boundary')
     _, N = resources(state, p)
     growth = per_capita(state, p)
-    residual = float(np.max(np.abs(state*growth)))
+    residual = float(np.max(np.abs(rhs(0.,state,p))))
     if N < -1e-8 or residual > 1e-7 or (present and max(abs(growth[present])) > 1e-8):
         raise ValueError('Point failed physical-domain/stationarity checks')
     matrix=jacobian(state,p) if event is not None and event[0]!='invasion' else None
@@ -215,6 +224,9 @@ def point_record(base, axes, coordinates, state, face, *, equilibrium=None, even
                   P=float(state[2]), N=float(N), P_area=float(state[2]*p.H), N_area=float(N*p.H),
                   stability=stability.classification, max_real=stability.spectral_abscissa,
                   residual=residual)
+    if p.tau_D:
+        if state[3]<-1e-9: raise ValueError('Negative detritus')
+        record.update(D=float(state[3]), D_area=float(state[3]*p.H))
     for i, (axis, t) in enumerate(zip(axes, coordinates)):
         record['xy'[i]] = float(axis.physical(t)); record['uv'[i]] = float(t)
     for i, eigenvalue in enumerate(stability.eigenvalues, 1):
@@ -239,7 +251,7 @@ def discovery_coordinates(count):
 
 
 def state_of(row):
-    return np.array([row[c] for c in 'MSP'])
+    return np.array([row[c] for c in ('MSPD' if 'D' in row else 'MSP')])
 
 
 def match_roots(before, after):
@@ -392,6 +404,7 @@ def continue_1d(base, axis, discovery_points=17, max_steps=1200, checkpoint=lamb
 
 def resident_matrix(y,p,face):
     ids=[i for i,c in enumerate('MSP') if c in face]
+    if p.tau_D and ('M' in face or 'P' in face): ids.append(3)
     return ids,jacobian(y,p)[np.ix_(ids,ids)]
 
 
@@ -399,16 +412,24 @@ def event_test(y,p,face,kind,invader,*,matrix=None):
     F=per_capita(y,p)
     if kind=='invasion':return float(F['MSP'.index(invader)])
     ids=[i for i,c in enumerate('MSP') if c in face]
+    if p.tau_D and ('M' in face or 'P' in face): ids.append(3)
     A=jacobian(y,p)[np.ix_(ids,ids)] if matrix is None else matrix[np.ix_(ids,ids)]
     if kind=='fold':
         # Remove the biomass factor: a species approaching zero is not a
         # resident saddle-node merely because det(J) approaches zero.
-        D=(A-np.diag(F[ids]))/y[ids,None]
+        D=A.copy()
+        for row,i in enumerate(ids):
+            if i<3:
+                D[row,row]-=F[i]
+                D[row]/=y[i]
         return float(np.linalg.det(D/np.maximum(np.linalg.norm(D,axis=1),1e-30)[:,None]))
     # Continuous Hopf test, including intervals whose endpoint eigenvalues
     # are real. A 3D pair is imaginary when a1*a2=a3 and a2>0.
     scale=max(.01,float(np.max(np.abs(A))))
     coeff=np.poly(A/scale)
+    if len(ids)==4:
+        _,a,b,c,d=coeff
+        return float(a*b*c-c*c-a*a*d)
     return float(coeff[1] if len(ids)==2 else coeff[1]*coeff[2]-coeff[3])
 
 
@@ -424,6 +445,7 @@ def validate_event(row,base,axes,kind,invader,*,matrix=None):
     if kind=='invasion':return abs(row['invasion_'+invader])<1e-7 if row.get('invasion_'+invader) is not None else abs(event_test(y,p,row['community'],kind,invader))<1e-7
     if matrix is None:matrix=jacobian(y,p)
     ids=[i for i,c in enumerate('MSP') if c in row['community']]
+    if p.tau_D and ('M' in row['community'] or 'P' in row['community']): ids.append(3)
     eig=np.linalg.eigvals(matrix[np.ix_(ids,ids)])
     if kind=='hopf':
         return (sum(abs(v.real)<1e-7 and abs(v.imag)>1e-6 for v in eig)==2
@@ -446,7 +468,10 @@ def precondition_event(base,axes,seed,kind,invader,solved_axis,bounds=None):
     if hi<=lo:raise ValueError('Empty event bracket')
     def unpack(z):
         y=np.zeros(3);y[ids]=np.exp(z[:-1]);t=coords.copy();t[solved_axis]=z[-1]
-        return y,t,parameters_at(base,axes,t)
+        par=parameters_at(base,axes,t)
+        if par.tau_D:
+            y=np.r_[y,par.tau_D*detritus_source(*y,par)]
+        return y,t,par
     def fun(z):
         y,t,p=unpack(z)
         _,N=resources(y,p)
@@ -454,8 +479,8 @@ def precondition_event(base,axes,seed,kind,invader,solved_axis,bounds=None):
         # near the Monod poles instead of permitting false singular roots.
         if N<0:
             # Evaluate at a feasible trial with the same relative M/P share.
-            yy=y.copy();inventory=y[0]+p.H*y[2]
-            if inventory>0:yy[[0,2]]*=p.N_wc/inventory
+            yy=y.copy();inventory=y[0]+p.H*(y[2]+(y[3] if p.tau_D else 0.))
+            if inventory>0:yy[[0,2,3] if p.tau_D else [0,2]]*=p.N_wc/inventory
             F=per_capita(yy,p)[ids]
             return np.r_[F/.1+min(100.,-N),1.+min(100.,-N)]
         try:
@@ -504,7 +529,9 @@ def event_candidates(before,after,base,axes,solved_axis):
     for a,b in matched:
         face=a['community']
         kinds=[('invasion',c) for c in 'MSP' if c not in face]
-        if len(face)>=2:kinds.extend([('hopf',''),('fold','')])
+        # Scalar/competitive planar faces cannot support nonconstant cycles.
+        if face=='MSP' or (base.tau_D and len(face)>=2):kinds.append(('hopf',''))
+        if len(face)>=2:kinds.append(('fold',''))
         for kind,invader in kinds:
             va,vb=value(a,kind,invader),value(b,kind,invader)
             if not np.isfinite(va+vb) or va*vb>0 or abs(va)+abs(vb)<1e-12:continue
@@ -660,6 +687,7 @@ def midpoint_ok(a,b,base,axes,tol=2e-5):
     mid=(uva+uvb)/2
     y=np.expm1((np.log1p(state_of(a))+np.log1p(state_of(b)))/2)
     guess=dict(a,u=mid[0],v=mid[1],M=y[0],S=y[1],P=y[2])
+    if len(y)==4: guess.update(D=y[3])
     try:
         test=precondition_event(base,axes,guess,a['kind'],a['invader'],1-held)
     except (ValueError,RuntimeError,ArithmeticError,np.linalg.LinAlgError):return False

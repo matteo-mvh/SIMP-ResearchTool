@@ -57,18 +57,29 @@ def integrate(p, initial, duration, samples, checkpoint=lambda fraction:None, *,
     """Positive biomass coordinates, exact invariant zero-species faces."""
     from scripts.log_integration import decode, integrate_segment, physical
     initial=np.asarray(initial,dtype=float)
-    state=initial/np.array([1.,1.,p.H])
+    if p.tau_D and initial.size == 3:
+        initial = np.r_[initial,0.]
+    scale = np.array([1.,1.,p.H,p.H] if p.tau_D else [1.,1.,p.H])
+    state=initial/scale
     if not physical(state,p): raise ValueError('Initial state is outside the physical domain')
     active=state>0
     times=np.linspace(0,duration,samples)
-    z=np.log(state[active]); last=0; chunks=[state[:,None]]; attempts=[]
-    min_log=np.full(3,np.nan);min_log[active]=z
+    if p.tau_D:
+        active[3] = True
+        z = np.r_[np.log(state[:3][active[:3]]), state[3]]
+    else:
+        z = np.log(state[active])
+    last=0; chunks=[state[:,None]]; attempts=[]
+    min_log=np.full(len(active),np.nan);min_log[active]=z
     def snapshot(status):
         y=np.concatenate(chunks,axis=1)
         area=np.vstack((y[0],y[1],y[2]*p.H,p.N_wc-y[0]-y[2]*p.H))
+        if p.tau_D:
+            area[3] -= y[3]*p.H
+            area = np.vstack((area,y[3]*p.H))
         diag=dict(status=status,coordinates='log biomass; zero species invariant',
                   last_valid_day=float(times[last]),last_state_area=area[:,-1].tolist(),
-                  minimum_log_biomass=[float(x) if np.isfinite(x) else None for x in min_log],
+                  minimum_log_biomass=[float(x) if np.isfinite(x) else None for x in min_log[:3]],
                   retry_count=sum(max(0,len(a['attempts'])-1) for a in attempts),segments=attempts)
         if report is not None:report(times[:last+1],area,diag)
         return area
@@ -107,7 +118,7 @@ def run(values,ctx):
         diagnostic=ctx.folder/f'timeseries_diagnostics_H{h:g}.json'
         def report(t,y,info):
             _write_output(partial,lambda tmp:np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
-                          header='time_days,M_area,S_area,P_area,N_area',comments=''),optional=True)
+                          header='time_days,M_area,S_area,P_area,N_area'+(',D_area' if p.tau_D else ''),comments=''),optional=True)
             _write_output(diagnostic,lambda tmp:tmp.write_text(json.dumps(info,indent=2,allow_nan=False),
                           encoding='utf-8'),optional=True)
         ph=replace(p,H=h)
@@ -121,7 +132,7 @@ def run(values,ctx):
             parameters=[ph]*len(t);history=None;events=[]
         datasets.append((h,t,y,events))
         _write_output(ctx.folder/f'timeseries_H{h:g}.csv',lambda tmp:np.savetxt(tmp,np.column_stack((t,y.T)),delimiter=',',
-                      header='time_days,M_area,S_area,P_area,N_area',comments=''))
+                      header='time_days,M_area,S_area,P_area,N_area'+(',D_area' if p.tau_D else ''),comments=''))
         _remove_partial(partial)
         ctx.checkpoint(85*(i+1)/len(depths),f'Flux diagnostics at {h:g} m',force=True)
         export_fluxes(ctx.folder,h,t,y,parameters,history,events)
@@ -131,7 +142,13 @@ def run(values,ctx):
         fig,axes=plt.subplots(rows,cols,figsize=(6*cols,4*rows),squeeze=False,sharex=True,sharey=True)
         for ax,(h,t,y,events) in zip(axes.flat,datasets):
             for key in group:
-                ax.plot(t,y['MSPN'.index(key)],label=key,color=VARIABLE_COLORS[key if key in 'MS' else key+'_area'])
+                if key=='D':
+                    series=y[4] if len(y)==5 else np.zeros_like(t)
+                    color='#876644'
+                else:
+                    series=y['MSPN'.index(key)]
+                    color=VARIABLE_COLORS[key if key in 'MS' else key+'_area']
+                ax.plot(t,series,label=key,color=color)
             for e in events:
                 if 'start_day' not in e:continue
                 ax.axvline(e['start_day'],color='.4',ls='--',lw=.8)

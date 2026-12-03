@@ -51,8 +51,8 @@ def growth(z, p):
 
 
 def physical(y, p):
-    return (np.all(np.isfinite(y)) and np.min(y) >= 0 and
-            np.max(y[0]+p.H*y[2]-p.N_wc) <= 1e-7*max(1., p.N_wc))
+    from scripts.log_integration import physical as valid
+    return valid(y, p)
 
 
 def initial_grid(p, upper_s, n):
@@ -163,7 +163,7 @@ def init_worker(p, targets, duration, extension_days=None):
     _CONTEXT = p,eq,cycles,duration,max(duration,extension_days or duration)
 
 
-def classify_seed(item, *, keep_path=True, field=None, solver=None):
+def classify_seed(item, *, keep_path=True, field=None, solver=None, discover_cycles=False):
     p,eq,cycles,max_days,hard_cap = _CONTEXT
     extensions = 0
     y0,k,j = item
@@ -173,7 +173,7 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
     solver = solver or solve_ivp
     from scripts.log_integration import integrate_segment
     chunks, elapsed, label, reason = [],0.,-1,'integration horizon reached'
-    retries=0; last_attempts=[]; min_log=z.copy()
+    retries=0; last_attempts=[]; min_log=z.copy(); candidate=None
     # Sample three successive periods to distinguish recurrence from a
     # transient passage near a cycle. No label from extrema or a single endpoint.
     interval = max(500., max((4*T for _,T,_,_ in cycles),default=0.))
@@ -222,6 +222,16 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
                 break
             if len(found)>1:
                 reason = 'ambiguous attractor assignment'
+            elif discover_cycles:
+                from scripts.basin_cycle_discovery import pilot_recurrence
+                guess = pilot_recurrence(sol,p)
+                if guess is not None:
+                    if candidate is None or guess['recurrence'] < candidate['recurrence']:
+                        candidate = guess
+                    if guess['converged']:
+                        candidate = guess
+                        reason = 'unverified MSP recurrence candidate'
+                        break
             interval = min(2*interval,max_days)
     except (ValueError, RuntimeError, ArithmeticError, np.linalg.LinAlgError) as exc:
         reason = str(exc)
@@ -232,7 +242,8 @@ def classify_seed(item, *, keep_path=True, field=None, solver=None):
     return dict(initial=rounded(start),s_layer=k,p_layer=j,label=label,reason=reason,
                 days=round(elapsed,2),path=rounded(path),extensions=extensions,
                 retries=retries,last_state_area=area(np.exp(z),p.H).tolist(),
-                min_log_biomass=min_log.tolist(),last_attempts=last_attempts)
+                min_log_biomass=min_log.tolist(),last_attempts=last_attempts,
+                **({'cycle_candidate':candidate if label == -1 else None} if discover_cycles else {}))
 
 
 def choose_frames(axis, locations, events, count):

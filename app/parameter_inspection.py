@@ -26,6 +26,8 @@ def biomass_summary(eq, depth):
     values = [f'{species} = {biomass * (depth if species == "P" else 1):.7g}'
               for species, biomass in zip('MSP', eq.biomass)
               if species in eq.community]
+    if len(eq.biomass)==4:
+        values.append(f'D = {eq.biomass[3]*depth:.7g}')
     values.append(f'N = {eq.nitrogen * depth:.7g}')
     return '   '.join(values) + ' mmol N/m²'
 

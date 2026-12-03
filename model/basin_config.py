@@ -29,6 +29,8 @@ def job_schema():
                            description='Initial integration horizon; unresolved trajectories continue automatically up to 100000 days (or the requested horizon if larger).'),
         'basin_seed': dict(type='integer', default=42, min=0, category='Basin sampling', description='Reproducible random seed.'),
         'basin_workers': dict(type='integer', default=4, min=1, max=32, category='Basin sampling', description='Independent trajectory worker processes.'),
+        'basin_cycle_pilots': dict(type='integer', default=12, min=0, max=256, category='Basin sampling',
+                                   description='Independent MSP recurrence-discovery starts; excluded from volume estimates. 0 disables extra pilots.'),
         'basin_cycles': dict(type='boolean', default=True, category='Basin sampling', description='Search for and verify a stable MSP cycle before sampling.'),
     })
     return schema

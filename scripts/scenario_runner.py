@@ -1,22 +1,29 @@
 """Sequential interventions. Ramps are explicitly discretized, never silently clipped."""
 from dataclasses import replace, asdict
 import numpy as np
-from model.shared_eqn import solve_equilibria, per_capita
+from model.shared_eqn import solve_equilibria, rhs
 from model.scenario_config import target_value
 from scripts.log_integration import decode, physical, integrate_segment
 
 
 def run_scenario(p, initial, duration, samples, actions, checkpoint=lambda f:None, report=None):
-    scale=np.array([1.,1.,p.H]); state=np.asarray(initial,float)/scale
+    if p.tau_D and len(initial)==3:
+        initial = [*initial,0.]
+    scale=np.array([1.,1.,p.H,p.H] if p.tau_D else [1.,1.,p.H]); state=np.asarray(initial,float)/scale
     if not physical(state,p):raise ValueError('Initial state outside physical domain')
-    active=state>0;z=np.log(state[active]);t=0.;grid=np.linspace(0,duration,samples);idx=1
-    times=[];states=[];params=[];events=[];attempts=[];timeline=[];history=[];min_log=np.full(3,np.inf);min_log[active]=z
+    active=state>0
+    z=np.log(state[:3][active[:3]])
+    if p.tau_D:
+        active[3]=True
+        z=np.r_[z,state[3]]
+    t=0.;grid=np.linspace(0,duration,samples);idx=1
+    times=[];states=[];params=[];events=[];attempts=[];timeline=[];history=[];min_log=np.full(len(scale),np.inf);min_log[active]=z
     def store(day,y,par,side='sample'):
-        times.append(float(day));states.append(np.r_[y*scale,par.N_wc-y[0]-par.H*y[2]]);params.append(par);history.append(side)
+        times.append(float(day));states.append(np.r_[y[:3]*scale[:3],par.N_wc-y[0]-par.H*(y[2]+(y[3] if par.tau_D else 0.)),y[3:]*par.H]);params.append(par);history.append(side)
     def snapshot(status):
         y=np.asarray(states).T
         info=dict(status=status,last_valid_day=float(t),last_state_area=y[:,-1].tolist(),scenario_events=events,
-                  minimum_log_biomass=[float(v) if np.isfinite(v) else None for v in min_log],
+                  minimum_log_biomass=[float(v) if np.isfinite(v) else None for v in min_log[:3]],
                   retry_count=sum(max(0,len(a['attempts'])-1) for a in attempts),segments=attempts)
         if report:report(np.asarray(times),y,info)
         return np.asarray(times),y,params,history,events
@@ -52,7 +59,7 @@ def run_scenario(p, initial, duration, samples, actions, checkpoint=lambda f:Non
             k='MSP'.index(target);new=max(0.,old+delta) if absolute_target is None else absolute_target
             actual=new-old
             # Preserve log coordinates of all untouched species, even underflowed ones.
-            logs=np.full(3,-np.inf);logs[active]=z
+            logs=np.full(len(scale),-np.inf);logs[active]=z
             if new>0:logs[k]=np.log(new/scale[k])
             elif delta!=0 or absolute_target is not None:logs[k]=-np.inf
             newactive=np.isfinite(logs);newz=logs[newactive];newstate=decode(newz,newactive)
@@ -62,6 +69,8 @@ def run_scenario(p, initial, duration, samples, actions, checkpoint=lambda f:Non
             min_log[active]=np.minimum(min_log[active],z)
             return actual
         new=old+delta if absolute_target is None else absolute_target
+        if target=='tau_D' and bool(new)!=bool(p.tau_D):
+            raise ValueError('Switching between three- and four-state models during a scenario requires separate runs.')
         newp=replace(p,**{target:new})
         if not physical(state,newp):raise ValueError('Nutrient reduction would make dissolved N negative; reduce the requested change or use a longer ramp')
         p=newp;return new-old
@@ -82,7 +91,7 @@ def run_scenario(p, initial, duration, samples, actions, checkpoint=lambda f:Non
                     end=min(duration,t+25.);dt=end-t;matches=[]
                     def audit(ys):
                         yy=ys*scale[:,None]
-                        speed=np.max(np.abs(np.array([per_capita(y,p)*y*scale for y in ys.T])),axis=0)
+                        speed=np.max(np.abs(np.array([rhs(0.,y,p)*scale for y in ys.T])),axis=0)
                         for i,q in enumerate(eq):
                             norm=np.maximum(np.abs(q),1.)
                             if np.max(np.abs(yy-q[:,None])/norm[:,None])<=2e-4 and np.max(speed/norm)<=1e-6:matches.append(i)

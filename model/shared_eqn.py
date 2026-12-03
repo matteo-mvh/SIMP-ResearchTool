@@ -1,6 +1,6 @@
 """SIMP equations and reduced equilibria (thesis 3.8-3.14, Appendix A.3).
 
-State order is always (M, S, P); time is days. M and S are mmol N/m²,
+State order is (M, S, P) at tau_D=0 and (M, S, P, D) otherwise; time is days. M and S are mmol N/m²,
 P and dissolved N are mmol N/m³; N_wc is an areal inventory.
 No GUI, filesystem, random state, or plotting dependencies live here.
 """
@@ -42,6 +42,8 @@ class Parameters:
     kw: float = 0.30
     alpha_G: float = 0.0  # fraction of grazing that is quadratic
     P_ref: float = 5.0   # mmol N/m³; provisional comparison biomass
+
+    tau_D: float = 0.0  # detritus turnover time (days); zero is instantaneous recycling
 
     def __post_init__(self):
         for f in fields(self):
@@ -169,9 +171,20 @@ def growth_upper_bounds(p, exp):
     return growth_expressions(0.,0.,0.,p,exp)
 
 
+def _detritus_state(y):
+    y = np.asarray(y, dtype=float)
+    if y.shape != (4,) or not np.isfinite(y).all():
+        raise ValueError("Positive tau_D requires a finite (M, S, P, D) state")
+    return y
+
+
 def resources(y, p: Parameters):
     """Return ((I_M, I_S, I_P), N), without clipping the equations."""
-    light, N = resource_expressions(*_state(y), p, np.exp)
+    if p.tau_D:
+        M, S, P, D = _detritus_state(y)
+        light, N = resource_expressions(M, S, P+D, p, np.exp)
+    else:
+        light, N = resource_expressions(*_state(y), p, np.exp)
     return np.asarray(light), N
 
 
@@ -186,11 +199,29 @@ def grazing_derivative(S, p: Parameters):
 
 
 def per_capita(y, p: Parameters):
+    if p.tau_D:
+        M, S, P, D = _detritus_state(y)
+        return np.asarray(detritus_growth(M,S,P,D,p,np.exp))
     return np.asarray(growth_expressions(*_state(y), p, np.exp), dtype=float)
+
+
+def detritus_growth(M,S,P,D,p,exp):
+    light,N = resource_expressions(M,S,P+D,p,exp)
+    production = production_expressions(light,N,p)
+    interactions = interaction_losses(M,S,P,p)
+    return tuple(a-b-c for a,b,c in zip(production,background_losses(p),interactions))
+
+
+def detritus_source(M,S,P,p):
+    return (p.m_M+grazing(S,p))*M/p.H + phyto_loss(P,p)*P
 
 
 def rhs(t, y, p: Parameters):
     """ODE callback compatible with solve_ivp(..., args=(p,))."""
+    if p.tau_D:
+        M, S, P, D = _detritus_state(y)
+        source = detritus_source(M,S,P,p)
+        return np.r_[np.asarray([M,S,P])*per_capita(y,p), source-D/p.tau_D]
     y = _state(y)
     return y * np.asarray(growth_expressions(*y, p, np.exp), dtype=float)
 
@@ -217,6 +248,16 @@ def growth_derivative(M, S, P, p, exp):
 
 def jacobian(y, p: Parameters):
     """Full biomass Jacobian, including absent-species invasion rates."""
+    if p.tau_D:
+        M, S, P, D = _detritus_state(y)
+        df = growth_derivative(M, S, P+D, p, np.exp)
+        J = np.empty((4,4))
+        J[:3,:3] = np.diag(per_capita(y,p)) + np.array([M,S,P])[:,None]*df
+        # D shares the resource effects of P, but does not increase grazing on P.
+        J[:3,3] = np.array([M,S,P])*(df[:,2]+[0.,0.,grazing_P_derivative(p)])
+        J[3] = ((p.m_M+grazing(S,p))/p.H, M*grazing_derivative(S,p)/p.H,
+                phyto_loss(P,p)+P*grazing_P_derivative(p), -1/p.tau_D)
+        return J
     y = _state(y)
     DF = growth_derivative(*y,p,np.exp)
     return np.diag(per_capita(y, p)) + y[:, None]*DF
@@ -355,7 +396,7 @@ def scalar_roots(function: Callable[[float], float], lower, upper, *,
 @dataclass(frozen=True)
 class Equilibrium:
     community: str
-    biomass: tuple[float, float, float]
+    biomass: tuple[float, ...]
     nitrogen: float
     stability: Stability
     residual_norm: float
@@ -377,6 +418,10 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
             raise ValueError('Solver tolerances must be finite and positive')
     if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or phyto_loss(0, p) <= 0:
         raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P*(1-alpha_G) > 0')
+    if p.tau_D:
+        from model.detritus import equilibria_with_detritus
+        return equilibria_with_detritus(p, grid_points, refinement_levels, growth_tol,
+                                        ode_tol, biomass_tol, eigenvalue_tol)
     equilibria = []
     def accept(label, y):
         y = np.asarray(y, dtype=float)

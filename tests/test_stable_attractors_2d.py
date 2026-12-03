@@ -38,8 +38,6 @@ class Stable2DTests(TestCase):
         from model import stable_attractors_2d as module
         eq=SimpleNamespace(community='MSP',biomass=(1,1,1),
             stability=SimpleNamespace(classification='stable',eigenvalues=[-.001+1j]))
-        shared=types.ModuleType('model.shared_eqn');shared.solve_equilibria=lambda p:[eq]
-        native=types.ModuleType('model.periodic_orbits');native.orbit_exclusion=lambda p:None
         runner=types.ModuleType('scripts.continuation_runner')
         runner.parameters_at=lambda base,axes,uv:SimpleNamespace(uv=uv)
         calls=[]
@@ -53,8 +51,9 @@ class Stable2DTests(TestCase):
         runner.write_json=lambda path,payload:path.write_text(json.dumps(payload,allow_nan=False))
         runner.write_csv=lambda path,rows:path.write_text(str(rows))
         with TemporaryDirectory() as folder, mock.patch.dict(sys.modules,{
-                'model.shared_eqn':shared,'model.periodic_orbits':native,
-                'scripts.continuation_runner':runner}), mock.patch.object(module,'hopf_guesses',return_value=[]):
+                'scripts.continuation_runner':runner}), mock.patch.object(module,'hopf_guesses',return_value=[]), \
+                mock.patch('model.shared_eqn.solve_equilibria',return_value=[eq]), \
+                mock.patch('model.periodic_math.orbit_exclusion',return_value=None):
             data={}; rows=analyze_stable_attractors_2d(data,SimpleNamespace(H=4),self.axes,
                 dict(cycle_grid=3,cycle_budget=11,cycle_refinement=2),lambda _:None,folder)
             self.assertEqual(len(calls),11);self.assertEqual(len(set(calls)),11)

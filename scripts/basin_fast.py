@@ -73,14 +73,23 @@ def make_kernel(p, prefer_compiled=True):
 _CONTEXT=None
 
 
+_detritus_job = None
+
 def init_basin(p,targets,days,mode):
     global _CONTEXT
+    global _detritus_job
+    _detritus_job = (p,targets,days) if p.tau_D else None
+    if _detritus_job:
+        return
     init_worker(p,targets,days,extension_days=max(days,100000.))
     _CONTEXT=make_kernel(p) if mode!='reference' else None
 
 
 def evaluate_basin(item):
     i,state=item
+    if _detritus_job:
+        from model.detritus_orbits import classify_basin
+        return i,classify_basin(*_detritus_job,state)
     if _CONTEXT is None:
         row=classify_seed((tuple(state),0,0),keep_path=False)
         backend='reference_lsoda'
@@ -108,41 +117,73 @@ def evaluate_batch(items):
     return [evaluate_basin(item) for item in items]
 
 
+def evaluate_context_batch(context, items):
+    """Set each worker's point-specific context once, then reuse its kernel."""
+    global _CONTEXT_TOKEN
+    token, p, targets, days, mode = context
+    if _CONTEXT_TOKEN != token:
+        init_basin(p, targets, days, mode)
+        _CONTEXT_TOKEN = token
+    return evaluate_batch(items)
+
+
+_CONTEXT_TOKEN = None
+
+
 class BasinPool:
-    """Reuse workers and compiled kernels across all octree refinement stages."""
-    def __init__(self,p,targets,days,workers,mode,checkpoint):
+    """Shared trajectory backend; an optional executor survives sweep points."""
+    def __init__(self, p, targets, days, workers, mode, checkpoint, *, executor=None):
         from concurrent.futures import ProcessPoolExecutor
-        self.start=__import__('time').monotonic();self.done=0;self.workers=workers
-        self.checkpoint=checkpoint;self.pool=None
-        if workers==1:init_basin(p,targets,days,mode)
-        else:self.pool=ProcessPoolExecutor(max_workers=workers,initializer=init_basin,initargs=(p,targets,days,mode))
+        from time import monotonic
+        from uuid import uuid4
+        self.start = monotonic(); self.done = 0; self.workers = workers
+        self.checkpoint = checkpoint; self.pool = None; self.owns_pool = False
+        self.context = None
+        if workers == 1:
+            init_basin(p, targets, days, mode)
+        elif executor is not None:
+            self.pool = executor
+            self.context = (uuid4().hex, p, targets, days, mode)
+        else:
+            self.pool = ProcessPoolExecutor(max_workers=workers, initializer=init_basin,
+                                            initargs=(p, targets, days, mode))
+            self.owns_pool = True
 
-    def __enter__(self):return self
-    def __exit__(self,*exc):
-        if self.pool:self.pool.shutdown(wait=True,cancel_futures=True)
+    def __enter__(self): return self
 
-    def evaluate(self,states,stage):
-        from concurrent.futures import wait,FIRST_COMPLETED
-        import time
-        n=len(states);out=[None]*n
-        # Small batches reduce IPC, without assigning all hard trajectories to one worker.
-        size=max(1,min(8,n//max(1,4*self.workers)))
-        batches=[list(enumerate(states[i:i+size],i)) for i in range(0,n,size)]
-        def progress():self.checkpoint(self.done,stage,time.monotonic()-self.start)
+    def __exit__(self, *exc):
+        if self.owns_pool:
+            self.pool.shutdown(wait=True, cancel_futures=True)
+
+    def evaluate(self, states, stage):
+        from concurrent.futures import wait, FIRST_COMPLETED
+        from time import monotonic
+        n = len(states); out = [None] * n
+        size = max(1, min(8, n // max(1, 4*self.workers)))
+        batches = [list(enumerate(states[i:i+size], i)) for i in range(0,n,size)]
+        def progress(): self.checkpoint(self.done, stage, monotonic()-self.start)
         if self.pool is None:
             for batch in batches:
                 progress()
-                for i,row in evaluate_batch(batch):out[i]=row;self.done+=1
+                for i, row in evaluate_batch(batch): out[i] = row; self.done += 1
         else:
-            pending=set();next_batch=0
+            pending = set(); next_batch = 0
+            # Bound the active batch count even when the shared executor is wider.
+            limit = self.workers if self.context is not None else 2*self.workers
             try:
-                while next_batch<len(batches) or pending:
+                while next_batch < len(batches) or pending:
                     progress()
-                    while next_batch<len(batches) and len(pending)<2*self.workers:
-                        pending.add(self.pool.submit(evaluate_batch,batches[next_batch]));next_batch+=1
-                    ready,pending=wait(pending,timeout=.4,return_when=FIRST_COMPLETED)
+                    while next_batch < len(batches) and len(pending) < limit:
+                        batch = batches[next_batch]; next_batch += 1
+                        future = (self.pool.submit(evaluate_context_batch, self.context, batch)
+                                  if self.context is not None else self.pool.submit(evaluate_batch, batch))
+                        pending.add(future)
+                    ready, pending = wait(pending, timeout=.4, return_when=FIRST_COMPLETED)
                     for future in ready:
-                        for i,row in future.result():out[i]=row;self.done+=1
+                        for i, row in future.result(): out[i] = row; self.done += 1
             finally:
-                for f in pending:f.cancel()
-        progress();return out
+                for future in pending: future.cancel()
+                # Never leave jobs from a failed point running into the next point.
+                if self.context is not None and pending: wait(pending)
+        progress()
+        return out
