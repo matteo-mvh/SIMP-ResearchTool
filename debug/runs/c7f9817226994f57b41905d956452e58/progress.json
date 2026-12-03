@@ -1,1 +1,1 @@
-{"progress": 0.34, "phase": "Equilibria 16/4,000 \u00b7 4 workers", "stage": "compute", "active_stage": "compute", "stage_progress": 0.004, "stage_seconds": {"compute": 207.6320791998878, "plot": 0.0}, "updated": 1796308169.0291364}
+{"progress": 0.85, "phase": "Equilibria 40/4,000 \u00b7 4 workers", "stage": "compute", "active_stage": "compute", "stage_progress": 0.01, "stage_seconds": {"compute": 422.60897699999623, "plot": 0.0}, "updated": 1796308384.0060322}
