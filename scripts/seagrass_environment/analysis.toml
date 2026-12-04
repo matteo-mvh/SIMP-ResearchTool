@@ -1,0 +1,6 @@
+id = "seagrass_environment"
+name = "Environmental conditions"
+group = "Seagrass Recovery & Persistence"
+description = "Thresholds for recovery and persistence across selected environmental controls and matched parameter samples."
+entrypoint = "run.py"
+form = "seagrass_recovery"

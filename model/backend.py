@@ -25,7 +25,18 @@ class MixedBackend:
         self.n=4 if p.tau_D else 3
         self.state_names=tuple('MSPD' if p.tau_D else 'MSP')
 
-    def solve_equilibria(self,**kwargs): return eq.solve_equilibria(self.p,**kwargs)
+    def solve_equilibria(self,**kwargs):
+        mode=kwargs.get('search_mode')
+        if mode is None:return eq.solve_equilibria(self.p,**kwargs)
+        mode=eq.equilibrium_search_mode(mode)
+        kwargs['search_mode']='thorough' if mode=='certified' else mode
+        roots=eq.solve_equilibria(self.p,**kwargs)
+        certificate=None
+        if mode=='certified':
+            from model.layered import LayeredBackend
+            from model.equilibrium_certificate import audit_surface
+            certificate=audit_surface(LayeredBackend(self.p,LayerSettings()),roots)
+        return eq.EquilibriumSearchResult(roots,certification=certificate,mode=mode)
     def rhs(self,t,y): return eq.rhs(t,y,self.p)
     def jacobian(self,y): return eq.jacobian(y,self.p)
     def invasion(self,y,community):

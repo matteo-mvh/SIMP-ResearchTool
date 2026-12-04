@@ -100,8 +100,8 @@ def job_schema():
                             description='Random seed (reproducible sampling)'),
         'workers': dict(type='integer', default=max(1, min(8, (os.cpu_count() or 2)-1)),
                         min=1, max=os.cpu_count() or 1, description='Parallel CPU workers'),
-        'accuracy': dict(type='choice', default='Standard', options=['Standard', 'Thorough'],
-                         description='Root search resolution'),
+        'accuracy': dict(type='choice', default='Fast', options=['Fast', 'Thorough', 'Certified'],
+                         description='Equilibrium solver mode'),
     })
     return schema
 
@@ -109,6 +109,9 @@ def job_schema():
 def parse_job(values):
     v = {k: m['default'] for k, m in job_schema().items()}
     v.update(values)
+    from model.shared_eqn import equilibrium_search_mode
+    v['accuracy']=equilibrium_search_mode(v['accuracy']).title()
+    if v['accuracy'] not in ('Fast','Thorough','Certified'):raise ValueError('Invalid solver mode')
     p = Parameters.from_mapping(v, allow_extra=True)
     ranges = json.loads(v['ranges'])
     if not isinstance(ranges, dict):

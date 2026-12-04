@@ -1,0 +1,6 @@
+id = "seagrass_interactions"
+name = "Interaction thresholds"
+group = "Seagrass Recovery & Persistence"
+description = "Interaction thresholds, probability curves and two-interaction robustness maps."
+entrypoint = "run.py"
+form = "seagrass_recovery"

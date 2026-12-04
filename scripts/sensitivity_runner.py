@@ -70,12 +70,16 @@ def evaluate(index, values, grid):
         diffusivity=biological.pop('K_z',1e-4)
         p=Parameters(**biological)
         backend=get_backend(p,layers,diffusivity)
-        eq=backend.solve_equilibria(grid_points=grid)
+        options={'grid_points':grid} if not isinstance(grid,dict) else {'grid_points':grid['points'],'search_mode':grid['mode']}
+        eq=backend.solve_equilibria(**options)
+        cert=getattr(eq,'certification',None)
+        requested_cert=isinstance(grid,dict) and grid['mode']=='certified'
+        incomplete=requested_cert and (not cert or not cert.get('complete',False))
         stable = [e for e in eq if e.stability.classification == 'stable']
         marginal = sum(e.stability.classification == 'nonhyperbolic' for e in eq)
         # Two strict stable states prove detected bistability even with marginal extras.
         unresolved = not stable and (layers>1 or p.tau_D>0)
-        status = 'ok' if (not marginal and not unresolved) or len(stable)>=2 else 'marginal'
+        status = 'marginal' if incomplete else ('ok' if (not marginal and not unresolved) or len(stable)>=2 else 'marginal')
         s = [e.biomass[1] for e in stable]
         delta = max(s) - min(s) if len(s) >= 2 else None
         states = [
@@ -89,13 +93,16 @@ def evaluate(index, values, grid):
         ]
         return (
             index, values, status, int(len(stable) >= 2) if status == 'ok' else None,
-            delta, len(stable), marginal, states, 'No stable equilibrium found; attractor unresolved' if unresolved else '',
+            delta, len(stable), marginal, states, ('Certification unresolved: '+json.dumps(cert,sort_keys=True) if incomplete else ('No stable equilibrium found; attractor unresolved' if unresolved else ('Equilibrium coverage certified' if requested_cert else ''))),
         )
     except (ValueError, FloatingPointError, OverflowError, np.linalg.LinAlgError) as exc:
         return index, values, 'error', None, None, 0, 0, [], str(exc)
 
 
 def batch_evaluate(batch, grid):
+    if isinstance(grid,dict) and grid.get('recovery') is True:
+        from scripts.seagrass_runner import evaluate_batch
+        return evaluate_batch(batch,grid)
     return [evaluate(i, v, grid) for i, v in batch]
 
 
@@ -271,7 +278,7 @@ def run(values, ctx, job_id):
     from app.core.worker_tuning import effective_workers
     batch_size=2 if v['n_layers']>1 else BATCH_SIZE
     workers = effective_workers(requested_workers, (n + batch_size - 1) // batch_size)
-    grid = 257 if v['accuracy'] == 'Standard' else 513
+    grid = {'points':257 if v['accuracy']=='Fast' else 513,'mode':v['accuracy'].lower()}
     started = time.monotonic()
     done = errors = marginals = 0
     no_stable=0
@@ -354,7 +361,8 @@ def run(values, ctx, job_id):
         'stable_community_combinations':stable_combinations,
         'n_layers':v['n_layers'], 'K_z':v['K_z'], 'tau_D':v['tau_D'], 'k_D':v.get('k_D',0.),
         'random_seed':int(v['random_seed']), 'sampling_version':'paired_optional_dimensions_v1',
-        'equilibrium_solver':('finite-volume-hybrid-v2/'+('thorough' if v['accuracy']=='Thorough' else 'fast') if v['n_layers']>1 else 'parameter-dispatched-mixed'),
+        'equilibrium_solver':('surface-shooting-v1/' if v['n_layers']>1 else 'parameter-dispatched-mixed/')+v['accuracy'].lower(),
+        'certification_policy':'Incomplete interval coverage is marginal; detected roots remain exported.' if v['accuracy']=='Certified' else 'Finite search; no completeness certificate.',
         'bistability_probability': bistable / eligible if eligible else None,
         'bistability_fraction_bounds': [bistable / n, (bistable + errors + marginals) / n],
         'delta_S_definition': 'max(S) - min(S) among strictly stable equilibria, mmol N/m²; undefined otherwise',

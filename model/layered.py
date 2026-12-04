@@ -12,7 +12,7 @@ from model.shared_eqn import (Equilibrium, classify_stability, production_rate,
     grazing_P_derivative, seagrass_loss, shaded_seagrass, scalar_roots)
 
 
-EQUILIBRIUM_SOLVER_VERSION = "finite-volume-hybrid-v2"
+EQUILIBRIUM_SOLVER_VERSION = "surface-shooting-v1"
 
 
 class LayeredBackend:
@@ -243,6 +243,35 @@ class LayeredBackend:
         return x
 
     def solve_equilibria(self,grid_points=257,refinement_levels=2,growth_tol=1e-8,ode_tol=1e-8,biomass_tol=1e-8,eigenvalue_tol=1e-8,search_mode=None,**unused):
+        """Surface reduction, with conservative full-profile fallback and audit."""
+        from model.shared_eqn import surface_candidates,equilibrium_search_mode,EquilibriumSearchResult
+        mode=equilibrium_search_mode(search_mode or ('thorough' if grid_points>=513 else 'fast'))
+        kw=dict(grid_points=grid_points,refinement_levels=refinement_levels,growth_tol=growth_tol,ode_tol=ode_tol,biomass_tol=biomass_tol,eigenvalue_tol=eigenvalue_tol)
+        if mode=='legacy': return self._solve_profile_equilibria(**kw,search_mode='legacy')
+        if self.L==1:
+            out=self._solve_profile_equilibria(**kw,search_mode='thorough' if mode!='fast' else 'fast')
+        else:
+            # Keep original P-free solver and exact acceptance, but avoid the
+            # expensive P-resident multistart when scalar shooting succeeds.
+            try: candidates,failed=surface_candidates(self,'fast' if mode=='fast' else 'thorough')
+            except (ArithmeticError,ValueError,RuntimeError,np.linalg.LinAlgError): candidates,failed=[],True
+            out=self._solve_profile_equilibria(**kw,search_mode='fast',surface_candidates_only=candidates)
+            # A rejected P-only candidate or lack of a stable root triggers
+            # the full solver. DON is deliberately cross-checked in v1.
+            p_proposed=any(c[0]=='P' for c in candidates)
+            p_accepted=any(e.community=='P' for e in out)
+            # Thorough/Certified always audit with all original bounded starts.
+            if failed or (p_proposed and not p_accepted) or mode!='fast' or not any(e.stability.classification=='stable' for e in out):
+                audit=self._solve_profile_equilibria(**kw,search_mode='fast' if mode=='fast' else 'thorough')
+                for e in audit:
+                    if not any(e.community==f.community and np.allclose(e.biomass,f.biomass,atol=biomass_tol,rtol=1e-7) for f in out):out.append(e)
+        certification=None
+        if mode=='certified':
+            from model.equilibrium_certificate import audit_surface
+            certification=audit_surface(self,out)
+        return EquilibriumSearchResult(out,certification=certification,mode=mode)
+
+    def _solve_profile_equilibria(self,grid_points=257,refinement_levels=2,growth_tol=1e-8,ode_tol=1e-8,biomass_tol=1e-8,eigenvalue_tol=1e-8,search_mode=None,surface_candidates_only=None,**unused):
         """Exact scalar M-only faces and hybrid multistart P-resident solves.
 
         Standard uses fast hybrid roots and targeted bounded retries; Thorough
@@ -298,6 +327,10 @@ class LayeredBackend:
         upper=production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
         p_bound=(upper[0] if L==1 else eigvalsh_tridiagonal(self.A.diagonal()+upper,np.full(L-1,self.a),select='i',select_range=(L-1,L-1))[0])
         if p_bound<=0.: return out
+        if surface_candidates_only is not None:
+            for label,M,P,with_S in surface_candidates_only:
+                accept(label,M,P,with_S)
+            return out
         # Unknowns: log local P, and normalized M if resident. Positive P avoids
         # the trivial extinction root. Negative trial DIN is penalized separately.
         cap=max(p.N_wc/self.h,1e-10); loglo=np.log(max(1e-14,biomass_tol*0.01)); loghi=np.log(cap)
@@ -384,7 +417,7 @@ class LayeredBackend:
         for P in phyto: accept('SP',0.,P,True)
         if not possible_M:
             if mode=='fast' and not any(e.stability.classification=='stable' for e in out):
-                return self.solve_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,
+                return self._solve_profile_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,
                     growth_tol=growth_tol,ode_tol=ode_tol,biomass_tol=biomass_tol,
                     eigenvalue_tol=eigenvalue_tol,search_mode='thorough')
             return out
@@ -404,7 +437,7 @@ class LayeredBackend:
                        for m in (.65,.5,.8) for f in (.08,.035)]+seeds
             solve_face(True,with_S,seeds)
         if mode=='fast' and not any(e.stability.classification=='stable' for e in out):
-            audit=self.solve_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,
+            audit=self._solve_profile_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,
                 growth_tol=growth_tol,ode_tol=ode_tol,biomass_tol=biomass_tol,
                 eigenvalue_tol=eigenvalue_tol,search_mode='legacy')
             for e in audit:

@@ -295,6 +295,12 @@ def estimate_text(parameters, history, analysis):
 
 
 def workload_text(parameters, analysis):
+    if analysis in ('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'):
+        try:
+            from model.seagrass_config import parse
+            *_,total=parse(analysis,parameters)
+            return f'{total:,} coarse solves / {parameters.get("workers",1)} workers'
+        except (ValueError,TypeError,KeyError):return 'Seagrass ensemble'
     if analysis == 'equilibrium_grid':
         total = int(number(parameters.get('x_resolution'),201))*int(number(parameters.get('y_resolution'),201))*len(depth_values(parameters))
         return f'{total:,} grid points / {parameters.get("workers",4)} workers'

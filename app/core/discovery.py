@@ -37,6 +37,9 @@ def discover(directory=None) -> dict[str, Analysis]:
                 continue
             pars = spec.get('parameters', {})
             form = str(spec.get('form', ''))
+            if form == 'seagrass_recovery':
+                from model.seagrass_config import job_schema
+                pars = {**job_schema(ident), **pars}
             if form == 'sensitivity':
                 from model.sensitivity_config import job_schema
                 pars = {**job_schema(), **pars}

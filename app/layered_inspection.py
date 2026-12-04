@@ -6,7 +6,7 @@ DEFAULTS={'n_layers':1,'K_z':1e-4}
 
 
 def split_values(values):
-    values={k:float(v) for k,v in values.items()}
+    values={k:float(v) for k,v in values.items() if k!='solver_mode'}
     values.pop('w_D',None)  # discard legacy inspection setting
     settings={k:values.pop(k,v) for k,v in DEFAULTS.items()}
     p=Parameters.from_mapping(values)

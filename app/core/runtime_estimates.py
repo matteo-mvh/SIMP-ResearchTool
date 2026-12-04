@@ -119,8 +119,14 @@ def workload(parameters, analysis):
     def n(key, default):
         return max(1., number(parameters.get(key), default))
 
+    if analysis in ('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'):
+        try:
+            from model.seagrass_config import parse
+            *_,total=parse(analysis,parameters)
+            return max(1.,total/1000)/n('workers',1)
+        except (ValueError,TypeError,KeyError):return 1.
     if analysis == 'equilibrium_grid':
-        return n('x_resolution',201)*n('y_resolution',201)*len(depth_values(parameters))/n('workers',4)*(2 if parameters.get('accuracy')=='High' else 1)
+        return n('x_resolution',201)*n('y_resolution',201)*len(depth_values(parameters))/n('workers',4)*(2 if parameters.get('accuracy') in ('High','Thorough','Certified') else 1)
 
     if analysis in CONTINUATION:
         dimensions = 2 if analysis.endswith('2d') else 1
@@ -154,7 +160,7 @@ def workload(parameters, analysis):
         return (
             n('sample_count', 1000)/1000
             / n('workers', 1)
-            * (2 if parameters.get('accuracy') == 'Thorough' else 1)
+            * (2 if parameters.get('accuracy') in ('High','Thorough','Certified') else 1)
         )
 
     for key in ('sample_count', 'points', 'days'):

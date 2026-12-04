@@ -30,7 +30,7 @@ def run(values,ctx):
     from app.core.worker_tuning import effective_workers
     batch_size=2 if v["n_layers"]>1 else BATCH
     workers=effective_workers(v['workers'],(n+batch_size-1)//batch_size)
-    grid=257 if v['accuracy']=='Standard' else 513
+    grid={'points':257 if v['accuracy']=='Fast' else 513,'mode':v['accuracy'].lower()}
     folder=Path(ctx.folder); folder.mkdir(parents=True,exist_ok=True)
     ids=np.lib.format.open_memmap(folder/'signature_codes.npy',mode='w+',dtype='int32',shape=shape); ids[:]=-1
     counts=np.lib.format.open_memmap(folder/'stable_counts.npy',mode='w+',dtype='int16',shape=shape); counts[:]=-1
@@ -76,7 +76,7 @@ def run(values,ctx):
             else: run_parallel(batches(),grid,workers,record,checkpoint)
     finally: persist()
     if done!=n: raise RuntimeError(f'Incomplete grid: {done}/{n}')
-    summary=dict(n_layers=v["n_layers"],K_z=v["K_z"],method='Independent shared equilibrium solver',grid_points=n,shape=list(shape),axes=[asdict(a) for a in axes],depths=list(depths),root_grid_points=grid,workers_used=workers,compute_seconds=time.monotonic()-started,counts=dict(tally),per_depth=[dict(H=h,counts=dict(c)) for h,c in zip(depths,per_depth)],limitations='Finite root search; monostability means one detected strictly stable equilibrium with no marginal roots. No periodic attractors or basin probabilities. Marginal cells are unresolved, even if multiple stable roots were found; strict stable counts remain exported. No stable equilibrium found is not proof of no attractor.')
+    summary=dict(n_layers=v["n_layers"],K_z=v["K_z"],method='Independent shared equilibrium solver',grid_points=n,shape=list(shape),axes=[asdict(a) for a in axes],depths=list(depths),root_grid_points=grid['points'],solver_mode=grid['mode'],workers_used=workers,compute_seconds=time.monotonic()-started,counts=dict(tally),per_depth=[dict(H=h,counts=dict(c)) for h,c in zip(depths,per_depth)],limitations='Finite root search; monostability means one detected strictly stable equilibrium with no marginal roots. No periodic attractors or basin probabilities. Marginal cells are unresolved, even if multiple stable roots were found; strict stable counts remain exported. No stable equilibrium found is not proof of no attractor.')
     (folder/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
     ctx.checkpoint(90,'Plotting equilibrium grid',force=True)
     plot_grid(folder,axes,depths,x,y,ids,labels,classes,classcodes)

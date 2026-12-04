@@ -21,14 +21,16 @@ def job_schema():
             description='Number of independent grid points, including endpoints')
     schema['workers'] = dict(type='choice', default='4', options=['1','2','4','6','8','12','16'],
         description='Independent solver processes (also at a single depth)')
-    schema['accuracy'] = dict(type='choice',default='Standard',options=['Standard','High'],
-        description='Shared solver root search: 257 or 513 nodes')
+    schema['accuracy'] = dict(type='choice',default='Fast',options=['Fast','Thorough','Certified'],
+         description='Equilibrium solver mode')
     return schema
 
 
 def parse_grid(values):
     schema=job_schema()
     v={k:values.get(k,s['default']) for k,s in schema.items()}
+    from model.shared_eqn import equilibrium_search_mode
+    v['accuracy']=equilibrium_search_mode(v['accuracy']).title()
     from model.backend import LayerSettings
     settings=LayerSettings(v["n_layers"],float(v["K_z"]))
     v.update(n_layers=settings.n_layers,K_z=settings.K_z)

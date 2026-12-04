@@ -1,0 +1,5 @@
+id = "seagrass_restoration"
+name = "Restoration"
+group = "Seagrass Recovery & Persistence"
+description = "Critical initial seagrass biomass (planned)."
+entrypoint = "run.py"

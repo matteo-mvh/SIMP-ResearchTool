@@ -1,0 +1,6 @@
+id = "seagrass_grazing"
+name = "Different grazing formulations"
+group = "Seagrass Recovery & Persistence"
+description = "Matched environmental threshold ensembles across selected grazing response formulations."
+entrypoint = "run.py"
+form = "seagrass_recovery"

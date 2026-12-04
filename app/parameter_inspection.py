@@ -15,8 +15,11 @@ from app.layered_inspection import DEFAULTS as LAYER_DEFAULTS, split_values, ren
 
 def inspect_parameters(values):
     """Pure worker entry point; no Tk access."""
+    from model.shared_eqn import equilibrium_search_mode,EquilibriumSearchResult
     _,backend=split_values(values)
-    return [(e,backend.invasion(e.biomass,e.community)) for e in backend.solve_equilibria()]
+    mode=equilibrium_search_mode(values.get('solver_mode','Fast'))
+    roots=backend.solve_equilibria(grid_points=257 if mode=='fast' else 513,search_mode=mode)
+    return EquilibriumSearchResult([(e,backend.invasion(e.biomass,e.community)) for e in roots],certification=getattr(roots,'certification',None),mode=mode)
 
 
 def biomass_summary(eq, depth, backend=None):
@@ -121,7 +124,7 @@ class ParameterInspection(tk.Frame):
         label(form, 'Grazing pairs: (γ, β) = (0,1), (1,1), (1,2).\n'
               'Defaults: Settings → Parameter settings (or thesis reference).',
               9, muted=True, justify='left').pack(anchor='w', padx=px(10), pady=px(12))
-        label(form, 'Water-column layers (inspection only)', 11, True).pack(anchor='w', padx=px(10), pady=(px(14),px(4)))
+        label(form, 'Water-column layers', 11, True).pack(anchor='w', padx=px(10), pady=(px(14),px(4)))
         for name, description in (('n_layers','Layers (1 = original mixed box)'),('K_z','Vertical diffusivity (m²/s)')):
             row=tk.Frame(form,bg='white'); row.pack(fill='x',padx=px(10),pady=px(4))
             label(row,description,9).pack(side='left')
@@ -129,7 +132,15 @@ class ParameterInspection(tk.Frame):
             self.variables[name]=var
             ttk.Entry(row,textvariable=var,width=10).pack(side='right')
             var.trace_add('write',self.changed)
-        label(form,'Layered equilibrium search is experimental. Analysis jobs remain well-mixed.',9,muted=True,wraplength=px(270),justify='left').pack(anchor='w',padx=px(10),pady=px(6))
+        row=tk.Frame(form,bg='white'); row.pack(fill='x',padx=px(10),pady=px(4))
+        label(row,'Equilibrium solver',9).pack(side='left')
+        from model.shared_eqn import equilibrium_search_mode
+        try: selected=equilibrium_search_mode(saved.get('solver_mode','Fast')).title()
+        except ValueError: selected='Fast'
+        if selected=='Legacy':selected='Fast'
+        mode=tk.StringVar(value=selected); self.variables['solver_mode']=mode
+        ttk.Combobox(row,textvariable=mode,values=('Fast','Thorough','Certified'),state='readonly',width=10).pack(side='right')
+        mode.trace_add('write',self.changed)
         self._build_inspection_tabs(right)
         self.changed()
         self.poll_id = self.after(60, self.poll)
@@ -240,6 +251,11 @@ class ParameterInspection(tk.Frame):
             messagebox.showerror('Cannot load seed', str(exc), parent=self)
             return False
         self.seed_id.set(record['seed_id'])
+        from model.shared_eqn import equilibrium_search_mode
+        try:
+            source=json.loads(record['values_json']); choice=source.get('accuracy',source.get('solver_mode'))
+            if choice is not None:self.variables['solver_mode'].set(equilibrium_search_mode(choice).title())
+        except (ValueError,TypeError):pass
         for name, value in values.items():
             if name in ('gamma', 'beta') and isinstance(value, (int, float)) and value in (0, 1, 2):
                 value = int(value)
@@ -276,8 +292,10 @@ class ParameterInspection(tk.Frame):
                 try:
                     rows = future.result()
                     self._render_inspection(rows)
+                    cert=getattr(rows,'certification',None)
+                    suffix=(' · Coverage certified' if cert and cert.get('complete') else ' · Certification unresolved') if getattr(rows,'mode','fast')=='certified' else ''
                     self.status.set(f'{len(rows)} equilibria found · '
-                                    f'{sum(e.stability.classification == "stable" for e, _ in rows)} stable' + (' · Layered multistart (not exhaustive)' if self._inspection_backend.n>4 else ''))
+                                    f'{sum(e.stability.classification == "stable" for e, _ in rows)} stable'+suffix)
                     self.status_label.configure(fg=self.C['good'])
                 except Exception as exc:
                     self.status.set(f'Cannot calculate: {exc}')

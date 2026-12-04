@@ -472,8 +472,10 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
             raise ValueError('Solver tolerances must be finite and positive')
     if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or phyto_loss(0, p) <= 0:
         raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P*(1-alpha_G) > 0')
-    if search_mode not in (None,'fast','thorough','legacy'):
-        raise ValueError('Unknown equilibrium search mode')
+    if search_mode is not None:search_mode=equilibrium_search_mode(search_mode)
+    if search_mode=='certified':
+        from model.backend import MixedBackend
+        return MixedBackend(p).solve_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,growth_tol=growth_tol,ode_tol=ode_tol,biomass_tol=biomass_tol,eigenvalue_tol=eigenvalue_tol,search_mode='certified')
     if p.tau_D and p.k_D:
         # A single finite volume has exactly the mixed equations and zero diffusion.
         from model.backend import LayerSettings
@@ -1072,3 +1074,200 @@ def get_light_budget(parameters, state):
     total=sum(terms.values())
     return dict(receivers=('M','S',*(f'P{i+1}' for i in range(L))),**terms,
                 total=total,irradiance=p.I_0*np.exp(-total))
+
+# Surface-coordinate equilibrium reduction (no change to the dynamical RHS).
+SURFACE_SOLVER_VERSION = 'surface-shooting-v1'
+
+
+def equilibrium_search_mode(value):
+    """Normalize current UI choices and old saved job settings."""
+    modes={'standard':'fast','fast':'fast','high':'thorough','thorough':'thorough',
+           'certified':'certified','legacy':'legacy'}
+    try: return modes[str(value).lower()]
+    except KeyError: raise ValueError(f'Unknown equilibrium search mode: {value}') from None
+
+
+def surface_profile(p,L,h,a,M,P1,D1=0.,*,normalized=False,with_P=True):
+    """Top-to-bottom shooting, including no-flux surface and midpoint light.
+
+    Return P,D,N, bottom P flux balance, and bottom D balance BEFORE benthic
+    recycling. The normalized P recurrence remains meaningful at P1=0.
+    No clipping of physical equations; an invalid shot is rejected.
+    """
+    C=(p.N_wc-M)/p.H; P=[]; D=[]; N=[]; optical=0.
+    u0=u=1. if with_P else 0.; d0=d=D1 if p.tau_D else 0.
+    for i in range(L):
+        x=P1*u; n=C-x-d
+        if not np.isfinite([x,d,n,u]).all() or min(x,d,n)<-1e-12*max(1.,C):
+            raise ValueError('Nonphysical shooting trajectory')
+        n=max(0.,n)  # roundoff only at the physical boundary
+        opt=h*(p.kw+p.k_P*x+p.k_D*d)
+        I=p.I_0*np.exp(-optical-opt/2); optical+=opt
+        loss=phyto_loss(x,p); r=production_rate(p.mu_P,I,p.K_I_P,n,p.K_N_P)-loss
+        P.append(x); D.append(d); N.append(n)
+        fp=a*(u0-u)+u*r
+        fd=a*(d0-d)+x*loss-d/p.tau_D if p.tau_D else 0.
+        if i<L-1:
+            u0,u=u,u-fp/a
+            if p.tau_D: d0,d=d,d-fd/a
+    return np.array(P),np.array(D),np.array(N),float(fp if normalized else P1*fp),float(fd)
+
+
+def surface_residual(backend, M, P1, D1=0., *, with_M=True, with_S=False, with_P=True):
+    """Exact low-dimensional shooting residual and reconstructed profile.
+
+    P-free faces use no P balance. D balance contains the benthic loss source
+    only in the bottom layer. S is eliminated from the actual column light.
+    """
+    b=backend; p=b.p
+    P,D,N,fp,fd=surface_profile(p,b.L,b.h,b.a,M,P1,D1,normalized=True,with_P=with_P)
+    if not with_P: P=np.zeros(b.L)
+    _,IM,_=b.light(M,0.,P,D)
+    loss=seagrass_loss(M,p); S=0.
+    if with_S and 0<loss<p.mu_S and p.I_0>0:
+        raw=(np.log(p.I_0*(p.mu_S-loss)/(p.K_I_S*loss))-b.h*np.sum(p.kw+p.k_P*P+p.k_D*D)-p.k_M*M)/p.k_S
+        S=max(0.,float(raw))
+    LM=p.m_M+grazing(S,p)
+    fm=production_rate(p.mu_M,IM,p.K_I_M,N[-1],p.K_N_M)-LM
+    residual=[]
+    if with_P: residual.append(fp)
+    if p.tau_D: residual.append(fd+M*LM/b.h)
+    if with_M: residual.append(fm)
+    return np.array(residual),P,D,N,S
+
+
+def unique_phyto_profile(backend,M,*,hint=None):
+    """No-DON positive P profile at fixed M; scalar shooting first.
+
+    The ordered-light Wronskian argument gives at most one positive profile.
+    A finite-volume solve is used if forward shooting is ill-conditioned.
+    Returns zero only when the empty-profile invasion operator is nonpositive.
+    """
+    from scipy.linalg import eigvalsh_tridiagonal
+    from scipy.optimize import least_squares
+    b=backend; p=b.p; L=b.L; C=(p.N_wc-M)/p.H
+    if p.tau_D: raise ValueError('Uniqueness argument requires no DON')
+    if C<=0: return np.zeros(L)
+    I,_,_=b.light(0.,0.,np.zeros(L)); r=production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
+    invasion=float(eigvalsh_tridiagonal(b.A.diagonal()+r,np.full(L-1,b.a),select='i',select_range=(L-1,L-1))[0])
+    if invasion<=0: return np.zeros(L)
+    def shot(x,return_profile=False):
+        u0=u=1.; opt=0.; profile=[]
+        for i in range(L):
+            y=x*u
+            if u<=0: return -1. if not return_profile else None
+            if y>C: return 1. if not return_profile else None
+            optical=b.h*(p.kw+p.k_P*y); I=p.I_0*np.exp(-opt-optical/2); opt+=optical
+            r=production_rate(p.mu_P,I,p.K_I_P,C-y,p.K_N_P)-phyto_loss(y,p)
+            profile.append(y); f=b.a*(u0-u)+u*r
+            if i<L-1: u0,u=u,u-f/b.a
+            if not np.isfinite(u): return None if return_profile else (1. if u>0 else -1.)
+        return np.array(profile) if return_profile else -f
+    def valid(P):
+        if P is None or min(P)<=0 or max(P)>C: return False
+        _,_,GP=b.rates(M,0.,P,C-P)
+        return np.max(np.abs(GP-phyto_loss(P,p)+(b.A@P)/P))<=2e-9 and np.max(np.abs(P*(GP-phyto_loss(P,p))+b.A@P))<=2e-9
+    try:
+        x=brentq(shot,0.,C,xtol=max(5e-324,1e-14*C),rtol=4*np.finfo(float).eps)
+        P=shot(x,True)
+        if valid(P): return P
+    except (ValueError,ArithmeticError): pass
+    # Stable boundary-value fallback, with analytic profile Jacobian.
+    floor=max(1e-14, C*1e-14); ceil=C*(1-1e-14)
+    if floor>=ceil: raise RuntimeError('Positive P branch too close to extinction')
+    starts=[]
+    if hint is not None: starts.append(np.asarray(hint))
+    starts.extend(C*f*np.exp(-b.depth/p.H) for f in (.1,.5,.9,.01))
+    for q in starts:
+        x=np.log(np.clip(q,floor*1.01,ceil*.999999))
+        fit=least_squares(lambda z:b.profile_residual(z,False,False)[:L] if M==0 else _fixed_m_profile(b,M,z),x,
+            jac=(lambda z:b.profile_residual(z,False,False,True)[:L]) if M==0 else (lambda z:b.profile_residual(np.r_[z,M/p.N_wc],True,False,True)[:L,:L]),
+            bounds=(np.log(floor),np.log(ceil)),xtol=1e-12,ftol=1e-12,gtol=1e-12,max_nfev=120)
+        P=np.exp(fit.x)
+        if valid(P): return P
+    raise RuntimeError('Positive fixed-M P profile unresolved; use full-profile fallback')
+
+
+def _fixed_m_profile(b,M,z):
+    P=np.exp(z); N=(b.p.N_wc-M)/b.p.H-P
+    _,_,GP=b.rates(M,0.,P,N)
+    return GP-phyto_loss(P,b.p)+(b.A@P)/P
+
+
+def surface_candidates(b,mode='fast'):
+    """Find P-resident candidates. Return (candidates, fallback_required).
+
+    No-DON: nested scalar search over M; DON: dimension <=3 with surface
+    coordinates. Candidate acceptance always belongs to the original backend.
+    """
+    from scipy.linalg import eigvalsh_tridiagonal
+    from scipy.optimize import least_squares
+    p=b.p; C=p.N_wc/p.H; out=[]; unresolved=False
+    if C<=0: return out,False
+    I,_,_=b.light(0.,0.,np.zeros(b.L)); r=production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
+    if eigvalsh_tridiagonal(b.A.diagonal()+r,np.full(b.L-1,b.a),select='i',select_range=(b.L-1,b.L-1))[0]<=0:return out,False
+    if not p.tau_D:
+        cache={}
+        def profile(M):
+            M=float(M)
+            if M not in cache:
+                hint=cache[min(cache,key=lambda q:abs(q-M))] if cache else None
+                cache[M]=unique_phyto_profile(b,M,hint=hint)
+            return cache[M]
+        try:
+            P=profile(0.)
+            if np.min(P)>0:
+                out.extend([('P',0.,P,False),('SP',0.,P,True)])
+                I,_,_=b.light(0.,0.,np.zeros(b.L))
+                def inv(M):
+                    r=production_rate(p.mu_P,I,p.K_I_P,(p.N_wc-M)/p.H,p.K_N_P)-phyto_loss(0.,p)
+                    return float(eigvalsh_tridiagonal(b.A.diagonal()+r,np.full(b.L-1,b.a),select='i',select_range=(b.L-1,b.L-1))[0])
+                upper=brentq(inv,0.,p.N_wc,xtol=1e-12)
+                cache[upper]=np.zeros(b.L)  # exact extinction endpoint of the positive branch
+                for with_S in (False,True):
+                    def f(M):
+                        P=profile(M); S,D,N=b.reconstruct(M,P,with_S)
+                        GM,_,_=b.rates(M,S,P,N,D=D)
+                        return float(GM-p.m_M-grazing(S,p))
+                    for M in scalar_roots(f,0.,upper,grid_points=33 if mode=='fast' else 129,refinement_levels=1,residual_tol=2e-10):
+                        P=profile(M)
+                        if M>0 and min(P)>0: out.append(('MSP' if with_S else 'MP',M,P,with_S))
+        except (ValueError,RuntimeError,ArithmeticError,np.linalg.LinAlgError): unresolved=True
+        return out,unresolved
+    # DON: P1 and D1, plus M on M-resident faces. Bounds use inventory.
+    # Ill-conditioned single shooting cannot replace the established profile
+    # solver; keep it as an independent audit for DON until benchmarked.
+    from dataclasses import replace
+    try:proposals=solve_equilibria(replace(p,k_D=0.),grid_points=65,refinement_levels=0)
+    except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError):proposals=[]
+    for with_M in (False,True):
+        for with_S in ((False,True) if with_M else (False,)):
+            dim=2+int(with_M); label=('M' if with_M else '')+('S' if with_S else '')+'P'
+            def unpack(x): return (p.N_wc*x[0],C*x[1],C*x[2]) if with_M else (0.,C*x[0],C*x[1])
+            def fun(x):
+                try:
+                    r,*_=surface_residual(b,*unpack(x),with_M=with_M,with_S=with_S)
+                    return r/np.r_[1.,max(1.,C),[1.] if with_M else []]
+                except (ValueError,ArithmeticError): return np.full(dim,1e3)
+            starts=[([m,q,d] if with_M else [q,d]) for m in ((.1,.5,.8) if with_M else (0.,)) for q,d in ((.02,.1),(.1,.2),(.35,.25),(.05,.6))]
+            # Uniform mixed-box equilibria provide feasible surface guesses.
+            # Use nonshading mixed proposals even for k_D>0; the actual shooting
+            # residual always evaluates the true k_D and benthic recycling.
+            for e in proposals:
+                if e.community==label:
+                    M,S,P,D=e.biomass
+                    starts.insert(0,[M/p.N_wc,P/C,D/C] if with_M else [P/C,D/C])
+            for x in starts:
+                try:
+                    fit=least_squares(fun,x,bounds=(np.full(dim,1e-12),np.ones(dim)),max_nfev=60 if mode=='fast' else 150,ftol=1e-11,xtol=1e-11,gtol=1e-11)
+                    if np.max(abs(fun(fit.x)))>1e-9: continue
+                    M,P1,D1=unpack(fit.x); _,P,D,N,S=surface_residual(b,M,P1,D1,with_M=with_M,with_S=with_S)
+                    out.append((label,M,P,with_S))
+                    if not with_M: out.append(('SP',M,P,True))
+                except (ValueError,ArithmeticError,np.linalg.LinAlgError): continue
+    return out,True
+
+class EquilibriumSearchResult(list):
+    """List-compatible equilibria with per-call, thread-safe coverage metadata."""
+    def __init__(self,items=(),*,certification=None,mode='fast'):
+        super().__init__(items);self.certification=certification;self.mode=mode

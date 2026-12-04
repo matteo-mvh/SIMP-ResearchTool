@@ -1,0 +1,17 @@
+# Seagrass recovery & persistence
+
+Four Create Job cards: Environmental conditions; Interaction thresholds (thresholds, probability curves, two-interaction robustness maps); Different grazing formulations; Restoration (disabled placeholder). Each enabled card has its own manifest and entrypoint. All use the same evaluator, backend and shared equations. The previous sensitivity worker protocol is reused without altering its numerical path.
+
+## Metrics
+
+Invasion is assessed at equilibria lacking S, attracting in the invariant S=0 face. The Jacobian loses only the S row and column; all other ecological and vertical perturbations remain. The invasion eigenvalue comes from `backend.invasion`. All detected face-stable resident rates must be strictly positive for a positive invasion classification, or strictly negative for a negative classification. Mixed signs, marginal residents, no resident equilibrium and incomplete requested certification are unresolved. Individual resident labels and min/max invasion rates are exported. Persistence is detection of a strictly stable full-system equilibrium with S above the user-defined biomass cutoff. A detected positive remains valid when other roots are unresolved; no detected stable S state is not a mathematical proof of impossibility. No periodic attractors are searched.
+
+## Ensemble design
+
+Include/exclude background ranges using the sensitivity controls. Selected focal values, conditioning values and selected grazing formulations override the corresponding sampled values for the particular experiment. All experiments use the same LHS sample rows. `H` may be a focal parameter; when also the conditioning axis it is swept once, unconditioned. Logarithmic K_z is available for multilayer runs only. The six grazing combinations use the existing switches, matched at P_ref and K_G_S. The default I_0, tau_D and k_D sweep ranges are exploratory, not literature-derived. Fast and Thorough work with the earlier and surface-reduced backends; Certified requires the surface-solver update. Certified does not certify local eigenvalues, only reported root coverage.
+
+## Outputs
+
+`background_samples.csv`, `point_metrics.csv`, `threshold_brackets.csv`, `threshold_summary.csv`, `probability_bounds.csv`, `summary.json` plus paired PNG/PDF figures. Threshold bisection starts from every resolved change on the coarse grid; finite scans can miss narrow regions, or intervals with only unknown classifications. Multiple, all-yes, all-no, opposite-direction and unresolved profiles are excluded from the conditional median and counted separately. Threshold plots show both loss and gain directions, with the denominator annotated. Probability plots show the detected-yes fraction over all samples and upper bound allowing every unresolved sample to be yes. Maps show detected-yes and unresolved fractions for both invasion and persistence. These bounds do not capture undetected roots or sampling-distribution uncertainty. They are ensemble fractions, not empirical probabilities. Full run configuration remains indexed as a seed; individual evaluated grid points are exported, not automatically inserted as thousands of library seeds.
+
+Use small ensembles and coarse grids for initial tests, then increase. A 2,000,000 coarse-solve limit guards accidental oversized runs; refinements add further solves. Existing solver runtime and root coverage remain limiting, especially with layers and DON. This installer does not change model equations.

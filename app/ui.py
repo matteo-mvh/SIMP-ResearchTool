@@ -50,7 +50,7 @@ def human_date(iso):
     except (ValueError,TypeError): return str(iso)[:16]
 
 
-TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid'))
+TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid')) | frozenset(('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'))
 
 
 def button(parent,text,cmd,primary=False,**kwargs):
@@ -315,9 +315,12 @@ class Application(tk.Tk):
             label(self.body,'No valid analysis manifests found.',12,bg=C['bg']).pack(anchor='w');return
         groups={}
         for spec in self.analyses.values():groups.setdefault(spec.group,[]).append(spec)
-        preferred=('Continuation','Time series Analysis','Sensitivity')
+        preferred=('Continuation','Time series Analysis','Sensitivity','Seagrass Recovery & Persistence')
         for group in sorted(groups,key=lambda name:(preferred.index(name) if name in preferred else len(preferred),name)):
             specs=groups[group]
+            if group=='Seagrass Recovery & Persistence':
+                order=('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing', 'seagrass_restoration')
+                specs=sorted(specs,key=lambda s:order.index(s.id) if s.id in order else len(order))
             label(self.body,group.upper(),10,True,muted=True,bg=C['bg']).pack(anchor='w',pady=(10,8))
             strip=tk.Frame(self.body,bg=C['bg']);strip.pack(fill='x')
             strip.columnconfigure(0,weight=1,uniform='analysis_cards');strip.columnconfigure(1,weight=1,uniform='analysis_cards')
@@ -333,7 +336,7 @@ class Application(tk.Tk):
                 if not enabled:
                     for widget in (p,title,desc): widget.configure(bg='#eeeeee')
                     title.configure(fg='#777777',text=spec.name)
-                    desc.configure(fg='#777777',text='Awaiting backend verification')
+                    desc.configure(fg='#777777',text='Planned: minimum initial seagrass biomass for successful restoration' if spec.id=='seagrass_restoration' else 'Awaiting backend verification')
                     continue
                 for widget in (p,title,desc):widget.bind('<Button-1>',lambda e,s=spec:self.show_job_form(s))
 
@@ -352,6 +355,10 @@ class Application(tk.Tk):
         self.page_canvas.yview_moveto(0)
         self.head_title.configure(text='Create job  /  '+spec.name)
         self.after_idle(self._resize_page)
+        if spec.form == 'seagrass_recovery':
+            from app.seagrass_form import SeagrassForm
+            SeagrassForm(self.body,self,spec,seed_id).pack(fill='both',expand=True)
+            return
         if spec.form == 'sensitivity':
             from app.sensitivity_form import SensitivityForm
             SensitivityForm(self.body,self,spec,seed_id).pack(fill='both',expand=True)
