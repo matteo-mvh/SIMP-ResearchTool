@@ -1,0 +1,1665 @@
+group,sample,focal,context,formulation,metric,status,first,last,transitions
+0,2,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 131.38020833333331, ""hi"": 132.40885416666666, ""direction"": -1}]"
+0,2,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,3,N_wc,2.0,Current formulation,invasion,all_no,0,0,[]
+0,3,N_wc,2.0,Current formulation,persistence,all_no,0,0,[]
+0,6,N_wc,2.0,Current formulation,invasion,all_yes,1,1,[]
+0,6,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,7,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 145.78125, ""hi"": 146.80989583333331, ""direction"": -1}]"
+0,7,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,0,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 116.97916666666666, ""hi"": 118.0078125, ""direction"": -1}]"
+0,0,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,1,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 152.98177083333331, ""hi"": 154.01041666666666, ""direction"": -1}]"
+0,1,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,4,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 327.8515625, ""hi"": 328.8802083333333, ""direction"": -1}]"
+0,4,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 327.8515625, ""hi"": 328.8802083333333, ""direction"": -1}]"
+0,5,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+0,5,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+0,12,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+0,12,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+0,13,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 165.32552083333331, ""hi"": 166.35416666666666, ""direction"": -1}]"
+0,13,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 165.32552083333331, ""hi"": 166.35416666666666, ""direction"": -1}]"
+0,10,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 259.9609375, ""hi"": 260.9895833333333, ""direction"": -1}]"
+0,10,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 259.9609375, ""hi"": 260.9895833333333, ""direction"": -1}]"
+0,11,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 72.74739583333333, ""hi"": 73.77604166666666, ""direction"": -1}]"
+0,11,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 72.74739583333333, ""hi"": 73.77604166666666, ""direction"": -1}]"
+0,8,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 127.265625, ""hi"": 128.29427083333331, ""direction"": -1}]"
+0,8,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,9,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 78.91927083333333, ""hi"": 79.94791666666666, ""direction"": -1}]"
+0,9,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 78.91927083333333, ""hi"": 79.94791666666666, ""direction"": -1}]"
+0,14,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 208.52864583333331, ""hi"": 209.55729166666666, ""direction"": -1}]"
+0,14,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 208.52864583333331, ""hi"": 209.55729166666666, ""direction"": -1}]"
+0,15,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 314.47916666666663, ""hi"": 315.5078125, ""direction"": -1}]"
+0,15,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,18,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 174.58333333333331, ""hi"": 175.61197916666666, ""direction"": -1}]"
+0,18,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,19,N_wc,2.0,Current formulation,invasion,all_yes,1,1,[]
+0,19,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,16,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 275.390625, ""hi"": 276.4192708333333, ""direction"": -1}]"
+0,16,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 275.390625, ""hi"": 276.4192708333333, ""direction"": -1}]"
+0,17,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 146.80989583333331, ""hi"": 147.83854166666666, ""direction"": -1}]"
+0,17,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,20,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 270.2473958333333, ""hi"": 271.27604166666663, ""direction"": -1}]"
+0,20,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,21,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 251.73177083333331, ""hi"": 252.76041666666666, ""direction"": -1}]"
+0,21,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 251.73177083333331, ""hi"": 252.76041666666666, ""direction"": -1}]"
+0,26,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+0,26,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+0,27,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 96.40625, ""hi"": 97.43489583333333, ""direction"": -1}]"
+0,27,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 96.40625, ""hi"": 97.43489583333333, ""direction"": -1}]"
+0,24,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 144.75260416666666, ""hi"": 145.78125, ""direction"": -1}]"
+0,24,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 144.75260416666666, ""hi"": 145.78125, ""direction"": -1}]"
+0,25,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 118.0078125, ""hi"": 119.03645833333333, ""direction"": -1}]"
+0,25,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,22,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 31.601562499999996, ""hi"": 32.63020833333333, ""direction"": -1}]"
+0,22,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 216.7578125, ""hi"": 217.78645833333331, ""direction"": -1}]"
+0,23,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 143.72395833333331, ""hi"": 144.75260416666666, ""direction"": -1}]"
+0,23,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 143.72395833333331, ""hi"": 144.75260416666666, ""direction"": -1}]"
+0,30,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 234.24479166666666, ""hi"": 235.2734375, ""direction"": -1}]"
+0,30,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 234.24479166666666, ""hi"": 235.2734375, ""direction"": -1}]"
+0,31,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+0,31,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+0,28,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+0,28,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+0,29,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 128.29427083333331, ""hi"": 129.32291666666666, ""direction"": -1}]"
+0,29,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,32,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 797.9427083333333, ""hi"": 798.9713541666666, ""direction"": -1}]"
+0,32,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,33,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 88.17708333333333, ""hi"": 89.20572916666666, ""direction"": -1}]"
+0,33,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 88.17708333333333, ""hi"": 89.20572916666666, ""direction"": -1}]"
+0,36,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+0,36,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+0,37,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+0,37,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+0,40,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+0,40,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+0,41,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 113.89322916666666, ""hi"": 114.921875, ""direction"": -1}]"
+0,41,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 113.89322916666666, ""hi"": 114.921875, ""direction"": -1}]"
+0,34,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+0,34,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+0,35,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 138.58072916666666, ""hi"": 139.609375, ""direction"": -1}]"
+0,35,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 138.58072916666666, ""hi"": 139.609375, ""direction"": -1}]"
+0,38,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 284.6484375, ""hi"": 285.6770833333333, ""direction"": -1}]"
+0,38,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,39,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 742.3958333333333, ""hi"": 743.4244791666666, ""direction"": -1}]"
+0,39,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 742.3958333333333, ""hi"": 743.4244791666666, ""direction"": -1}]"
+0,42,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 202.35677083333331, ""hi"": 203.38541666666666, ""direction"": -1}]"
+0,42,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,43,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 590.15625, ""hi"": 591.1848958333333, ""direction"": -1}]"
+0,43,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 590.15625, ""hi"": 591.1848958333333, ""direction"": -1}]"
+0,44,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 141.66666666666666, ""hi"": 142.6953125, ""direction"": -1}]"
+0,44,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 141.66666666666666, ""hi"": 142.6953125, ""direction"": -1}]"
+0,45,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 315.5078125, ""hi"": 316.5364583333333, ""direction"": -1}]"
+0,45,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,46,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 98.46354166666666, ""hi"": 99.4921875, ""direction"": -1}]"
+0,46,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 98.46354166666666, ""hi"": 99.4921875, ""direction"": -1}]"
+0,47,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 115.95052083333333, ""hi"": 116.97916666666666, ""direction"": -1}]"
+0,47,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,48,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 260.9895833333333, ""hi"": 262.01822916666663, ""direction"": -1}]"
+0,48,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,49,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 249.67447916666666, ""hi"": 250.703125, ""direction"": -1}]"
+0,49,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,50,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 208.52864583333331, ""hi"": 209.55729166666666, ""direction"": -1}]"
+0,50,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,51,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 231.15885416666666, ""hi"": 232.1875, ""direction"": -1}]"
+0,51,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 231.15885416666666, ""hi"": 232.1875, ""direction"": -1}]"
+0,54,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 228.07291666666666, ""hi"": 229.1015625, ""direction"": -1}]"
+0,54,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 228.07291666666666, ""hi"": 229.1015625, ""direction"": -1}]"
+0,55,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+0,55,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+0,52,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 481.11979166666663, ""hi"": 482.1484375, ""direction"": -1}]"
+0,52,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,53,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 456.43229166666663, ""hi"": 457.4609375, ""direction"": -1}]"
+0,53,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 456.43229166666663, ""hi"": 457.4609375, ""direction"": -1}]"
+0,56,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 273.3333333333333, ""hi"": 274.36197916666663, ""direction"": -1}]"
+0,56,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 273.3333333333333, ""hi"": 274.36197916666663, ""direction"": -1}]"
+0,57,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 370.02604166666663, ""hi"": 371.0546875, ""direction"": -1}]"
+0,57,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,58,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 196.18489583333331, ""hi"": 197.21354166666666, ""direction"": -1}]"
+0,58,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,59,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 69.66145833333333, ""hi"": 70.69010416666666, ""direction"": -1}]"
+0,59,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 69.66145833333333, ""hi"": 70.69010416666666, ""direction"": -1}]"
+0,62,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 220.87239583333331, ""hi"": 221.90104166666666, ""direction"": -1}]"
+0,62,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 220.87239583333331, ""hi"": 221.90104166666666, ""direction"": -1}]"
+0,63,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 221.90104166666666, ""hi"": 222.9296875, ""direction"": -1}]"
+0,63,N_wc,2.0,Current formulation,persistence,all_yes,1,1,[]
+0,60,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 518.1510416666666, ""hi"": 519.1796875, ""direction"": -1}]"
+0,60,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 518.1510416666666, ""hi"": 519.1796875, ""direction"": -1}]"
+0,61,N_wc,2.0,Current formulation,invasion,single,1,0,"[{""lo"": 488.32031249999994, ""hi"": 489.34895833333326, ""direction"": -1}]"
+0,61,N_wc,2.0,Current formulation,persistence,single,1,0,"[{""lo"": 488.32031249999994, ""hi"": 489.34895833333326, ""direction"": -1}]"
+1,2,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 125.20833333333333, ""hi"": 126.23697916666666, ""direction"": -1}]"
+1,2,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,3,N_wc,2.5,Current formulation,invasion,all_no,0,0,[]
+1,3,N_wc,2.5,Current formulation,persistence,all_no,0,0,[]
+1,4,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 310.3645833333333, ""hi"": 311.39322916666663, ""direction"": -1}]"
+1,4,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 310.3645833333333, ""hi"": 311.39322916666663, ""direction"": -1}]"
+1,5,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+1,5,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+1,0,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+1,0,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+1,1,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 146.80989583333331, ""hi"": 147.83854166666666, ""direction"": -1}]"
+1,1,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,6,N_wc,2.5,Current formulation,invasion,all_yes,1,1,[]
+1,6,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,7,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 138.58072916666666, ""hi"": 139.609375, ""direction"": -1}]"
+1,7,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,10,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 253.7890625, ""hi"": 254.81770833333331, ""direction"": -1}]"
+1,10,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 253.7890625, ""hi"": 254.81770833333331, ""direction"": -1}]"
+1,11,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+1,11,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+1,8,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 123.15104166666666, ""hi"": 124.1796875, ""direction"": -1}]"
+1,8,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,9,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 72.74739583333333, ""hi"": 73.77604166666666, ""direction"": -1}]"
+1,9,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 72.74739583333333, ""hi"": 73.77604166666666, ""direction"": -1}]"
+1,12,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+1,12,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+1,13,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 156.06770833333331, ""hi"": 157.09635416666666, ""direction"": -1}]"
+1,13,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 156.06770833333331, ""hi"": 157.09635416666666, ""direction"": -1}]"
+1,14,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 194.12760416666666, ""hi"": 195.15625, ""direction"": -1}]"
+1,14,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 194.12760416666666, ""hi"": 195.15625, ""direction"": -1}]"
+1,15,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 293.90625, ""hi"": 294.9348958333333, ""direction"": -1}]"
+1,15,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 293.90625, ""hi"": 294.9348958333333, ""direction"": -1}]"
+1,18,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 167.3828125, ""hi"": 168.41145833333331, ""direction"": -1}]"
+1,18,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,19,N_wc,2.5,Current formulation,invasion,all_yes,1,1,[]
+1,19,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,16,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 262.01822916666663, ""hi"": 263.046875, ""direction"": -1}]"
+1,16,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 262.01822916666663, ""hi"": 263.046875, ""direction"": -1}]"
+1,17,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 138.58072916666666, ""hi"": 139.609375, ""direction"": -1}]"
+1,17,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,22,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+1,22,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+1,23,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 137.55208333333331, ""hi"": 138.58072916666666, ""direction"": -1}]"
+1,23,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 137.55208333333331, ""hi"": 138.58072916666666, ""direction"": -1}]"
+1,20,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 259.9609375, ""hi"": 260.9895833333333, ""direction"": -1}]"
+1,20,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,21,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 246.58854166666666, ""hi"": 247.6171875, ""direction"": -1}]"
+1,21,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 246.58854166666666, ""hi"": 247.6171875, ""direction"": -1}]"
+1,28,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+1,28,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+1,29,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 121.09375, ""hi"": 122.12239583333333, ""direction"": -1}]"
+1,29,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,26,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+1,26,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+1,27,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 91.26302083333333, ""hi"": 92.29166666666666, ""direction"": -1}]"
+1,27,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 91.26302083333333, ""hi"": 92.29166666666666, ""direction"": -1}]"
+1,24,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+1,24,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+1,25,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 110.80729166666666, ""hi"": 111.8359375, ""direction"": -1}]"
+1,25,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,30,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 194.12760416666666, ""hi"": 195.15625, ""direction"": -1}]"
+1,30,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 194.12760416666666, ""hi"": 195.15625, ""direction"": -1}]"
+1,31,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+1,31,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+1,32,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 750.625, ""hi"": 751.6536458333333, ""direction"": -1}]"
+1,32,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,33,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+1,33,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+1,36,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 48.05989583333333, ""hi"": 49.088541666666664, ""direction"": -1}]"
+1,36,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 48.05989583333333, ""hi"": 49.088541666666664, ""direction"": -1}]"
+1,37,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 87.1484375, ""hi"": 88.17708333333333, ""direction"": -1}]"
+1,37,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 87.1484375, ""hi"": 88.17708333333333, ""direction"": -1}]"
+1,34,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+1,34,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+1,35,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+1,35,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+1,40,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+1,40,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+1,41,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 104.63541666666666, ""hi"": 105.6640625, ""direction"": -1}]"
+1,41,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 104.63541666666666, ""hi"": 105.6640625, ""direction"": -1}]"
+1,38,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 269.21875, ""hi"": 270.2473958333333, ""direction"": -1}]"
+1,38,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,39,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 709.4791666666666, ""hi"": 710.5078125, ""direction"": -1}]"
+1,39,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 709.4791666666666, ""hi"": 710.5078125, ""direction"": -1}]"
+1,42,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 192.0703125, ""hi"": 193.09895833333331, ""direction"": -1}]"
+1,42,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,43,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 544.8958333333333, ""hi"": 545.9244791666666, ""direction"": -1}]"
+1,43,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 544.8958333333333, ""hi"": 545.9244791666666, ""direction"": -1}]"
+1,44,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 131.38020833333331, ""hi"": 132.40885416666666, ""direction"": -1}]"
+1,44,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 131.38020833333331, ""hi"": 132.40885416666666, ""direction"": -1}]"
+1,45,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 292.87760416666663, ""hi"": 293.90625, ""direction"": -1}]"
+1,45,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,46,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+1,46,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+1,47,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 109.77864583333333, ""hi"": 110.80729166666666, ""direction"": -1}]"
+1,47,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,50,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 198.2421875, ""hi"": 199.27083333333331, ""direction"": -1}]"
+1,50,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,51,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 218.81510416666666, ""hi"": 219.84375, ""direction"": -1}]"
+1,51,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 218.81510416666666, ""hi"": 219.84375, ""direction"": -1}]"
+1,52,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 455.4036458333333, ""hi"": 456.43229166666663, ""direction"": -1}]"
+1,52,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,53,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 423.515625, ""hi"": 424.5442708333333, ""direction"": -1}]"
+1,53,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 423.515625, ""hi"": 424.5442708333333, ""direction"": -1}]"
+1,54,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 201.328125, ""hi"": 202.35677083333331, ""direction"": -1}]"
+1,54,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 201.328125, ""hi"": 202.35677083333331, ""direction"": -1}]"
+1,55,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 20.286458333333332, ""hi"": 21.315104166666664, ""direction"": -1}]"
+1,55,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 20.286458333333332, ""hi"": 21.315104166666664, ""direction"": -1}]"
+1,48,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 248.64583333333331, ""hi"": 249.67447916666666, ""direction"": -1}]"
+1,48,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,49,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 235.2734375, ""hi"": 236.30208333333331, ""direction"": -1}]"
+1,49,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,56,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 253.7890625, ""hi"": 254.81770833333331, ""direction"": -1}]"
+1,56,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 253.7890625, ""hi"": 254.81770833333331, ""direction"": -1}]"
+1,57,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 339.16666666666663, ""hi"": 340.1953125, ""direction"": -1}]"
+1,57,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 339.16666666666663, ""hi"": 340.1953125, ""direction"": -1}]"
+1,60,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 493.46354166666663, ""hi"": 494.49218749999994, ""direction"": -1}]"
+1,60,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 493.46354166666663, ""hi"": 494.49218749999994, ""direction"": -1}]"
+1,61,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 444.08854166666663, ""hi"": 445.1171875, ""direction"": -1}]"
+1,61,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 444.08854166666663, ""hi"": 445.1171875, ""direction"": -1}]"
+1,62,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 214.70052083333331, ""hi"": 215.72916666666666, ""direction"": -1}]"
+1,62,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 214.70052083333331, ""hi"": 215.72916666666666, ""direction"": -1}]"
+1,63,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 213.671875, ""hi"": 214.70052083333331, ""direction"": -1}]"
+1,63,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,58,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 188.984375, ""hi"": 190.01302083333331, ""direction"": -1}]"
+1,58,N_wc,2.5,Current formulation,persistence,all_yes,1,1,[]
+1,59,N_wc,2.5,Current formulation,invasion,single,1,0,"[{""lo"": 64.51822916666666, ""hi"": 65.546875, ""direction"": -1}]"
+1,59,N_wc,2.5,Current formulation,persistence,single,1,0,"[{""lo"": 64.51822916666666, ""hi"": 65.546875, ""direction"": -1}]"
+2,2,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 116.97916666666666, ""hi"": 118.0078125, ""direction"": -1}]"
+2,2,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 116.97916666666666, ""hi"": 118.0078125, ""direction"": -1}]"
+2,3,N_wc,3.0,Current formulation,invasion,all_no,0,0,[]
+2,3,N_wc,3.0,Current formulation,persistence,all_no,0,0,[]
+2,0,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+2,0,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+2,1,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 139.609375, ""hi"": 140.63802083333331, ""direction"": -1}]"
+2,1,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,6,N_wc,3.0,Current formulation,invasion,all_yes,1,1,[]
+2,6,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,7,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+2,7,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,4,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 292.87760416666663, ""hi"": 293.90625, ""direction"": -1}]"
+2,4,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 546.953125, ""hi"": 547.9817708333333, ""direction"": -1}]"
+2,5,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+2,5,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+2,8,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 119.03645833333333, ""hi"": 120.06510416666666, ""direction"": -1}]"
+2,8,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,9,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+2,9,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+2,10,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 245.55989583333331, ""hi"": 246.58854166666666, ""direction"": -1}]"
+2,10,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 245.55989583333331, ""hi"": 246.58854166666666, ""direction"": -1}]"
+2,11,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+2,11,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+2,14,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 179.7265625, ""hi"": 180.75520833333331, ""direction"": -1}]"
+2,14,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 179.7265625, ""hi"": 180.75520833333331, ""direction"": -1}]"
+2,15,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 271.27604166666663, ""hi"": 272.3046875, ""direction"": -1}]"
+2,15,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 271.27604166666663, ""hi"": 272.3046875, ""direction"": -1}]"
+2,12,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+2,12,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+2,13,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 146.80989583333331, ""hi"": 147.83854166666666, ""direction"": -1}]"
+2,13,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 146.80989583333331, ""hi"": 147.83854166666666, ""direction"": -1}]"
+2,18,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 159.15364583333331, ""hi"": 160.18229166666666, ""direction"": -1}]"
+2,18,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,19,N_wc,3.0,Current formulation,invasion,all_yes,1,1,[]
+2,19,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,16,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 248.64583333333331, ""hi"": 249.67447916666666, ""direction"": -1}]"
+2,16,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 248.64583333333331, ""hi"": 249.67447916666666, ""direction"": -1}]"
+2,17,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+2,17,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,22,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+2,22,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+2,23,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 132.40885416666666, ""hi"": 133.4375, ""direction"": -1}]"
+2,23,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 132.40885416666666, ""hi"": 133.4375, ""direction"": -1}]"
+2,28,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 73.77604166666666, ""hi"": 74.8046875, ""direction"": -1}]"
+2,28,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 73.77604166666666, ""hi"": 74.8046875, ""direction"": -1}]"
+2,29,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 113.89322916666666, ""hi"": 114.921875, ""direction"": -1}]"
+2,29,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,24,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 127.265625, ""hi"": 128.29427083333331, ""direction"": -1}]"
+2,24,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 127.265625, ""hi"": 128.29427083333331, ""direction"": -1}]"
+2,25,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 102.578125, ""hi"": 103.60677083333333, ""direction"": -1}]"
+2,25,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,20,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 247.6171875, ""hi"": 248.64583333333331, ""direction"": -1}]"
+2,20,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,21,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 241.4453125, ""hi"": 242.47395833333331, ""direction"": -1}]"
+2,21,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 241.4453125, ""hi"": 242.47395833333331, ""direction"": -1}]"
+2,26,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+2,26,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+2,27,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 85.09114583333333, ""hi"": 86.11979166666666, ""direction"": -1}]"
+2,27,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 85.09114583333333, ""hi"": 86.11979166666666, ""direction"": -1}]"
+2,30,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 154.01041666666666, ""hi"": 155.0390625, ""direction"": -1}]"
+2,30,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 154.01041666666666, ""hi"": 155.0390625, ""direction"": -1}]"
+2,31,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 68.6328125, ""hi"": 69.66145833333333, ""direction"": -1}]"
+2,31,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 68.6328125, ""hi"": 69.66145833333333, ""direction"": -1}]"
+2,34,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+2,34,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+2,35,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 121.09375, ""hi"": 122.12239583333333, ""direction"": -1}]"
+2,35,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 121.09375, ""hi"": 122.12239583333333, ""direction"": -1}]"
+2,32,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 702.2786458333333, ""hi"": 703.3072916666666, ""direction"": -1}]"
+2,32,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,33,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 83.03385416666666, ""hi"": 84.0625, ""direction"": -1}]"
+2,33,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 83.03385416666666, ""hi"": 84.0625, ""direction"": -1}]"
+2,36,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+2,36,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+2,37,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+2,37,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+2,40,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 124.1796875, ""hi"": 125.20833333333333, ""direction"": -1}]"
+2,40,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 124.1796875, ""hi"": 125.20833333333333, ""direction"": -1}]"
+2,41,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 95.37760416666666, ""hi"": 96.40625, ""direction"": -1}]"
+2,41,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 95.37760416666666, ""hi"": 96.40625, ""direction"": -1}]"
+2,38,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 253.7890625, ""hi"": 254.81770833333331, ""direction"": -1}]"
+2,38,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,39,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 675.5338541666666, ""hi"": 676.5625, ""direction"": -1}]"
+2,39,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 675.5338541666666, ""hi"": 676.5625, ""direction"": -1}]"
+2,44,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 119.03645833333333, ""hi"": 120.06510416666666, ""direction"": -1}]"
+2,44,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 119.03645833333333, ""hi"": 120.06510416666666, ""direction"": -1}]"
+2,45,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 268.19010416666663, ""hi"": 269.21875, ""direction"": -1}]"
+2,45,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,42,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 179.7265625, ""hi"": 180.75520833333331, ""direction"": -1}]"
+2,42,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,43,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 499.63541666666663, ""hi"": 500.66406249999994, ""direction"": -1}]"
+2,43,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 499.63541666666663, ""hi"": 500.66406249999994, ""direction"": -1}]"
+2,46,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 90.234375, ""hi"": 91.26302083333333, ""direction"": -1}]"
+2,46,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 90.234375, ""hi"": 91.26302083333333, ""direction"": -1}]"
+2,47,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 103.60677083333333, ""hi"": 104.63541666666666, ""direction"": -1}]"
+2,47,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,50,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 186.92708333333331, ""hi"": 187.95572916666666, ""direction"": -1}]"
+2,50,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,51,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 206.47135416666666, ""hi"": 207.5, ""direction"": -1}]"
+2,51,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 206.47135416666666, ""hi"": 207.5, ""direction"": -1}]"
+2,52,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 428.65885416666663, ""hi"": 429.6875, ""direction"": -1}]"
+2,52,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,53,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 389.5703125, ""hi"": 390.5989583333333, ""direction"": -1}]"
+2,53,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 389.5703125, ""hi"": 390.5989583333333, ""direction"": -1}]"
+2,56,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 232.1875, ""hi"": 233.21614583333331, ""direction"": -1}]"
+2,56,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 232.1875, ""hi"": 233.21614583333331, ""direction"": -1}]"
+2,57,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 308.30729166666663, ""hi"": 309.3359375, ""direction"": -1}]"
+2,57,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 308.30729166666663, ""hi"": 309.3359375, ""direction"": -1}]"
+2,54,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 174.58333333333331, ""hi"": 175.61197916666666, ""direction"": -1}]"
+2,54,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 174.58333333333331, ""hi"": 175.61197916666666, ""direction"": -1}]"
+2,55,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 18.229166666666664, ""hi"": 19.2578125, ""direction"": -1}]"
+2,55,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 18.229166666666664, ""hi"": 19.2578125, ""direction"": -1}]"
+2,60,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 466.71875, ""hi"": 467.7473958333333, ""direction"": -1}]"
+2,60,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 466.71875, ""hi"": 467.7473958333333, ""direction"": -1}]"
+2,61,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 398.828125, ""hi"": 399.8567708333333, ""direction"": -1}]"
+2,61,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 398.828125, ""hi"": 399.8567708333333, ""direction"": -1}]"
+2,48,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 236.30208333333331, ""hi"": 237.33072916666666, ""direction"": -1}]"
+2,48,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,49,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 219.84375, ""hi"": 220.87239583333331, ""direction"": -1}]"
+2,49,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,62,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 208.52864583333331, ""hi"": 209.55729166666666, ""direction"": -1}]"
+2,62,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 208.52864583333331, ""hi"": 209.55729166666666, ""direction"": -1}]"
+2,63,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 205.44270833333331, ""hi"": 206.47135416666666, ""direction"": -1}]"
+2,63,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,58,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 179.7265625, ""hi"": 180.75520833333331, ""direction"": -1}]"
+2,58,N_wc,3.0,Current formulation,persistence,all_yes,1,1,[]
+2,59,N_wc,3.0,Current formulation,invasion,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+2,59,N_wc,3.0,Current formulation,persistence,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+3,2,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+3,2,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+3,3,N_wc,3.5,Current formulation,invasion,all_no,0,0,[]
+3,3,N_wc,3.5,Current formulation,persistence,all_no,0,0,[]
+3,4,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 274.36197916666663, ""hi"": 275.390625, ""direction"": -1}]"
+3,4,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,5,N_wc,3.5,Current formulation,invasion,all_no,0,0,[]
+3,5,N_wc,3.5,Current formulation,persistence,all_no,0,0,[]
+3,10,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 237.33072916666666, ""hi"": 238.359375, ""direction"": -1}]"
+3,10,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 237.33072916666666, ""hi"": 238.359375, ""direction"": -1}]"
+3,11,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+3,11,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+3,12,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+3,12,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+3,13,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+3,13,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+3,0,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+3,0,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+3,1,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 131.38020833333331, ""hi"": 132.40885416666666, ""direction"": -1}]"
+3,1,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,6,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 748.5677083333333, ""hi"": 749.5963541666666, ""direction"": -1}]"
+3,6,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,7,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 121.09375, ""hi"": 122.12239583333333, ""direction"": -1}]"
+3,7,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,8,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 114.921875, ""hi"": 115.95052083333333, ""direction"": -1}]"
+3,8,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,9,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+3,9,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+3,14,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 165.32552083333331, ""hi"": 166.35416666666666, ""direction"": -1}]"
+3,14,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 165.32552083333331, ""hi"": 166.35416666666666, ""direction"": -1}]"
+3,15,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 245.55989583333331, ""hi"": 246.58854166666666, ""direction"": -1}]"
+3,15,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 245.55989583333331, ""hi"": 246.58854166666666, ""direction"": -1}]"
+3,16,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 233.21614583333331, ""hi"": 234.24479166666666, ""direction"": -1}]"
+3,16,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 233.21614583333331, ""hi"": 234.24479166666666, ""direction"": -1}]"
+3,17,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 122.12239583333333, ""hi"": 123.15104166666666, ""direction"": -1}]"
+3,17,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,18,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 150.92447916666666, ""hi"": 151.953125, ""direction"": -1}]"
+3,18,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,19,N_wc,3.5,Current formulation,invasion,all_yes,1,1,[]
+3,19,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,22,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+3,22,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+3,23,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 126.23697916666666, ""hi"": 127.265625, ""direction"": -1}]"
+3,23,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 126.23697916666666, ""hi"": 127.265625, ""direction"": -1}]"
+3,20,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 235.2734375, ""hi"": 236.30208333333331, ""direction"": -1}]"
+3,20,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,21,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 234.24479166666666, ""hi"": 235.2734375, ""direction"": -1}]"
+3,21,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 234.24479166666666, ""hi"": 235.2734375, ""direction"": -1}]"
+3,24,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 118.0078125, ""hi"": 119.03645833333333, ""direction"": -1}]"
+3,24,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 118.0078125, ""hi"": 119.03645833333333, ""direction"": -1}]"
+3,25,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 93.3203125, ""hi"": 94.34895833333333, ""direction"": -1}]"
+3,25,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,26,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+3,26,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+3,27,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+3,27,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+3,28,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 60.40364583333333, ""hi"": 61.432291666666664, ""direction"": -1}]"
+3,28,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 60.40364583333333, ""hi"": 61.432291666666664, ""direction"": -1}]"
+3,29,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+3,29,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,30,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 112.86458333333333, ""hi"": 113.89322916666666, ""direction"": -1}]"
+3,30,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 112.86458333333333, ""hi"": 113.89322916666666, ""direction"": -1}]"
+3,31,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+3,31,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+3,34,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+3,34,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+3,35,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 110.80729166666666, ""hi"": 111.8359375, ""direction"": -1}]"
+3,35,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 110.80729166666666, ""hi"": 111.8359375, ""direction"": -1}]"
+3,36,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+3,36,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+3,37,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 79.94791666666666, ""hi"": 80.9765625, ""direction"": -1}]"
+3,37,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 79.94791666666666, ""hi"": 80.9765625, ""direction"": -1}]"
+3,32,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 653.9322916666666, ""hi"": 654.9609375, ""direction"": -1}]"
+3,32,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,33,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 79.94791666666666, ""hi"": 80.9765625, ""direction"": -1}]"
+3,33,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 79.94791666666666, ""hi"": 80.9765625, ""direction"": -1}]"
+3,38,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 236.30208333333331, ""hi"": 237.33072916666666, ""direction"": -1}]"
+3,38,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,39,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 641.5885416666666, ""hi"": 642.6171875, ""direction"": -1}]"
+3,39,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 641.5885416666666, ""hi"": 642.6171875, ""direction"": -1}]"
+3,40,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 116.97916666666666, ""hi"": 118.0078125, ""direction"": -1}]"
+3,40,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 116.97916666666666, ""hi"": 118.0078125, ""direction"": -1}]"
+3,41,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 85.09114583333333, ""hi"": 86.11979166666666, ""direction"": -1}]"
+3,41,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 85.09114583333333, ""hi"": 86.11979166666666, ""direction"": -1}]"
+3,42,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 167.3828125, ""hi"": 168.41145833333331, ""direction"": -1}]"
+3,42,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,43,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 453.34635416666663, ""hi"": 454.375, ""direction"": -1}]"
+3,43,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 453.34635416666663, ""hi"": 454.375, ""direction"": -1}]"
+3,44,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+3,44,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+3,45,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 243.50260416666666, ""hi"": 244.53125, ""direction"": -1}]"
+3,45,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,46,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 85.09114583333333, ""hi"": 86.11979166666666, ""direction"": -1}]"
+3,46,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 85.09114583333333, ""hi"": 86.11979166666666, ""direction"": -1}]"
+3,47,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 97.43489583333333, ""hi"": 98.46354166666666, ""direction"": -1}]"
+3,47,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,50,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 174.58333333333331, ""hi"": 175.61197916666666, ""direction"": -1}]"
+3,50,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,51,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 193.09895833333331, ""hi"": 194.12760416666666, ""direction"": -1}]"
+3,51,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 193.09895833333331, ""hi"": 194.12760416666666, ""direction"": -1}]"
+3,52,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 398.828125, ""hi"": 399.8567708333333, ""direction"": -1}]"
+3,52,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 398.828125, ""hi"": 399.8567708333333, ""direction"": -1}]"
+3,53,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 355.625, ""hi"": 356.6536458333333, ""direction"": -1}]"
+3,53,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 355.625, ""hi"": 356.6536458333333, ""direction"": -1}]"
+3,48,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 222.9296875, ""hi"": 223.95833333333331, ""direction"": -1}]"
+3,48,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,49,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 203.38541666666666, ""hi"": 204.4140625, ""direction"": -1}]"
+3,49,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,56,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 209.55729166666666, ""hi"": 210.5859375, ""direction"": -1}]"
+3,56,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 209.55729166666666, ""hi"": 210.5859375, ""direction"": -1}]"
+3,57,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 274.36197916666663, ""hi"": 275.390625, ""direction"": -1}]"
+3,57,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 274.36197916666663, ""hi"": 275.390625, ""direction"": -1}]"
+3,54,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 145.78125, ""hi"": 146.80989583333331, ""direction"": -1}]"
+3,54,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 145.78125, ""hi"": 146.80989583333331, ""direction"": -1}]"
+3,55,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+3,55,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+3,60,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 437.91666666666663, ""hi"": 438.9453125, ""direction"": -1}]"
+3,60,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 437.91666666666663, ""hi"": 438.9453125, ""direction"": -1}]"
+3,61,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 353.5677083333333, ""hi"": 354.59635416666663, ""direction"": -1}]"
+3,61,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 353.5677083333333, ""hi"": 354.59635416666663, ""direction"": -1}]"
+3,58,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 170.46875, ""hi"": 171.49739583333331, ""direction"": -1}]"
+3,58,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+3,59,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+3,59,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+3,62,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 202.35677083333331, ""hi"": 203.38541666666666, ""direction"": -1}]"
+3,62,N_wc,3.5,Current formulation,persistence,single,1,0,"[{""lo"": 202.35677083333331, ""hi"": 203.38541666666666, ""direction"": -1}]"
+3,63,N_wc,3.5,Current formulation,invasion,single,1,0,"[{""lo"": 196.18489583333331, ""hi"": 197.21354166666666, ""direction"": -1}]"
+3,63,N_wc,3.5,Current formulation,persistence,all_yes,1,1,[]
+4,2,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 96.40625, ""hi"": 97.43489583333333, ""direction"": -1}]"
+4,2,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 96.40625, ""hi"": 97.43489583333333, ""direction"": -1}]"
+4,3,N_wc,4.0,Current formulation,invasion,all_no,0,0,[]
+4,3,N_wc,4.0,Current formulation,persistence,all_no,0,0,[]
+4,4,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 255.84635416666666, ""hi"": 256.875, ""direction"": -1}]"
+4,4,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,5,N_wc,4.0,Current formulation,invasion,all_no,0,0,[]
+4,5,N_wc,4.0,Current formulation,persistence,all_no,0,0,[]
+4,0,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+4,0,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+4,1,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 124.1796875, ""hi"": 125.20833333333333, ""direction"": -1}]"
+4,1,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,8,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 109.77864583333333, ""hi"": 110.80729166666666, ""direction"": -1}]"
+4,8,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,9,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 52.174479166666664, ""hi"": 53.203125, ""direction"": -1}]"
+4,9,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 52.174479166666664, ""hi"": 53.203125, ""direction"": -1}]"
+4,10,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 228.07291666666666, ""hi"": 229.1015625, ""direction"": -1}]"
+4,10,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 228.07291666666666, ""hi"": 229.1015625, ""direction"": -1}]"
+4,11,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 35.71614583333333, ""hi"": 36.744791666666664, ""direction"": -1}]"
+4,11,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 35.71614583333333, ""hi"": 36.744791666666664, ""direction"": -1}]"
+4,6,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 677.5911458333333, ""hi"": 678.6197916666666, ""direction"": -1}]"
+4,6,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,7,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 111.8359375, ""hi"": 112.86458333333333, ""direction"": -1}]"
+4,7,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,12,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 41.88802083333333, ""hi"": 42.916666666666664, ""direction"": -1}]"
+4,12,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 41.88802083333333, ""hi"": 42.916666666666664, ""direction"": -1}]"
+4,13,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 126.23697916666666, ""hi"": 127.265625, ""direction"": -1}]"
+4,13,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 126.23697916666666, ""hi"": 127.265625, ""direction"": -1}]"
+4,14,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 148.8671875, ""hi"": 149.89583333333331, ""direction"": -1}]"
+4,14,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 148.8671875, ""hi"": 149.89583333333331, ""direction"": -1}]"
+4,15,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 217.78645833333331, ""hi"": 218.81510416666666, ""direction"": -1}]"
+4,15,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 217.78645833333331, ""hi"": 218.81510416666666, ""direction"": -1}]"
+4,16,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 216.7578125, ""hi"": 217.78645833333331, ""direction"": -1}]"
+4,16,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 216.7578125, ""hi"": 217.78645833333331, ""direction"": -1}]"
+4,17,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 111.8359375, ""hi"": 112.86458333333333, ""direction"": -1}]"
+4,17,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,18,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 142.6953125, ""hi"": 143.72395833333331, ""direction"": -1}]"
+4,18,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,19,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 733.1380208333333, ""hi"": 734.1666666666666, ""direction"": -1}]"
+4,19,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 733.1380208333333, ""hi"": 734.1666666666666, ""direction"": -1}]"
+4,22,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+4,22,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+4,23,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 119.03645833333333, ""hi"": 120.06510416666666, ""direction"": -1}]"
+4,23,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 119.03645833333333, ""hi"": 120.06510416666666, ""direction"": -1}]"
+4,20,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 222.9296875, ""hi"": 223.95833333333331, ""direction"": -1}]"
+4,20,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,21,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 228.07291666666666, ""hi"": 229.1015625, ""direction"": -1}]"
+4,21,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 228.07291666666666, ""hi"": 229.1015625, ""direction"": -1}]"
+4,26,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+4,26,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+4,27,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 70.69010416666666, ""hi"": 71.71875, ""direction"": -1}]"
+4,27,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 70.69010416666666, ""hi"": 71.71875, ""direction"": -1}]"
+4,24,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 107.72135416666666, ""hi"": 108.75, ""direction"": -1}]"
+4,24,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 107.72135416666666, ""hi"": 108.75, ""direction"": -1}]"
+4,25,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 85.09114583333333, ""hi"": 86.11979166666666, ""direction"": -1}]"
+4,25,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,28,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+4,28,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+4,29,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 98.46354166666666, ""hi"": 99.4921875, ""direction"": -1}]"
+4,29,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,30,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+4,30,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+4,31,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 61.432291666666664, ""hi"": 62.4609375, ""direction"": -1}]"
+4,31,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 61.432291666666664, ""hi"": 62.4609375, ""direction"": -1}]"
+4,36,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+4,36,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+4,37,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 75.83333333333333, ""hi"": 76.86197916666666, ""direction"": -1}]"
+4,37,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 75.83333333333333, ""hi"": 76.86197916666666, ""direction"": -1}]"
+4,38,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 218.81510416666666, ""hi"": 219.84375, ""direction"": -1}]"
+4,38,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,39,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 607.6432291666666, ""hi"": 608.671875, ""direction"": -1}]"
+4,39,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 607.6432291666666, ""hi"": 608.671875, ""direction"": -1}]"
+4,40,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 108.75, ""hi"": 109.77864583333333, ""direction"": -1}]"
+4,40,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 108.75, ""hi"": 109.77864583333333, ""direction"": -1}]"
+4,41,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+4,41,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+4,32,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 605.5859375, ""hi"": 606.6145833333333, ""direction"": -1}]"
+4,32,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,33,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 76.86197916666666, ""hi"": 77.890625, ""direction"": -1}]"
+4,33,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 76.86197916666666, ""hi"": 77.890625, ""direction"": -1}]"
+4,34,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+4,34,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+4,35,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 100.52083333333333, ""hi"": 101.54947916666666, ""direction"": -1}]"
+4,35,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 100.52083333333333, ""hi"": 101.54947916666666, ""direction"": -1}]"
+4,42,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 152.98177083333331, ""hi"": 154.01041666666666, ""direction"": -1}]"
+4,42,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,43,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 406.0286458333333, ""hi"": 407.05729166666663, ""direction"": -1}]"
+4,43,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 406.0286458333333, ""hi"": 407.05729166666663, ""direction"": -1}]"
+4,46,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+4,46,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+4,47,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 90.234375, ""hi"": 91.26302083333333, ""direction"": -1}]"
+4,47,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,44,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 93.3203125, ""hi"": 94.34895833333333, ""direction"": -1}]"
+4,44,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 93.3203125, ""hi"": 94.34895833333333, ""direction"": -1}]"
+4,45,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 217.78645833333331, ""hi"": 218.81510416666666, ""direction"": -1}]"
+4,45,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,48,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 207.5, ""hi"": 208.52864583333331, ""direction"": -1}]"
+4,48,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,49,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 186.92708333333331, ""hi"": 187.95572916666666, ""direction"": -1}]"
+4,49,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,52,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 366.94010416666663, ""hi"": 367.96875, ""direction"": -1}]"
+4,52,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 366.94010416666663, ""hi"": 367.96875, ""direction"": -1}]"
+4,53,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 321.6796875, ""hi"": 322.7083333333333, ""direction"": -1}]"
+4,53,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 321.6796875, ""hi"": 322.7083333333333, ""direction"": -1}]"
+4,56,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 184.86979166666666, ""hi"": 185.8984375, ""direction"": -1}]"
+4,56,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 184.86979166666666, ""hi"": 185.8984375, ""direction"": -1}]"
+4,57,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 238.359375, ""hi"": 239.38802083333331, ""direction"": -1}]"
+4,57,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 238.359375, ""hi"": 239.38802083333331, ""direction"": -1}]"
+4,54,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 115.95052083333333, ""hi"": 116.97916666666666, ""direction"": -1}]"
+4,54,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 115.95052083333333, ""hi"": 116.97916666666666, ""direction"": -1}]"
+4,55,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 13.0859375, ""hi"": 14.114583333333332, ""direction"": -1}]"
+4,55,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 13.0859375, ""hi"": 14.114583333333332, ""direction"": -1}]"
+4,50,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 161.2109375, ""hi"": 162.23958333333331, ""direction"": -1}]"
+4,50,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,51,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 178.69791666666666, ""hi"": 179.7265625, ""direction"": -1}]"
+4,51,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 178.69791666666666, ""hi"": 179.7265625, ""direction"": -1}]"
+4,58,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 161.2109375, ""hi"": 162.23958333333331, ""direction"": -1}]"
+4,58,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,59,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+4,59,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+4,60,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 409.1145833333333, ""hi"": 410.14322916666663, ""direction"": -1}]"
+4,60,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 409.1145833333333, ""hi"": 410.14322916666663, ""direction"": -1}]"
+4,61,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 307.2786458333333, ""hi"": 308.30729166666663, ""direction"": -1}]"
+4,61,N_wc,4.0,Current formulation,persistence,single,1,0,"[{""lo"": 307.2786458333333, ""hi"": 308.30729166666663, ""direction"": -1}]"
+4,62,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 194.12760416666666, ""hi"": 195.15625, ""direction"": -1}]"
+4,62,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+4,63,N_wc,4.0,Current formulation,invasion,single,1,0,"[{""lo"": 185.8984375, ""hi"": 186.92708333333331, ""direction"": -1}]"
+4,63,N_wc,4.0,Current formulation,persistence,all_yes,1,1,[]
+5,2,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 83.03385416666666, ""hi"": 84.0625, ""direction"": -1}]"
+5,2,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 83.03385416666666, ""hi"": 84.0625, ""direction"": -1}]"
+5,3,N_wc,4.5,Current formulation,invasion,all_no,0,0,[]
+5,3,N_wc,4.5,Current formulation,persistence,all_no,0,0,[]
+5,0,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+5,0,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+5,1,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 114.921875, ""hi"": 115.95052083333333, ""direction"": -1}]"
+5,1,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,4,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 236.30208333333331, ""hi"": 237.33072916666666, ""direction"": -1}]"
+5,4,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,5,N_wc,4.5,Current formulation,invasion,all_no,0,0,[]
+5,5,N_wc,4.5,Current formulation,persistence,all_no,0,0,[]
+5,10,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 217.78645833333331, ""hi"": 218.81510416666666, ""direction"": -1}]"
+5,10,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 217.78645833333331, ""hi"": 218.81510416666666, ""direction"": -1}]"
+5,11,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+5,11,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+5,12,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+5,12,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+5,13,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 114.921875, ""hi"": 115.95052083333333, ""direction"": -1}]"
+5,13,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 114.921875, ""hi"": 115.95052083333333, ""direction"": -1}]"
+5,8,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 104.63541666666666, ""hi"": 105.6640625, ""direction"": -1}]"
+5,8,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,9,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+5,9,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+5,6,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 601.4713541666666, ""hi"": 602.5, ""direction"": -1}]"
+5,6,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,7,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 100.52083333333333, ""hi"": 101.54947916666666, ""direction"": -1}]"
+5,7,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 100.52083333333333, ""hi"": 101.54947916666666, ""direction"": -1}]"
+5,14,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 132.40885416666666, ""hi"": 133.4375, ""direction"": -1}]"
+5,14,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 132.40885416666666, ""hi"": 133.4375, ""direction"": -1}]"
+5,15,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 184.86979166666666, ""hi"": 185.8984375, ""direction"": -1}]"
+5,15,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 184.86979166666666, ""hi"": 185.8984375, ""direction"": -1}]"
+5,16,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 200.29947916666666, ""hi"": 201.328125, ""direction"": -1}]"
+5,16,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 200.29947916666666, ""hi"": 201.328125, ""direction"": -1}]"
+5,17,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 102.578125, ""hi"": 103.60677083333333, ""direction"": -1}]"
+5,17,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,18,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 133.4375, ""hi"": 134.46614583333331, ""direction"": -1}]"
+5,18,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,19,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 657.0182291666666, ""hi"": 658.046875, ""direction"": -1}]"
+5,19,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 657.0182291666666, ""hi"": 658.046875, ""direction"": -1}]"
+5,20,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 208.52864583333331, ""hi"": 209.55729166666666, ""direction"": -1}]"
+5,20,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,21,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 219.84375, ""hi"": 220.87239583333331, ""direction"": -1}]"
+5,21,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 219.84375, ""hi"": 220.87239583333331, ""direction"": -1}]"
+5,22,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+5,22,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+5,23,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 111.8359375, ""hi"": 112.86458333333333, ""direction"": -1}]"
+5,23,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 111.8359375, ""hi"": 112.86458333333333, ""direction"": -1}]"
+5,26,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+5,26,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+5,27,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+5,27,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+5,24,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 97.43489583333333, ""hi"": 98.46354166666666, ""direction"": -1}]"
+5,24,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 97.43489583333333, ""hi"": 98.46354166666666, ""direction"": -1}]"
+5,25,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+5,25,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,28,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+5,28,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+5,29,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 90.234375, ""hi"": 91.26302083333333, ""direction"": -1}]"
+5,29,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,30,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+5,30,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+5,31,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 58.346354166666664, ""hi"": 59.375, ""direction"": -1}]"
+5,31,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 58.346354166666664, ""hi"": 59.375, ""direction"": -1}]"
+5,34,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+5,34,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+5,35,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+5,35,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+5,32,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 558.2682291666666, ""hi"": 559.296875, ""direction"": -1}]"
+5,32,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,33,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 72.74739583333333, ""hi"": 73.77604166666666, ""direction"": -1}]"
+5,33,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 72.74739583333333, ""hi"": 73.77604166666666, ""direction"": -1}]"
+5,36,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+5,36,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+5,37,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+5,37,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+5,38,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 199.27083333333331, ""hi"": 200.29947916666666, ""direction"": -1}]"
+5,38,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,39,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 571.640625, ""hi"": 572.6692708333333, ""direction"": -1}]"
+5,39,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 571.640625, ""hi"": 572.6692708333333, ""direction"": -1}]"
+5,40,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 101.54947916666666, ""hi"": 102.578125, ""direction"": -1}]"
+5,40,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 101.54947916666666, ""hi"": 102.578125, ""direction"": -1}]"
+5,41,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+5,41,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+5,42,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 137.55208333333331, ""hi"": 138.58072916666666, ""direction"": -1}]"
+5,42,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,43,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 358.7109375, ""hi"": 359.7395833333333, ""direction"": -1}]"
+5,43,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 358.7109375, ""hi"": 359.7395833333333, ""direction"": -1}]"
+5,44,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+5,44,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+5,45,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 191.04166666666666, ""hi"": 192.0703125, ""direction"": -1}]"
+5,45,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,46,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+5,46,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+5,47,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 82.00520833333333, ""hi"": 83.03385416666666, ""direction"": -1}]"
+5,47,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,48,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 192.0703125, ""hi"": 193.09895833333331, ""direction"": -1}]"
+5,48,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 192.0703125, ""hi"": 193.09895833333331, ""direction"": -1}]"
+5,49,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 168.41145833333331, ""hi"": 169.44010416666666, ""direction"": -1}]"
+5,49,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,52,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 331.9661458333333, ""hi"": 332.99479166666663, ""direction"": -1}]"
+5,52,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 331.9661458333333, ""hi"": 332.99479166666663, ""direction"": -1}]"
+5,53,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 286.70572916666663, ""hi"": 287.734375, ""direction"": -1}]"
+5,53,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 286.70572916666663, ""hi"": 287.734375, ""direction"": -1}]"
+5,54,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+5,54,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+5,55,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 10.0, ""hi"": 11.028645833333332, ""direction"": -1}]"
+5,55,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 10.0, ""hi"": 11.028645833333332, ""direction"": -1}]"
+5,50,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 147.83854166666666, ""hi"": 148.8671875, ""direction"": -1}]"
+5,50,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,51,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 163.26822916666666, ""hi"": 164.296875, ""direction"": -1}]"
+5,51,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 163.26822916666666, ""hi"": 164.296875, ""direction"": -1}]"
+5,56,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 158.125, ""hi"": 159.15364583333331, ""direction"": -1}]"
+5,56,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 158.125, ""hi"": 159.15364583333331, ""direction"": -1}]"
+5,57,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 200.29947916666666, ""hi"": 201.328125, ""direction"": -1}]"
+5,57,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 200.29947916666666, ""hi"": 201.328125, ""direction"": -1}]"
+5,60,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 379.28385416666663, ""hi"": 380.3125, ""direction"": -1}]"
+5,60,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 379.28385416666663, ""hi"": 380.3125, ""direction"": -1}]"
+5,61,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 260.9895833333333, ""hi"": 262.01822916666663, ""direction"": -1}]"
+5,61,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 260.9895833333333, ""hi"": 262.01822916666663, ""direction"": -1}]"
+5,58,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 149.89583333333331, ""hi"": 150.92447916666666, ""direction"": -1}]"
+5,58,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,59,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+5,59,N_wc,4.5,Current formulation,persistence,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+5,62,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 186.92708333333331, ""hi"": 187.95572916666666, ""direction"": -1}]"
+5,62,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+5,63,N_wc,4.5,Current formulation,invasion,single,1,0,"[{""lo"": 175.61197916666666, ""hi"": 176.640625, ""direction"": -1}]"
+5,63,N_wc,4.5,Current formulation,persistence,all_yes,1,1,[]
+6,2,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+6,2,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+6,3,N_wc,5.0,Current formulation,invasion,all_no,0,0,[]
+6,3,N_wc,5.0,Current formulation,persistence,all_no,0,0,[]
+6,4,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 216.7578125, ""hi"": 217.78645833333331, ""direction"": -1}]"
+6,4,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,5,N_wc,5.0,Current formulation,invasion,all_no,0,0,[]
+6,5,N_wc,5.0,Current formulation,persistence,all_no,0,0,[]
+6,0,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+6,0,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+6,1,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+6,1,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 312.421875, ""hi"": 313.4505208333333, ""direction"": -1}]"
+6,6,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 520.2083333333333, ""hi"": 521.2369791666666, ""direction"": -1}]"
+6,6,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,7,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+6,7,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+6,10,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 207.5, ""hi"": 208.52864583333331, ""direction"": -1}]"
+6,10,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 207.5, ""hi"": 208.52864583333331, ""direction"": -1}]"
+6,11,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+6,11,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+6,12,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 31.601562499999996, ""hi"": 32.63020833333333, ""direction"": -1}]"
+6,12,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 31.601562499999996, ""hi"": 32.63020833333333, ""direction"": -1}]"
+6,13,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 101.54947916666666, ""hi"": 102.578125, ""direction"": -1}]"
+6,13,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 101.54947916666666, ""hi"": 102.578125, ""direction"": -1}]"
+6,8,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 98.46354166666666, ""hi"": 99.4921875, ""direction"": -1}]"
+6,8,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,9,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+6,9,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+6,14,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 115.95052083333333, ""hi"": 116.97916666666666, ""direction"": -1}]"
+6,14,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 115.95052083333333, ""hi"": 116.97916666666666, ""direction"": -1}]"
+6,15,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 145.78125, ""hi"": 146.80989583333331, ""direction"": -1}]"
+6,15,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 145.78125, ""hi"": 146.80989583333331, ""direction"": -1}]"
+6,16,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 182.8125, ""hi"": 183.84114583333331, ""direction"": -1}]"
+6,16,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 182.8125, ""hi"": 183.84114583333331, ""direction"": -1}]"
+6,17,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 92.29166666666666, ""hi"": 93.3203125, ""direction"": -1}]"
+6,17,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,18,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 124.1796875, ""hi"": 125.20833333333333, ""direction"": -1}]"
+6,18,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,19,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 579.8697916666666, ""hi"": 580.8984375, ""direction"": -1}]"
+6,19,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 579.8697916666666, ""hi"": 580.8984375, ""direction"": -1}]"
+6,22,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+6,22,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+6,23,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 103.60677083333333, ""hi"": 104.63541666666666, ""direction"": -1}]"
+6,23,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 103.60677083333333, ""hi"": 104.63541666666666, ""direction"": -1}]"
+6,20,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 195.15625, ""hi"": 196.18489583333331, ""direction"": -1}]"
+6,20,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,21,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 211.61458333333331, ""hi"": 212.64322916666666, ""direction"": -1}]"
+6,21,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 211.61458333333331, ""hi"": 212.64322916666666, ""direction"": -1}]"
+6,24,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+6,24,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+6,25,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 64.51822916666666, ""hi"": 65.546875, ""direction"": -1}]"
+6,25,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,26,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+6,26,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+6,27,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 55.260416666666664, ""hi"": 56.2890625, ""direction"": -1}]"
+6,27,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 55.260416666666664, ""hi"": 56.2890625, ""direction"": -1}]"
+6,28,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 24.401041666666664, ""hi"": 25.4296875, ""direction"": -1}]"
+6,28,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 24.401041666666664, ""hi"": 25.4296875, ""direction"": -1}]"
+6,29,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+6,29,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,30,N_wc,5.0,Current formulation,invasion,all_no,0,0,[]
+6,30,N_wc,5.0,Current formulation,persistence,all_no,0,0,[]
+6,31,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+6,31,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+6,32,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 509.92187499999994, ""hi"": 510.95052083333326, ""direction"": -1}]"
+6,32,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,33,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 68.6328125, ""hi"": 69.66145833333333, ""direction"": -1}]"
+6,33,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 68.6328125, ""hi"": 69.66145833333333, ""direction"": -1}]"
+6,34,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+6,34,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+6,35,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+6,35,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+6,36,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+6,36,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+6,37,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+6,37,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+6,38,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 178.69791666666666, ""hi"": 179.7265625, ""direction"": -1}]"
+6,38,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,39,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 536.6666666666666, ""hi"": 537.6953125, ""direction"": -1}]"
+6,39,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 536.6666666666666, ""hi"": 537.6953125, ""direction"": -1}]"
+6,40,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 92.29166666666666, ""hi"": 93.3203125, ""direction"": -1}]"
+6,40,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 92.29166666666666, ""hi"": 93.3203125, ""direction"": -1}]"
+6,41,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+6,41,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+6,42,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 123.15104166666666, ""hi"": 124.1796875, ""direction"": -1}]"
+6,42,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,43,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 311.39322916666663, ""hi"": 312.421875, ""direction"": -1}]"
+6,43,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 311.39322916666663, ""hi"": 312.421875, ""direction"": -1}]"
+6,44,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 62.4609375, ""hi"": 63.48958333333333, ""direction"": -1}]"
+6,44,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 62.4609375, ""hi"": 63.48958333333333, ""direction"": -1}]"
+6,45,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 164.296875, ""hi"": 165.32552083333331, ""direction"": -1}]"
+6,45,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 164.296875, ""hi"": 165.32552083333331, ""direction"": -1}]"
+6,46,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 69.66145833333333, ""hi"": 70.69010416666666, ""direction"": -1}]"
+6,46,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 69.66145833333333, ""hi"": 70.69010416666666, ""direction"": -1}]"
+6,47,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+6,47,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,54,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+6,54,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+6,55,N_wc,5.0,Current formulation,invasion,all_no,0,0,[]
+6,55,N_wc,5.0,Current formulation,persistence,all_no,0,0,[]
+6,52,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 294.9348958333333, ""hi"": 295.96354166666663, ""direction"": -1}]"
+6,52,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 294.9348958333333, ""hi"": 295.96354166666663, ""direction"": -1}]"
+6,53,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 252.76041666666666, ""hi"": 253.7890625, ""direction"": -1}]"
+6,53,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 252.76041666666666, ""hi"": 253.7890625, ""direction"": -1}]"
+6,50,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 132.40885416666666, ""hi"": 133.4375, ""direction"": -1}]"
+6,50,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,51,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 146.80989583333331, ""hi"": 147.83854166666666, ""direction"": -1}]"
+6,51,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 146.80989583333331, ""hi"": 147.83854166666666, ""direction"": -1}]"
+6,48,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 176.640625, ""hi"": 177.66927083333331, ""direction"": -1}]"
+6,48,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 176.640625, ""hi"": 177.66927083333331, ""direction"": -1}]"
+6,49,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 150.92447916666666, ""hi"": 151.953125, ""direction"": -1}]"
+6,49,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,56,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 129.32291666666666, ""hi"": 130.3515625, ""direction"": -1}]"
+6,56,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 129.32291666666666, ""hi"": 130.3515625, ""direction"": -1}]"
+6,57,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 158.125, ""hi"": 159.15364583333331, ""direction"": -1}]"
+6,57,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 158.125, ""hi"": 159.15364583333331, ""direction"": -1}]"
+6,58,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 137.55208333333331, ""hi"": 138.58072916666666, ""direction"": -1}]"
+6,58,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 137.55208333333331, ""hi"": 138.58072916666666, ""direction"": -1}]"
+6,59,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+6,59,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+6,60,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 349.453125, ""hi"": 350.4817708333333, ""direction"": -1}]"
+6,60,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 349.453125, ""hi"": 350.4817708333333, ""direction"": -1}]"
+6,61,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 214.70052083333331, ""hi"": 215.72916666666666, ""direction"": -1}]"
+6,61,N_wc,5.0,Current formulation,persistence,single,1,0,"[{""lo"": 214.70052083333331, ""hi"": 215.72916666666666, ""direction"": -1}]"
+6,62,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 178.69791666666666, ""hi"": 179.7265625, ""direction"": -1}]"
+6,62,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+6,63,N_wc,5.0,Current formulation,invasion,single,1,0,"[{""lo"": 163.26822916666666, ""hi"": 164.296875, ""direction"": -1}]"
+6,63,N_wc,5.0,Current formulation,persistence,all_yes,1,1,[]
+7,2,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+7,2,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+7,3,N_wc,5.5,Current formulation,invasion,all_no,0,0,[]
+7,3,N_wc,5.5,Current formulation,persistence,all_no,0,0,[]
+7,6,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 431.74479166666663, ""hi"": 432.7734375, ""direction"": -1}]"
+7,6,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 431.74479166666663, ""hi"": 432.7734375, ""direction"": -1}]"
+7,7,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 76.86197916666666, ""hi"": 77.890625, ""direction"": -1}]"
+7,7,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 76.86197916666666, ""hi"": 77.890625, ""direction"": -1}]"
+7,4,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 196.18489583333331, ""hi"": 197.21354166666666, ""direction"": -1}]"
+7,4,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,5,N_wc,5.5,Current formulation,invasion,all_no,0,0,[]
+7,5,N_wc,5.5,Current formulation,persistence,all_no,0,0,[]
+7,0,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+7,0,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+7,1,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 98.46354166666666, ""hi"": 99.4921875, ""direction"": -1}]"
+7,1,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 110.80729166666666, ""hi"": 111.8359375, ""direction"": -1}]"
+7,12,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+7,12,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+7,13,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+7,13,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+7,8,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 92.29166666666666, ""hi"": 93.3203125, ""direction"": -1}]"
+7,8,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,9,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+7,9,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+7,10,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 196.18489583333331, ""hi"": 197.21354166666666, ""direction"": -1}]"
+7,10,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 196.18489583333331, ""hi"": 197.21354166666666, ""direction"": -1}]"
+7,11,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+7,11,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+7,14,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 98.46354166666666, ""hi"": 99.4921875, ""direction"": -1}]"
+7,14,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 98.46354166666666, ""hi"": 99.4921875, ""direction"": -1}]"
+7,15,N_wc,5.5,Current formulation,invasion,unresolved,1,0,[]
+7,15,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 91.26302083333333, ""hi"": 92.29166666666666, ""direction"": -1}]"
+7,18,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 114.921875, ""hi"": 115.95052083333333, ""direction"": -1}]"
+7,18,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,19,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 500.66406249999994, ""hi"": 501.69270833333326, ""direction"": -1}]"
+7,19,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 500.66406249999994, ""hi"": 501.69270833333326, ""direction"": -1}]"
+7,22,N_wc,5.5,Current formulation,invasion,all_no,0,0,[]
+7,22,N_wc,5.5,Current formulation,persistence,all_no,0,0,[]
+7,23,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 95.37760416666666, ""hi"": 96.40625, ""direction"": -1}]"
+7,23,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 95.37760416666666, ""hi"": 96.40625, ""direction"": -1}]"
+7,16,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 164.296875, ""hi"": 165.32552083333331, ""direction"": -1}]"
+7,16,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 164.296875, ""hi"": 165.32552083333331, ""direction"": -1}]"
+7,17,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+7,17,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+7,20,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 180.75520833333331, ""hi"": 181.78385416666666, ""direction"": -1}]"
+7,20,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,21,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 203.38541666666666, ""hi"": 204.4140625, ""direction"": -1}]"
+7,21,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 203.38541666666666, ""hi"": 204.4140625, ""direction"": -1}]"
+7,26,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+7,26,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+7,27,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+7,27,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+7,28,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 16.171875, ""hi"": 17.200520833333332, ""direction"": -1}]"
+7,28,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 16.171875, ""hi"": 17.200520833333332, ""direction"": -1}]"
+7,29,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 72.74739583333333, ""hi"": 73.77604166666666, ""direction"": -1}]"
+7,29,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 186.92708333333331, ""hi"": 187.95572916666666, ""direction"": -1}]"
+7,24,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 75.83333333333333, ""hi"": 76.86197916666666, ""direction"": -1}]"
+7,24,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 75.83333333333333, ""hi"": 76.86197916666666, ""direction"": -1}]"
+7,25,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+7,25,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 69.66145833333333, ""hi"": 70.69010416666666, ""direction"": -1}]"
+7,30,N_wc,5.5,Current formulation,invasion,all_no,0,0,[]
+7,30,N_wc,5.5,Current formulation,persistence,all_no,0,0,[]
+7,31,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+7,31,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+7,34,N_wc,5.5,Current formulation,invasion,all_no,0,0,[]
+7,34,N_wc,5.5,Current formulation,persistence,all_no,0,0,[]
+7,35,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+7,35,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+7,36,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+7,36,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+7,37,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 60.40364583333333, ""hi"": 61.432291666666664, ""direction"": -1}]"
+7,37,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 60.40364583333333, ""hi"": 61.432291666666664, ""direction"": -1}]"
+7,32,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 461.5755208333333, ""hi"": 462.60416666666663, ""direction"": -1}]"
+7,32,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,33,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+7,33,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+7,40,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+7,40,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+7,41,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+7,41,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+7,38,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 158.125, ""hi"": 159.15364583333331, ""direction"": -1}]"
+7,38,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,39,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 500.66406249999994, ""hi"": 501.69270833333326, ""direction"": -1}]"
+7,39,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 500.66406249999994, ""hi"": 501.69270833333326, ""direction"": -1}]"
+7,42,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 107.72135416666666, ""hi"": 108.75, ""direction"": -1}]"
+7,42,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,43,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 263.046875, ""hi"": 264.0755208333333, ""direction"": -1}]"
+7,43,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 263.046875, ""hi"": 264.0755208333333, ""direction"": -1}]"
+7,44,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+7,44,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+7,45,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+7,45,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 136.5234375, ""hi"": 137.55208333333331, ""direction"": -1}]"
+7,46,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+7,46,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+7,47,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+7,47,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,48,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 159.15364583333331, ""hi"": 160.18229166666666, ""direction"": -1}]"
+7,48,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 159.15364583333331, ""hi"": 160.18229166666666, ""direction"": -1}]"
+7,49,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 132.40885416666666, ""hi"": 133.4375, ""direction"": -1}]"
+7,49,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,50,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 116.97916666666666, ""hi"": 118.0078125, ""direction"": -1}]"
+7,50,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,51,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+7,51,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+7,54,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+7,54,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+7,55,N_wc,5.5,Current formulation,invasion,all_no,0,0,[]
+7,55,N_wc,5.5,Current formulation,persistence,all_no,0,0,[]
+7,52,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 254.81770833333331, ""hi"": 255.84635416666666, ""direction"": -1}]"
+7,52,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 254.81770833333331, ""hi"": 255.84635416666666, ""direction"": -1}]"
+7,53,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 217.78645833333331, ""hi"": 218.81510416666666, ""direction"": -1}]"
+7,53,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 217.78645833333331, ""hi"": 218.81510416666666, ""direction"": -1}]"
+7,56,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 97.43489583333333, ""hi"": 98.46354166666666, ""direction"": -1}]"
+7,56,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 97.43489583333333, ""hi"": 98.46354166666666, ""direction"": -1}]"
+7,57,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 110.80729166666666, ""hi"": 111.8359375, ""direction"": -1}]"
+7,57,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 110.80729166666666, ""hi"": 111.8359375, ""direction"": -1}]"
+7,58,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 125.20833333333333, ""hi"": 126.23697916666666, ""direction"": -1}]"
+7,58,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 125.20833333333333, ""hi"": 126.23697916666666, ""direction"": -1}]"
+7,59,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+7,59,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+7,60,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 317.56510416666663, ""hi"": 318.59375, ""direction"": -1}]"
+7,60,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 317.56510416666663, ""hi"": 318.59375, ""direction"": -1}]"
+7,61,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 167.3828125, ""hi"": 168.41145833333331, ""direction"": -1}]"
+7,61,N_wc,5.5,Current formulation,persistence,single,1,0,"[{""lo"": 167.3828125, ""hi"": 168.41145833333331, ""direction"": -1}]"
+7,62,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 169.44010416666666, ""hi"": 170.46875, ""direction"": -1}]"
+7,62,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+7,63,N_wc,5.5,Current formulation,invasion,single,1,0,"[{""lo"": 150.92447916666666, ""hi"": 151.953125, ""direction"": -1}]"
+7,63,N_wc,5.5,Current formulation,persistence,all_yes,1,1,[]
+8,2,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+8,2,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+8,3,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,3,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,0,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+8,0,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+8,1,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+8,1,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+8,4,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 176.640625, ""hi"": 177.66927083333331, ""direction"": -1}]"
+8,4,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,5,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,5,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,6,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 337.109375, ""hi"": 338.1380208333333, ""direction"": -1}]"
+8,6,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 337.109375, ""hi"": 338.1380208333333, ""direction"": -1}]"
+8,7,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 62.4609375, ""hi"": 63.48958333333333, ""direction"": -1}]"
+8,7,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 62.4609375, ""hi"": 63.48958333333333, ""direction"": -1}]"
+8,10,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 183.84114583333331, ""hi"": 184.86979166666666, ""direction"": -1}]"
+8,10,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 183.84114583333331, ""hi"": 184.86979166666666, ""direction"": -1}]"
+8,11,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,11,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,12,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 20.286458333333332, ""hi"": 21.315104166666664, ""direction"": -1}]"
+8,12,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 20.286458333333332, ""hi"": 21.315104166666664, ""direction"": -1}]"
+8,13,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+8,13,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+8,8,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+8,8,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,9,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+8,9,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+8,14,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+8,14,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+8,15,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+8,15,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+8,16,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 144.75260416666666, ""hi"": 145.78125, ""direction"": -1}]"
+8,16,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 144.75260416666666, ""hi"": 145.78125, ""direction"": -1}]"
+8,17,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 70.69010416666666, ""hi"": 71.71875, ""direction"": -1}]"
+8,17,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 70.69010416666666, ""hi"": 71.71875, ""direction"": -1}]"
+8,22,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,22,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,23,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+8,23,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+8,18,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 105.6640625, ""hi"": 106.69270833333333, ""direction"": -1}]"
+8,18,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,19,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 420.4296875, ""hi"": 421.4583333333333, ""direction"": -1}]"
+8,19,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 420.4296875, ""hi"": 421.4583333333333, ""direction"": -1}]"
+8,20,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 165.32552083333331, ""hi"": 166.35416666666666, ""direction"": -1}]"
+8,20,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,21,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 194.12760416666666, ""hi"": 195.15625, ""direction"": -1}]"
+8,21,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 194.12760416666666, ""hi"": 195.15625, ""direction"": -1}]"
+8,24,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 64.51822916666666, ""hi"": 65.546875, ""direction"": -1}]"
+8,24,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 64.51822916666666, ""hi"": 65.546875, ""direction"": -1}]"
+8,25,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+8,25,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+8,28,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,28,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,29,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+8,29,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+8,26,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+8,26,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+8,27,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+8,27,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+8,30,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,30,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,31,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+8,31,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+8,34,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,34,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,35,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+8,35,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+8,36,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+8,36,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+8,37,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+8,37,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+8,32,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 413.22916666666663, ""hi"": 414.2578125, ""direction"": -1}]"
+8,32,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,33,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 58.346354166666664, ""hi"": 59.375, ""direction"": -1}]"
+8,33,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 58.346354166666664, ""hi"": 59.375, ""direction"": -1}]"
+8,40,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+8,40,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+8,41,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+8,41,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+8,42,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 95.37760416666666, ""hi"": 96.40625, ""direction"": -1}]"
+8,42,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,43,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 214.70052083333331, ""hi"": 215.72916666666666, ""direction"": -1}]"
+8,43,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 214.70052083333331, ""hi"": 215.72916666666666, ""direction"": -1}]"
+8,44,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+8,44,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+8,45,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 107.72135416666666, ""hi"": 108.75, ""direction"": -1}]"
+8,45,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 107.72135416666666, ""hi"": 108.75, ""direction"": -1}]"
+8,38,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 135.49479166666666, ""hi"": 136.5234375, ""direction"": -1}]"
+8,38,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 377.2265625, ""hi"": 378.2552083333333, ""direction"": -1}]"
+8,39,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 463.6328125, ""hi"": 464.6614583333333, ""direction"": -1}]"
+8,39,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 463.6328125, ""hi"": 464.6614583333333, ""direction"": -1}]"
+8,46,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+8,46,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+8,47,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+8,47,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+8,48,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 141.66666666666666, ""hi"": 142.6953125, ""direction"": -1}]"
+8,48,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 141.66666666666666, ""hi"": 142.6953125, ""direction"": -1}]"
+8,49,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 112.86458333333333, ""hi"": 113.89322916666666, ""direction"": -1}]"
+8,49,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,54,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,54,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,55,N_wc,6.0,Current formulation,invasion,all_no,0,0,[]
+8,55,N_wc,6.0,Current formulation,persistence,all_no,0,0,[]
+8,50,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 100.52083333333333, ""hi"": 101.54947916666666, ""direction"": -1}]"
+8,50,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 118.0078125, ""hi"": 119.03645833333333, ""direction"": -1}]"
+8,51,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 113.89322916666666, ""hi"": 114.921875, ""direction"": -1}]"
+8,51,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 113.89322916666666, ""hi"": 114.921875, ""direction"": -1}]"
+8,52,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 209.55729166666666, ""hi"": 210.5859375, ""direction"": -1}]"
+8,52,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 209.55729166666666, ""hi"": 210.5859375, ""direction"": -1}]"
+8,53,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 182.8125, ""hi"": 183.84114583333331, ""direction"": -1}]"
+8,53,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 182.8125, ""hi"": 183.84114583333331, ""direction"": -1}]"
+8,58,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 111.8359375, ""hi"": 112.86458333333333, ""direction"": -1}]"
+8,58,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 111.8359375, ""hi"": 112.86458333333333, ""direction"": -1}]"
+8,59,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+8,59,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+8,60,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 286.70572916666663, ""hi"": 287.734375, ""direction"": -1}]"
+8,60,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 286.70572916666663, ""hi"": 287.734375, ""direction"": -1}]"
+8,61,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 120.06510416666666, ""hi"": 121.09375, ""direction"": -1}]"
+8,61,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 120.06510416666666, ""hi"": 121.09375, ""direction"": -1}]"
+8,56,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+8,56,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+8,57,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+8,57,N_wc,6.0,Current formulation,persistence,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+8,62,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 160.18229166666666, ""hi"": 161.2109375, ""direction"": -1}]"
+8,62,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+8,63,N_wc,6.0,Current formulation,invasion,single,1,0,"[{""lo"": 137.55208333333331, ""hi"": 138.58072916666666, ""direction"": -1}]"
+8,63,N_wc,6.0,Current formulation,persistence,all_yes,1,1,[]
+9,2,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 33.658854166666664, ""hi"": 34.6875, ""direction"": -1}]"
+9,2,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 33.658854166666664, ""hi"": 34.6875, ""direction"": -1}]"
+9,3,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,3,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,0,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 12.057291666666666, ""hi"": 13.0859375, ""direction"": -1}]"
+9,0,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 12.057291666666666, ""hi"": 13.0859375, ""direction"": -1}]"
+9,1,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+9,1,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 80.9765625, ""hi"": 82.00520833333333, ""direction"": -1}]"
+9,4,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 156.06770833333331, ""hi"": 157.09635416666666, ""direction"": -1}]"
+9,4,N_wc,6.5,Current formulation,persistence,all_yes,1,1,[]
+9,5,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,5,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,6,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 234.24479166666666, ""hi"": 235.2734375, ""direction"": -1}]"
+9,6,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 234.24479166666666, ""hi"": 235.2734375, ""direction"": -1}]"
+9,7,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+9,7,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+9,10,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 171.49739583333331, ""hi"": 172.52604166666666, ""direction"": -1}]"
+9,10,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 171.49739583333331, ""hi"": 172.52604166666666, ""direction"": -1}]"
+9,11,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,11,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,8,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 78.91927083333333, ""hi"": 79.94791666666666, ""direction"": -1}]"
+9,8,N_wc,6.5,Current formulation,persistence,all_yes,1,1,[]
+9,9,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 13.0859375, ""hi"": 14.114583333333332, ""direction"": -1}]"
+9,9,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 13.0859375, ""hi"": 14.114583333333332, ""direction"": -1}]"
+9,12,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+9,12,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+9,13,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+9,13,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+9,14,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 62.4609375, ""hi"": 63.48958333333333, ""direction"": -1}]"
+9,14,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 62.4609375, ""hi"": 63.48958333333333, ""direction"": -1}]"
+9,15,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+9,15,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+9,18,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 96.40625, ""hi"": 97.43489583333333, ""direction"": -1}]"
+9,18,N_wc,6.5,Current formulation,persistence,all_yes,1,1,[]
+9,19,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 338.1380208333333, ""hi"": 339.16666666666663, ""direction"": -1}]"
+9,19,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 338.1380208333333, ""hi"": 339.16666666666663, ""direction"": -1}]"
+9,16,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 126.23697916666666, ""hi"": 127.265625, ""direction"": -1}]"
+9,16,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 126.23697916666666, ""hi"": 127.265625, ""direction"": -1}]"
+9,17,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+9,17,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+9,22,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,22,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,23,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 76.86197916666666, ""hi"": 77.890625, ""direction"": -1}]"
+9,23,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 76.86197916666666, ""hi"": 77.890625, ""direction"": -1}]"
+9,20,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 149.89583333333331, ""hi"": 150.92447916666666, ""direction"": -1}]"
+9,20,N_wc,6.5,Current formulation,persistence,all_yes,1,1,[]
+9,21,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 183.84114583333331, ""hi"": 184.86979166666666, ""direction"": -1}]"
+9,21,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 183.84114583333331, ""hi"": 184.86979166666666, ""direction"": -1}]"
+9,24,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+9,24,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+9,25,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+9,25,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+9,28,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,28,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,29,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+9,29,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 54.23177083333333, ""hi"": 55.260416666666664, ""direction"": -1}]"
+9,26,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 16.171875, ""hi"": 17.200520833333332, ""direction"": -1}]"
+9,26,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 16.171875, ""hi"": 17.200520833333332, ""direction"": -1}]"
+9,27,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+9,27,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+9,30,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,30,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,31,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+9,31,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+9,34,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,34,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,35,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+9,35,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+9,32,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 364.8828125, ""hi"": 365.9114583333333, ""direction"": -1}]"
+9,32,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 364.8828125, ""hi"": 365.9114583333333, ""direction"": -1}]"
+9,33,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+9,33,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 53.203125, ""hi"": 54.23177083333333, ""direction"": -1}]"
+9,36,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+9,36,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+9,37,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+9,37,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 46.002604166666664, ""hi"": 47.03125, ""direction"": -1}]"
+9,38,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 112.86458333333333, ""hi"": 113.89322916666666, ""direction"": -1}]"
+9,38,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 112.86458333333333, ""hi"": 113.89322916666666, ""direction"": -1}]"
+9,39,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 427.6302083333333, ""hi"": 428.65885416666663, ""direction"": -1}]"
+9,39,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 427.6302083333333, ""hi"": 428.65885416666663, ""direction"": -1}]"
+9,44,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,44,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,45,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 78.91927083333333, ""hi"": 79.94791666666666, ""direction"": -1}]"
+9,45,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 78.91927083333333, ""hi"": 79.94791666666666, ""direction"": -1}]"
+9,40,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+9,40,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+9,41,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+9,41,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+9,42,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 86.11979166666666, ""hi"": 87.1484375, ""direction"": -1}]"
+9,42,N_wc,6.5,Current formulation,persistence,all_yes,1,1,[]
+9,43,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 165.32552083333331, ""hi"": 166.35416666666666, ""direction"": -1}]"
+9,43,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 165.32552083333331, ""hi"": 166.35416666666666, ""direction"": -1}]"
+9,46,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+9,46,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+9,47,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+9,47,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+9,48,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 123.15104166666666, ""hi"": 124.1796875, ""direction"": -1}]"
+9,48,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 123.15104166666666, ""hi"": 124.1796875, ""direction"": -1}]"
+9,49,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+9,49,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 94.34895833333333, ""hi"": 95.37760416666666, ""direction"": -1}]"
+9,50,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+9,50,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+9,51,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 96.40625, ""hi"": 97.43489583333333, ""direction"": -1}]"
+9,51,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 96.40625, ""hi"": 97.43489583333333, ""direction"": -1}]"
+9,54,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,54,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,55,N_wc,6.5,Current formulation,invasion,all_no,0,0,[]
+9,55,N_wc,6.5,Current formulation,persistence,all_no,0,0,[]
+9,52,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 159.15364583333331, ""hi"": 160.18229166666666, ""direction"": -1}]"
+9,52,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 159.15364583333331, ""hi"": 160.18229166666666, ""direction"": -1}]"
+9,53,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 147.83854166666666, ""hi"": 148.8671875, ""direction"": -1}]"
+9,53,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 147.83854166666666, ""hi"": 148.8671875, ""direction"": -1}]"
+9,56,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+9,56,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+9,57,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+9,57,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+9,58,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 97.43489583333333, ""hi"": 98.46354166666666, ""direction"": -1}]"
+9,58,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 97.43489583333333, ""hi"": 98.46354166666666, ""direction"": -1}]"
+9,59,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 20.286458333333332, ""hi"": 21.315104166666664, ""direction"": -1}]"
+9,59,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 20.286458333333332, ""hi"": 21.315104166666664, ""direction"": -1}]"
+9,60,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 254.81770833333331, ""hi"": 255.84635416666666, ""direction"": -1}]"
+9,60,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 254.81770833333331, ""hi"": 255.84635416666666, ""direction"": -1}]"
+9,61,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+9,61,N_wc,6.5,Current formulation,persistence,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+9,62,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 150.92447916666666, ""hi"": 151.953125, ""direction"": -1}]"
+9,62,N_wc,6.5,Current formulation,persistence,all_yes,1,1,[]
+9,63,N_wc,6.5,Current formulation,invasion,single,1,0,"[{""lo"": 122.12239583333333, ""hi"": 123.15104166666666, ""direction"": -1}]"
+9,63,N_wc,6.5,Current formulation,persistence,all_yes,1,1,[]
+10,0,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,0,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,1,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+10,1,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+10,2,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+10,2,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+10,3,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,3,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,6,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 127.265625, ""hi"": 128.29427083333331, ""direction"": -1}]"
+10,6,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 127.265625, ""hi"": 128.29427083333331, ""direction"": -1}]"
+10,7,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+10,7,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+10,4,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 134.46614583333331, ""hi"": 135.49479166666666, ""direction"": -1}]"
+10,4,N_wc,7.0,Current formulation,persistence,all_yes,1,1,[]
+10,5,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,5,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,10,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 158.125, ""hi"": 159.15364583333331, ""direction"": -1}]"
+10,10,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 158.125, ""hi"": 159.15364583333331, ""direction"": -1}]"
+10,11,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,11,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,12,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,12,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,13,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+10,13,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 43.9453125, ""hi"": 44.97395833333333, ""direction"": -1}]"
+10,8,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 71.71875, ""hi"": 72.74739583333333, ""direction"": -1}]"
+10,8,N_wc,7.0,Current formulation,persistence,all_yes,1,1,[]
+10,9,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,9,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,14,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+10,14,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+10,15,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 41.88802083333333, ""hi"": 42.916666666666664, ""direction"": -1}]"
+10,15,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 41.88802083333333, ""hi"": 42.916666666666664, ""direction"": -1}]"
+10,16,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 107.72135416666666, ""hi"": 108.75, ""direction"": -1}]"
+10,16,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 107.72135416666666, ""hi"": 108.75, ""direction"": -1}]"
+10,17,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 48.05989583333333, ""hi"": 49.088541666666664, ""direction"": -1}]"
+10,17,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 48.05989583333333, ""hi"": 49.088541666666664, ""direction"": -1}]"
+10,22,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,22,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,23,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 67.60416666666666, ""hi"": 68.6328125, ""direction"": -1}]"
+10,23,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 67.60416666666666, ""hi"": 68.6328125, ""direction"": -1}]"
+10,18,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 87.1484375, ""hi"": 88.17708333333333, ""direction"": -1}]"
+10,18,N_wc,7.0,Current formulation,persistence,all_yes,1,1,[]
+10,19,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 253.7890625, ""hi"": 254.81770833333331, ""direction"": -1}]"
+10,19,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 253.7890625, ""hi"": 254.81770833333331, ""direction"": -1}]"
+10,28,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,28,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,29,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+10,29,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+10,20,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 134.46614583333331, ""hi"": 135.49479166666666, ""direction"": -1}]"
+10,20,N_wc,7.0,Current formulation,persistence,all_yes,1,1,[]
+10,21,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 173.5546875, ""hi"": 174.58333333333331, ""direction"": -1}]"
+10,21,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 173.5546875, ""hi"": 174.58333333333331, ""direction"": -1}]"
+10,24,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 42.916666666666664, ""hi"": 43.9453125, ""direction"": -1}]"
+10,24,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 42.916666666666664, ""hi"": 43.9453125, ""direction"": -1}]"
+10,25,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+10,25,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+10,26,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 10.0, ""hi"": 11.028645833333332, ""direction"": -1}]"
+10,26,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 10.0, ""hi"": 11.028645833333332, ""direction"": -1}]"
+10,27,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 16.171875, ""hi"": 17.200520833333332, ""direction"": -1}]"
+10,27,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 16.171875, ""hi"": 17.200520833333332, ""direction"": -1}]"
+10,30,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,30,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,31,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+10,31,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+10,34,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,34,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,35,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+10,35,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+10,36,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 10.0, ""hi"": 11.028645833333332, ""direction"": -1}]"
+10,36,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 10.0, ""hi"": 11.028645833333332, ""direction"": -1}]"
+10,37,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+10,37,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+10,32,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 317.56510416666663, ""hi"": 318.59375, ""direction"": -1}]"
+10,32,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 317.56510416666663, ""hi"": 318.59375, ""direction"": -1}]"
+10,33,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+10,33,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+10,38,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 88.17708333333333, ""hi"": 89.20572916666666, ""direction"": -1}]"
+10,38,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 88.17708333333333, ""hi"": 89.20572916666666, ""direction"": -1}]"
+10,39,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 389.5703125, ""hi"": 390.5989583333333, ""direction"": -1}]"
+10,39,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 389.5703125, ""hi"": 390.5989583333333, ""direction"": -1}]"
+10,44,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,44,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,45,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+10,45,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+10,40,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+10,40,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+10,41,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,41,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,42,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 89.20572916666666, ""hi"": 90.234375, ""direction"": -1}]"
+10,42,N_wc,7.0,Current formulation,persistence,all_yes,1,1,[]
+10,43,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 115.95052083333333, ""hi"": 116.97916666666666, ""direction"": -1}]"
+10,43,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 115.95052083333333, ""hi"": 116.97916666666666, ""direction"": -1}]"
+10,46,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+10,46,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 44.97395833333333, ""hi"": 46.002604166666664, ""direction"": -1}]"
+10,47,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+10,47,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 39.830729166666664, ""hi"": 40.859375, ""direction"": -1}]"
+10,48,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 103.60677083333333, ""hi"": 104.63541666666666, ""direction"": -1}]"
+10,48,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 103.60677083333333, ""hi"": 104.63541666666666, ""direction"": -1}]"
+10,49,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+10,49,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"
+10,50,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+10,50,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+10,51,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+10,51,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+10,54,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,54,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,55,N_wc,7.0,Current formulation,invasion,all_no,0,0,[]
+10,55,N_wc,7.0,Current formulation,persistence,all_no,0,0,[]
+10,52,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 99.4921875, ""hi"": 100.52083333333333, ""direction"": -1}]"
+10,52,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 99.4921875, ""hi"": 100.52083333333333, ""direction"": -1}]"
+10,53,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 112.86458333333333, ""hi"": 113.89322916666666, ""direction"": -1}]"
+10,53,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 112.86458333333333, ""hi"": 113.89322916666666, ""direction"": -1}]"
+10,58,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 82.00520833333333, ""hi"": 83.03385416666666, ""direction"": -1}]"
+10,58,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 82.00520833333333, ""hi"": 83.03385416666666, ""direction"": -1}]"
+10,59,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+10,59,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+10,56,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+10,56,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+10,57,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+10,57,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+10,60,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 222.9296875, ""hi"": 223.95833333333331, ""direction"": -1}]"
+10,60,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 222.9296875, ""hi"": 223.95833333333331, ""direction"": -1}]"
+10,61,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+10,61,N_wc,7.0,Current formulation,persistence,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+11,0,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,0,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,1,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+11,1,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+11,2,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+11,2,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+11,3,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,3,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+10,62,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 140.63802083333331, ""hi"": 141.66666666666666, ""direction"": -1}]"
+10,62,N_wc,7.0,Current formulation,persistence,all_yes,1,1,[]
+10,63,N_wc,7.0,Current formulation,invasion,single,1,0,"[{""lo"": 106.69270833333333, ""hi"": 107.72135416666666, ""direction"": -1}]"
+10,63,N_wc,7.0,Current formulation,persistence,all_yes,1,1,[]
+11,6,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 55.260416666666664, ""hi"": 56.2890625, ""direction"": -1}]"
+11,6,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 55.260416666666664, ""hi"": 56.2890625, ""direction"": -1}]"
+11,7,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 35.71614583333333, ""hi"": 36.744791666666664, ""direction"": -1}]"
+11,7,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 35.71614583333333, ""hi"": 36.744791666666664, ""direction"": -1}]"
+11,4,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 113.89322916666666, ""hi"": 114.921875, ""direction"": -1}]"
+11,4,N_wc,7.5,Current formulation,persistence,all_yes,1,1,[]
+11,5,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,5,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,10,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 144.75260416666666, ""hi"": 145.78125, ""direction"": -1}]"
+11,10,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 144.75260416666666, ""hi"": 145.78125, ""direction"": -1}]"
+11,11,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,11,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,8,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+11,8,N_wc,7.5,Current formulation,persistence,all_yes,1,1,[]
+11,9,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,9,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,12,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,12,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,13,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+11,13,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+11,14,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+11,14,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+11,15,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+11,15,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+11,16,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 93.3203125, ""hi"": 94.34895833333333, ""direction"": -1}]"
+11,16,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 93.3203125, ""hi"": 94.34895833333333, ""direction"": -1}]"
+11,17,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+11,17,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 36.744791666666664, ""hi"": 37.7734375, ""direction"": -1}]"
+11,22,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,22,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,23,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+11,23,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 57.31770833333333, ""hi"": 58.346354166666664, ""direction"": -1}]"
+11,18,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+11,18,N_wc,7.5,Current formulation,persistence,all_yes,1,1,[]
+11,19,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 168.41145833333331, ""hi"": 169.44010416666666, ""direction"": -1}]"
+11,19,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 168.41145833333331, ""hi"": 169.44010416666666, ""direction"": -1}]"
+11,24,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 33.658854166666664, ""hi"": 34.6875, ""direction"": -1}]"
+11,24,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 33.658854166666664, ""hi"": 34.6875, ""direction"": -1}]"
+11,25,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+11,25,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+11,20,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 118.0078125, ""hi"": 119.03645833333333, ""direction"": -1}]"
+11,20,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 118.0078125, ""hi"": 119.03645833333333, ""direction"": -1}]"
+11,21,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 163.26822916666666, ""hi"": 164.296875, ""direction"": -1}]"
+11,21,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 163.26822916666666, ""hi"": 164.296875, ""direction"": -1}]"
+11,26,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,26,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,27,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,27,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,28,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,28,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,29,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 35.71614583333333, ""hi"": 36.744791666666664, ""direction"": -1}]"
+11,29,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 35.71614583333333, ""hi"": 36.744791666666664, ""direction"": -1}]"
+11,30,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,30,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,31,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 31.601562499999996, ""hi"": 32.63020833333333, ""direction"": -1}]"
+11,31,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 31.601562499999996, ""hi"": 32.63020833333333, ""direction"": -1}]"
+11,34,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,34,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,35,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+11,35,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+11,32,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 269.21875, ""hi"": 270.2473958333333, ""direction"": -1}]"
+11,32,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 269.21875, ""hi"": 270.2473958333333, ""direction"": -1}]"
+11,33,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+11,33,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 40.859375, ""hi"": 41.88802083333333, ""direction"": -1}]"
+11,36,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,36,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,37,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+11,37,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+11,44,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,44,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,45,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 24.401041666666664, ""hi"": 25.4296875, ""direction"": -1}]"
+11,45,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 24.401041666666664, ""hi"": 25.4296875, ""direction"": -1}]"
+11,38,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+11,38,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+11,39,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 352.5390625, ""hi"": 353.5677083333333, ""direction"": -1}]"
+11,39,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 352.5390625, ""hi"": 353.5677083333333, ""direction"": -1}]"
+11,40,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+11,40,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+11,41,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,41,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,42,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 259.9609375, ""hi"": 260.9895833333333, ""direction"": -1}]"
+11,42,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 260.9895833333333, ""hi"": 262.01822916666663, ""direction"": -1}]"
+11,43,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+11,43,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 65.546875, ""hi"": 66.57552083333333, ""direction"": -1}]"
+11,46,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+11,46,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+11,47,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+11,47,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+11,48,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+11,48,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 84.0625, ""hi"": 85.09114583333333, ""direction"": -1}]"
+11,49,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+11,49,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+11,54,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,54,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,55,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,55,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,50,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 48.05989583333333, ""hi"": 49.088541666666664, ""direction"": -1}]"
+11,50,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 48.05989583333333, ""hi"": 49.088541666666664, ""direction"": -1}]"
+11,51,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+11,51,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 59.375, ""hi"": 60.40364583333333, ""direction"": -1}]"
+11,52,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 24.401041666666664, ""hi"": 25.4296875, ""direction"": -1}]"
+11,52,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 24.401041666666664, ""hi"": 25.4296875, ""direction"": -1}]"
+11,53,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+11,53,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 77.890625, ""hi"": 78.91927083333333, ""direction"": -1}]"
+11,60,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 192.0703125, ""hi"": 193.09895833333331, ""direction"": -1}]"
+11,60,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 192.0703125, ""hi"": 193.09895833333331, ""direction"": -1}]"
+11,61,N_wc,7.5,Current formulation,invasion,all_no,0,0,[]
+11,61,N_wc,7.5,Current formulation,persistence,all_no,0,0,[]
+11,56,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+11,56,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+11,57,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 18.229166666666664, ""hi"": 19.2578125, ""direction"": -1}]"
+11,57,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 18.229166666666664, ""hi"": 19.2578125, ""direction"": -1}]"
+11,58,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+11,58,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 66.57552083333333, ""hi"": 67.60416666666666, ""direction"": -1}]"
+11,59,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+11,59,N_wc,7.5,Current formulation,persistence,single,1,0,"[{""lo"": 14.114583333333332, ""hi"": 15.143229166666666, ""direction"": -1}]"
+12,0,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,0,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,1,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 55.260416666666664, ""hi"": 56.2890625, ""direction"": -1}]"
+12,1,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 55.260416666666664, ""hi"": 56.2890625, ""direction"": -1}]"
+12,2,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+12,2,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 17.200520833333332, ""hi"": 18.229166666666664, ""direction"": -1}]"
+12,3,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,3,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+11,62,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+11,62,N_wc,7.5,Current formulation,persistence,all_yes,1,1,[]
+11,63,N_wc,7.5,Current formulation,invasion,single,1,0,"[{""lo"": 90.234375, ""hi"": 91.26302083333333, ""direction"": -1}]"
+11,63,N_wc,7.5,Current formulation,persistence,all_yes,1,1,[]
+12,6,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+12,6,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 49.088541666666664, ""hi"": 50.1171875, ""direction"": -1}]"
+12,7,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 31.601562499999996, ""hi"": 32.63020833333333, ""direction"": -1}]"
+12,7,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 31.601562499999996, ""hi"": 32.63020833333333, ""direction"": -1}]"
+12,10,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+12,10,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 130.3515625, ""hi"": 131.38020833333331, ""direction"": -1}]"
+12,11,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,11,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,4,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 92.29166666666666, ""hi"": 93.3203125, ""direction"": -1}]"
+12,4,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 171.49739583333331, ""hi"": 172.52604166666666, ""direction"": -1}]"
+12,5,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,5,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,12,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,12,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,13,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+12,13,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+12,8,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 56.2890625, ""hi"": 57.31770833333333, ""direction"": -1}]"
+12,8,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 110.80729166666666, ""hi"": 111.8359375, ""direction"": -1}]"
+12,9,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,9,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,14,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+12,14,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+12,15,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 33.658854166666664, ""hi"": 34.6875, ""direction"": -1}]"
+12,15,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 33.658854166666664, ""hi"": 34.6875, ""direction"": -1}]"
+12,16,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 92.29166666666666, ""hi"": 93.3203125, ""direction"": -1}]"
+12,16,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 92.29166666666666, ""hi"": 93.3203125, ""direction"": -1}]"
+12,17,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+12,17,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 25.4296875, ""hi"": 26.458333333333332, ""direction"": -1}]"
+12,22,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,22,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,23,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+12,23,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 47.03125, ""hi"": 48.05989583333333, ""direction"": -1}]"
+12,24,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+12,24,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 28.515625, ""hi"": 29.544270833333332, ""direction"": -1}]"
+12,25,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,25,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,28,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,28,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,29,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+12,29,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 26.458333333333332, ""hi"": 27.486979166666664, ""direction"": -1}]"
+12,18,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 68.6328125, ""hi"": 69.66145833333333, ""direction"": -1}]"
+12,18,N_wc,8.0,Current formulation,persistence,all_yes,1,1,[]
+12,19,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 79.94791666666666, ""hi"": 80.9765625, ""direction"": -1}]"
+12,19,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 79.94791666666666, ""hi"": 80.9765625, ""direction"": -1}]"
+12,26,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,26,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,27,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,27,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,20,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 102.578125, ""hi"": 103.60677083333333, ""direction"": -1}]"
+12,20,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 102.578125, ""hi"": 103.60677083333333, ""direction"": -1}]"
+12,21,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 151.953125, ""hi"": 152.98177083333331, ""direction"": -1}]"
+12,21,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 151.953125, ""hi"": 152.98177083333331, ""direction"": -1}]"
+12,30,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,30,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,31,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+12,31,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 27.486979166666664, ""hi"": 28.515625, ""direction"": -1}]"
+12,34,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,34,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,35,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,35,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,32,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 220.87239583333331, ""hi"": 221.90104166666666, ""direction"": -1}]"
+12,32,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 220.87239583333331, ""hi"": 221.90104166666666, ""direction"": -1}]"
+12,33,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+12,33,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 34.6875, ""hi"": 35.71614583333333, ""direction"": -1}]"
+12,36,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,36,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,37,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+12,37,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+12,42,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+12,42,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 51.14583333333333, ""hi"": 52.174479166666664, ""direction"": -1}]"
+12,43,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+12,43,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+12,40,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+12,40,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+12,41,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,41,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,38,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+12,38,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 38.80208333333333, ""hi"": 39.830729166666664, ""direction"": -1}]"
+12,39,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 313.4505208333333, ""hi"": 314.47916666666663, ""direction"": -1}]"
+12,39,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 313.4505208333333, ""hi"": 314.47916666666663, ""direction"": -1}]"
+12,44,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,44,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,45,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+12,45,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 19.2578125, ""hi"": 20.286458333333332, ""direction"": -1}]"
+12,46,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+12,46,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 32.63020833333333, ""hi"": 33.658854166666664, ""direction"": -1}]"
+12,47,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+12,47,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 22.34375, ""hi"": 23.372395833333332, ""direction"": -1}]"
+12,48,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+12,48,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 63.48958333333333, ""hi"": 64.51822916666666, ""direction"": -1}]"
+12,49,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+12,49,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 37.7734375, ""hi"": 38.80208333333333, ""direction"": -1}]"
+12,54,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,54,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,55,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,55,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,50,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+12,50,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 30.572916666666664, ""hi"": 31.601562499999996, ""direction"": -1}]"
+12,51,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 41.88802083333333, ""hi"": 42.916666666666664, ""direction"": -1}]"
+12,51,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 41.88802083333333, ""hi"": 42.916666666666664, ""direction"": -1}]"
+12,52,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+12,52,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 21.315104166666664, ""hi"": 22.34375, ""direction"": -1}]"
+12,53,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 42.916666666666664, ""hi"": 43.9453125, ""direction"": -1}]"
+12,53,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 42.916666666666664, ""hi"": 43.9453125, ""direction"": -1}]"
+12,56,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+12,56,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 23.372395833333332, ""hi"": 24.401041666666664, ""direction"": -1}]"
+12,57,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+12,57,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 15.143229166666666, ""hi"": 16.171875, ""direction"": -1}]"
+12,60,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 160.18229166666666, ""hi"": 161.2109375, ""direction"": -1}]"
+12,60,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 160.18229166666666, ""hi"": 161.2109375, ""direction"": -1}]"
+12,61,N_wc,8.0,Current formulation,invasion,all_no,0,0,[]
+12,61,N_wc,8.0,Current formulation,persistence,all_no,0,0,[]
+12,58,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+12,58,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 50.1171875, ""hi"": 51.14583333333333, ""direction"": -1}]"
+12,59,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+12,59,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 11.028645833333332, ""hi"": 12.057291666666666, ""direction"": -1}]"
+12,62,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 120.06510416666666, ""hi"": 121.09375, ""direction"": -1}]"
+12,62,N_wc,8.0,Current formulation,persistence,all_yes,1,1,[]
+12,63,N_wc,8.0,Current formulation,invasion,single,1,0,"[{""lo"": 73.77604166666666, ""hi"": 74.8046875, ""direction"": -1}]"
+12,63,N_wc,8.0,Current formulation,persistence,single,1,0,"[{""lo"": 74.8046875, ""hi"": 75.83333333333333, ""direction"": -1}]"

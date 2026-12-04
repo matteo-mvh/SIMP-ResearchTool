@@ -1,0 +1,37 @@
+{
+  "analysis": "seagrass_environment",
+  "background_samples": 64,
+  "coarse_solves": 20800,
+  "actual_solves": 24526,
+  "point_errors": 0,
+  "workers": 8,
+  "solver_mode": "Fast",
+  "focal_axes": {
+    "N_wc": [
+      10.0,
+      800.0
+    ]
+  },
+  "context_axis": "H",
+  "context_values": [
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0
+  ],
+  "formulations": [
+    "Current formulation"
+  ],
+  "min_seagrass": 1e-06,
+  "compute_seconds": 226.74106970010325,
+  "limitations": "Equilibrium-only. Invasion requires all detected stable S-free residents to permit invasion; conflicting or marginal resident cases are unresolved. Persistence means detected stable S-containing equilibrium above minimum. Probability bounds reflect unresolved cases, not undetected roots or empirical probability. Threshold quantiles conditional on single resolved transitions; censoring and multiple transitions reported separately. Finite scans can miss transitions. No periodic attractors or basin probabilities."
+}
