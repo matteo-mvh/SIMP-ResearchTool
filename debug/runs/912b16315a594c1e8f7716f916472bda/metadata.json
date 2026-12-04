@@ -1,0 +1,20 @@
+{
+  "run_id": "912b16315a594c1e8f7716f916472bda",
+  "analysis_id": "seagrass_interactions",
+  "created_at": "2026-12-04T15:41:11+00:00",
+  "started_at": "2026-12-04T15:41:12+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\seagrass_interactions\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261204_164111_MS_interaction_analysis_0D_912b1631\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261204_164111_MS_interaction_analysis_0D_912b1631"
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-04T15:44:45+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
+}
