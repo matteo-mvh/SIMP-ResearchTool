@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import ttk,messagebox
 from app.sensitivity_form import SensitivityForm,INSPECTION_GROUPS
 from app.analysis_layout import equal_panels
-from model.seagrass_config import ENV,INTER,FORMULATIONS,bounds,parse
+from model.seagrass_config import ENV,INTER,FORMULATIONS,CONTEXT_RANGES,bounds,parse,context_grid
 from model.user_defaults import default_values
 
 class SeagrassForm(SensitivityForm):
@@ -16,30 +16,49 @@ class SeagrassForm(SensitivityForm):
         label(bottom,'Run name (required)',10,True).pack(side='left',padx=6);ttk.Entry(bottom,textvariable=self.name).pack(side='left',fill='x',expand=True)
         button(bottom,'Create draft',lambda:self.save(False)).pack(side='left',padx=6);button(bottom,'Create & queue',lambda:self.save(True),primary=True).pack(side='left')
         left,right=equal_panels(self,background='white',divider=C['line'],gap=px(7))
-        label(left,'Background model parameters',12,True).pack(anchor='w',padx=px(10),pady=px(8));button(left,'Reset model defaults and ranges',self.reset).pack(anchor='w',padx=px(10),pady=px(5))
-        label(left,'Include = LHS range; exclude = fixed value. Selected focal and conditioning parameters override their sampled value only for that experiment.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
+        label(left,'Fixed environment and biological background',12,True).pack(anchor='w',padx=px(10),pady=px(8));button(left,'Reset model defaults and ranges',self.reset).pack(anchor='w',padx=px(10),pady=px(5))
+        label(left,'Environmental controls are always fixed unless explicitly swept on the right. Biological parameters: Include = LHS uncertainty range; Exclude = fixed value.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
         fields=self.scroll_panel(left);defaults={**default_values(),'K_z':spec.parameters['K_z']['default']};ranges=json.loads(spec.parameters['ranges']['default'])
         for group,items in INSPECTION_GROUPS:
             label(fields,group,11,True).pack(anchor='w',padx=px(10),pady=px(8))
             for k,description,unit in items:
                 row=tk.Frame(fields,bg='white');row.pack(fill='x',padx=px(10),pady=px(4))
                 caption=label(row,f'{k} · {description} ({unit})',9,justify='left',anchor='w');caption.pack(fill='x');row.bind('<Configure>',lambda e,w=caption:w.configure(wraplength=max(1,e.width)))
-                lo,hi=ranges.get(k,bounds(k));enabled=tk.BooleanVar(value=k in ranges);fixed=tk.StringVar(value=str(defaults[k]));low=tk.StringVar(value=str(lo));high=tk.StringVar(value=str(hi))
+                lo,hi=ranges.get(k,bounds(k));enabled=tk.BooleanVar(value=k in ranges and k not in ENV);fixed=tk.StringVar(value=str(defaults[k]));low=tk.StringVar(value=str(lo));high=tk.StringVar(value=str(hi))
                 controls=tk.Frame(row,bg='white');controls.pack(fill='x');toggle=button(controls,'',lambda key=k:self.toggle(key),width=7);toggle.pack(side='right');inputs=tk.Frame(controls,bg='white');inputs.pack(side='left',fill='x',expand=True)
                 self.rows[k]=(enabled,fixed,low,high,inputs,toggle);self.render(k)
         label(right,'Selected experiments',12,True).pack(anchor='w',padx=px(10),pady=px(8));tasks=self.scroll_panel(right)
         initial=json.loads(spec.parameters['focal_axes']['default']);keys=INTER if spec.id=='seagrass_interactions' else ENV
-        label(tasks,'Choose focal variables and sweep ranges',10,True).pack(anchor='w',padx=px(10),pady=px(4))
+        label(tasks,'1. Find the critical value of',10,True).pack(anchor='w',padx=px(10),pady=px(4))
+        label(tasks,'Check the parameters whose invasion and persistence thresholds you want. Each is swept separately from minimum to maximum; the others retain their fixed or background values.',9,muted=True,wraplength=px(340),justify='left').pack(fill='x',padx=px(10))
         for k in keys:
             lo,hi=initial.get(k,bounds(k));enabled=tk.BooleanVar(value=k in initial);low=tk.StringVar(value=str(lo));high=tk.StringVar(value=str(hi));self.axes[k]=(enabled,low,high)
-            row=tk.Frame(tasks,bg='white');row.pack(fill='x',padx=px(10),pady=px(3));row.columnconfigure(1,weight=1);row.columnconfigure(2,weight=1)
-            ttk.Checkbutton(row,text=k,variable=enabled).grid(row=0,column=0,sticky='w');ttk.Entry(row,textvariable=low,width=9).grid(row=0,column=1,sticky='ew',padx=2);ttk.Entry(row,textvariable=high,width=9).grid(row=0,column=2,sticky='ew',padx=2)
-        label(tasks,'Conditioning and ensemble settings',10,True).pack(anchor='w',padx=px(10),pady=px(8))
-        keys=['context_axis','context_values','n_layers','sample_count','random_seed','workers','accuracy','scan_points','refine_steps','min_seagrass','probability_curves']
+            row=tk.Frame(tasks,bg='white');row.pack(fill='x',padx=px(10),pady=px(3));row.columnconfigure(0,minsize=px(75));row.columnconfigure(1,weight=1,uniform='focal');row.columnconfigure(2,weight=1,uniform='focal')
+            label(row,'Minimum',8,muted=True).grid(row=0,column=1,sticky='w',padx=2);label(row,'Maximum',8,muted=True).grid(row=0,column=2,sticky='w',padx=2)
+            ttk.Checkbutton(row,text=k,variable=enabled).grid(row=1,column=0,sticky='w');ttk.Entry(row,textvariable=low,width=9).grid(row=1,column=1,sticky='ew',padx=2);ttk.Entry(row,textvariable=high,width=9).grid(row=1,column=2,sticky='ew',padx=2)
+        label(tasks,'2. See how the critical value changes with',10,True).pack(anchor='w',padx=px(10),pady=(px(12),px(4)))
+        label(tasks,'Choose a second parameter and repeat each threshold sweep at fixed values. None = one threshold distribution. If the same parameter is selected in section 1, its own sweep is performed once without conditioning.',9,muted=True,wraplength=px(340),justify='left').pack(fill='x',padx=px(10))
+        self.settings['context_axis']=tk.StringVar(value=str(spec.parameters['context_axis']['default']))
+        self.context_fields=[tk.StringVar() for _ in range(3)]
+        self.context_preview=tk.StringVar()
+        ttk.Combobox(tasks,textvariable=self.settings['context_axis'],values=spec.parameters['context_axis']['options'],state='readonly').pack(fill='x',padx=px(10),pady=px(5))
+        context_row=tk.Frame(tasks,bg='white');context_row.pack(fill='x',padx=px(10),pady=px(3))
+        self.context_entries=[]
+        for i,(caption,var) in enumerate(zip(('Minimum','Maximum','Step (delta)'),self.context_fields)):
+            context_row.columnconfigure(i,weight=1,uniform='context')
+            label(context_row,caption,9,muted=True).grid(row=0,column=i,sticky='w',padx=2)
+            entry=ttk.Entry(context_row,textvariable=var,width=7);entry.grid(row=1,column=i,sticky='ew',padx=2);self.context_entries.append(entry)
+            var.trace_add('write',lambda *_:self.preview_context())
+        preview=label(tasks,'',9,muted=True,wraplength=px(340),justify='left');preview.configure(textvariable=self.context_preview);preview.pack(fill='x',padx=px(10),pady=px(3))
+        self.settings['context_axis'].trace_add('write',lambda *_:self.reset_context())
+        self.reset_context()
+        label(tasks,'3. Background ensemble and solver settings',10,True).pack(anchor='w',padx=px(10),pady=px(8))
+        keys=['n_layers','sample_count','random_seed','workers','accuracy','scan_points','refine_steps','min_seagrass','probability_curves']
         if spec.id=='seagrass_interactions':keys+=['robustness_map','map_x','map_y','map_points']
         for k in keys:
             meta=spec.parameters[k];var=tk.StringVar(value=str(meta['default']));self.settings[k]=var
-            label(tasks,meta['description'],9,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=(px(7),px(2)))
+            description={'sample_count':'Number of matched background parameter sets','scan_points':'Threshold scan points per parameter set','refine_steps':'Threshold refinement steps'}.get(k,meta['description'])
+            label(tasks,description,9,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=(px(7),px(2)))
             options=meta.get('options', ['True','False'] if meta['type']=='boolean' else None)
             if k=='accuracy':
                 from model import shared_eqn
@@ -58,25 +77,69 @@ class SeagrassForm(SensitivityForm):
             rr=json.loads(data.get('ranges',spec.parameters['ranges']['default']));aa=json.loads(data.get('focal_axes',spec.parameters['focal_axes']['default']));ff=json.loads(data.get('formulations',spec.parameters['formulations']['default']))
             for k,var in self.settings.items():
                 if k in data:var.set({'Standard':'Fast','High':'Thorough'}.get(data[k],data[k]) if k=='accuracy' else data[k])
+            self.load_context(data.get('context_values',spec.parameters['context_values']['default']))
             for k,(enabled,fixed,low,high,_,_) in self.rows.items():
                 if k in data:fixed.set(data[k])
-                enabled.set(k in rr)
+                enabled.set(k in rr and k not in ENV)
                 if k in rr:low.set(rr[k][0]);high.set(rr[k][1])
                 self.render(k)
             for k,(enabled,lo,hi) in self.axes.items():
                 enabled.set(k in aa)
                 if k in aa:lo.set(aa[k][0]);hi.set(aa[k][1])
             for k,var in self.forms.items():var.set(k in ff)
+    # SIMP: explicit threshold and comparison controls
+    def toggle(self,key):
+        if key not in ENV:super().toggle(key)
+
+    def render(self,key):
+        if key in ENV:self.rows[key][0].set(False)
+        super().render(key)
+        if key in ENV:self.rows[key][-1].configure(text='Fixed',state='disabled')
+
+    def reset_context(self):
+        key=self.settings['context_axis'].get()
+        state='disabled' if key=='None' else 'normal'
+        for entry in self.context_entries:entry.configure(state=state)
+        for var,value in zip(self.context_fields,CONTEXT_RANGES.get(key,('','',''))):var.set(value)
+        self.preview_context()
+
+    def preview_context(self):
+        if self.settings['context_axis'].get()=='None':
+            self.context_preview.set('No additional comparison.');return
+        try:
+            values=context_grid(*(v.get() for v in self.context_fields))
+            shown=[f'{v:.12g}' for v in values]
+            if len(shown)>8:shown=shown[:4]+['…']+shown[-2:]
+            self.context_preview.set(f'{len(values)} fixed comparison values: '+', '.join(shown))
+        except ValueError as exc:self.context_preview.set(str(exc))
+
+    def load_context(self,raw):
+        """Restore legacy regular grids; do not silently alter irregular grids."""
+        if self.settings['context_axis'].get()=='None':return
+        from decimal import Decimal, InvalidOperation
+        try:
+            values=sorted(Decimal(x.strip()) for x in str(raw).split(',') if x.strip())
+            if not values:return
+            lo,hi=values[0],values[-1]
+            step=(values[1]-lo) if len(values)>1 else Decimal(1)
+            # Older CSV-like values may have insignificant float artifacts.
+            regular=step>0 and all(abs(float(values[i]-lo-i*step))<=1e-10*max(1e-12,abs(float(step))) for i in range(len(values)))
+            for var,value in zip(self.context_fields,(str(lo),str(hi),str(step) if regular else '')):var.set(value)
+            if not regular:self.context_preview.set('Legacy comparison values are irregular. Enter a new step to define a regular grid.')
+        except (InvalidOperation,ValueError,IndexError):
+            self.context_fields[2].set('');self.context_preview.set('Legacy comparison grid could not be restored. Enter a new step.')
+
     def reset(self):
         defaults={**default_values(),'K_z':self.spec.parameters['K_z']['default']};r=json.loads(self.spec.parameters['ranges']['default'])
         for k,(enabled,fixed,low,high,_,_) in self.rows.items():
-            fixed.set(defaults[k]);enabled.set(k in r);a,b=r.get(k,bounds(k));low.set(a);high.set(b);self.render(k)
+            fixed.set(defaults[k]);enabled.set(k in r and k not in ENV);a,b=r.get(k,bounds(k));low.set(a);high.set(b);self.render(k)
     def values(self):
         from app.core.discovery import validate
         values={k:v.get() for k,v in self.settings.items()};ranges={}
+        values['context_values']='' if values['context_axis']=='None' else ', '.join(str(x) for x in context_grid(*(v.get() for v in self.context_fields)))
         for k,(enabled,fixed,lo,hi,_,_) in self.rows.items():
             values[k]=fixed.get()
-            if enabled.get():ranges[k]=[float(lo.get()),float(hi.get())]
+            if enabled.get() and k not in ENV:ranges[k]=[float(lo.get()),float(hi.get())]
         values.update(ranges=json.dumps(ranges),focal_axes=json.dumps({k:[float(lo.get()),float(hi.get())] for k,(enabled,lo,hi) in self.axes.items() if enabled.get()}))
         if self.forms:values['formulations']=json.dumps([k for k,var in self.forms.items() if var.get()])
         return validate(self.spec,values)

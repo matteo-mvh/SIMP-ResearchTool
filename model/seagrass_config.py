@@ -13,21 +13,49 @@ FORMULATIONS={f'{p} P / {m} M':dict(alpha_G=a,gamma=g,beta=b)
 BOUNDS={'I_0':(50.,650.),'tau_D':(0.,30.),'k_D':(0.,.03)}
 DIRECTION={'N_wc':-1,'kw':-1,'H':-1,'I_0':1}
 
+# SIMP: explicit threshold and comparison controls
+CONTEXT_RANGES = {
+    'H': ('2', '8', '2'), 'N_wc': ('100', '1000', '100'),
+    'kw': ('0.1', '1.0', '0.1'), 'I_0': ('100', '600', '100'),
+    'tau_D': ('0', '30', '5'), 'K_z': ('0.0001', '0.001', '0.0001'),
+}
+
+
+def context_grid(minimum, maximum, delta):
+    """Regular inclusive grid; use decimal input to avoid float drift."""
+    from decimal import Decimal, InvalidOperation
+    try:
+        lo, hi, step = (Decimal(str(x).strip()) for x in (minimum, maximum, delta))
+        if not all(x.is_finite() for x in (lo, hi, step)) or not 0 <= lo <= hi or step <= 0:
+            raise ValueError('Require 0 <= minimum <= maximum and a positive step.')
+        if hi-lo > 29*step:
+            raise ValueError('Choose at most 30 comparison values; increase the step.')
+        count = (hi-lo)/step
+        if count != count.to_integral_value():
+            raise ValueError('Maximum must equal minimum plus a whole number of steps.')
+        values = [float(lo+i*step) for i in range(int(count)+1)]
+        if not all(math.isfinite(x) for x in values) or len(set(values)) != len(values):
+            raise ValueError('Comparison values must be finite and distinct.')
+        return values
+    except (InvalidOperation, OverflowError) as e:
+        raise ValueError('Enter numeric minimum, maximum and step.') from e
+
+
 def bounds(key):
     return BOUNDS.get(key) or suggested_range(key)
 
 def job_schema(kind):
     s=sensitivity_schema(); s['sample_count']={**s['sample_count'],'default':64,'min':2,'max':20000}
     s['accuracy']={'type':'choice','default':'Fast','options':['Fast','Thorough','Certified'],'description':'Equilibrium solver mode (Certified requires surface-solver update)'}
-    # Environmental controls are fixed by default unless explicitly included.
+    # Environmental controls are never sampled in seagrass threshold ensembles.
     r=json.loads(s['ranges']['default']); r={k:v for k,v in r.items() if k not in ENV and k not in ('gamma','beta')}
     if kind=='seagrass_grazing': r.pop('alpha_G',None)
     s['ranges']={**s['ranges'],'default':json.dumps(r)}
     choices=INTER if kind=='seagrass_interactions' else ENV
     active=('g_M','m_SM') if kind=='seagrass_interactions' else ('N_wc','kw','H') if kind=='seagrass_environment' else ('N_wc',)
-    s.update(focal_axes=dict(type='string',default=json.dumps({k:list(bounds(k)) for k in active}),description='Selected focal parameter ranges'),
-             context_axis=dict(type='choice',default='H',options=['H','N_wc','kw','I_0','None'],description='Conditioning variable'),
-             context_values=dict(type='string',default='2, 4, 6, 8',description='Conditioning values (comma-separated)'),
+    s.update(focal_axes=dict(type='string',default=json.dumps({k:list(bounds(k)) for k in active}),description='Find critical values of these parameters'),
+             context_axis=dict(type='choice',default='H',options=[*CONTEXT_RANGES,'None'],description='See how the critical value changes with'),
+             context_values=dict(type='string',default='2, 4, 6, 8',description='Fixed comparison values (generated from min/max/step)'),
              scan_points=dict(type='integer',default=17 if kind=='seagrass_grazing' else 25,min=3,max=301,description='Coarse points per focal range'),
              refine_steps=dict(type='integer',default=5,min=0,max=14,description='Boundary bisection steps'),
              min_seagrass=dict(type='float',default=1e-6,min=0,description='Minimum persistent S biomass (mmol N/m²)'),
@@ -63,15 +91,21 @@ def parse(kind,values):
     axes={k:check(k,*a) for k,a in axes.items()}
     context=v['context_axis']; raw=str(v['context_values']).strip()
     contexts=[float(x.strip()) for x in raw.split(',') if x.strip()] if context!='None' else [None]
-    if context not in ('H','N_wc','kw','I_0','None') or not contexts or len(contexts)>30 or len(set(contexts))!=len(contexts):raise ValueError('Provide 1–30 distinct conditioning values')
+    if context not in (*CONTEXT_RANGES,'None') or not contexts or len(contexts)>30 or len(set(contexts))!=len(contexts):raise ValueError('Provide 1–30 distinct comparison values')
     for c in contexts:
         if c is not None:
-            from dataclasses import replace
-            replace(base,**{context:c})
+            if not math.isfinite(c) or c<0:raise ValueError('Comparison values must be finite and nonnegative')
+            if context=='K_z':
+                if n_layers==1 or c<=0:raise ValueError('K_z comparison requires multiple layers and positive diffusivity')
+            else:
+                from dataclasses import replace
+                replace(base,**{context:c})
     # When H is the focal variable and H is the conditioning axis, use a
     # single unconditioned curve; never overwrite the swept parameter.
     r=json.loads(v['ranges']);
     if not isinstance(r,dict):raise ValueError('Background ranges must be a mapping')
+    forbidden=sorted(set(r)&set(ENV))
+    if forbidden:raise ValueError('Environmental variables cannot be background sampled: '+', '.join(forbidden)+'. Use fixed values, threshold sweeps or comparisons instead.')
     forms=json.loads(v['formulations']) if kind=='seagrass_grazing' else ['Current formulation']
     if not isinstance(forms,list) or not forms or len(forms)!=len(set(forms)) or (kind=='seagrass_grazing' and any(f not in FORMULATIONS for f in forms)):raise ValueError('Select valid grazing formulations')
     # Build one matched LHS for all selected runs. Focal/conditioning values

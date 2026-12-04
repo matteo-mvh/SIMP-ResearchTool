@@ -50,6 +50,26 @@ class RecoveryTests(unittest.TestCase):
         for k in IDS:self.assertEqual(d[k].form,'seagrass_recovery')
         *_,n=parse('seagrass_environment',dict(sample_count=2,scan_points=3,focal_axes='{"H":[1,2]}',context_axis='H',context_values='1,2',ranges='{}',workers=1));self.assertEqual(n,6)
         with self.assertRaises(ValueError):parse('seagrass_environment',dict(focal_axes='{"K_z":[0.000001,0.001]}'))
+    def test_comparison_grid_and_fixed_environment(self):
+        from model.seagrass_config import ENV,context_grid
+        self.assertEqual(context_grid('2','8','.5'),[2+i*.5 for i in range(13)])
+        self.assertEqual(context_grid('.1','.3','.1'),[.1,.2,.3])
+        self.assertEqual(context_grid('4','4','1'),[4.])
+        for args in [('0','10','0'),('0','1','.3'),('0','30','1'),('8','2','1'),('nan','8','1')]:
+            with self.assertRaises(ValueError):context_grid(*args)
+        base=dict(sample_count=2,scan_points=3,focal_axes='{"N_wc":[1,1000]}',context_axis='H',context_values='2, 4, 6, 8',ranges='{}',workers=1)
+        _,r,_,_,contexts,_,total=parse('seagrass_environment',base)
+        self.assertEqual(contexts,[2.,4.,6.,8.]);self.assertEqual(total,24);self.assertFalse(set(r)&set(ENV))
+        for kind in IDS:
+            values=dict(base,focal_axes='{"g_M":[0,0.1],"m_SM":[0,0.0001]}' if kind=='seagrass_interactions' else base['focal_axes'])
+            for key in ENV:
+                with self.assertRaisesRegex(ValueError,'Environmental variables cannot be background sampled'):
+                    parse(kind,dict(values,ranges=json.dumps({key:[.1,1.]})))
+        with self.assertRaisesRegex(ValueError,'multiple layers'):
+            parse('seagrass_environment',dict(base,context_axis='K_z',context_values='0.0001,0.0002',n_layers=1))
+        *_,contexts,forms,total=parse('seagrass_environment',dict(base,context_axis='K_z',context_values='0.0001,0.0002',n_layers=3))
+        self.assertEqual(contexts,[.0001,.0002]);self.assertEqual(total,12)
+
     def test_three_jobs_export_paired_figures(self):
         from app.core.control import RunContext
         cases={'seagrass_environment':{'focal_axes':'{"N_wc":[10,30]}'},'seagrass_interactions':{'focal_axes':'{"g_M":[0,0.1],"m_SM":[0,0.0001]}','map_points':3},'seagrass_grazing':{'focal_axes':'{"N_wc":[10,30]}','formulations':json.dumps(list(FORMULATIONS)[:2])}}
