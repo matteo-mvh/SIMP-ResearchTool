@@ -6,6 +6,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+from app.grazing_choice import grazing_choice
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatchcase
@@ -47,6 +48,9 @@ def human_date(iso):
     if not iso: return '—'
     try: return datetime.fromisoformat(iso).astimezone().strftime('%d %b · %H:%M')
     except (ValueError,TypeError): return str(iso)[:16]
+
+
+TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid'))
 
 
 def button(parent,text,cmd,primary=False,**kwargs):
@@ -318,16 +322,25 @@ class Application(tk.Tk):
             strip=tk.Frame(self.body,bg=C['bg']);strip.pack(fill='x')
             strip.columnconfigure(0,weight=1,uniform='analysis_cards');strip.columnconfigure(1,weight=1,uniform='analysis_cards')
             for i,spec in enumerate(specs):
-                p=card(strip,cursor='hand2',height=px(132))
+                enabled=spec.id in TESTED_ANALYSES
+                p=card(strip,cursor='hand2' if enabled else 'arrow',height=px(132))
                 p.grid(row=i//2,column=i%2,sticky='nsew',padx=(0,13),pady=(0,10))
                 p.pack_propagate(False)
                 title=label(p,spec.name+'  ›',12,True);title.pack(anchor='w',padx=17,pady=(15,8))
                 desc=label(p,spec.description,9,muted=True,wraplength=320,justify='left',anchor='nw')
                 desc.pack(fill='both',expand=True,padx=17,pady=(0,12))
                 p.bind('<Configure>',lambda e,text=desc:text.configure(wraplength=max(80,e.width-34)))
+                if not enabled:
+                    for widget in (p,title,desc): widget.configure(bg='#eeeeee')
+                    title.configure(fg='#777777',text=spec.name)
+                    desc.configure(fg='#777777',text='Awaiting backend verification')
+                    continue
                 for widget in (p,title,desc):widget.bind('<Button-1>',lambda e,s=spec:self.show_job_form(s))
 
     def show_job_form(self,spec,seed_id=None):
+        if spec.id not in TESTED_ANALYSES:
+            messagebox.showinfo(spec.name,"Awaiting backend verification",parent=self)
+            return
         from app.settings_pages import detach
         detach(self)
         self.selected_analysis=spec
@@ -412,7 +425,7 @@ class Application(tk.Tk):
                 elif typ=='boolean':
                     w=ttk.Combobox(line,textvariable=var,values=['true','false'],state='readonly',width=10)
                 elif key in model_keys and key in ('gamma','beta') and typ=='integer':
-                    w=ttk.Combobox(line,textvariable=var,values=[0,1] if key=='gamma' else [1,2],state='readonly',width=10)
+                    w=grazing_choice(line,key,var)
                 else:w=ttk.Entry(line,textvariable=var,width=10)
                 w.pack(fill='x',pady=(px(3),0))
                 captions=[caption]
@@ -576,7 +589,7 @@ class Application(tk.Tk):
         self.queue_trees={}
         groups=[('RUNNING / PAUSED',[j for j in jobs if j['status'] in ('running','paused')],1),
                 ('WAITING TO RUN',[j for j in jobs if j['status']=='queued'],2),
-                ('CREATED · NOT YET RUN',[j for j in jobs if j['status']=='draft'],2)]
+                ('CREATED · NOT YET RUN',[j for j in jobs if j['status']=='draft' and j['analysis_id'] in TESTED_ANALYSES],2)]
         for title,items,height in groups:
             block=card(self.body);block.pack(fill='both',expand=True,pady=(0,10))
             top=tk.Frame(block,bg=C['card']);top.pack(fill='x',padx=14,pady=(10,5))
@@ -649,11 +662,11 @@ class Application(tk.Tk):
         return []
 
     def queue_selected(self):
-        ids=self.selected_ids('CREATED')
+        ids=[i for i in self.selected_ids('CREATED') if self.repo.get_job(i)['analysis_id'] in TESTED_ANALYSES]
         if ids:self.repo.enqueue(ids);start_worker();self.navigate('Job queue')
 
     def queue_all(self):
-        ids=[j['id'] for j in self.repo.list_jobs() if j['status']=='draft']
+        ids=[j['id'] for j in self.repo.list_jobs() if j['status']=='draft' and j['analysis_id'] in TESTED_ANALYSES]
         if ids:self.repo.enqueue(ids);start_worker();self.navigate('Job queue')
 
     def dequeue_selected(self):
@@ -662,7 +675,7 @@ class Application(tk.Tk):
         if ids:self.navigate('Job queue')
 
     def delete_drafts(self):
-        ids=self.selected_ids('CREATED')
+        ids=[i for i in self.selected_ids('CREATED') if self.repo.get_job(i)['analysis_id'] in TESTED_ANALYSES]
         if ids and messagebox.askyesno('Remove drafts','Remove selected draft entries from the queue? Files remain on disk.',parent=self):
             self.repo.delete_draft(ids);self.navigate('Job queue')
 
@@ -1066,9 +1079,9 @@ class SeedBrowser(tk.Frame):
         actions=tk.Frame(self,bg=C['bg']);actions.pack(side='bottom',fill='x',pady=(2,0))
         if self.show_continuation_options:
             button(actions,'Use in 2D continuation',
-                   lambda:self.select('continuation_2d')).pack(side='right',padx=(7,0))
+                   lambda:self.select('continuation_2d'),state='disabled').pack(side='right',padx=(7,0))
             button(actions,'Use in 1D continuation',
-                   lambda:self.select('continuation_1d'),primary=True).pack(side='right')
+                   lambda:self.select('continuation_1d'),primary=True,state='disabled').pack(side='right')
             button(actions,'Use in time series',lambda:self.select('timeseries')).pack(side='right',padx=(7,0))
         else:
             button(actions,'Use selected Seed-ID',self.select,primary=True).pack(side='right')

@@ -56,7 +56,9 @@ class ResourceInspectionTests(unittest.TestCase):
         d = light_diagnostics((0., 0., 0.), p)
         self.assertTrue(all(s.irradiance == 0 for s in d['stages']))
         self.assertTrue(np.all(d['fractions'] == 0))
-        self.assertTrue(all(math.isinf(r.nstar) for r in nutrient_diagnostics((0., 0., 0.), p)[1]))
+        # The intrinsic comparison assumes light saturation even when actual PAR is zero.
+        for r in nutrient_diagnostics((0., 0., 0.), p)[1]:
+            self.assertAlmostEqual(r.nstar,r.half_saturation*r.loss/(r.capacity-r.loss))
 
     def test_resident_equilibria(self):
         for p in (Parameters(), Parameters(N_wc=100), Parameters(N_wc=100, alpha_G=1)):

@@ -54,18 +54,8 @@ Declare editable inputs in `analysis.toml` or its linked parameter file using th
 
 `growth_expressions` and `resource_expressions` provide the same equation algebra to NumPy and pyoomph. Native stationary correction and pseudo-arclength continuation live in `pyoomph_continuation.py`; region checks live in `continuation_regions.py`. The shared analytical Jacobian supplies the full stability classification, including invasion eigenvalues. See the main README for task settings, exports, validation and limitations.
 
-### Recyclable organic nitrogen (non-shading formulation)
+### Equilibria, spectra and organic nitrogen
 
-For positive `tau_D`, the state is `(M, S, P, D)` and the water-column
-inventory is `N_wc = M + H*(P + D + N)`. D is a lumped, biologically
-unavailable organic nitrogen pool (mmol N/m³), not a suspended-particle
-optical class. All M and P losses enter D; D returns to DIN at `D/tau_D`.
-Eelgrass retains the original separate nutrient assumption. Attenuation
-is exactly the original `kw + k_P*P`; D has no direct shading effect.
-The equilibrium search uses analytic DIN inversion on the P nullcline,
-analytic eelgrass reconstruction, and a vectorized monotone-interval
-macroalgal inventory solve for MSP. Tau_D=0 retains the original
-three-state equations and solver. The prior shading-detritus run results
-remain historical and are not directly comparable at the same tau_D.
-Periodic-orbit discovery remains the existing finite four-state screen;
-its completeness and basin D=0 restriction are unchanged.
+Use `get_model` with a flat parameter mapping, then pass the prepared model to the output functions in `model.shared_eqn`. The [equation and function reference](../docs/SIMP_equation_reference.md) gives the reductions, return-vector orders, continuation equations and orbit conditions.
+
+Positive `tau_D` enables organic N storage and recycling. The separate `k_D` coefficient controls its optical effect. The default `k_D=0` reproduces the non-shading organic pool. Eelgrass is outside the closed water-column inventory.

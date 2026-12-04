@@ -28,7 +28,8 @@ def run(values,ctx):
     x,y=[np.linspace(a.low,a.high,a.resolution) for a in axes]
     nx,ny=len(x),len(y); shape=(len(depths),ny,nx); n=int(np.prod(shape))
     from app.core.worker_tuning import effective_workers
-    workers=effective_workers(v['workers'],(n+BATCH-1)//BATCH)
+    batch_size=2 if v["n_layers"]>1 else BATCH
+    workers=effective_workers(v['workers'],(n+batch_size-1)//batch_size)
     grid=257 if v['accuracy']=='Standard' else 513
     folder=Path(ctx.folder); folder.mkdir(parents=True,exist_ok=True)
     ids=np.lib.format.open_memmap(folder/'signature_codes.npy',mode='w+',dtype='int32',shape=shape); ids[:]=-1
@@ -39,12 +40,12 @@ def run(values,ctx):
     labels=[]; codes={}; tally=Counter(); per_depth=[Counter() for h in depths]
     classcodes={'error':0,'marginal':1,'no_stable_found':2,'monostable':3,'bistable':4,'multistable':5}
     done=0; started=time.monotonic(); last_flush=started
-    params=asdict(base)
+    params=dict(asdict(base),n_layers=v["n_layers"],K_z=v["K_z"])
     np.savez(folder/'grid_axes.npz',x=x,y=y,depths=depths)
     def batches():
-        for start in range(0,n,BATCH):
+        for start in range(0,n,batch_size):
             batch=[]
-            for i in range(start,min(n,start+BATCH)):
+            for i in range(start,min(n,start+batch_size)):
                 h,j,k=np.unravel_index(i,shape)
                 batch.append((i,{**params,'H':float(depths[h]),axes[0].name:float(x[k]),axes[1].name:float(y[j])}))
             yield batch
@@ -75,7 +76,7 @@ def run(values,ctx):
             else: run_parallel(batches(),grid,workers,record,checkpoint)
     finally: persist()
     if done!=n: raise RuntimeError(f'Incomplete grid: {done}/{n}')
-    summary=dict(method='Independent shared equilibrium solver',grid_points=n,shape=list(shape),axes=[asdict(a) for a in axes],depths=list(depths),root_grid_points=grid,workers_used=workers,compute_seconds=time.monotonic()-started,counts=dict(tally),per_depth=[dict(H=h,counts=dict(c)) for h,c in zip(depths,per_depth)],limitations='Finite root search; monostability means one detected strictly stable equilibrium with no marginal roots. No periodic attractors or basin probabilities. Marginal cells are unresolved, even if multiple stable roots were found; strict stable counts remain exported. No stable equilibrium found is not proof of no attractor.')
+    summary=dict(n_layers=v["n_layers"],K_z=v["K_z"],method='Independent shared equilibrium solver',grid_points=n,shape=list(shape),axes=[asdict(a) for a in axes],depths=list(depths),root_grid_points=grid,workers_used=workers,compute_seconds=time.monotonic()-started,counts=dict(tally),per_depth=[dict(H=h,counts=dict(c)) for h,c in zip(depths,per_depth)],limitations='Finite root search; monostability means one detected strictly stable equilibrium with no marginal roots. No periodic attractors or basin probabilities. Marginal cells are unresolved, even if multiple stable roots were found; strict stable counts remain exported. No stable equilibrium found is not proof of no attractor.')
     (folder/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
     ctx.checkpoint(90,'Plotting equilibrium grid',force=True)
     plot_grid(folder,axes,depths,x,y,ids,labels,classes,classcodes)

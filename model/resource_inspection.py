@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import math
 import numpy as np
 from model.shared_eqn import (
-    resources, attenuation_components, light_factor, nutrient_factor,
+    resources, get_light_budget, light_factor, nutrient_factor,
     production_expressions, per_capita, grazing_P,
 )
 
@@ -74,11 +74,14 @@ class LightStage:
 
 def light_diagnostics(y, p):
     """Decompose effective light levels using the shared optical-depth terms."""
-    M, S, P = map(float, y[:3])
-    light, nitrogen = resources(y, p)
-    components = np.column_stack([np.asarray(a).reshape(3, -1)[:, 0]
-                                  for a in attenuation_components(M, S, np.array([P]), p)])
-    water, phyto, macro, seagrass = components[1]
+    light,nitrogen=resources(y,p)
+    budget=get_light_budget(p,y)
+    shade=bool(p.tau_D and p.k_D)
+    sources=['background','phytoplankton','macroalgae','seagrass']
+    if shade: sources.append('detritus')
+    components=np.column_stack([budget[k] for k in sources])
+    water,phyto,macro,seagrass=components[1,:4]
+    detrital=budget['detritus'][1]
     stages = [LightStage('Surface', float(p.I_0), (0.,)*components.shape[1])]
     for label, terms in (
         ('Half water column (P)', (water/2, phyto/2, 0., 0.)),
@@ -87,6 +90,8 @@ def light_diagnostics(y, p):
         ('Full macroalgal canopy', (0., 0., macro/2, 0.)),
         ('Seagrass canopy (S)', (0., 0., 0., seagrass)),
     ):
+        if shade:
+            terms=(*terms,detrital/2 if label in ('Half water column (P)','Full water column') else 0.)
         incoming = stages[-1].irradiance
         tau = math.fsum(terms)
         outgoing = incoming * math.exp(-tau)

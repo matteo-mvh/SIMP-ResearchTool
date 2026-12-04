@@ -1,6 +1,7 @@
 """Split continuation job editor, with model parameters and task controls."""
 import json
 from dataclasses import asdict
+from app.grazing_choice import grazing_choice
 import tkinter as tk
 from tkinter import ttk, messagebox
 from app.parameter_inspection import seed_parameters
@@ -101,6 +102,7 @@ class ContinuationForm(tk.Frame):
         if self.is_equilibrium_grid:
             groups = [
                 ('Depths and solver workers', ('depth_count','depths','workers','accuracy')),
+                ('Water column', ('n_layers','K_z')),
                 ('Independent grid axes', ('x_parameter','x_min','x_max','x_resolution','y_parameter','y_min','y_max','y_resolution')),
             ]
         elif self.is_basin_scan:
@@ -237,7 +239,9 @@ class ContinuationForm(tk.Frame):
         meta=self.spec.parameters[key]
         var=tk.StringVar(value=str(meta['default']));self.controls[key]=var
         options=meta.get('options')
-        if key in ('gamma','beta'):options=[0,1] if key=='gamma' else [1,2]
+        if key in ('gamma','beta'):
+            self.widgets[key]=grazing_choice(parent,key,var,self.controls)
+            return self.widgets[key]
         widget=(ttk.Combobox(parent,textvariable=var,values=options,state='readonly',width=width)
                 if options else ttk.Entry(parent,textvariable=var,width=width))
         self.widgets[key]=widget

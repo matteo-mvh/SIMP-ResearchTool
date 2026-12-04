@@ -16,7 +16,7 @@ GROUPS = (
                                  ('K_N_P', 'Phytoplankton', 'mmol N/m³'))),
     ('Biomass shading', tuple((f'k_{s}', n, 'm²/mmol N') for s, n in
                              [('M', 'Macroalgae'), ('S', 'Seagrass'), ('P', 'Phytoplankton')])),
-    ('Organic nitrogen', (('tau_D', 'Organic N remineralisation time', 'days'),)),
+    ('Organic nitrogen', (('tau_D', 'Organic N remineralisation time', 'days'), ('k_D', 'Detritus attenuation', 'm²/mmol N'),)),
     ('Background losses', tuple((f'm_{s}', n, '1/day') for s, n in
                                [('M', 'Macroalgae'), ('S', 'Seagrass'), ('P', 'Phytoplankton')])),
     ('Grazing and interference', (

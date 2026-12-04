@@ -1,4 +1,5 @@
 """Registry-driven second-level settings navigation."""
+from app.grazing_choice import grazing_choice
 import tkinter as tk
 from tkinter import ttk, messagebox
 from model import user_defaults as defaults
@@ -82,7 +83,7 @@ def parameter_page(app):
             caption.bind('<Configure>', lambda event, w=desc: w.configure(wraplength=max(1,event.width)))
             for col, var in enumerate((v, lo, hi), 1):
                 if key in defaults.DISCRETE:
-                    w = ttk.Combobox(panel, textvariable=var, values=defaults.DISCRETE[key], state='readonly', width=5)
+                    w = grazing_choice(panel,key,var)
                 else: w = ttk.Entry(panel, textvariable=var, width=8)
                 w.grid(row=r, column=col, sticky='ew', padx=px(3), pady=px(3))
             # Editing a bound automatically opts in; the checkbox can opt out again.

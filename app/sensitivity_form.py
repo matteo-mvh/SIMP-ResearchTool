@@ -1,5 +1,6 @@
 """Range/fixed-value editor for sensitivity jobs."""
 import json
+from app.grazing_choice import grazing_choice
 import tkinter as tk
 from tkinter import ttk,messagebox
 from dataclasses import asdict
@@ -111,7 +112,7 @@ class SensitivityForm(tk.Frame):
         for i,(caption,var) in enumerate(entries):
             frame.columnconfigure(i,weight=1,uniform='sensitivity_inputs')
             label(frame,caption,8,muted=True,anchor='w').grid(row=0,column=i,sticky='ew',padx=(0,px(4)))
-            ttk.Entry(frame,textvariable=var,width=6).grid(row=1,column=i,sticky='ew',padx=(0,px(4)))
+            (grazing_choice(frame,key,var) if key in ("gamma","beta") else ttk.Entry(frame,textvariable=var,width=6)).grid(row=1,column=i,sticky='ew',padx=(0,px(4)))
         button.configure(text='Exclude' if enabled.get() else 'Include')
 
     def reset(self):

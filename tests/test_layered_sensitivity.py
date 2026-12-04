@@ -47,7 +47,7 @@ class LayeredSensitivityTests(unittest.TestCase):
         from unittest.mock import patch
         from types import SimpleNamespace
         vals={**asdict(Parameters()),'n_layers':3,'K_z':1e-4}
-        with patch('model.backend.get_backend',return_value=SimpleNamespace(solve_equilibria=lambda **kw:[])):
+        with patch('scripts.sensitivity_runner.get_backend',return_value=SimpleNamespace(solve_equilibria=lambda **kw:[])):
             r=evaluate(0,vals,257)
             self.assertEqual(r[2],'marginal');self.assertIsNone(r[3])
 

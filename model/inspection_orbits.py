@@ -134,7 +134,7 @@ def _return_candidate(b, sol, scale, duration, hint):
     return None
 
 
-def verify_cycle(b,y,period,cancel=None,deadline=float('inf')):
+def cycle_spectrum(b,y,period,cancel=None,deadline=float('inf')):
     """Independent tight closure integration and full Floquet spectrum.
 
     Tangent equations are integrated in scaled coordinates. Larger systems use
@@ -154,25 +154,56 @@ def verify_cycle(b,y,period,cancel=None,deadline=float('inf')):
     amplitude=float(np.max(np.ptp(states,axis=0)/norm))
     if closure>2e-5 or amplitude<2e-4 or not _physical(b,states): return None
     def J(t): return b.jacobian(sol.sol(t)*scale)*scale[None,:]/scale[:,None]
-    def tangent(t,v):
-        _guard(cancel,deadline)
-        return (J(t)@v.reshape(n,n,order='F')).ravel(order='F')
-    if n<=6:
-        method='LSODA'
-        def tangent_jac(t,v):
+    from model.shared_eqn import Parameters
+    keep=np.ones(n,dtype=bool); blocks=[]
+    if isinstance(b.p,Parameters):
+        # The linearized flow is block triangular on an invariant face.
+        # Only diagonal blocks contribute multipliers; retain *all* blocks.
+        for i in (0,1):
+            if y[i]==0 or (i==1 and (y[0]==0 or b.p.g_M==0)):
+                keep[i]=False; blocks.append(np.array([i]))
+        phy=np.arange(n)[b.P] if hasattr(b,'L') else np.array([2])
+        if not y[phy].any():
+            keep[phy]=False; blocks.append(phy)
+    if keep.any(): blocks.append(np.flatnonzero(keep))
+    eigenvalues=[]
+    for ids in blocks:
+        size=len(ids)
+        def local(t):
             _guard(cancel,deadline)
-            return np.kron(np.eye(n),J(t))
-    else:
-        method='BDF'; identity=eye(n,format='csc')
-        def tangent_jac(t,v):
-            _guard(cancel,deadline)
-            return kron(identity,csc_matrix(J(t)),format='csc')
-    variation=solve_ivp(tangent,(0.,period),np.eye(n).ravel(order='F'),method=method,
-                        jac=tangent_jac,rtol=2e-8,atol=2e-10)
-    if not variation.success: return None
-    eig=np.linalg.eigvals(variation.y[:,-1].reshape(n,n,order='F'))
+            return J(t)[np.ix_(ids,ids)]
+        if size==1:
+            # Scalar transverse multiplier exp(integral lambda dt). Logarithmic
+            # integration also handles very strongly damped invasion modes.
+            growth=solve_ivp(lambda t,v:local(t)[0],(0.,period),[0.],rtol=2e-8,atol=2e-10)
+            if not growth.success: return None
+            eigenvalues.append(np.exp(growth.y[0,-1]))
+            continue
+        def tangent(t,v):
+            return (local(t)@v.reshape(size,size,order='F')).ravel(order='F')
+        method='LSODA' if size<=6 else 'BDF'
+        if size<=6:
+            def tangent_jac(t,v): return np.kron(np.eye(size),local(t))
+        else:
+            identity=eye(size,format='csc')
+            def tangent_jac(t,v): return kron(identity,csc_matrix(local(t)),format='csc')
+        variation=solve_ivp(tangent,(0.,period),np.eye(size).ravel(order='F'),method=method,
+                            jac=tangent_jac,rtol=2e-8,atol=2e-10)
+        if not variation.success: return None
+        eigenvalues.extend(np.linalg.eigvals(variation.y[:,-1].reshape(size,size,order='F')))
+    eig=np.asarray(eigenvalues,complex)
     phase=int(np.argmin(abs(eig-1.)))
-    if abs(eig[phase]-1.)>4e-4 or np.max(abs(np.delete(eig,phase)),initial=0.)>=1.-2e-4: return None
+    if abs(eig[phase]-1.)>4e-4: return None
+    return states,eig,closure
+
+
+def verify_cycle(b,y,period,cancel=None,deadline=float('inf')):
+    """Return the sampled cycle only when all non-phase multipliers are attracting."""
+    checked=cycle_spectrum(b,y,period,cancel,deadline)
+    if checked is None: return None
+    states,eig,closure=checked
+    phase=int(np.argmin(abs(eig-1.)))
+    if np.max(abs(np.delete(eig,phase)),initial=0.)>=1.-2e-4: return None
     return states,eig,closure
 
 
@@ -225,7 +256,19 @@ def candidates(b,equilibria,broad=False):
             local=[s[2] for s in seeds+exploratory if s[3]==face]
             exploratory.append((0.,_seed(b,face,(.18,.65,.45)),local[0] if local else 100.,face))
             if broad: exploratory.append((0.,_seed(b,face,(.65,2.,.06)),local[0] if local else 100.,face))
-    return (seeds+exploratory)[:(20 if broad else 8)]
+    from model.shared_eqn import Parameters, get_orbit_exclusion
+    proposals=seeds+exploratory
+    if isinstance(b.p,Parameters):
+        # A seed can approach a cycle on any subface. Discard it only when
+        # every possible limiting face has a sufficient exclusion.
+        decisions={}
+        def possible(face):
+            if face not in decisions:
+                subfaces=(f for f in ('M','S','P','MS','MP','SP','MSP') if set(f)<=set(face))
+                decisions[face]=any(get_orbit_exclusion(b,f) is None for f in subfaces)
+            return decisions[face]
+        proposals=[q for q in proposals if possible(q[3])]
+    return proposals[:(20 if broad else 8)]
 
 
 def _near_stable(b,y,equilibria):

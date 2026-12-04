@@ -14,10 +14,10 @@ from types import SimpleNamespace
 class SensitivityTests(unittest.TestCase):
     def test_marginal_and_failed_samples_are_not_false_negatives(self):
         eq=SimpleNamespace(stability=SimpleNamespace(classification='nonhyperbolic'))
-        with patch('scripts.sensitivity_runner.solve_equilibria',return_value=[eq]):
+        with patch('model.shared_eqn.solve_equilibria',return_value=[eq]):
             result=evaluate(1,asdict(Parameters()),257)
             self.assertEqual(result[2],'marginal');self.assertIsNone(result[3]);self.assertIsNone(result[4])
-        with patch('scripts.sensitivity_runner.solve_equilibria',side_effect=ValueError('invalid')):
+        with patch('model.shared_eqn.solve_equilibria',side_effect=ValueError('invalid')):
             result=evaluate(1,asdict(Parameters()),257)
             self.assertEqual(result[2],'error');self.assertIsNone(result[3])
 

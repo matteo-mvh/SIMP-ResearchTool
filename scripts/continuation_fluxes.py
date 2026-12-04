@@ -38,7 +38,7 @@ def evaluate_fluxes(states, p, detritus=0.):
     net = prod+mort+inter if p.tau_D else np.asarray(growth_expressions(M,S,P,p,np.exp))
     biomass = y*np.array([1.,1.,p.H])[:,None]
     water,phyto,macro,seagrass = attenuation_components(M,S,P,p)
-    detrital_shade = np.zeros_like(y)  # retained as a zero-valued CSV diagnostic
+    detrital_shade = np.array([[1.],[1.],[.5]])*(p.H*p.k_D*detritus) if p.tau_D else np.zeros_like(y)
     data = dict(zip(KEYS,(biomass,np.broadcast_to(N,y.shape),I,L,F,combined,
         prod,mort,inter,net,prod*biomass,mort*biomass,inter*biomass,net*biomass,
         water,phyto,macro,seagrass,water+phyto+macro+seagrass+detrital_shade)))

@@ -134,7 +134,7 @@ def equilibria_with_detritus(p, grid_points, refinement_levels, growth_tol,
         accept('P',0.,0.,P0)
         accept('SP',0.,seagrass_biomass_grid(0.,P0,p),P0)
     if M0 is None: return results
-    for M in roots(lambda M:without_phyto(M,True)[1],M0):
+    for M in ([M0] if p.g_M==0 else roots(lambda M:without_phyto(M,True)[1],M0)):
         accept('MS',M,without_phyto(M,True)[0],0.)
     if P0 is None: return results
 
@@ -147,6 +147,24 @@ def equilibria_with_detritus(p, grid_points, refinement_levels, growth_tol,
         return M,P,_macro_growth(M,P,N,p)-p.m_M
     for z in roots(lambda z:mp(z)[2],1.):
         M,P,_=mp(z);accept('MP',M,0.,P)
+
+    if p.g_M==0:
+        for e in tuple(results):
+            if e.community=='MP':
+                M,_,P,_=e.biomass
+                accept('MSP',M,seagrass_biomass_grid(M,P,p),P)
+        return results
+
+    # Without M self-shading its production at P balance is known before M.
+    if p.k_M==0:
+        def explicit(z):
+            P=P_at(z); N,R=_phyto_resources(P,P0,p)
+            G=_macro_growth(0.,P,N,p)
+            M=R/(1+p.tau_D*G); S=seagrass_biomass_grid(M,P,p)
+            return M,S,P,G-p.m_M-grazing(S,p)
+        for z in roots(lambda z:explicit(z)[3],1.):
+            M,S,P,_=explicit(z); accept('MSP',M,S,P)
+        return results
 
     split=p.k_M*M0/2>1.
     for branch in range(3 if split else 1):

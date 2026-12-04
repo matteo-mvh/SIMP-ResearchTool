@@ -16,7 +16,7 @@ from scipy.optimize import linear_sum_assignment, least_squares, brentq
 from pyoomph import Problem, ODEEquations, InitialCondition
 from pyoomph.expressions import exp, partial_t, var_and_test
 from model.shared_eqn import (Parameters, growth_expressions, detritus_growth, detritus_source, per_capita, rhs,
-                              resources, jacobian, classify_stability, solve_equilibria)
+                              resources, jacobian, classify_stability, solve_equilibria, get_eigenvalues)
 from model.native_compiler import QuietTCCCompiler
 
 
@@ -444,9 +444,7 @@ def validate_event(row,base,axes,kind,invader,*,matrix=None):
     y=state_of(row)
     if kind=='invasion':return abs(row['invasion_'+invader])<1e-7 if row.get('invasion_'+invader) is not None else abs(event_test(y,p,row['community'],kind,invader))<1e-7
     if matrix is None:matrix=jacobian(y,p)
-    ids=[i for i,c in enumerate('MSP') if c in row['community']]
-    if p.tau_D and ('M' in row['community'] or 'P' in row['community']): ids.append(3)
-    eig=np.linalg.eigvals(matrix[np.ix_(ids,ids)])
+    eig=get_eigenvalues(p,y,resident_only=True,matrix=matrix)
     if kind=='hopf':
         return (sum(abs(v.real)<1e-7 and abs(v.imag)>1e-6 for v in eig)==2
                 and sum(abs(v)<1e-7 for v in eig)==0)

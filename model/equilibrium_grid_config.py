@@ -9,6 +9,9 @@ from model.parameter_metadata import parameter_schema, CONTINUATION_PARAMETERS
 
 def job_schema():
     schema = parameter_schema()
+    from model.timeseries_config import job_schema as time_schema
+    column=time_schema()
+    schema.update({k:column[k] for k in ("n_layers","K_z")})
     common = continuation_schema(2)
     for key in ('depth_count','depths','x_parameter','x_min','x_max','x_resolution',
                 'y_parameter','y_min','y_max','y_resolution'):
@@ -26,6 +29,9 @@ def job_schema():
 def parse_grid(values):
     schema=job_schema()
     v={k:values.get(k,s['default']) for k,s in schema.items()}
+    from model.backend import LayerSettings
+    settings=LayerSettings(v["n_layers"],float(v["K_z"]))
+    v.update(n_layers=settings.n_layers,K_z=settings.K_z)
     depths=tuple(float(x.strip()) for x in str(v['depths']).split(',') if x.strip())
     if int(v['depth_count']) not in (1,2,4) or len(depths)!=int(v['depth_count']) or len(set(depths))!=len(depths) or any(not math.isfinite(h) or h<=0 for h in depths):
         raise ValueError('Enter 1, 2 or 4 distinct positive depths matching Depth count')

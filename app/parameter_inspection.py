@@ -2,10 +2,11 @@
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 import json
+from app.grazing_choice import grazing_choice
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from model.shared_eqn import Parameters, solve_equilibria, per_capita
+from model.shared_eqn import Parameters
 
 from model.parameter_metadata import GROUPS
 from app.orbit_inspection import OrbitInspection
@@ -14,8 +15,8 @@ from app.layered_inspection import DEFAULTS as LAYER_DEFAULTS, split_values, ren
 
 def inspect_parameters(values):
     """Pure worker entry point; no Tk access."""
-    p, backend = split_values(values)
-    return [(e, backend.invasion(e.biomass,e.community)) for e in backend.solve_equilibria()]
+    _,backend=split_values(values)
+    return [(e,backend.invasion(e.biomass,e.community)) for e in backend.solve_equilibria()]
 
 
 def biomass_summary(eq, depth, backend=None):
@@ -32,12 +33,13 @@ def biomass_summary(eq, depth, backend=None):
     return '   '.join(values) + ' mmol N/m²'
 
 
-def seed_parameters(record):
+def seed_parameters(record, *, column=False):
     """Load a reproducible snapshot: missing model inputs use thesis defaults."""
     source = json.loads(record['values_json'])
     if not isinstance(source, dict):
         raise ValueError('Seed parameters must be an object')
     values = asdict(Parameters())
+    if column: values.update(LAYER_DEFAULTS)
     aliases = {'depth': 'H', 'nwc': 'N_wc'}  # Existing demo manifest names.
     applied = set()
     ignored = []
@@ -111,8 +113,7 @@ class ParameterInspection(tk.Frame):
                 var = tk.StringVar(value=saved.get(name, str(defaults[name])))
                 self.variables[name] = var
                 if name in ('gamma', 'beta'):
-                    entry = ttk.Combobox(row, textvariable=var, width=8, state='readonly',
-                                         values=('0', '1') if name == 'gamma' else ('1', '2'))
+                    entry = grazing_choice(row,name,var,self.variables)
                 else:
                     entry = ttk.Entry(row, textvariable=var, width=10)
                 entry.pack(side='right', padx=(px(5), 0))
@@ -234,12 +235,12 @@ class ParameterInspection(tk.Frame):
 
     def apply_seed(self, record):
         try:
-            values, applied, ignored = seed_parameters(record)
+            values, applied, ignored = seed_parameters(record,column=True)
         except (ValueError, TypeError, KeyError) as exc:
             messagebox.showerror('Cannot load seed', str(exc), parent=self)
             return False
         self.seed_id.set(record['seed_id'])
-        for name, value in {**values,**LAYER_DEFAULTS}.items():
+        for name, value in values.items():
             if name in ('gamma', 'beta') and isinstance(value, (int, float)) and value in (0, 1, 2):
                 value = int(value)
             self.variables[name].set(str(value))

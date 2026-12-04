@@ -13,7 +13,7 @@ class TimeSeriesTests(unittest.TestCase):
     def test_discovery_and_validation(self):
         self.assertEqual(set(discover()), {
             'timeseries', 'continuation_1d', 'continuation_2d',
-            'sensitivity', 'basin', 'basin_scan'
+            'sensitivity', 'basin', 'basin_scan', 'equilibrium_grid', 'equation_sensitivity'
         })
         p,depths,groups,initial,v=parse_job({'plot_groups':'MS, S, P','depth_count':'2','depths':'2, 4'})
         self.assertEqual(groups,['MS','S','P'])

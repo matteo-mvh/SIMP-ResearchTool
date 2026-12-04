@@ -33,7 +33,7 @@ def scalar_jac(z, p):
 try:
     from numba import njit
     from numba.extending import register_jitable
-    for name in ('nutrient_inventory','water_column_attenuation','resource_expressions','grazing',
+    for name in ('nutrient_inventory','water_column_attenuation','resource_expressions','detritus_resource_expressions','grazing',
                  'grazing_derivative','grazing_P','grazing_P_derivative',
                  'light_limited_rate','production_rate','production_expressions','background_losses','macroalgal_interference',
                  'interaction_losses','growth_expressions','growth_derivative'):

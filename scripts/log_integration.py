@@ -2,7 +2,7 @@
 from __future__ import annotations
 import numpy as np
 from scipy.integrate import solve_ivp
-from model.shared_eqn import per_capita, rhs
+from model.shared_eqn import per_capita, detritus_source
 
 
 def physical(y, p, *, tolerance=1e-7):
@@ -32,7 +32,7 @@ def field_for(p, active):
         y = decode(z,active)
         with np.errstate(over='raise', invalid='raise', divide='raise'):
             if p.tau_D:
-                f = np.r_[per_capita(y,p)[active[:3]], rhs(t,y,p)[3]]
+                f = np.r_[per_capita(y,p)[active[:3]], detritus_source(*y[:3],p)-y[3]/p.tau_D]
             else:
                 f = per_capita(y,p)[active]
         if not np.all(np.isfinite(f)):

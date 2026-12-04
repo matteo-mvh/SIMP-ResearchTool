@@ -1,8 +1,7 @@
 """Small trajectory-based orbit screen for positive detritus turnover."""
 import numpy as np
-from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
-from model.shared_eqn import per_capita, rhs, jacobian
+from model.shared_eqn import per_capita, rhs, jacobian, get_orbit_exclusion, get_floquet_multipliers
 from scripts.log_integration import decode, integrate_segment
 
 
@@ -42,12 +41,10 @@ def check_return(p, sample, days, period_hint):
     if np.max(np.ptp(returns,axis=1)/scale)>2e-5:
         return None
     a,b=times[-2:]
-    def variation(day, flat):
-        return (jacobian(sample(day),p) @ flat.reshape(4,4)).ravel()
-    sol=solve_ivp(variation,(a,b),np.eye(4).ravel(),method='LSODA',rtol=1e-9,atol=1e-11)
-    if not sol.success:
+    try:
+        eig=get_floquet_multipliers(p,sample(a),b-a)
+    except (ValueError,ArithmeticError):
         return None
-    eig=np.linalg.eigvals(sol.y[:,-1].reshape(4,4))
     trivial=np.argmin(abs(eig-1))
     if abs(eig[trivial]-1)>2e-4 or max(abs(np.delete(eig,trivial)))>=1-2e-4:
         return None
@@ -60,6 +57,7 @@ def find_cycles(p, equilibria):
     """One deterministic perturbation per unstable resident complex pair."""
     found=[]
     for e in equilibria:
+        if get_orbit_exclusion(p,e.community) is not None: continue
         state=np.array(e.biomass)
         ids=np.flatnonzero(state>0)
         if len(ids)<2:

@@ -217,7 +217,7 @@ def _nutrient_figure(fig, rows, p):
 
 def _nutrients(view, parent, p):
     # Parameter-only intrinsic nutrient comparison; no equilibrium selector needed.
-    _, rows = nutrient_diagnostics(np.zeros(3), p)
+    _, rows = nutrient_diagnostics(np.zeros(4 if p.tau_D else 3), p)
     _figure(view, parent, lambda fig: _nutrient_figure(fig, rows, p))
 
 
@@ -261,7 +261,7 @@ def _light_figure(fig, d, p):
     cx.set_title('Optical depth τ', loc='left', fontsize=7)
     vals = d['optical_depths']
     left = np.zeros(3)
-    for j, c in enumerate(SHADE):
+    for j, c in enumerate((*SHADE,'#876644')[:vals.shape[1]]):
         cx.barh(['M', 'S', 'P'], vals[:, j], left=left, color=c, height=.42)
         left += vals[:, j]
     cx.invert_yaxis()
@@ -275,7 +275,7 @@ def _light(view, parent, y, p):
     d = light_diagnostics(y, p)
     legend = tk.Frame(parent, bg='white')
     legend.pack(fill='x', padx=view.px(6), pady=(0, view.px(1)))
-    for i, (c, n) in enumerate(zip(SHADE, ('Background', 'Phyto', 'Macro', 'Seagrass'))):
+    for i, (c, n) in enumerate(zip((*SHADE,'#876644')[:d['optical_depths'].shape[1]], ('Background', 'Phyto', 'Macro', 'Seagrass','Detritus'))):
         cell = tk.Frame(legend, bg='white')
         cell.grid(row=0, column=i, sticky='w', padx=view.px(3))
         tk.Label(cell, text='■', fg=c, bg='white', font=('Segoe UI', 7)).pack(side='left')

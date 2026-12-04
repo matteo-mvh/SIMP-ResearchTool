@@ -1,18 +1,18 @@
 """Conservative finite-volume SIMP. Depth increases downwards; time in days.
 
 State: M,S,P[0:L],D[0:L] (if enabled),N[0:L-1]. Last DIN from inventory.
-Organic N is optically inactive, as in the frozen mixed model.
+Organic N attenuates light with its own coefficient k_D.
 All dissolved and suspended pools share the same turbulent diffusivity.
 """
 import numpy as np
 from scipy.linalg import solve_banded, eigvalsh_tridiagonal
-from scipy.optimize import least_squares, root
+from scipy.optimize import least_squares, root, brentq
 from model.shared_eqn import (Equilibrium, classify_stability, production_rate,
     light_limited_rate, phyto_loss, grazing, grazing_derivative,
-    grazing_P_derivative, seagrass_loss, scalar_roots)
+    grazing_P_derivative, seagrass_loss, shaded_seagrass, scalar_roots)
 
 
-EQUILIBRIUM_SOLVER_VERSION = "feasible-hybrid-v1"
+EQUILIBRIUM_SOLVER_VERSION = "finite-volume-hybrid-v2"
 
 
 class LayeredBackend:
@@ -26,13 +26,13 @@ class LayeredBackend:
         self.D = slice(2+L, 2+2*L) if self.det else slice(2+L, 2+L)
         self.N = slice(2+L+L*self.det, self.n)
         self.a = a = 86400*settings.K_z/h**2
-        self.A = np.diag(np.r_[-a, np.full(L-2,-2*a), -a]) + np.diag(np.full(L-1,a),1) + np.diag(np.full(L-1,a),-1)
+        self.A = np.zeros((1,1)) if L==1 else np.diag(np.r_[-a, np.full(L-2,-2*a), -a]) + np.diag(np.full(L-1,a),1) + np.diag(np.full(L-1,a),-1)
         if self.det:
             B = np.eye(L)/p.tau_D-self.A
             band = np.zeros((3,L)); band[0,1:] = np.diag(B,1); band[1] = np.diag(B); band[2,:-1] = np.diag(B,-1)
             # Precompute the small Green matrix once; L<=40. Each reconstruction
             # uses a matrix-vector product, not an inverse inside the iteration.
-            self.green = solve_banded((1,1),band,np.eye(L))
+            self.green = np.array([[p.tau_D]]) if L==1 else solve_banded((1,1),band,np.eye(L))
         self.depth = (np.arange(L)+.5)*h
         self.lower = np.tril(np.ones((L,L)),-1)+.5*np.eye(L)
         self.state_names = ('M','S')+tuple(f'P{i+1}' for i in range(L))+(tuple(f'D{i+1}' for i in range(L)) if self.det else ())+tuple(f'N{i+1}' for i in range(L-1))
@@ -47,14 +47,14 @@ class LayeredBackend:
     def pack(self,M,S,P,D,N):
         return np.r_[M,S,P,D if self.det else [],N[:-1]]
 
-    def light(self,M,S,P):
-        p=self.p; opt=self.h*(p.kw+p.k_P*P)
+    def light(self,M,S,P,D=0.):
+        p=self.p; opt=self.h*(p.kw+p.k_P*P+p.k_D*D)
         I=p.I_0*np.exp(-np.cumsum(opt)+opt/2)
         bed=p.I_0*np.exp(-opt.sum())
         return I,bed*np.exp(-p.k_M*M/2),bed*np.exp(-p.k_M*M-p.k_S*S)
 
-    def rates(self,M,S,P,N,trial=False):
-        p=self.p; I,IM,IS=self.light(M,S,P)
+    def rates(self,M,S,P,N,trial=False,*,D=0.):
+        p=self.p; I,IM,IS=self.light(M,S,P,D)
         # Only the root-search extension clips negative trial DIN. The ODE does not.
         if trial: N=np.maximum(N,0.)
         GM=production_rate(p.mu_M,IM,p.K_I_M,N[-1],p.K_N_M)
@@ -63,10 +63,16 @@ class LayeredBackend:
         return GM,GS,GP
 
     def rhs(self,t,y):
-        p=self.p; M,S,P,D,N=self.unpack(y); GM,GS,GP=self.rates(M,S,P,N)
+        p=self.p; M,S,P,D,N=self.unpack(y); GM,GS,GP=self.rates(M,S,P,N,D=D)
         LM=p.m_M+grazing(S,p); LP=phyto_loss(P,p)
         dm=M*(GM-LM); ds=S*(GS-seagrass_loss(M,p))
         dp=P*(GP-LP)+self.A@P
+        dd,dn=self.pool_derivatives(M,P,D,N,GM,GP,LM,LP)
+        return np.r_[dm,ds,dp,dd,dn[:-1]]
+
+    def pool_derivatives(self,M,P,D,N,GM,GP,LM,LP):
+        """Organic and dissolved N rates using the already evaluated producer rates."""
+        p=self.p
         dn=self.A@N-P*GP
         dn[-1]-=M*GM/self.h
         if self.det:
@@ -75,22 +81,22 @@ class LayeredBackend:
             dn+=D/p.tau_D
         else:
             dd=np.empty(0); dn+=P*LP; dn[-1]+=M*LM/self.h
-        return np.r_[dm,ds,dp,dd,dn[:-1]]
+        return dd,dn
 
     def jacobian(self,y):
         """Analytic derivatives in independent conservative coordinates."""
         p=self.p; L=self.L; n=self.n; M,S,P,D,N=self.unpack(y)
         E=np.eye(n); dM,dS=E[:2]; dP=E[self.P]; dD=E[self.D] if self.det else np.zeros((L,n))
         dN=np.vstack([E[self.N],-dM/self.h-dP.sum(0)-dD.sum(0)-E[self.N].sum(0)])
-        I,IM,IS=self.light(M,S,P)
-        dlogI=-self.h*p.k_P*(self.lower@dP); dbed=-self.h*p.k_P*dP.sum(0)
+        I,IM,IS=self.light(M,S,P,D)
+        dopt=self.h*(p.k_P*dP+p.k_D*dD); dlogI=-(self.lower@dopt); dbed=-dopt.sum(0)
         def deriv(mu,I,KI,N,KN,dlog,dnit):
             I=np.atleast_1d(I); N=np.atleast_1d(N)
             return mu*((KI*I/(KI+I)**2*N/(KN+N))[:,None]*np.atleast_2d(dlog)+(I/(KI+I)*KN/(KN+N)**2)[:,None]*np.atleast_2d(dnit))
         dGM=deriv(p.mu_M,IM,p.K_I_M,N[-1],p.K_N_M,dbed-p.k_M*dM/2,dN[-1])[0]
         dGS=p.mu_S*p.K_I_S*IS/(p.K_I_S+IS)**2*(dbed-p.k_M*dM-p.k_S*dS)
         dGP=deriv(p.mu_P,I,p.K_I_P,N,p.K_N_P,dlogI,dN)
-        GM,GS,GP=self.rates(M,S,P,N); LM=p.m_M+grazing(S,p); LP=phyto_loss(P,p)
+        GM,GS,GP=self.rates(M,S,P,N,D=D); LM=p.m_M+grazing(S,p); LP=phyto_loss(P,p)
         dLM=grazing_derivative(S,p)*dS; dLP=grazing_P_derivative(p)*dP
         jM=(GM-LM)*dM+M*(dGM-dLM); jS=(GS-seagrass_loss(M,p))*dS+S*(dGS-p.m_SM*dM)
         loss=LP[:,None]*dP+P[:,None]*dLP
@@ -113,11 +119,11 @@ class LayeredBackend:
         return dict(M=M,S=S,P_area=self.h*P.sum(),D_area=self.h*D.sum(),N_area=self.h*N.sum())
 
     def profiles(self,y):
-        M,S,P,D,N=self.unpack(y); I,IM,IS=self.light(M,S,P)
+        M,S,P,D,N=self.unpack(y); I,IM,IS=self.light(M,S,P,D)
         return dict(depth=self.depth.copy(),P=P.copy(),D=D.copy(),N=N.copy(),I=I,IM=IM,IS=IS)
 
     def invasion(self,y,community):
-        p=self.p; M,S,P,D,N=self.unpack(y); GM,GS,GP=self.rates(M,S,P,N)
+        p=self.p; M,S,P,D,N=self.unpack(y); GM,GS,GP=self.rates(M,S,P,N,D=D)
         rateP=None if 'P' in community else float(eigvalsh_tridiagonal(np.diag(self.A)+GP-phyto_loss(0.,p),np.full(self.L-1,self.a),select='i',select_range=(self.L-1,self.L-1))[0])
         return (None if 'M' in community else float(GM-p.m_M-grazing(S,p)),None if 'S' in community else float(GS-seagrass_loss(M,p)),rateP)
 
@@ -125,7 +131,10 @@ class LayeredBackend:
         p=self.p; loss=seagrass_loss(M,p)
         if not 0<loss<p.mu_S or p.k_S<=0 or p.I_0<=0: return 0.
         required=p.K_I_S*loss/(p.mu_S-loss)
-        return max(0.,(np.log(p.I_0/required)-p.kw*p.H-p.k_P*self.h*P.sum()-p.k_M*M)/p.k_S)
+        raw=(np.log(p.I_0/required)-p.kw*p.H-p.k_P*self.h*P.sum()-p.k_M*M)/p.k_S
+        if self.det and p.k_D:
+            return shaded_seagrass(raw,M,np.mean(P*phyto_loss(P,p)),p)
+        return max(0.,raw)
 
     def reconstruct(self,M,P,with_S):
         """At equilibrium reconstruct S, D, DIN from M and the full P profile.
@@ -147,7 +156,7 @@ class LayeredBackend:
         """Reduced profile residual and exact piecewise Jacobian in search coordinates."""
         p=self.p; L=self.L; P=np.exp(z[:L]); M=p.N_wc*z[-1] if with_M else 0.
         S,D,N=self.reconstruct(M,P,with_S)
-        GM,_,GP=self.rates(M,S,P,N,trial=True); LP=phyto_loss(P,p)
+        GM,_,GP=self.rates(M,S,P,N,trial=True,D=D); LP=phyto_loss(P,p)
         mixing=self.A@P; fp=GP-LP+mixing/P
         r=np.r_[fp,GM-p.m_M-grazing(S,p)] if with_M else fp
         scale=max(1.,p.N_wc/p.H)
@@ -159,20 +168,27 @@ class LayeredBackend:
         dS=np.zeros(n); loss=seagrass_loss(M,p)
         if with_S and S>0:
             dS=(-p.k_P*self.h*dP.sum(0)-(p.k_M+p.m_SM*(1/loss+1/(p.mu_S-loss)))*dM)/p.k_S
+        if self.det and p.k_D and with_S and S>0:
+            factor=p.k_D*p.tau_D/p.k_S
+            dloss=(LP+P*grazing_P_derivative(p))@dP*self.h+(p.m_M+grazing(S,p))*dM
+            dS=(dS-factor*dloss)/(1+factor*M*grazing_derivative(S,p))
         dLM=grazing_derivative(S,p)*dS
         dLP=grazing_P_derivative(p)*dP
         dN=-dP-dM/p.H
+        dopt=self.h*p.k_P*dP
         if self.det:
             dsource=LP[:,None]*dP+P[:,None]*dLP
             dsource[-1]+=((p.m_M+grazing(S,p))*dM+M*dLM)/self.h
-            dN-=self.green@dsource
-        I,IM,_=self.light(M,S,P); Nc=np.maximum(N,0.)
+            dD=self.green@dsource
+            dN-=dD
+            dopt+=self.h*p.k_D*dD
+        I,IM,_=self.light(M,S,P,D); Nc=np.maximum(N,0.)
         dNc=dN*(N>0)[:,None]
-        dlogI=-self.h*p.k_P*(self.lower@dP)
+        dlogI=-(self.lower@dopt)
         dGP=p.mu_P*((p.K_I_P*I/(p.K_I_P+I)**2*Nc/(p.K_N_P+Nc))[:,None]*dlogI+(I/(p.K_I_P+I)*p.K_N_P/(p.K_N_P+Nc)**2)[:,None]*dNc)
         dFP=dGP-dLP+(self.A@dP)/P[:,None]-mixing[:,None]*dP/P[:,None]**2
         if with_M:
-            dlogM=-self.h*p.k_P*dP.sum(0)-p.k_M*dM/2
+            dlogM=-dopt.sum(0)-p.k_M*dM/2
             nn=Nc[-1]
             dGM=p.mu_M*(p.K_I_M*IM/(p.K_I_M+IM)**2*nn/(p.K_N_M+nn)*dlogM+IM/(p.K_I_M+IM)*p.K_N_M/(p.K_N_M+nn)**2*dNc[-1])
             dFP=np.vstack([dFP,dGM-dLM])
@@ -186,9 +202,11 @@ class LayeredBackend:
             with np.errstate(divide='ignore',invalid='ignore'):
                 raw=(np.log(p.I_0*(p.mu_S-loss)/(p.K_I_S*loss))-p.kw*p.H-p.k_M*M)/p.k_S
             S=np.where(valid&np.isfinite(raw),np.maximum(raw,0.),0.)
+        if self.det and p.k_D and with_S:
+            S=shaded_seagrass(S,M,0.,p)
         LM=p.m_M+grazing(S,p); N=(p.N_wc-M)/p.H
         if self.det: N=N-self.green[-1,-1]*M*LM/self.h
-        IM=p.I_0*np.exp(-p.kw*p.H-p.k_M*M/2)
+        IM=p.I_0*np.exp(-p.kw*p.H-p.k_M*M/2-p.k_D*p.tau_D*M*LM)
         return production_rate(p.mu_M,IM,p.K_I_M,np.maximum(N,0.),p.K_N_M)-LM
 
     def _feasible_seed(self,M,P,with_S):
@@ -242,7 +260,7 @@ class LayeredBackend:
             S,D,N=self.reconstruct(M,P,with_S); y=self.pack(M,S,P,D,N)
             if ('M' in label and M<=biomass_tol) or (with_S and S<=biomass_tol) or ('P' in label and np.min(P)<=biomass_tol) or not self.physical(y,biomass_tol): return
             if np.max(np.abs(self.rhs(0,y)))>ode_tol: return
-            GM,GS,GP=self.rates(M,S,P,N)
+            GM,GS,GP=self.rates(M,S,P,N,D=D)
             active=[]
             if 'M' in label: active.append(GM-p.m_M-grazing(S,p))
             if with_S: active.append(GS-seagrass_loss(M,p))
@@ -250,7 +268,7 @@ class LayeredBackend:
             residual=float(np.max(np.abs(self.rhs(0,y))))
             growth=float(np.max(np.abs(active),initial=0.))
             if growth>growth_tol or any(e.community==label and np.allclose(y,e.biomass,atol=biomass_tol,rtol=1e-7) for e in out): return
-            stab=classify_stability(y,p,eigenvalue_tol=eigenvalue_tol,matrix=self.jacobian(y))
+            stab=classify_stability(y,self,eigenvalue_tol=eigenvalue_tol)
             out.append(Equilibrium(label,tuple(y),float(N.mean()),stab,residual,growth))
         accept('0',0.,zero,False); accept('S',0.,zero,True)
         if p.N_wc<=0: return out
@@ -262,15 +280,24 @@ class LayeredBackend:
         if possible_M:
             for with_S in (False,True):
                 if with_S and not possible_S: continue
+                if with_S and p.g_M==0:
+                    for e in tuple(out):
+                        if e.community=='M': accept('MS',e.biomass[0],zero,True)
+                    continue
                 def residual(M): return float(self.macro_residual_grid(M,with_S))
-                for M in scalar_roots(residual,0.,p.N_wc,grid_points=grid_points,refinement_levels=refinement_levels,
-                                      grid_evaluator=lambda x:self.macro_residual_grid(x,with_S)):
+                if not with_S:
+                    candidates=[brentq(residual,0.,p.N_wc,xtol=1e-13)]
+                else:
+                    candidates=scalar_roots(residual,0.,p.N_wc,grid_points=grid_points,refinement_levels=refinement_levels,
+                                            grid_evaluator=lambda x:self.macro_residual_grid(x,True))
+                for M in candidates:
                     accept('MS' if with_S else 'M',M,zero,with_S)
         # The empty-column linear invasion operator bounds every P-resident
         # equilibrium from above (less light and DIN, nondecreasing grazing).
         I,_,_=self.light(0.,0.,zero)
         upper=production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
-        if eigvalsh_tridiagonal(np.diag(self.A)+upper,np.full(L-1,self.a),select='i',select_range=(L-1,L-1))[0]<=0.: return out
+        p_bound=(upper[0] if L==1 else eigvalsh_tridiagonal(self.A.diagonal()+upper,np.full(L-1,self.a),select='i',select_range=(L-1,L-1))[0])
+        if p_bound<=0.: return out
         # Unknowns: log local P, and normalized M if resident. Positive P avoids
         # the trivial extinction root. Negative trial DIN is penalized separately.
         cap=max(p.N_wc/self.h,1e-10); loglo=np.log(max(1e-14,biomass_tol*0.01)); loghi=np.log(cap)
@@ -279,7 +306,9 @@ class LayeredBackend:
             # Mixed-box roots are cheap proposals, not evidence that layered
             # branches exist or that the remaining branches are absent.
             from model.shared_eqn import solve_equilibria as mixed_solve
-            try: mixed=mixed_solve(p,grid_points=129,refinement_levels=1)
+            from dataclasses import replace
+            proposal=replace(p,k_D=0.) if L==1 else p
+            try: mixed=mixed_solve(proposal,grid_points=129,refinement_levels=1)
             except (ArithmeticError,ValueError,np.linalg.LinAlgError,NotImplementedError): pass
         def solve_face(with_M,with_S,seeds):
             label=('M' if with_M else '')+('S' if with_S else '')+'P'
@@ -343,7 +372,14 @@ class LayeredBackend:
         shapes=[s/s.mean() for s in shapes]
         c=p.N_wc/p.H
         seeds=[(0.,c*f*s) for f in (.03,.3,.75) for s in shapes]
-        solve_face(False,False,seeds)
+        if L==1:
+            def phyto_residual(value):
+                P=np.array([value]); S,D,N=self.reconstruct(0.,P,False)
+                return self.rates(0.,S,P,N,trial=True,D=D)[2][0]-phyto_loss(value,p)
+            P0=brentq(phyto_residual,0.,c,xtol=1e-14)
+            accept('P',0.,np.array([P0]),False)
+        else:
+            solve_face(False,False,seeds)
         phyto=[self.unpack(e.biomass)[2].copy() for e in out if e.community=='P']
         for P in phyto: accept('SP',0.,P,True)
         if not possible_M:
@@ -354,6 +390,10 @@ class LayeredBackend:
             return out
         for with_S in (False,True):
             if with_S and not possible_S: continue
+            if with_S and p.g_M==0:
+                for e in tuple(out):
+                    if e.community=='MP': accept('MSP',e.biomass[0],self.unpack(e.biomass)[2],True)
+                continue
             seeds=[(p.N_wc*m,c*(1-m)*f*s) for m in (.05,.3,.65,.9) for f in (.1,.6) for s in shapes[:2]]
             seeds.extend((p.N_wc*m,P*(1-m)) for P in phyto for m in (.05,.35,.75))
             # Slow recycling can store most available N in D, leaving P far

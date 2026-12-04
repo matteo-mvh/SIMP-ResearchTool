@@ -8,19 +8,8 @@ from model.shared_eqn import (jacobian, per_capita, growth_expressions, phyto_lo
 
 def orbit_exclusion(p, margin=1e-10):
     """Sufficient exclusions for strictly positive MSP cycles, not root tests."""
-    from model.shared_eqn import growth_upper_bounds
-    if p.N_wc <= 0:
-        return 'No nitrogen inventory available for M and P'
-    for species, upper in zip('MSP', growth_upper_bounds(p, np.exp)):
-        if upper < -margin:
-            return f'{species}: maximum possible per-capita growth is negative ({upper:.8g} d^-1)'
-    # With either feedback path removed, a scalar equation or competitive
-    # planar subsystem is autonomous; the remaining subsystem cannot cycle.
-    if p.g_M == 0:
-        return 'No S-to-M feedback; autonomous competitive M-P subsystem'
-    if p.k_M == 0 and p.k_P == 0 and p.m_SM == 0:
-        return 'S is independent; remaining subsystem is competitive'
-    return None
+    from model.shared_eqn import get_orbit_exclusion
+    return get_orbit_exclusion(p,'MSP',margin=margin)
 
 
 def msp_roots(equilibria):
@@ -43,6 +32,7 @@ def absence_certificate(p, intervals=1024):
     finite root search. Bounds include every M,S,P satisfying F_P=F_S=0.
     Floating bounds are padded; near-degenerate cases return inconclusive.
     """
+    if p.tau_D: return None
     if min(p.k_S,p.m_S,p.m_M,phyto_loss(0,p))<=0:return None
     loss=phyto_loss(0,p)
     margin=1e-10

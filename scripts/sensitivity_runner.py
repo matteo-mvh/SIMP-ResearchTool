@@ -17,7 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
-from model.shared_eqn import Parameters, solve_equilibria
+from model.shared_eqn import Parameters
+from model.backend import get_backend
 from model.sensitivity_config import parse_job
 from app.core.control import load_args, StopRequested
 
@@ -37,7 +38,7 @@ def lhs_file(path, n, ranges, seed):
     rng = np.random.default_rng(seed)
     joint = 'gamma' in ranges and 'beta' in ranges
     for j, key in enumerate(keys):
-        if key in ('K_z','tau_D') or (joint and key in ('gamma', 'beta')):
+        if key in ('K_z','tau_D','k_D') or (joint and key in ('gamma', 'beta')):
             continue
         lo, hi = ranges[key]
         u = (rng.permutation(n) + rng.random(n)) / n
@@ -52,7 +53,7 @@ def lhs_file(path, n, ranges, seed):
         category = np.minimum(len(pairs)-1, np.floor(u * len(pairs)).astype(int))
         x[:, keys.index('gamma')] = pairs[category, 0]
         x[:, keys.index('beta')] = pairs[category, 1]
-    for key, stream in (('K_z', 19231), ('tau_D', 19232)):
+    for key, stream in (('K_z', 19231), ('tau_D', 19232), ('k_D', 19233)):
         if key not in ranges: continue
         lo,hi=ranges[key]
         optional=np.random.default_rng(np.random.SeedSequence([seed,stream]))
@@ -64,25 +65,24 @@ def lhs_file(path, n, ranges, seed):
 
 def evaluate(index, values, grid):
     try:
-        from model.backend import get_backend, LayerSettings
-        biological={k:v for k,v in values.items() if k not in ('n_layers','K_z')}
+        biological=values.copy()
+        layers=biological.pop('n_layers',1)
+        diffusivity=biological.pop('K_z',1e-4)
         p=Parameters(**biological)
-        settings=LayerSettings(values.get('n_layers',1),values.get('K_z',1e-4))
-        backend=get_backend(p,settings.n_layers,settings.K_z) if settings.n_layers>1 else None
-        eq=backend.solve_equilibria(grid_points=grid) if backend is not None else solve_equilibria(p,grid_points=grid)
+        backend=get_backend(p,layers,diffusivity)
+        eq=backend.solve_equilibria(grid_points=grid)
         stable = [e for e in eq if e.stability.classification == 'stable']
         marginal = sum(e.stability.classification == 'nonhyperbolic' for e in eq)
         # Two strict stable states prove detected bistability even with marginal extras.
-        unresolved = not stable and (backend is not None or p.tau_D>0)
+        unresolved = not stable and (layers>1 or p.tau_D>0)
         status = 'ok' if (not marginal and not unresolved) or len(stable)>=2 else 'marginal'
         s = [e.biomass[1] for e in stable]
         delta = max(s) - min(s) if len(s) >= 2 else None
         states = [
             {
                 'community': e.community,
-                **({k:float(v) for k,v in backend.totals(e.biomass).items()} if backend is not None else {
-                    'M':e.biomass[0], 'S':e.biomass[1], 'P_area':e.biomass[2]*p.H,
-                    **({'D_area':e.biomass[3]*p.H} if p.tau_D else {}), 'N_area':e.nitrogen*p.H}),
+                **{k:float(v) for k,v in backend.totals(e.biomass).items()
+                   if k!='D_area' or p.tau_D or layers>1},
                 'max_real_eigenvalue': e.stability.spectral_abscissa,
             }
             for e in stable
@@ -352,13 +352,13 @@ def run(values, ctx, job_id):
         'marginal_samples': marginals, 'no_stable_equilibrium_samples':no_stable,
         'stable_community_sample_counts':community_counts,
         'stable_community_combinations':stable_combinations,
-        'n_layers':v['n_layers'], 'K_z':v['K_z'], 'tau_D':v['tau_D'],
+        'n_layers':v['n_layers'], 'K_z':v['K_z'], 'tau_D':v['tau_D'], 'k_D':v.get('k_D',0.),
         'random_seed':int(v['random_seed']), 'sampling_version':'paired_optional_dimensions_v1',
-        'equilibrium_solver':('feasible-hybrid-v1/'+('thorough' if v['accuracy']=='Thorough' else 'fast') if v['n_layers']>1 else 'legacy-mixed'),
+        'equilibrium_solver':('finite-volume-hybrid-v2/'+('thorough' if v['accuracy']=='Thorough' else 'fast') if v['n_layers']>1 else 'parameter-dispatched-mixed'),
         'bistability_probability': bistable / eligible if eligible else None,
         'bistability_fraction_bounds': [bistable / n, (bistable + errors + marginals) / n],
         'delta_S_definition': 'max(S) - min(S) among strictly stable equilibria, mmol N/m²; undefined otherwise',
-        'sampling': 'Randomized LHS; K_z sampled uniformly in log space, tau_D and K_z use independent streams, grazing pairs jointly stratified; identical remaining ranges/order and sample count/seed match biological samples',
+        'sampling': 'Randomized LHS; K_z sampled uniformly in log space, tau_D, k_D and K_z use independent streams, grazing pairs jointly stratified; identical remaining ranges/order and sample count/seed match biological samples',
         'limitations': 'Detected equilibrium bistability only, no periodic orbit search. Finite root searches may miss roots, including layered multistart. Marginal/error and no-stable layered or detritus samples excluded. Bounds cover flagged samples only, not missed roots. Single detected stable state does not prove monostability.',
         'compute_seconds': time.monotonic() - started,
         'ranges': ranges, 'plot_sample_size': len(reservoir),

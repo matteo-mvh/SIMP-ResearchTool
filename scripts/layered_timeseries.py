@@ -30,15 +30,17 @@ def coordinates(b,y0):
     def decode(z):
         z=np.asarray(z); y=np.zeros((b.n,)+z.shape[1:]); y[active]=np.exp(z[:k]); y[linear]=z[k:]*scale.reshape((-1,)+(1,)*(z.ndim-1)); return y
     def field(t,z):
-        y=decode(z); M,S,P,D,N=b.unpack(y); GM,GS,GP=b.rates(M,S,P,N)
-        rates=np.r_[GM-b.p.m_M-grazing(S,b.p),GS-seagrass_loss(M,b.p),GP-phyto_loss(P,b.p)]
+        y=decode(z); M,S,P,D,N=b.unpack(y); GM,GS,GP=b.rates(M,S,P,N,D=D)
+        LM=b.p.m_M+grazing(S,b.p); LP=phyto_loss(P,b.p)
+        rates=np.r_[GM-LM,GS-seagrass_loss(M,b.p),GP-LP]
         if y0[b.P].any():
             # Uniform positive initial P => every layer has a log coordinate.
             q=z[:k][-b.L:]; delta=np.diff(q)
             with np.errstate(over='raise',invalid='raise'):
                 rates[3:]+=b.a*np.expm1(-delta)
                 rates[2:-1]+=b.a*np.expm1(delta)
-        return np.r_[rates[active],b.rhs(t,y)[linear]/scale]
+        dd,dn=b.pool_derivatives(M,P,D,N,GM,GP,LM,LP)
+        return np.r_[rates[active],np.r_[dd,dn[:-1]]/scale]
     def jac(t,z):
         y=decode(z)
         # At extremely small biomass, the quotient form loses precision;
@@ -58,7 +60,7 @@ def coordinates(b,y0):
 def area_profiles(b,states):
     h=b.h; M,S=states[:2]; P=states[b.P]; D=states[b.D] if b.det else np.zeros_like(P)
     N=np.vstack([states[b.N],(b.p.N_wc-M)/h-P.sum(0)-D.sum(0)-states[b.N].sum(0)])
-    opt=h*(b.p.kw+b.p.k_P*P); I=b.p.I_0*np.exp(-np.cumsum(opt,axis=0)+opt/2)
+    opt=h*(b.p.kw+b.p.k_P*P+b.p.k_D*D); I=b.p.I_0*np.exp(-np.cumsum(opt,axis=0)+opt/2)
     bed=b.p.I_0*np.exp(-opt.sum(0)); IM=bed*np.exp(-b.p.k_M*M/2); IS=bed*np.exp(-b.p.k_M*M-b.p.k_S*S)
     area=np.vstack([M,S,h*P.sum(0),h*N.sum(0)]+([h*D.sum(0)] if b.det else []))
     return area,dict(P=P,D=D,N=N,I=I,bed=bed,IM=IM,IS=IS)

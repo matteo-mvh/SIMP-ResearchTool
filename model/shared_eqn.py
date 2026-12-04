@@ -2,7 +2,7 @@
 
 State order is (M, S, P) at tau_D=0 and (M, S, P, D) otherwise; time is days. M and S are mmol N/m²,
 P, D (recyclable organic N), and dissolved N are mmol N/m³; N_wc is an areal inventory.
-SIMP organic nitrogen: optically inactive; D changes available N only.
+Organic N returns to dissolved N at 1/tau_D and has independent attenuation k_D (default zero).
 No GUI, filesystem, random state, or plotting dependencies live here.
 """
 from __future__ import annotations
@@ -46,7 +46,10 @@ class Parameters:
 
     tau_D: float = 0.0  # organic N remineralisation time (days); zero is instantaneous recycling
 
+    k_D: float = 0.0  # detrital light attenuation (m²/mmol N)
+
     def __post_init__(self):
+        """Validate finite parameter values, positive denominators and supported grazing switches."""
         for f in fields(self):
             value = getattr(self, f.name)
             if not math.isfinite(value) or value < 0:
@@ -70,6 +73,7 @@ class Parameters:
 
 
 def _state(y):
+    """Validate a finite mixed three-producer vector and return a NumPy view."""
     y = np.asarray(y, dtype=float)
     if y.shape != (3,) or not np.all(np.isfinite(y)):
         raise ValueError('State must contain three finite values in (M, S, P) order')
@@ -77,6 +81,7 @@ def _state(y):
 
 
 def water_column_attenuation(P,p):
+    """Return mixed background plus phytoplankton optical depth over the full column."""
     return p.H*(p.kw+p.k_P*P)
 
 
@@ -89,17 +94,17 @@ def attenuation_components(M,S,P,p):
     return water,phyto,macro,seagrass
 
 
-def resource_expressions(M, S, P, p, exp):
+def resource_expressions(M, S, P, p, exp, D=0.):
     """Single algebraic resource definition for NumPy and pyoomph expressions."""
-    attenuation = water_column_attenuation(P,p)
+    attenuation = water_column_attenuation(P,p) + p.H*p.k_D*D
     return (p.I_0*exp(-attenuation-p.k_M*M/2),
             p.I_0*exp(-attenuation-p.k_M*M-p.k_S*S),
             p.I_0*exp(-attenuation/2)), nutrient_inventory(M,P,p)
 
 
 def detritus_resource_expressions(M, S, P, D, p, exp):
-    """The organic N pool affects DIN, never optical attenuation."""
-    light, N = resource_expressions(M, S, P, p, exp)
+    """Return light with separate detrital optical depth and DIN after organic storage."""
+    light, N = resource_expressions(M, S, P, p, exp, D)
     return light, N-D
 
 
@@ -113,43 +118,53 @@ def grazing_P(P, p):
 
 
 def grazing_P_derivative(p):
+    """Return the constant slope of per-capita P grazing against P concentration."""
     return p.g_P * p.alpha_G / p.P_ref
 
 
 def nutrient_inventory(M, P, p):
+    """Return volumetric N+D after subtracting areal macroalgae and volumetric phytoplankton."""
     return (p.N_wc-M)/p.H-P
 
 
 def phyto_loss(P, p):
+    """Return total per-capita P mortality and grazing at the supplied P concentration."""
     return p.m_P + grazing_P(P, p)
 
 
 def macroalgal_interference(M,p):
+    """Return per-capita seagrass mortality caused by areal macroalgal biomass."""
     return p.m_SM*M
 
 
 def seagrass_loss(M, p):
+    """Return combined background and macroalgae-induced seagrass losses per day."""
     return p.m_S + macroalgal_interference(M,p)
 
 
 def light_factor(I, K):
+    """Return the dimensionless light saturation I/(K+I)."""
     return I/(K+I)
 
 
 def nutrient_factor(N, K):
+    """Return the dimensionless DIN saturation N/(K+N)."""
     return N/(K+N)
 
 
 def light_limited_rate(mu,I,KI):
+    """Return maximum production scaled by the local light response, per day."""
     return mu*I/(KI+I)
 
 
 def production_rate(mu, I, KI, N, KN):
     # Left-to-right order retained for baseline reproducibility.
+    """Return nutrient- and light-limited gross production per unit producer biomass per day."""
     return light_limited_rate(mu,I,KI)*N/(KN+N)
 
 
 def production_expressions(I, N, p):
+    """Return gross per-capita production for M, S and P at their respective irradiances."""
     IM, IS, IP = I
     return (production_rate(p.mu_M, IM, p.K_I_M, N, p.K_N_M),
             light_limited_rate(p.mu_S,IS,p.K_I_S),
@@ -157,10 +172,12 @@ def production_expressions(I, N, p):
 
 
 def background_losses(p):
+    """Return the three background per-capita mortality rates in M, S, P order."""
     return p.m_M, p.m_S, p.m_P
 
 
 def interaction_losses(M, S, P, p):
+    """Return S-dependent M grazing, M-induced S mortality and P grazing per day."""
     return grazing(S, p), macroalgal_interference(M,p), grazing_P(P, p)
 
 
@@ -175,10 +192,12 @@ def growth_expressions(M, S, P, p, exp):
 
 def growth_upper_bounds(p, exp):
     # All growth factors decrease with biomass; interaction losses increase.
+    """Return mixed-box per-capita growth in the empty column as upper bounds for physical states."""
     return growth_expressions(0.,0.,0.,p,exp)
 
 
 def _detritus_state(y):
+    """Validate a mixed state with an active organic pool and return four finite coordinates."""
     y = np.asarray(y, dtype=float)
     if y.shape != (4,) or not np.isfinite(y).all():
         raise ValueError("Positive tau_D requires a finite (M, S, P, D) state")
@@ -196,16 +215,19 @@ def resources(y, p: Parameters):
 
 
 def grazing(S, p: Parameters):
+    """Return per-capita M grazing as a function of S, gamma and beta."""
     x = S / p.K_G_S
     return p.g_M * (1+p.gamma) * x**p.beta / (2*(1+p.gamma*x**p.beta))
 
 
 def grazing_derivative(S, p: Parameters):
+    """Return the derivative of per-capita M grazing with respect to S."""
     x = S / p.K_G_S
     return (p.g_M*(1+p.gamma)*p.beta*x**(p.beta-1) / (2*p.K_G_S*(1+p.gamma*x**p.beta)**2))
 
 
 def per_capita(y, p: Parameters):
+    """Return mixed net growth rates of M, S and P, including active D in resources."""
     if p.tau_D:
         M, S, P, D = _detritus_state(y)
         return np.asarray(detritus_growth(M,S,P,D,p,np.exp))
@@ -213,6 +235,7 @@ def per_capita(y, p: Parameters):
 
 
 def detritus_growth(M,S,P,D,p,exp):
+    """Return the three mixed per-capita rates using D-dependent DIN and light."""
     light,N = detritus_resource_expressions(M,S,P,D,p,exp)
     production = production_expressions(light,N,p)
     interactions = interaction_losses(M,S,P,p)
@@ -220,6 +243,7 @@ def detritus_growth(M,S,P,D,p,exp):
 
 
 def detritus_source(M,S,P,p):
+    """Return the volumetric recycling flux from M and P losses into the organic pool."""
     return (p.m_M+grazing(S,p))*M/p.H + phyto_loss(P,p)*P
 
 
@@ -235,8 +259,7 @@ def rhs(t, y, p: Parameters):
 
 def growth_derivative(M, S, P, p, exp, D=0.):
     """Analytical D F in M,S,P at fixed organic N; D defaults to zero."""
-    light, N = resource_expressions(M,S,P,p,exp)
-    N -= D
+    light, N = detritus_resource_expressions(M,S,P,D,p,exp)
     I = np.array(light)
     K = np.array([p.K_I_M, p.K_I_S, p.K_I_P])
     L = I/(K+I)
@@ -261,11 +284,17 @@ def jacobian(y, p: Parameters):
         df = growth_derivative(M, S, P, p, np.exp, D)
         J = np.empty((4,4))
         J[:3,:3] = np.diag(per_capita(y,p)) + np.array([M,S,P])[:,None]*df
-        # D affects nutrient limitation of M and P, not light or grazing.
+        # Independent DIN depletion and optical effects of organic N.
         I, N = detritus_resource_expressions(M,S,P,D,p,np.exp)
         J[:3,3] = (-M*light_limited_rate(p.mu_M,I[0],p.K_I_M)*p.K_N_M/(p.K_N_M+N)**2,
                    0.,
                    -P*light_limited_rate(p.mu_P,I[2],p.K_I_P)*p.K_N_P/(p.K_N_P+N)**2)
+        if p.k_D:
+            ki=np.array([p.K_I_M,p.K_I_S,p.K_I_P])
+            irradiance=np.asarray(I)
+            weight=np.array([M*p.mu_M*nutrient_factor(N,p.K_N_M),S*p.mu_S,
+                             .5*P*p.mu_P*nutrient_factor(N,p.K_N_P)])
+            J[:3,3] -= p.H*p.k_D*weight*ki*irradiance/(ki+irradiance)**2
         J[3] = ((p.m_M+grazing(S,p))/p.H, M*grazing_derivative(S,p)/p.H,
                 phyto_loss(P,p)+P*grazing_P_derivative(p), -1/p.tau_D)
         return J
@@ -283,9 +312,15 @@ class Stability:
 
 
 def classify_stability(y, p: Parameters, *, eigenvalue_tol=1e-8, matrix=None):
+    """Classify the full dynamical spectrum by its largest real part."""
+    eig = get_eigenvalues(p,y,matrix=matrix)
+    return _stability(eig,eigenvalue_tol)
+
+
+def _stability(eig,eigenvalue_tol):
+    """Classify a supplied nonempty spectrum using a symmetric real-part tolerance."""
     if not math.isfinite(eigenvalue_tol) or eigenvalue_tol <= 0:
         raise ValueError('eigenvalue_tol must be finite and positive')
-    eig = np.linalg.eigvals(jacobian(y, p) if matrix is None else matrix)
     largest = float(np.max(eig.real))
     label = ('unstable' if largest > eigenvalue_tol else
              'stable' if largest < -eigenvalue_tol else 'nonhyperbolic')
@@ -294,10 +329,12 @@ def classify_stability(y, p: Parameters, *, eigenvalue_tol=1e-8, matrix=None):
 
 
 def seagrass_required_light(loss, p):
+    """Invert the S light response for the irradiance required to balance a given loss."""
     return p.K_I_S*loss/(p.mu_S-loss)
 
 
 def seagrass_from_light(M,P,required,p,log):
+    """Return signed S biomass from required canopy light before detrital shading."""
     return (log(p.I_0/required) - water_column_attenuation(P,p) - p.k_M*M)/p.k_S
 
 
@@ -310,6 +347,7 @@ def seagrass_biomass(M, P, p: Parameters):
 
 
 def seagrass_biomass_grid(M,P,p):
+    """Evaluate the unshaded S inversion across trial points; zero extends infeasible values."""
     if p.I_0<=0 or p.k_S<=0:
         return np.zeros_like(M)
     loss=seagrass_loss(M,p)
@@ -321,15 +359,18 @@ def seagrass_biomass_grid(M,P,p):
 
 def phyto_capacity(P,p,exp):
     # P light is independent of M and S; reuse the resource equation.
+    """Return mixed gross P production at its current light and saturating DIN, with D shading omitted."""
     light=resource_expressions(0.,0.,P,p,exp)[0][2]
     return light_limited_rate(p.mu_P,light,p.K_I_P)
 
 
 def phyto_required_nitrogen(loss, capacity, p):
+    """Invert the P Monod factor when gross capacity exceeds its per-capita loss."""
     return p.K_N_P*loss/(capacity-loss)
 
 
 def macroalgae_from_nitrogen(P,N,p):
+    """Return remaining areal M from the mixed inventory at supplied P and N (or N+D)."""
     return p.N_wc-p.H*(P+N)
 
 
@@ -343,6 +384,7 @@ def macroalgae_from_phyto(P, p: Parameters):
 
 
 def macroalgae_from_phyto_grid(P,p):
+    """Vectorize the instantaneous-recycling M(P) inversion across the admissible P interval."""
     capacity=phyto_capacity(P,p,np.exp)
     loss=phyto_loss(P,p)
     with np.errstate(divide='ignore',invalid='ignore'):
@@ -382,6 +424,7 @@ def scalar_roots(function: Callable[[float], float], lower, upper, *,
     nodes=sorted(list(zip(xs,fs))+extrema)
     roots=[]
     def add(x):
+        """Validate and deduplicate a scalar candidate before adding it to the root list."""
         x=float(x)
         if math.isfinite(function(x)) and abs(function(x))<=residual_tol:
             if not any(abs(x-r)<=max(dedup_tol,16*np.spacing(max(abs(x),abs(r)))) for r in roots):
@@ -417,7 +460,7 @@ class Equilibrium:
 
 def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
                      refinement_levels=2, growth_tol=1e-8, ode_tol=1e-8,
-                     biomass_tol=1e-8, eigenvalue_tol=1e-8):
+                     biomass_tol=1e-8, eigenvalue_tol=1e-8, search_mode=None):
     """Find and validate all eight classes using the five A.34 residuals.
 
     Zero mortality/self-shading degeneracies can generate continua instead of
@@ -429,12 +472,21 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
             raise ValueError('Solver tolerances must be finite and positive')
     if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or phyto_loss(0, p) <= 0:
         raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P*(1-alpha_G) > 0')
+    if search_mode not in (None,'fast','thorough','legacy'):
+        raise ValueError('Unknown equilibrium search mode')
+    if p.tau_D and p.k_D:
+        # A single finite volume has exactly the mixed equations and zero diffusion.
+        from model.backend import LayerSettings
+        from model.layered import LayeredBackend
+        return LayeredBackend(p,LayerSettings()).solve_equilibria(grid_points,refinement_levels,
+            growth_tol,ode_tol,biomass_tol,eigenvalue_tol,search_mode=search_mode)
     if p.tau_D:
         from model.detritus import equilibria_with_detritus
         return equilibria_with_detritus(p, grid_points, refinement_levels, growth_tol,
                                         ode_tol, biomass_tol, eigenvalue_tol)
     equilibria = []
     def accept(label, y):
+        """Validate feasibility, resident balance and the original ODE, then store a distinct equilibrium."""
         y = np.asarray(y, dtype=float)
         present = np.array([c in label for c in 'MSP'])
         if not np.all(np.isfinite(y)) or np.any(y < 0):
@@ -459,8 +511,10 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
     # over their feasible inventory intervals (positive losses assumed).
     # Direct bracketing also resolves roots arbitrarily close to extinction.
     def mono(i, upper):
+        """Bracket a positive mixed monoculture on its nitrogen-inventory interval."""
         if upper<=0:return None
         def f(x):
+            """Evaluate the focal monoculture per-capita rate at a trial biomass."""
             y=np.zeros(3);y[i]=x
             return per_capita(y,p)[i]
         if f(0)<=0 or f(upper)>=0:return None
@@ -477,17 +531,21 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
     # All reconstructed roots are checked against the ORIGINAL equations and
     # strict positive resident biomass, so the extension cannot add states.
     def search_S(M,P):
+        """Extend eliminated seagrass continuously by zero outside its feasible positive branch."""
         S=seagrass_biomass(M,P,p)
         return max(S,0.) if math.isfinite(S) else 0.
     def search(label,lo,hi,reconstruct):
+        """Find and validate roots on one mixed coexistence face."""
         if hi<=lo:return
         def residual(x):
+            """Return the remaining scalar macroalgal balance at a trial branch coordinate."""
             M,S,P=reconstruct(x)
             return per_capita((M,search_S(M,P) if 'S' in label else 0.,P),p)[0]
         def grid_residual(xs):
             # Same equations and domain extension as residual(), evaluated
             # for the entire search grid in one NumPy operation. Brent and
             # extrema correction still use the scalar residual above.
+            """Evaluate the scalar discovery residual over an entire NumPy grid."""
             if label=='MS':
                 M=xs;P=np.zeros_like(xs)
             else:
@@ -501,16 +559,516 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
             M,S,P=reconstruct(x)
             accept(label,(M,seagrass_biomass(M,P,p) if 'S' in label else 0.,P))
     # With S present, M cannot exceed its ungrazed monoculture value.
-    if M0 is not None:
+    if M0 is not None and p.g_M==0:
+        accept('MS',(M0,seagrass_biomass(M0,0.,p),0.))
+    elif M0 is not None:
         search('MS',0.,M0,lambda M:(M,0.,0.))
-    if P0 is not None:
+    if P0 is not None and M0 is not None:
         # F_P=0 uniquely gives M(P); M decreases from M(0) to 0 at P0.
         # At P0, cancellation may leave a tiny negative M: use the exact
         # endpoint and do not introduce NaN into the last root bracket.
         def reconstruct(P):
+            """Recover nonnegative M from P balance, handling the P-only endpoint explicitly."""
             M=0. if P==P0 else macroalgae_from_phyto(P,p)
             if not math.isfinite(M):
                 raise ArithmeticError('Ill-conditioned phytoplankton elimination')
             return max(0.,M),0.,P
-        for label in ('MP','MSP'):search(label,0.,P0,reconstruct)
+        search('MP',0.,P0,reconstruct)
+        if p.g_M:
+            search('MSP',0.,P0,reconstruct)
+        else:
+            for e in tuple(equilibria):
+                if e.community=='MP':
+                    M,_,P=e.biomass
+                    accept('MSP',(M,seagrass_biomass(M,P,p),P))
     return equilibria
+
+
+# Analysis outputs. A prepared backend can be reused throughout a parameter sweep.
+def get_model(parameters=None):
+    """Prepare a mixed or layered model from Parameters or a flat parameter mapping.
+
+    Pass n_layers and K_z (m²/s) in the mapping. A previously prepared backend
+    is returned directly, allowing repeated calls to reuse its diffusion operators.
+    """
+    from model.backend import MixedBackend, get_backend
+    if isinstance(parameters, (Parameters, type(None))):
+        return MixedBackend(parameters or Parameters())
+    if isinstance(parameters, Mapping):
+        values = dict(parameters)
+        layers = values.pop('n_layers', 1)
+        diffusivity = values.pop('K_z', 1e-4)
+        return get_backend(Parameters.from_mapping(values), layers, diffusivity)
+    from model.layered import LayeredBackend
+    if isinstance(parameters, (MixedBackend, LayeredBackend)):
+        return parameters
+    raise TypeError('Expected Parameters, a parameter mapping, or a SIMP backend')
+
+
+@dataclass(frozen=True)
+class StateVectors:
+    """Areal (M,S,P,D,N), physical (M,S,P layers,D layers,N layers), and ODE coordinates."""
+    areal: np.ndarray
+    layered: np.ndarray
+    state: np.ndarray
+
+
+def get_state_vectors(parameters, state):
+    """Return all three representations; physical profiles include bottom DIN and zero inactive D."""
+    b = get_model(parameters)
+    y = np.asarray(state, dtype=float)
+    if y.shape != (b.n,) or not np.isfinite(y).all():
+        raise ValueError(f'Expected {b.n} finite independent state entries')
+    if hasattr(b, 'L'):
+        M,S,P,D,N = b.unpack(y)
+        h = b.h
+    else:
+        M,S = y[:2]
+        P = y[2:3]
+        D = y[3:4] if b.p.tau_D else np.zeros(1)
+        N = nutrient_inventory(M,P,b.p)-D
+        h = b.p.H
+    return StateVectors(np.array([M,S,h*P.sum(),h*D.sum(),h*N.sum()]), np.r_[M,S,P,D,N], y.copy())
+
+
+@dataclass(frozen=True)
+class EquilibriumOutput:
+    """An accepted equilibrium and its inventories, profile, native state and stability."""
+    community: str
+    vectors: StateVectors
+    stability: Stability
+    residual_norm: float
+    per_capita_residual: float
+
+    @property
+    def biomass(self):
+        """Independent state for compatibility with the existing orbit search."""
+        return self.vectors.state
+
+
+def get_equilibria(parameters=None, **options):
+    """Discover isolated feasible roots. Return one EquilibriumOutput per root, including unstable roots.
+
+    Repeated community names denote distinct roots. grid_points and refinement_levels
+    control discovery. The layered search also takes search_mode ('fast', 'thorough', 'legacy').
+    """
+    b = get_model(parameters)
+    return tuple(EquilibriumOutput(e.community,get_state_vectors(b,e.biomass),e.stability,
+                                   e.residual_norm,e.per_capita_residual)
+                 for e in b.solve_equilibria(**options))
+
+
+def _community(b, y):
+    """Identify exact resident groups; a partly populated P profile is resident."""
+    P = y[b.P] if hasattr(b, 'L') else y[2]
+    return ''.join(c for c,active in zip('MSP',(y[0]!=0,y[1]!=0,np.any(P!=0))) if active) or '0'
+
+
+def _spectrum(matrix):
+    """Return every eigenvalue of a square block, including multiplicity."""
+    n = len(matrix)
+    if n < 2:
+        return np.diag(matrix).astype(complex)
+    return np.linalg.eigvals(matrix).astype(complex)
+
+
+def get_eigenvalues(parameters=None, state=None, *, resident_only=False, matrix=None, **search_options):
+    """Return the full fixed-inventory spectrum (per day) at one native state.
+
+    Without a state, return a tuple of spectra in get_equilibria order. With
+    resident_only=True, omit absent producer directions and retain dynamic pools.
+    A supplied matrix reuses a full ODE Jacobian already available to the caller.
+    Eigenvalue order carries no meaning. An arbitrary state's spectrum is instantaneous.
+    """
+    if matrix is not None:
+        J=np.asarray(matrix)
+        if state is None or J.shape!=(len(state),len(state)) or not np.isfinite(J).all() or search_options:
+            raise ValueError('Supply a finite square dynamical matrix matching the state')
+        if not resident_only:
+            return _spectrum(J)
+        b=get_model(parameters)
+        if b.n!=len(state): raise ValueError('Resident projection requires matching layer settings')
+        y=np.asarray(state)
+        keep=np.ones(b.n,dtype=bool); keep[:2]=y[:2]!=0
+        phy=b.P if hasattr(b,'L') else slice(2,3)
+        keep[phy]=np.any(y[phy]!=0)
+        return _spectrum(J[np.ix_(keep,keep)])
+    b = get_model(parameters)
+    if state is None:
+        roots = get_equilibria(b, **search_options)
+        if resident_only:
+            return tuple(get_eigenvalues(b,e.vectors.state,resident_only=True) for e in roots)
+        return tuple(np.asarray(e.stability.eigenvalues) for e in roots)
+    if search_options:
+        raise TypeError('Search options apply only when discovering equilibria')
+    y = np.asarray(state, dtype=float)
+    if y.shape != (b.n,) or not np.isfinite(y).all():
+        raise ValueError(f'Expected {b.n} finite independent state entries')
+    p = b.p
+    face = _community(b,y)
+    layers = hasattr(b,'L')
+    pf = b.P if layers else slice(2,3)
+    keep = np.ones(b.n,dtype=bool)
+    modes = []
+    # With neither N-consuming producer present, D and DIN perturbations
+    # diffuse independently up to triangular forcing; the mean DIN is constrained.
+    if 'M' not in face and 'P' not in face:
+        if layers:
+            M,S,P,D,N = b.unpack(y)
+            GM,GS,GP = b.rates(M,S,P,N,D=D)
+            local = GP-phyto_loss(0.,p)
+            diffusion = -4*b.a*np.sin(np.arange(b.L)*np.pi/(2*b.L))**2
+            modes.extend(diffusion[1:])
+            if p.tau_D:
+                modes.extend(diffusion-1/p.tau_D)
+            if not resident_only:
+                from scipy.linalg import eigvalsh_tridiagonal
+                modes.extend(eigvalsh_tridiagonal(b.A.diagonal()+local,b.A.diagonal(1)))
+                modes.append(GM-p.m_M-grazing(S,p))
+            IS = b.light(M,S,P,D)[2]
+        else:
+            S = y[1]
+            light,N = resources(y,p)
+            IS = light[1]
+            if p.tau_D:
+                modes.append(-1/p.tau_D)
+            if not resident_only:
+                GM,_,GP = production_expressions(light,N,p)
+                modes.extend((GM-p.m_M-grazing(S,p),GP-phyto_loss(0.,p)))
+        if 'S' in face or not resident_only:
+            modes.append(light_limited_rate(p.mu_S,IS,p.K_I_S)-p.m_S
+                         -S*p.mu_S*p.k_S*p.K_I_S*IS/(p.K_I_S+IS)**2)
+        return np.asarray(modes,dtype=complex)
+
+    if not layers and not p.tau_D and len(face)==1:
+        # A monoculture has three scalar blocks. Only the resident per-capita
+        # derivative in its own coordinate enters the dynamic diagonal.
+        light,N=resources(y,p)
+        rates=np.asarray(production_expressions(light,N,p))-background_losses(p)-np.asarray(interaction_losses(*y,p))
+        i='MSP'.index(face)
+        ki=(p.K_I_M,p.K_I_S,p.K_I_P)[i]
+        kn=(p.K_N_M,1.,p.K_N_P)[i]
+        L=light_factor(light[i],ki)
+        dlog=(-p.k_M/2,-p.k_S,-p.H*p.k_P/2)[i]
+        mu=(p.mu_M,p.mu_S,p.mu_P)[i]
+        slope=mu*L*(1-L)*dlog*(1. if i==1 else nutrient_factor(N,kn))
+        if i!=1:
+            slope-=mu*L*kn/(kn+N)**2*(1/p.H if i==0 else 1.)
+        if i==2: slope-=grazing_P_derivative(p)
+        rates[i]+=y[i]*slope
+        return np.asarray(rates[i:i+1] if resident_only else rates,dtype=complex)
+
+    J = b.jacobian(y)
+    if layers and 'M' not in face:
+        # On M=0, W_i=N_i+P_i+D_i follows pure diffusion. With fixed
+        # inventory, W has L-1 modes; S is downstream of the plankton.
+        idx=np.arange(b.P.start,b.D.stop)
+        block=J[np.ix_(idx,idx)].copy()
+        coupling=J[idx,b.N]
+        block[:,:b.L-1]-=coupling
+        if p.tau_D: block[:,b.L:2*b.L-1]-=coupling
+        modes.extend(_spectrum(block))
+        modes.extend(-4*b.a*np.sin(np.arange(1,b.L)*np.pi/(2*b.L))**2)
+        if not resident_only: modes.append(J[0,0])
+        if 'S' in face or not resident_only: modes.append(J[1,1])
+        return np.asarray(modes,dtype=complex)
+    if face=='MSP' and p.g_M:
+        return _spectrum(J)
+    for i,c in enumerate('MS'):
+        # If M is absent, S cannot feed back on resident producers or D.
+        # With g_M=0 this triangular structure also holds when M is present.
+        downstream = c=='S' and ('M' not in face or p.g_M==0)
+        if c not in face or downstream:
+            keep[i] = False
+            if c in face or not resident_only:
+                modes.append(J[i,i])
+    if 'P' not in face:
+        keep[pf] = False
+        if not resident_only:
+            if layers:
+                from scipy.linalg import eigvalsh_tridiagonal
+                block = J[pf,pf]
+                modes.extend(eigvalsh_tridiagonal(block.diagonal(),block.diagonal(1)))
+            else:
+                modes.append(J[2,2])
+    modes.extend(_spectrum(J[np.ix_(keep,keep)]))
+    return np.asarray(modes,dtype=complex)
+
+
+def get_invasion_rates(parameters, state):
+    """Return missing-species growth rates (per day), keyed by M, S, P; use at a resident equilibrium.
+
+    For layered P the rate is the largest eigenvalue of its rare-population diffusion
+    and growth operator. For a time-varying resident use transverse Floquet multipliers.
+    """
+    b = get_model(parameters)
+    y = get_state_vectors(b,state).state
+    return {c:float(v) for c,v in zip('MSP', b.invasion(y,_community(b,y))) if v is not None}
+
+
+def get_persistence(parameters, state=None, *, eigenvalue_tol=1e-8, ode_tol=1e-8):
+    """Return local resident stability, missing-species rates and full equilibrium stability.
+
+    Omit state for one record per discovered equilibrium; otherwise supply a feasible
+    stationary state. A positive invader grows from rarity.
+    Local stability on a face and resistance to invasion answer different questions.
+    """
+    b = get_model(parameters)
+    if state is None:
+        return tuple(get_persistence(b,e.vectors.state,eigenvalue_tol=eigenvalue_tol,ode_tol=ode_tol)
+                     for e in get_equilibria(b))
+    y = get_state_vectors(b,state).state
+    if not np.isfinite(ode_tol) or ode_tol<=0 or not b.physical(y) or np.max(abs(b.rhs(0.,y)))>ode_tol:
+        raise ValueError('Persistence requires a feasible equilibrium within a positive ode_tol')
+    resident = get_eigenvalues(b,y,resident_only=True)
+    return dict(community=_community(b,y),resident=_stability(resident,eigenvalue_tol) if len(resident) else None,
+                invasion=get_invasion_rates(b,y),full=classify_stability(y,b,eigenvalue_tol=eigenvalue_tol))
+
+
+def get_branch_coordinates(parameters, community, state, *, explicit_macro=True):
+    """Extract native-unit continuation coordinates for a named face from an ODE state.
+
+    Order is resident M followed by P layer(s), omitting M when its mixed-box
+    P-balance inversion is explicit. S, organic N and all DIN are reconstructed.
+    """
+    b = get_model(parameters)
+    y = get_state_vectors(b,state).state
+    if community not in ('0','M','S','P','MS','MP','SP','MSP'):
+        raise ValueError('Unknown resident community')
+    eliminate = explicit_macro and _eliminate_macro(b,community)
+    P = y[b.P] if hasattr(b,'L') else y[2:3]
+    return np.r_[y[:1] if 'M' in community and not eliminate else [], P if 'P' in community else []]
+
+
+def _eliminate_macro(b, face):
+    """Test whether P balance and inventory give a single explicit mixed M(P)."""
+    return (not hasattr(b,'L') and 'M' in face and 'P' in face and
+            (b.p.tau_D==0 or (b.p.k_D==0 and ('S' not in face or b.p.g_M==0 or b.p.k_M==0))))
+
+
+def get_branch_residual(parameters, community, coordinates, *, explicit_macro=True):
+    """Return (square resident residual in per-day units, reconstructed independent state).
+
+    Set explicit_macro=False to keep M as a coordinate while crossing a change
+    of algebraic chart (for example k_D=0). For fixed community use F(x,parameter)=0 for a curve in one parameter, or
+    add an event condition in two parameters. Use the same coordinate chart
+    across a continuation step. Invalid light inversions or zero resident P are rejected.
+    """
+    b = get_model(parameters)
+    p = b.p
+    if community not in ('0','M','S','P','MS','MP','SP','MSP'):
+        raise ValueError('Unknown resident community')
+    layers = hasattr(b,'L')
+    L = b.L if layers else 1
+    eliminate = explicit_macro and _eliminate_macro(b,community)
+    use_M = 'M' in community and not eliminate
+    use_P = 'P' in community
+    x = np.asarray(coordinates,dtype=float)
+    if x.shape != (int(use_M)+L*use_P,) or not np.isfinite(x).all():
+        raise ValueError('Incorrect or nonfinite continuation coordinates for this face')
+    M = x[0] if use_M else 0.
+    P = x[-L:] if use_P else np.zeros(L)
+    if use_P and np.min(P)<=0:
+        raise ValueError('Positive P coordinates required on a resident P branch')
+    if eliminate:
+        cap = phyto_capacity(P[0],p,np.exp)
+        loss = phyto_loss(P[0],p)
+        if cap<=loss:
+            raise ValueError('P balance requires attainable net production')
+        required = phyto_required_nitrogen(loss,cap,p)
+        R = macroalgae_from_nitrogen(P[0],required+p.tau_D*P[0]*loss,p)
+        lm = p.m_M
+        if p.tau_D and 'S' in community and p.g_M and p.k_M==0:
+            IM = resource_expressions(0.,0.,P[0],p,np.exp)[0][0]
+            lm = production_rate(p.mu_M,IM,p.K_I_M,required,p.K_N_M)
+        M = R/(1+p.tau_D*lm)
+    S = seagrass_biomass(M,P.mean(),p) if 'S' in community else 0.
+    if 'S' in community and p.tau_D and p.k_D and np.isfinite(S):
+        S = shaded_seagrass(S,M,np.mean(P*phyto_loss(P,p)),p)
+        if S<=0:
+            raise ValueError('No positive shaded S on this branch')
+    if not np.isfinite(S):
+        raise ValueError('S light balance has no finite biomass on this chart')
+    if layers:
+        source = P*phyto_loss(P,p)
+        source[-1] += M*(p.m_M+grazing(S,p))/b.h
+        D = b.green@source if p.tau_D else np.zeros(L)
+        N = (p.N_wc-M)/p.H-P-D
+        y = b.pack(M,S,P,D,N)
+        GM,_,GP = b.rates(M,S,P,N,D=D)
+        fp = GP-phyto_loss(P,p)+(b.A@P)/P if use_P else []
+    else:
+        D = p.tau_D*detritus_source(M,S,P[0],p)
+        if eliminate and p.tau_D:
+            D = p.tau_D*(M*lm/p.H+P[0]*loss)
+        y = np.r_[M,S,P,D] if p.tau_D else np.r_[M,S,P]
+        light,N = resources(y,p)
+        GM,_,GP = production_expressions(light,N,p)
+        fp = [GP-phyto_loss(P[0],p)] if use_P and not eliminate else []
+    fm = [GM-p.m_M-grazing(S,p)] if 'M' in community else []
+    return np.r_[fm,fp], y
+
+
+def shaded_seagrass(unshaded, M, mean_P_loss, p):
+    """Solve S + c G_M(S) = u for nonnegative S, scalar or broadcast arrays.
+
+    Inputs are the S light inversion before detrital shading, areal M, and
+    depth-mean volumetric phytoplankton loss flux. Zero extends an infeasible
+    positive-S branch for numerical discovery. With linear grazing inversion is explicit.
+    """
+    factor = p.k_D*p.tau_D/p.k_S
+    upper = np.maximum(0.,unshaded-factor*(p.H*mean_P_loss+M*p.m_M))
+    c = factor*M
+    if p.g_M==0 or p.gamma==0:
+        return upper/(1+c*grazing_derivative(0.,p))
+    # Monotone balance. The physical root lies in [0,u]; a bracket also
+    # works for the sigmoidal grazing law near its inflection point.
+    if np.ndim(upper)==0:
+        if upper==0 or c==0: return upper
+        return brentq(lambda S:S+c*grazing(S,p)-upper,0.,upper,xtol=1e-13)
+    lo,hi=np.zeros_like(upper),upper.copy()
+    for _ in range(52):
+        mid=(lo+hi)/2
+        right=mid+c*grazing(mid,p)>=upper
+        lo,hi=np.where(right,lo,mid),np.where(right,mid,hi)
+    return (lo+hi)/2
+
+
+def get_event_residual(parameters, community, coordinates, event, *, target=0j, explicit_macro=True):
+    """Append one neutral condition to the equilibrium equations for two-parameter continuation.
+
+    event is 'invasion:M' (or S/P), 'fold', or 'hopf'. For spectral events target
+    selects the nearest resident real mode or upper-half-plane mode. Update it along
+    a curve. A zero is a candidate; simplicity and crossing still require verification.
+    """
+    b = get_model(parameters)
+    r,y = get_branch_residual(b,community,coordinates,explicit_macro=explicit_macro)
+    if _community(b,y)!=community or not b.physical(y):
+        raise ValueError('Event evaluation requires the specified resident face')
+    if event.startswith('invasion:'):
+        c = event.partition(':')[2]
+        rates = get_invasion_rates(b,y)
+        if c not in rates:
+            raise ValueError('Choose an absent producer for an invasion event')
+        value = rates[c]
+    elif event in ('hopf','fold'):
+        eig = get_eigenvalues(b,y,resident_only=True)
+        candidates = eig[eig.imag>1e-8] if event=='hopf' else eig[abs(eig.imag)<=1e-10]
+        if not len(candidates):
+            raise ValueError('No matching resident eigenmode on this local chart')
+        value = candidates[np.argmin(abs(candidates-target))].real
+    else:
+        raise ValueError('Unknown event')
+    return np.r_[r,value]
+
+
+def get_orbit_exclusion(parameters, community='MSP', *, margin=1e-10):
+    """Return a sufficient reason excluding a nonconstant cycle on this exact face, or None.
+
+    Planar exclusions apply to the mixed box. Bounds use the full accessible
+    inventory; layered P uses an upper comparison diffusion-growth operator.
+    None signifies an open question, irrespective of how many equilibria were found.
+    """
+    b = get_model(parameters)
+    p = b.p
+    if community not in ('0','M','S','P','MS','MP','SP','MSP'):
+        raise ValueError('Unknown resident community')
+    if not np.isfinite(margin) or margin<0:
+        raise ValueError('margin must be finite and nonnegative')
+    if community in ('0','S'):
+        return 'Organic N decays, DIN mixes, and seagrass alone is scalar.'
+    if p.N_wc==0:
+        return 'Zero inventory excludes resident macroalgae and phytoplankton.'
+    if hasattr(b,'L'):
+        from scipy.linalg import eigvalsh_tridiagonal
+        # A periodic local DIN need not obey the equilibrium uniform-total identity.
+        C = p.N_wc/b.h
+        I,IM,IS = b.light(0.,0.,np.zeros(b.L))
+        upper = [production_rate(p.mu_M,IM,p.K_I_M,C,p.K_N_M)-p.m_M,
+                 light_limited_rate(p.mu_S,IS,p.K_I_S)-p.m_S]
+        if 'P' in community:
+            u = production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
+            upper.append(eigvalsh_tridiagonal(b.A.diagonal()+u,b.A.diagonal(1),
+                         select='i',select_range=(b.L-1,b.L-1))[0])
+    else:
+        upper = growth_upper_bounds(p,np.exp)
+    for c,rate in zip('MSP',upper):
+        if c in community and rate < -margin:
+            return f'{c} has a strictly negative upper growth bound.'
+    if hasattr(b,'L'):
+        return None
+    if community in ('M','P','SP'):
+        return 'A scalar producer or its producer–detritus plane excludes a periodic driver.'
+    if not p.tau_D:
+        if community!='MSP':
+            return 'The mixed two-producer face is competitive or triangular.'
+        if p.g_M==0 or (p.k_M==p.k_P==p.m_SM==0):
+            return 'Seagrass coupling is one-way; the mixed M–P plane excludes a periodic driver.'
+    return None
+
+
+def get_floquet_multipliers(parameters, state, period):
+    """Return all fixed-inventory multipliers of a supplied nonstationary periodic solution.
+
+    Reintegrate and check physical states, relative closure, nonzero amplitude and
+    a unit phase multiplier. Unstable cycles are accepted. Raises ValueError for
+    unresolved candidates. period is in days; state uses independent ODE coordinates.
+    """
+    from model.inspection_orbits import cycle_spectrum
+    b = get_model(parameters)
+    y = get_state_vectors(b,state).state
+    result = cycle_spectrum(b,y,period)
+    if result is None:
+        raise ValueError('Cycle unresolved: check period, amplitude, closure and phase multiplier')
+    return result[1]
+
+
+def get_orbits(parameters=None, *, broad=False, wall_seconds=None, equilibria=None):
+    """Search for attracting cycles and return the existing SearchResult with diagnostics.
+
+    Reuse get_equilibria records when available. Results include native-state
+    samples, periods in days, closure errors and full Floquet multipliers.
+    Discovery is finite and can miss cycles coexisting with stable equilibria.
+    """
+    from model.inspection_orbits import search_orbits
+    b = get_model(parameters)
+    roots = get_equilibria(b) if equilibria is None else equilibria
+    return search_orbits(b,roots,broad=broad,wall_seconds=wall_seconds)
+
+def get_rhs(parameters, state, t=0.):
+    """Return all native time derivatives, including mixing and dynamic organic N.
+
+    For repeated integration prepare b=get_model(parameters) and pass b.rhs
+    directly to solve_ivp so the light and diffusion setup is reused.
+    """
+    return get_model(parameters).rhs(t,state)
+
+
+def get_jacobian(parameters, state):
+    """Return the full analytical ODE Jacobian in independent fixed-inventory coordinates."""
+    return get_model(parameters).jacobian(state)
+
+
+def get_light_budget(parameters, state):
+    """Return optical depths by source and irradiance at M, S and each P midpoint.
+
+    Arrays follow the receiver labels. The detritus contribution is independently
+    available even when it is zero. total is dimensionless optical depth and
+    irradiance has the same units as I_0.
+    """
+    b=get_model(parameters)
+    p=b.p
+    v=get_state_vectors(b,state)
+    L=getattr(b,'L',1)
+    M,S=v.areal[:2]
+    P,D,_=v.layered[2:].reshape(3,L)
+    h=p.H/L
+    def column(local):
+        """Integrate layer optical depths to the bed and each layer midpoint."""
+        return np.r_[local.sum(),local.sum(),np.cumsum(local)-local/2]
+    terms=dict(background=column(np.full(L,h*p.kw)),phytoplankton=column(h*p.k_P*P),
+               detritus=column(h*p.k_D*D),macroalgae=np.r_[p.k_M*M/2,p.k_M*M,np.zeros(L)],
+               seagrass=np.r_[0.,p.k_S*S,np.zeros(L)])
+    total=sum(terms.values())
+    return dict(receivers=('M','S',*(f'P{i+1}' for i in range(L))),**terms,
+                total=total,irradiance=p.I_0*np.exp(-total))
