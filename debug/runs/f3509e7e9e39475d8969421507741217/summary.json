@@ -1,0 +1,157 @@
+{
+  "sample_count": 4000,
+  "eligible_samples": 3999,
+  "bistable_samples": 64,
+  "solver_errors": 0,
+  "marginal_samples": 1,
+  "no_stable_equilibrium_samples": 1,
+  "stable_community_sample_counts": {
+    "MSP": 876,
+    "MP": 2640,
+    "P": 420,
+    "M": 48,
+    "MS": 37,
+    "SP": 9
+  },
+  "stable_community_combinations": {
+    "MSP": 869,
+    "MP": 2582,
+    "P": 395,
+    "M": 48,
+    "none found": 1,
+    "MP+MP": 33,
+    "MS": 37,
+    "MP+P": 21,
+    "SP": 4,
+    "MP+SP": 3,
+    "MSP+P": 4,
+    "MSP+SP": 2,
+    "MP+MSP": 1
+  },
+  "n_layers": 5,
+  "K_z": 0.0001,
+  "tau_D": 0.0,
+  "random_seed": 42,
+  "sampling_version": "paired_optional_dimensions_v1",
+  "equilibrium_solver": "feasible-hybrid-v1/fast",
+  "bistability_probability": 0.016004001000250064,
+  "bistability_fraction_bounds": [
+    0.016,
+    0.01625
+  ],
+  "delta_S_definition": "max(S) - min(S) among strictly stable equilibria, mmol N/m\u00b2; undefined otherwise",
+  "sampling": "Randomized LHS; K_z sampled uniformly in log space, tau_D and K_z use independent streams, grazing pairs jointly stratified; identical remaining ranges/order and sample count/seed match biological samples",
+  "limitations": "Detected equilibrium bistability only, no periodic orbit search. Finite root searches may miss roots, including layered multistart. Marginal/error and no-stable layered or detritus samples excluded. Bounds cover flagged samples only, not missed roots. Single detected stable state does not prove monostability.",
+  "compute_seconds": 4298.649005999789,
+  "ranges": {
+    "N_wc": [
+      20.0,
+      1000.0
+    ],
+    "H": [
+      2.0,
+      8.0
+    ],
+    "kw": [
+      0.1,
+      0.8
+    ],
+    "mu_M": [
+      0.17,
+      0.55
+    ],
+    "mu_S": [
+      0.04,
+      0.13
+    ],
+    "mu_P": [
+      0.7,
+      1.3
+    ],
+    "k_M": [
+      0.001,
+      0.006
+    ],
+    "k_S": [
+      0.003,
+      0.038
+    ],
+    "k_P": [
+      0.02,
+      0.05
+    ],
+    "g_P": [
+      0.1,
+      0.8
+    ],
+    "g_M": [
+      0.0,
+      0.1
+    ],
+    "K_G_S": [
+      20.0,
+      300.0
+    ],
+    "m_SM": [
+      0.0,
+      0.0001
+    ],
+    "K_z": [
+      1e-06,
+      0.001
+    ]
+  },
+  "plot_sample_size": 4000,
+  "requested_workers": 4,
+  "workers_used": 4,
+  "parallel_backend": "subprocess",
+  "predictive_sensitivity": {
+    "bistability": {
+      "validation_metric": "Brier loss (lower better)",
+      "value": 0.015231038925236529,
+      "baseline": 0.015582698345412756,
+      "beats_constant_baseline": true,
+      "samples": 3999,
+      "importance": {
+        "N_wc": -2.8757081683655068e-05,
+        "H": 0.0003232824739701292,
+        "kw": -4.289207990304661e-05,
+        "mu_M": 4.20550438328577e-05,
+        "mu_S": -2.1095481756022716e-06,
+        "mu_P": 0.0001027507513909516,
+        "k_M": 0.00015740648255727145,
+        "k_S": 4.079725199798677e-05,
+        "k_P": -2.571858153570146e-05,
+        "g_P": 0.0008205389024257854,
+        "g_M": -4.454007970053353e-05,
+        "K_G_S": -7.77722251576185e-06,
+        "m_SM": 1.6790669871143833e-06,
+        "K_z": -1.057943956802379e-05
+      }
+    },
+    "delta_S": {
+      "validation_metric": "R\u00b2",
+      "value": -0.03234823092816974,
+      "baseline": 0.0,
+      "beats_constant_baseline": false,
+      "samples": 64,
+      "importance": {
+        "N_wc": -26.115860888201496,
+        "H": -2.3824248330420232,
+        "kw": -7.889009756251471,
+        "mu_M": 605.6035959876714,
+        "mu_S": 8.52729140147785,
+        "mu_P": 0.0,
+        "k_M": 0.03238780166466313,
+        "k_S": 32.627808890478626,
+        "k_P": 1.7187738378815993,
+        "g_P": 585.0011153369014,
+        "g_M": 0.0,
+        "K_G_S": 0.0994388118651841,
+        "m_SM": 5.122414716455023,
+        "K_z": 1.4205625184396922
+      }
+    }
+  },
+  "figure_count": 37
+}

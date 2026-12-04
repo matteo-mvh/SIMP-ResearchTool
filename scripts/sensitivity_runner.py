@@ -354,6 +354,7 @@ def run(values, ctx, job_id):
         'stable_community_combinations':stable_combinations,
         'n_layers':v['n_layers'], 'K_z':v['K_z'], 'tau_D':v['tau_D'],
         'random_seed':int(v['random_seed']), 'sampling_version':'paired_optional_dimensions_v1',
+        'equilibrium_solver':('feasible-hybrid-v1/'+('thorough' if v['accuracy']=='Thorough' else 'fast') if v['n_layers']>1 else 'legacy-mixed'),
         'bistability_probability': bistable / eligible if eligible else None,
         'bistability_fraction_bounds': [bistable / n, (bistable + errors + marginals) / n],
         'delta_S_definition': 'max(S) - min(S) among strictly stable equilibria, mmol N/m²; undefined otherwise',

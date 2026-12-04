@@ -1,0 +1,20 @@
+{
+  "id": "cb94b801a87b487695a0c80d9470dd78",
+  "name": "Layering study D mixed variable D (n=4000) [fast solver]",
+  "analysis_id": "sensitivity",
+  "status": "completed",
+  "progress": 100.0,
+  "phase": "Completed",
+  "error": "",
+  "exit_code": 0,
+  "created_at": "2026-12-03T14:55:48+00:00",
+  "started_at": "2026-12-03T20:29:24+00:00",
+  "ended_at": "2026-12-03T20:38:31+00:00",
+  "exported_at": 1796330311.8616104,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": [
+    "seeds.csv"
+  ]
+}

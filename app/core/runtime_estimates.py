@@ -695,6 +695,23 @@ def continuation_label(job, history, data, paused):
 def generic_live_label(job, history, data, paused):
     parameters = parameters_of(job)
     analysis = job['analysis_id']
+    # Mixed-box timing history cannot predict a layered sensitivity run.
+    # Use completed sample throughput; computation time excludes paused time.
+    if analysis=='sensitivity' and number(parameters.get('n_layers'),1)>1 and job.get('status') in ('running','paused'):
+        stage=data.get('active_stage',data.get('stage','compute'))
+        if stage=='compute' and number(data.get('progress'))<85:
+            f=min(1.,max(0.,number(data.get('stage_progress'))))
+            n=max(1,int(number(parameters.get('sample_count'),1000)))
+            done=int(round(n*f))
+            elapsed=number(data.get('stage_seconds',{}).get('compute'))
+            if data and not paused and job.get('status')=='running':
+                elapsed+=max(0.,time.time()-number(data.get('updated'),time.time()))
+            prefix='Paused · ' if paused else ''
+            if done<8 or f<=0 or elapsed<=0:
+                return f'{prefix}ETA learning · layered sample throughput ({done}/{n})'
+            remaining=max(1.,elapsed*(1-f)/f)+3*plotting_work(parameters,analysis)
+            suffix=' after resume' if paused else ''
+            return f'{prefix}ETA ≈ {duration(remaining)}{suffix} · live layered throughput ({done}/{n}; rough)' 
     totals = {
         'compute': (
             15 if analysis == 'timeseries' else 60

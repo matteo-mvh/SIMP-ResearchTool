@@ -6,10 +6,13 @@ All dissolved and suspended pools share the same turbulent diffusivity.
 """
 import numpy as np
 from scipy.linalg import solve_banded, eigvalsh_tridiagonal
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, root
 from model.shared_eqn import (Equilibrium, classify_stability, production_rate,
     light_limited_rate, phyto_loss, grazing, grazing_derivative,
     grazing_P_derivative, seagrass_loss, scalar_roots)
+
+
+EQUILIBRIUM_SOLVER_VERSION = "feasible-hybrid-v1"
 
 
 class LayeredBackend:
@@ -188,13 +191,51 @@ class LayeredBackend:
         IM=p.I_0*np.exp(-p.kw*p.H-p.k_M*M/2)
         return production_rate(p.mu_M,IM,p.K_I_M,np.maximum(N,0.),p.K_N_M)-LM
 
-    def solve_equilibria(self,grid_points=257,refinement_levels=2,growth_tol=1e-8,ode_tol=1e-8,biomass_tol=1e-8,eigenvalue_tol=1e-8,**unused):
-        """Scalar M-only faces; deterministic multistart P-resident solves.
+    def _feasible_seed(self,M,P,with_S):
+        """Use local DIN inventory, including reconstructed organic N, to scale seeds."""
+        p=self.p; C=p.N_wc/p.H; P=np.asarray(P,dtype=float)
+        q=grazing_P_derivative(p); loss=phyto_loss(0.,p)
+        cap=C if q<=0 else min(C,max(1e-12,(p.mu_P-loss)/q))
+        if self.det:
+            g=float(np.min(np.diag(self.green))); b=1+g*loss; a=g*q
+            cap=min(cap,2*C/(b+np.sqrt(b*b+4*a*C)))
+            M=min(M,.999*p.N_wc/(1+p.H*self.green[-1,-1]*p.m_M/self.h))
+        P=np.minimum(P,cap*.999)
+        for _ in range(10):
+            _,_,N=self.reconstruct(M,P,with_S)
+            if N.min()>=0.: break
+            M*=.75; P*=.75
+        return M,np.maximum(P,1e-12)
 
-        Not a certified all-root search. Strong gradients/near folds can hide
-        disconnected branches. Every accepted state passes full ODE checks.
+    def _fast_root(self,z,with_M,with_S,low,high):
+        """Square per-capita root search, then audit the full physical residual."""
+        n=len(z)
+        def fun(x):
+            q=np.clip(x,low,high)
+            return self.profile_residual(q,with_M,with_S)[:n]+(x-q)*10.
+        def jac(x):
+            q=np.clip(x,low,high); outside=(x<low)|(x>high)
+            J=self.profile_residual(q,with_M,with_S,True)[:n].copy()
+            J[:,outside]=0.; J[np.diag_indices(n)]+=10.*outside
+            return J
+        fit=root(fun,z,jac=jac,method='hybr',options={'xtol':1e-10,'maxfev':65,'factor':1.})
+        x=fit.x
+        if np.any(x<low) or np.any(x>high) or not np.all(np.isfinite(x)): return None
+        if np.max(np.abs(self.profile_residual(x,with_M,with_S)))>2e-10:return None
+        return x
+
+    def solve_equilibria(self,grid_points=257,refinement_levels=2,growth_tol=1e-8,ode_tol=1e-8,biomass_tol=1e-8,eigenvalue_tol=1e-8,search_mode=None,**unused):
+        """Exact scalar M-only faces and hybrid multistart P-resident solves.
+
+        Standard uses fast hybrid roots and targeted bounded retries; Thorough
+        also retains the original bounded starts. Legacy is for reproducible
+        comparisons. Finite searches do not certify every disconnected branch.
+        Every accepted state passes the original full ODE and stability checks.
         """
         p=self.p; L=self.L; zero=np.zeros(L); out=[]
+        mode=search_mode or ('thorough' if grid_points>=513 else 'fast')
+        if mode not in ('fast','thorough','legacy'): raise ValueError('Unknown layered search mode')
+        mixed=[]
         if p.k_S<=0 or p.m_S<=0 or p.m_M<=0 or p.m_P+p.g_P<=0:
             raise ValueError('Layered equilibrium search requires positive loss and seagrass shading parameters')
         def accept(label,M,P,with_S):
@@ -234,6 +275,12 @@ class LayeredBackend:
         # the trivial extinction root. Negative trial DIN is penalized separately.
         cap=max(p.N_wc/self.h,1e-10); loglo=np.log(max(1e-14,biomass_tol*0.01)); loghi=np.log(cap)
         if loghi<=loglo: return out
+        if mode!='legacy':
+            # Mixed-box roots are cheap proposals, not evidence that layered
+            # branches exist or that the remaining branches are absent.
+            from model.shared_eqn import solve_equilibria as mixed_solve
+            try: mixed=mixed_solve(p,grid_points=129,refinement_levels=1)
+            except (ArithmeticError,ValueError,np.linalg.LinAlgError,NotImplementedError): pass
         def solve_face(with_M,with_S,seeds):
             label=('M' if with_M else '')+('S' if with_S else '')+'P'
             low=np.r_[np.full(L,loglo),0.] if with_M else np.full(L,loglo)
@@ -241,12 +288,54 @@ class LayeredBackend:
             def decode(z): return (p.N_wc*z[-1] if with_M else 0.),np.exp(z[:L])
             def fun(z): return self.profile_residual(z,with_M,with_S)
             def jac(z): return self.profile_residual(z,with_M,with_S,derivative=True)
-            for M,P in seeds:
+            def encode(M,P):
                 z=np.log(np.clip(P,np.exp(loglo+1e-7),np.exp(loghi-1e-7)))
-                if with_M: z=np.r_[z,np.clip(M/p.N_wc,1e-7,1-1e-7)]
+                return np.r_[z,np.clip(M/p.N_wc,1e-7,1-1e-7)] if with_M else z
+            def bounded(z):
+                fit=least_squares(fun,z,jac=jac,bounds=(low,high),xtol=2e-11,ftol=2e-11,gtol=2e-11,max_nfev=160)
+                M,P=decode(fit.x); accept(label,M,P,with_S)
+            if mode=='legacy':
+                for M,P in seeds:
+                    try: bounded(encode(M,P))
+                    except (FloatingPointError,ValueError,np.linalg.LinAlgError): continue
+                return
+            preferred=[(e.biomass[0],np.full(L,e.biomass[2])) for e in mixed if e.community==label]
+            if with_M:
+                preferred.extend((e.biomass[0]*m,np.full(L,max(1e-10,c*f)))
+                    for e in out if e.community==('MS' if with_S else 'M') for m,f in ((.98,.005),(.85,.03)))
+                preferred.extend((e.biomass[0],self.unpack(e.biomass)[2])
+                    for e in out if with_S and e.community=='MP')
+            # For each M, estimate P near the actual nitrogen-limited manifold,
+            # not at an arbitrary fraction of total nitrogen.
+            if with_M:
+                resident=[e.biomass[0] for e in out if e.community==('MS' if with_S else 'M')]
+                for capM in resident:
+                    for frac in (.15,.45,.75,.9):
+                        M=capM*frac; shape=np.ones(L)
+                        if self.reconstruct(M,shape*1e-12,with_S)[2].min()<=0: continue
+                        lo,hi=0.,c
+                        for _ in range(22):
+                            mid=(lo+hi)/2
+                            if self.reconstruct(M,shape*mid,with_S)[2].min()>max(.02,.002*c):lo=mid
+                            else:hi=mid
+                        preferred.append((M,shape*lo))
+            guesses=[]
+            for M,P in preferred+list(seeds):
+                q=encode(*self._feasible_seed(M,P,with_S))
+                if not any(np.max(abs(q-old))<1e-4 for old in guesses):guesses.append(q)
+            failed=[]
+            for q in guesses:
                 try:
-                    fit=least_squares(fun,z,jac=jac,bounds=(low,high),xtol=2e-11,ftol=2e-11,gtol=2e-11,max_nfev=160)
-                    M,P=decode(fit.x); accept(label,M,P,with_S)
+                    x=self._fast_root(q,with_M,with_S,low,high)
+                    if x is None: failed.append(q); continue
+                    M,P=decode(x); accept(label,M,P,with_S)
+                    if not any(e.community==label for e in out): failed.append(q)
+                except (FloatingPointError,ValueError,np.linalg.LinAlgError): failed.append(q)
+            retry=[encode(M,P) for M,P in seeds] if mode=='thorough' else []
+            if mode=='fast' and not any(e.community==label for e in out):
+                retry=sorted(failed,key=lambda q:np.linalg.norm(fun(q)))[:3]
+            for q in retry:
+                try: bounded(q)
                 except (FloatingPointError,ValueError,np.linalg.LinAlgError): continue
         # Surface-weighted, uniform and bottom-weighted seeds. P-only solutions
         # are reused as seeds for coexistence; mixed roots supplement the search.
@@ -257,7 +346,12 @@ class LayeredBackend:
         solve_face(False,False,seeds)
         phyto=[self.unpack(e.biomass)[2].copy() for e in out if e.community=='P']
         for P in phyto: accept('SP',0.,P,True)
-        if not possible_M: return out
+        if not possible_M:
+            if mode=='fast' and not any(e.stability.classification=='stable' for e in out):
+                return self.solve_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,
+                    growth_tol=growth_tol,ode_tol=ode_tol,biomass_tol=biomass_tol,
+                    eigenvalue_tol=eigenvalue_tol,search_mode='thorough')
+            return out
         for with_S in (False,True):
             if with_S and not possible_S: continue
             seeds=[(p.N_wc*m,c*(1-m)*f*s) for m in (.05,.3,.65,.9) for f in (.1,.6) for s in shapes[:2]]
@@ -269,4 +363,11 @@ class LayeredBackend:
                 seeds=[(p.N_wc*m,np.full(L,c*(1-m)*f))
                        for m in (.65,.5,.8) for f in (.08,.035)]+seeds
             solve_face(True,with_S,seeds)
+        if mode=='fast' and not any(e.stability.classification=='stable' for e in out):
+            audit=self.solve_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,
+                growth_tol=growth_tol,ode_tol=ode_tol,biomass_tol=biomass_tol,
+                eigenvalue_tol=eigenvalue_tol,search_mode='legacy')
+            for e in audit:
+                if not any(e.community==f.community and np.allclose(e.biomass,f.biomass,atol=biomass_tol,rtol=1e-7) for f in out):
+                    out.append(e)
         return out
