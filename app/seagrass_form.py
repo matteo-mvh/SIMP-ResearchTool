@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import ttk,messagebox
 from app.sensitivity_form import SensitivityForm,INSPECTION_GROUPS
 from app.analysis_layout import equal_panels
-from model.seagrass_config import ENV,INTER,FORMULATIONS,CONTEXT_RANGES,bounds,parse,context_grid
+from model.seagrass_config import ENV,INTER,FORMULATIONS,CONTEXT_RANGES,bounds,parse,context_grid,FIXED_BACKGROUND,BACKGROUND_PERCENT,relative_range,default_background_percent
 from model.user_defaults import default_values
 
 class SeagrassForm(SensitivityForm):
@@ -16,15 +16,20 @@ class SeagrassForm(SensitivityForm):
         label(bottom,'Run name (required)',10,True).pack(side='left',padx=6);ttk.Entry(bottom,textvariable=self.name).pack(side='left',fill='x',expand=True)
         button(bottom,'Create draft',lambda:self.save(False)).pack(side='left',padx=6);button(bottom,'Create & queue',lambda:self.save(True),primary=True).pack(side='left')
         left,right=equal_panels(self,background='white',divider=C['line'],gap=px(7))
-        label(left,'Fixed environment and biological background',12,True).pack(anchor='w',padx=px(10),pady=px(8));button(left,'Reset model defaults and ranges',self.reset).pack(anchor='w',padx=px(10),pady=px(5))
-        label(left,'Environmental controls are always fixed unless explicitly swept on the right. Biological parameters: Include = LHS uncertainty range; Exclude = fixed value.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
-        fields=self.scroll_panel(left);defaults={**default_values(),'K_z':spec.parameters['K_z']['default']};ranges=json.loads(spec.parameters['ranges']['default'])
+        label(left,'Baseline parameters and uncertainty',12,True).pack(anchor='w',padx=px(10),pady=px(8));button(left,'Reset baselines and variation',self.reset).pack(anchor='w',padx=px(10),pady=px(5))
+        label(left,'Set a baseline and relative variation for each biological parameter. Example: 0.1 ±20% gives 0.08–0.12. Environment and structural switches stay fixed; zero baselines require 0% or a positive baseline.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
+        global_row=tk.Frame(left,bg='white');global_row.pack(fill='x',padx=px(10),pady=px(5))
+        self.global_percent=tk.StringVar(value=str(BACKGROUND_PERCENT))
+        label(global_row,'Variation ±%',9).pack(side='left');ttk.Entry(global_row,textvariable=self.global_percent,width=6).pack(side='left',padx=3)
+        button(global_row,'Apply to included',self.apply_percent).pack(side='left',padx=3)
+        fields=self.scroll_panel(left);defaults={**default_values(),'K_z':spec.parameters['K_z']['default']}
         for group,items in INSPECTION_GROUPS:
             label(fields,group,11,True).pack(anchor='w',padx=px(10),pady=px(8))
             for k,description,unit in items:
                 row=tk.Frame(fields,bg='white');row.pack(fill='x',padx=px(10),pady=px(4))
                 caption=label(row,f'{k} · {description} ({unit})',9,justify='left',anchor='w');caption.pack(fill='x');row.bind('<Configure>',lambda e,w=caption:w.configure(wraplength=max(1,e.width)))
-                lo,hi=ranges.get(k,bounds(k));enabled=tk.BooleanVar(value=k in ranges and k not in ENV);fixed=tk.StringVar(value=str(defaults[k]));low=tk.StringVar(value=str(lo));high=tk.StringVar(value=str(hi))
+                pct=default_background_percent(k,defaults[k],spec.id)
+                enabled=tk.BooleanVar(value=pct>0);fixed=tk.StringVar(value=str(defaults[k]));low=tk.StringVar(value=str(pct));high=tk.StringVar()
                 controls=tk.Frame(row,bg='white');controls.pack(fill='x');toggle=button(controls,'',lambda key=k:self.toggle(key),width=7);toggle.pack(side='right');inputs=tk.Frame(controls,bg='white');inputs.pack(side='left',fill='x',expand=True)
                 self.rows[k]=(enabled,fixed,low,high,inputs,toggle);self.render(k)
         label(right,'Selected experiments',12,True).pack(anchor='w',padx=px(10),pady=px(8));tasks=self.scroll_panel(right)
@@ -80,21 +85,52 @@ class SeagrassForm(SensitivityForm):
             self.load_context(data.get('context_values',spec.parameters['context_values']['default']))
             for k,(enabled,fixed,low,high,_,_) in self.rows.items():
                 if k in data:fixed.set(data[k])
-                enabled.set(k in rr and k not in ENV)
-                if k in rr:low.set(rr[k][0]);high.set(rr[k][1])
+                eligible=k not in FIXED_BACKGROUND and not (self.spec.id=='seagrass_grazing' and k=='alpha_G')
+                enabled.set(k in rr and eligible);low.set('0')
+                if enabled.get():
+                    lo,hi=map(float,rr[k]);mid=(lo+hi)/2
+                    if mid>0:
+                        # Re-express a legacy absolute range without changing its endpoints.
+                        fixed.set(repr(mid));low.set(repr(100*(hi-lo)/(2*mid)))
+                    else:enabled.set(False)
                 self.render(k)
             for k,(enabled,lo,hi) in self.axes.items():
                 enabled.set(k in aa)
                 if k in aa:lo.set(aa[k][0]);hi.set(aa[k][1])
             for k,var in self.forms.items():var.set(k in ff)
+            if rr:messagebox.showinfo('Loaded background uncertainty','Legacy absolute ranges are displayed as midpoint ± percentage. Environmental ranges and structural switches are now fixed. Review the baselines before creating a new run.',parent=self)
     # SIMP: explicit threshold and comparison controls
     def toggle(self,key):
-        if key not in ENV:super().toggle(key)
+        if key in FIXED_BACKGROUND:return
+        enabled,base,pct,_,_,_=self.rows[key]
+        if enabled.get():enabled.set(False);pct.set('0')
+        else:enabled.set(True);pct.set(self.global_percent.get())
+        self.render(key)
 
     def render(self,key):
-        if key in ENV:self.rows[key][0].set(False)
-        super().render(key)
-        if key in ENV:self.rows[key][-1].configure(text='Fixed',state='disabled')
+        from app.ui import label,px
+        from app.grazing_choice import grazing_choice
+        enabled,base,pct,_,frame,toggle=self.rows[key]
+        for w in frame.winfo_children():w.destroy()
+        fixed=key in FIXED_BACKGROUND or (self.spec.id=='seagrass_grazing' and key=='alpha_G')
+        if fixed:enabled.set(False);pct.set('0')
+        frame.columnconfigure(0,weight=1);frame.columnconfigure(1,weight=1)
+        label(frame,'Baseline',8,muted=True).grid(row=0,column=0,sticky='w')
+        (grazing_choice(frame,key,base) if key in ('gamma','beta') else ttk.Entry(frame,textvariable=base,width=8)).grid(row=1,column=0,sticky='ew',padx=(0,px(4)))
+        label(frame,'± variation (%)',8,muted=True).grid(row=0,column=1,sticky='w')
+        entry=ttk.Entry(frame,textvariable=pct,width=7);entry.grid(row=1,column=1,sticky='ew')
+        if fixed or not enabled.get():entry.configure(state='disabled')
+        toggle.configure(text='Fixed' if fixed else 'Exclude' if enabled.get() else 'Include',state='disabled' if fixed else 'normal')
+
+    def apply_percent(self):
+        try:
+            p=float(self.global_percent.get())
+            if not 0<=p<float('inf'):raise ValueError('Choose a finite, nonnegative percentage.')
+            for k,(enabled,base,pct,_,_,_) in self.rows.items():
+                if enabled.get() and k not in FIXED_BACKGROUND:relative_range(k,base.get(),p)
+            for k,(enabled,base,pct,_,_,_) in self.rows.items():
+                if enabled.get() and k not in FIXED_BACKGROUND:pct.set(str(p))
+        except ValueError as exc:messagebox.showerror('Invalid background variation',str(exc),parent=self)
 
     def reset_context(self):
         key=self.settings['context_axis'].get()
@@ -130,16 +166,19 @@ class SeagrassForm(SensitivityForm):
             self.context_fields[2].set('');self.context_preview.set('Legacy comparison grid could not be restored. Enter a new step.')
 
     def reset(self):
-        defaults={**default_values(),'K_z':self.spec.parameters['K_z']['default']};r=json.loads(self.spec.parameters['ranges']['default'])
+        defaults={**default_values(),'K_z':self.spec.parameters['K_z']['default']};self.global_percent.set(str(BACKGROUND_PERCENT))
         for k,(enabled,fixed,low,high,_,_) in self.rows.items():
-            fixed.set(defaults[k]);enabled.set(k in r and k not in ENV);a,b=r.get(k,bounds(k));low.set(a);high.set(b);self.render(k)
+            pct=default_background_percent(k,defaults[k],self.spec.id)
+            fixed.set(defaults[k]);enabled.set(pct>0);low.set(str(pct));self.render(k)
     def values(self):
         from app.core.discovery import validate
         values={k:v.get() for k,v in self.settings.items()};ranges={}
         values['context_values']='' if values['context_axis']=='None' else ', '.join(str(x) for x in context_grid(*(v.get() for v in self.context_fields)))
         for k,(enabled,fixed,lo,hi,_,_) in self.rows.items():
             values[k]=fixed.get()
-            if enabled.get() and k not in ENV:ranges[k]=[float(lo.get()),float(hi.get())]
+            if enabled.get() and k not in FIXED_BACKGROUND:
+                r=relative_range(k,fixed.get(),lo.get())
+                if r is not None:ranges[k]=r
         values.update(ranges=json.dumps(ranges),focal_axes=json.dumps({k:[float(lo.get()),float(hi.get())] for k,(enabled,lo,hi) in self.axes.items() if enabled.get()}))
         if self.forms:values['formulations']=json.dumps([k for k,var in self.forms.items() if var.get()])
         return validate(self.spec,values)

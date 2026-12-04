@@ -80,6 +80,10 @@ class RecoveryTests(unittest.TestCase):
                 for name in ('point_metrics.csv','threshold_brackets.csv','threshold_summary.csv','probability_bounds.csv','summary.json','background_samples.csv'):self.assertTrue((f/name).is_file(),name)
                 self.assertTrue(list((f/'figures').glob('threshold_*.pdf')));self.assertTrue(list((f/'figures').glob('probability_*.png')))
                 if k=='seagrass_interactions':self.assertTrue(list((f/'figures').glob('robustness_*.pdf')))
+                for pattern in ('paired_width_*.png','paired_scatter_*.png','joint_bistability_*.png'):
+                    self.assertTrue(list((f/'figures').glob(pattern)),pattern)
+                for name in ('paired_thresholds.csv','paired_hysteresis_summary.csv','joint_outcomes.csv'):
+                    self.assertTrue((f/name).is_file(),name)
                 with (f/'point_metrics.csv').open() as stream:rows=list(csv.DictReader(stream))
                 self.assertTrue(rows);self.assertIn('invasion',rows[0]);self.assertIn('persistence',rows[0]);self.assertFalse(any(r['error'] for r in rows))
                 if k=='seagrass_grazing':self.assertEqual({r['formulation'] for r in rows},set(list(FORMULATIONS)[:2]))

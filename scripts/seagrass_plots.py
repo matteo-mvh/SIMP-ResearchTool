@@ -255,6 +255,8 @@ def replot(folder):
     def read(name):
         with (folder/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
     plot_tables(folder,v,read('threshold_summary.csv'),read('probability_bounds.csv'))
+    from scripts.seagrass_paired import render as render_paired
+    render_paired(folder,v)
 
 
 if __name__=='__main__':

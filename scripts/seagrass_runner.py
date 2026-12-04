@@ -139,5 +139,7 @@ def run(kind,values,ctx):
     ctx.checkpoint(85,'Plotting recovery and persistence',force=True)
     from scripts.seagrass_plots import render
     render(folder,kind,v,groups)
+    from scripts.seagrass_paired import render as render_paired
+    render_paired(folder,v)
     summary=dict(analysis=kind,background_samples=n,coarse_solves=estimate,actual_solves=solves,point_errors=errors,workers=workers,solver_mode=v['accuracy'],focal_axes=axes,context_axis=v['context_axis'],context_values=contexts,formulations=forms,min_seagrass=v['min_seagrass'],compute_seconds=time.monotonic()-start,limitations='Equilibrium-only. Invasion requires all detected stable S-free residents to permit invasion; conflicting or marginal resident cases are unresolved. Persistence means detected stable S-containing equilibrium above minimum. Probability bounds reflect unresolved cases, not undetected roots or empirical probability. Threshold quantiles conditional on single resolved transitions; censoring and multiple transitions reported separately. Finite scans can miss transitions. No periodic attractors or basin probabilities.')
     (folder/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8');ctx.checkpoint(100,'Recovery and persistence completed',force=True)

@@ -41,6 +41,33 @@ def context_grid(minimum, maximum, delta):
         raise ValueError('Enter numeric minimum, maximum and step.') from e
 
 
+# SIMP: relative background uncertainty, independent of sensitivity-study ranges.
+BACKGROUND_PERCENT=20.0
+FIXED_BACKGROUND=(*ENV,'gamma','beta')
+
+
+def relative_range(key,baseline,percent):
+    """Relative uncertainty, clipped at zero where the parameter permits zero."""
+    baseline,percent=float(baseline),float(percent)
+    if not math.isfinite(baseline) or not math.isfinite(percent) or baseline<0 or percent<0:
+        raise ValueError(f'{key}: baseline and variation must be finite and nonnegative')
+    if key in FIXED_BACKGROUND:
+        if percent:raise ValueError(f'{key}: fixed background parameter')
+        return None
+    if not percent:return None
+    if not baseline:raise ValueError(f'{key}: a zero baseline cannot have relative variation; set a positive baseline or 0%')
+    lo,hi=max(0.0,baseline*(1-percent/100)),baseline*(1+percent/100)
+    if not math.isfinite(hi) or lo>=hi:raise ValueError(f'{key}: variation must produce finite, distinct bounds')
+    if key=='alpha_G' and hi>1:raise ValueError('alpha_G: choose a baseline and percentage with upper bound <= 1')
+    if key in ('k_S','m_S','m_M','K_I_M','K_I_S','K_I_P','K_N_M','K_N_P','K_G_S','P_ref') and lo<=0:raise ValueError(f'{key}: lower bound must be positive')
+    return [lo,hi]
+
+
+def default_background_percent(key,baseline,kind):
+    if key in (*FIXED_BACKGROUND,'alpha_G') or float(baseline)<=0:return 0.0
+    return BACKGROUND_PERCENT
+
+
 def bounds(key):
     return BOUNDS.get(key) or suggested_range(key)
 
@@ -48,9 +75,7 @@ def job_schema(kind):
     s=sensitivity_schema(); s['sample_count']={**s['sample_count'],'default':64,'min':2,'max':20000}
     s['accuracy']={'type':'choice','default':'Fast','options':['Fast','Thorough','Certified'],'description':'Equilibrium solver mode (Certified requires surface-solver update)'}
     # Environmental controls are never sampled in seagrass threshold ensembles.
-    r=json.loads(s['ranges']['default']); r={k:v for k,v in r.items() if k not in ENV and k not in ('gamma','beta')}
-    if kind=='seagrass_grazing': r.pop('alpha_G',None)
-    s['ranges']={**s['ranges'],'default':json.dumps(r)}
+    s['ranges']={**s['ranges'],'default':'{}','description':'Explicit background ranges generated from baseline ± percentage'}
     choices=INTER if kind=='seagrass_interactions' else ENV
     active=('g_M','m_SM') if kind=='seagrass_interactions' else ('N_wc','kw','H') if kind=='seagrass_environment' else ('N_wc',)
     s.update(focal_axes=dict(type='string',default=json.dumps({k:list(bounds(k)) for k in active}),description='Find critical values of these parameters'),
