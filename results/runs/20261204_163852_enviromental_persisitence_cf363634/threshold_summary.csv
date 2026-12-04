@@ -1,0 +1,5 @@
+focal,context,formulation,metric,direction,q10,median,q90,n_single,n_total,n_all_yes,n_all_no,n_multiple,n_unresolved,n_opposite_direction
+N_wc,,Current formulation,invasion,-1,103.76171875000003,304.732421875,606.1234375,54,64,2,7,0,1,0
+N_wc,,Current formulation,invasion,1,,,,0,64,2,7,0,1,54
+N_wc,,Current formulation,persistence,-1,103.76171875000003,305.3828125,606.1234375,54,64,2,7,0,1,0
+N_wc,,Current formulation,persistence,1,,,,0,64,2,7,0,1,54
