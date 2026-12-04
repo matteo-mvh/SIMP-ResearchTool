@@ -1,0 +1,20 @@
+{
+  "run_id": "149fb119b54542d583e7bd1751a6554d",
+  "analysis_id": "seagrass_environment",
+  "created_at": "2026-12-04T16:19:39+00:00",
+  "started_at": "2026-12-04T16:19:39+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\seagrass_environment\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261204_171939_test_149fb119\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261204_171939_test_149fb119"
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-04T16:20:11+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
+}
