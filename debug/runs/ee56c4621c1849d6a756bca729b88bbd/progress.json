@@ -1,1 +1,1 @@
-{"progress": 2.5234375, "phase": "Profiles 228/7,680 \u00b7 5,700 equilibrium solves \u00b7 8 workers", "stage": "compute", "active_stage": "compute", "stage_progress": 0.0296875, "stage_seconds": {"compute": 56.792422799859196, "plot": 0.0}, "updated": 1796565194.8839188}
+{"progress": 100.0, "phase": "Recovery and persistence completed", "stage": "plot", "active_stage": "plot", "stage_progress": 1.0, "stage_seconds": {"compute": 961.7265427999664, "plot": 98.24769830005243}, "updated": 1796566198.0657563}

@@ -70,6 +70,8 @@ def classify(r):
     if r.get('error'):return 'unresolved',False,True
     joint={(1,1):'both_yes',(0,1):'persistence_only',(0,0):'both_no',(1,0):'invasion_only'}.get((i,p),'unresolved')
     detected=p==1 and lam is not None and math.isfinite(lam) and lam < -TOL and int(r['resident_count'] or 0)>0
+    inferred=r.get('point_source')=='event_interval' and i==0 and p==1
+    detected=detected or inferred
     # Report diagnostic uncertainty separately from detected coexistence.
     unresolved=not detected and (joint=='unresolved' or r.get('certification_incomplete','').lower()=='true' or (p==1 and i==0))
     return joint,detected,unresolved
@@ -79,11 +81,11 @@ def joint_rows(folder,n):
     counts=defaultdict(Counter)
     for r in read(folder,'point_metrics.csv'):
         k=tuple(r[t] for t in ('group','kind','focal','context_axis','context','formulation','x','y_axis','y'))
-        j,b,u=classify(r);c=counts[k];c[j]+=1;c['n']+=1;c['bistability_detected']+=b;c['bistability_unresolved']+=u
+        j,b,u=classify(r);c=counts[k];c[j]+=1;c['n']+=1;c['bistability_detected']+=b;c['bistability_unresolved']+=u;c['bistability_inferred']+=bool(b and r.get('point_source')=='event_interval');c['bistability_direct']+=bool(b and r.get('point_source')!='event_interval');c['event_interval_fraction']+=r.get('point_source')=='event_interval'
     out=[]
     for k,c in counts.items():
         if c['n']!=n:raise ValueError(f'Incomplete point ensemble at {k}: {c["n"]}/{n}')
-        out.append(dict(zip(('group','kind','focal','context_axis','context','formulation','x','y_axis','y'),k),n=n,**{j:c[j]/n for j in (*JOINT,'bistability_detected','bistability_unresolved')}))
+        out.append(dict(zip(('group','kind','focal','context_axis','context','formulation','x','y_axis','y'),k),n=n,**{j:c[j]/n for j in (*JOINT,'bistability_detected','bistability_unresolved','bistability_inferred','bistability_direct','event_interval_fraction')}))
     return out
 
 
@@ -190,19 +192,19 @@ def maps(folder,v,rows):
         if len(ys)==1 and kind=='curve':
             fig,axs=plt.subplots(2,1,figsize=(8,6.6),sharex=True,layout='constrained');a,b=axs
             data=[[lookup[x,ys[0]][k] for x in xs] for k in JOINT];a.stackplot(xs,*data,labels=JOINT_LABELS,colors=COLORS,alpha=.9);a.legend(frameon=False,fontsize=8,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.03));a.set_title('Joint invasion / persistence classification')
-            det=np.array([lookup[x,ys[0]]['bistability_detected'] for x in xs]);u=np.array([lookup[x,ys[0]]['bistability_unresolved'] for x in xs]);b.fill_between(xs,det,det+u,color='#b5a2c9',alpha=.4,label='Additional unresolved cases');b.plot(xs,det,color='#7047a0',lw=2,label='Detected equilibrium bistability');b.legend(frameon=False,fontsize=9);b.set_xlabel(label(key));b.set_title('Coexistence of stable S-free and S-containing equilibria')
+            det=np.array([lookup[x,ys[0]]['bistability_detected'] for x in xs]);u=np.array([lookup[x,ys[0]]['bistability_unresolved'] for x in xs]);b.fill_between(xs,det,det+u,color='#b5a2c9',alpha=.4,label='Additional unresolved cases');b.plot(xs,det,color='#7047a0',lw=2,label='Detected / inferred equilibrium bistability');b.legend(frameon=False,fontsize=9);b.set_xlabel(label(key));b.set_title('Coexistence of stable S-free and S-containing equilibria')
             for ax in axs:ax.set(ylim=(0,1),ylabel='Ensemble fraction');ax.yaxis.set_major_formatter(PercentFormatter(1));style(ax)
             if key=='K_z':b.set_xscale('log')
             fig.suptitle(f'{form} | {ctitle(v,ys[0])}',fontweight='bold')
         else:
             # Split off an unconditioned curve if one ever coexists with conditioned rows.
             if None in ys:raise ValueError('Cannot mix conditioned and unconditioned map coordinates')
-            fig,axs=plt.subplots(2,3,figsize=(12,7),sharex=True,sharey=True,layout='constrained');fields=(*JOINT,'bistability_detected');titles=(*JOINT_LABELS,'Detected bistability')
+            fig,axs=plt.subplots(2,3,figsize=(12,7),sharex=True,sharey=True,layout='constrained');fields=(*JOINT,'bistability_detected');titles=(*JOINT_LABELS,'Detected / inferred bistability')
             for ax,k,title in zip(axs.flat,fields,titles):
                 arr=np.array([[lookup[x,y][k] if (x,y) in lookup else np.nan for x in xs] for y in ys]);im=ax.pcolormesh(xs,ys,arr,shading='auto',cmap='viridis',vmin=0,vmax=1);ax.set_title(title);ax.set_xlabel(label(key));ax.set_ylabel(label(ykey if kind=='map' else v['context_axis']))
                 if key=='K_z':ax.set_xscale('log')
                 if (ykey if kind=='map' else v['context_axis'])=='K_z':ax.set_yscale('log')
-            fig.colorbar(im,ax=axs.ravel().tolist(),format=PercentFormatter(1),label='Fraction of all parameter sets');fig.suptitle(f'Joint outcomes and detected equilibrium bistability | {form}'+(f'\n{ctitle(v,c)}' if kind=='map' else ''),fontweight='bold')
+            fig.colorbar(im,ax=axs.ravel().tolist(),format=PercentFormatter(1),label='Fraction of all parameter sets');fig.suptitle(f'Joint outcomes and detected / inferred equilibrium bistability | {form}'+(f'\n{ctitle(v,c)}' if kind=='map' else ''),fontweight='bold')
         save(fig,folder,f'joint_bistability_{key}_{idx:02d}')
 
 

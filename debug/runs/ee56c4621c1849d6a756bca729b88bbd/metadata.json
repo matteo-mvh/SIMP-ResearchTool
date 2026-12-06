@@ -13,5 +13,8 @@
     "--output",
     "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261206_145213_Run_B_varying_MS_over_depth_standard_uncertai_ee56c462"
   ],
-  "status": "running"
+  "status": "completed",
+  "ended_at": "2026-12-06T14:09:59+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
 }

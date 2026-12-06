@@ -42,7 +42,7 @@ def evaluate(values,mode,min_seagrass,*,seed_sink=None):
         p=Parameters.from_mapping(values,allow_extra=True); b=get_backend(p,values.get('n_layers',1),values.get('K_z',1e-4))
         roots=b.solve_equilibria(grid_points=257 if mode=='Fast' else 513,search_mode=mode.lower())
         if seed_sink is not None:
-            seed_sink.extend((e.community,tuple(e.biomass)) for e in roots if 'S' not in e.community)
+            seed_sink.extend((e.community,tuple(e.biomass)) for e in roots if 'S' not in e.community or e.stability.classification=='stable')
         return recovery_metrics(b,roots,min_seagrass,certified=mode=='Certified')
     except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError) as e:
         return dict(invasion=None,persistence=None,error=str(e))

@@ -1027,6 +1027,66 @@ def get_invasion_thresholds(parameters=None, parameter='N_wc', bounds=None, *,
     return tuple(sorted(results,key=lambda z:z['value']))
 
 
+
+# Event-guided persistence analysis. Uses exactly the existing backend equations.
+def get_persistence_thresholds(parameters, parameter, bounds, *, seeds,
+                               min_seagrass=1e-6, grid_points=65):
+    """Local candidate events on positive-S branches, not a completeness proof.
+
+    Parameters accept the same forms as get_model/get_eigenvalues. Seeds are
+    (focal value, community, native state) from equilibrium discovery. Solve
+    the reduced resident balance plus a full-spectrum stability or minimum-S
+    event. Full spectrum includes missing-species invasion modes, fold and
+    Hopf modes. The caller must validate aggregate persistence on both sides.
+    No independent equations or layer-specific residuals are duplicated.
+    """
+    from scipy.optimize import least_squares
+    b=get_model(parameters); lo,hi=map(float,bounds)
+    if not np.isfinite([lo,hi,min_seagrass]).all() or not 0<=lo<hi or min_seagrass<0:
+        raise ValueError('Invalid event interval or minimum S')
+    if parameter not in (*b.p.__dataclass_fields__,'K_z') or parameter in ('gamma','beta'):
+        raise ValueError('Choose a continuous model parameter')
+    if parameter=='K_z' and not hasattr(b,'L'):return ()
+    _invasion_parameter_model(b,parameter,lo);_invasion_parameter_model(b,parameter,hi)
+    results=[]
+    # Prefer stable seeds near the transition; callers supply only nearby roots.
+    for x,face,y in seeds:
+        if 'S' not in face or not lo<=x<=hi:continue
+        try:
+            model=_invasion_parameter_model(b,parameter,x)
+            coords=get_branch_coordinates(model,face,y,explicit_macro=False)
+            scale=np.maximum(1.,np.abs(coords)); start=np.r_[(x-lo)/(hi-lo),coords/scale]
+            # Keep residuals comparable (growth rates, not large biomass units).
+            sscale=max(1.,abs(float(y[1])),float(min_seagrass))
+            for event in ('stability','minimum_S'):
+                def fun(z,return_state=False):
+                    try:
+                        model=_invasion_parameter_model(b,parameter,lo+(hi-lo)*z[0])
+                        r,state=get_branch_residual(model,face,z[1:]*scale,explicit_macro=False)
+                        if _community(model,state)!=face or state[1]<0 or not model.physical(state):
+                            raise ValueError('Infeasible branch')
+                        if event=='stability':
+                            val=float(np.max(get_eigenvalues(model,state).real))
+                        else:val=(state[1]-min_seagrass)/sscale
+                        out=np.r_[r,val]
+                        if np.isfinite(out).all():return (out,state) if return_state else out
+                    except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError,KeyError):pass
+                    return (np.full(len(z),1e3),None) if return_state else np.full(len(z),1e3)
+                fit=least_squares(fun,start,bounds=(np.r_[0.,np.full(len(coords),1e-13)],
+                    np.r_[1.,np.full(len(coords),np.inf)]),xtol=1e-10,ftol=1e-10,gtol=1e-10,max_nfev=65)
+                residual,state=fun(fit.x,True)
+                if state is None or np.max(np.abs(residual))>1e-8:continue
+                value=lo+(hi-lo)*fit.x[0]; model=_invasion_parameter_model(b,parameter,value)
+                if not model.physical(state) or np.max(np.abs(model.rhs(0.,state)))>1e-7:continue
+                eig=get_eigenvalues(model,state); spectral=float(np.max(eig.real))
+                if event=='stability' and (abs(spectral)>1e-8 or state[1]<min_seagrass-1e-8):continue
+                if event=='minimum_S' and (abs(state[1]-min_seagrass)>1e-7 or spectral>1e-8):continue
+                if any(z['community']==face and z['event']==event and abs(z['value']-value)<=1e-8*max(1.,abs(value)) for z in results):continue
+                results.append(dict(value=float(value),community=face,state=state.copy(),event=event,spectral_max=spectral))
+        except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError,KeyError):continue
+    return tuple(sorted(results,key=lambda z:z['value']))
+
+
 def get_persistence(parameters, state=None, *, eigenvalue_tol=1e-8, ode_tol=1e-8):
     """Return local resident stability, missing-species rates and full equilibrium stability.
 

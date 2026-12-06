@@ -81,14 +81,17 @@ def job_schema(kind):
     s.update(focal_axes=dict(type='string',default=json.dumps({k:list(bounds(k)) for k in active}),description='Find critical values of these parameters'),
              context_axis=dict(type='choice',default='H',options=[*CONTEXT_RANGES,'None'],description='See how the critical value changes with'),
              context_values=dict(type='string',default='2, 4, 6, 8',description='Fixed comparison values (generated from min/max/step)'),
-             scan_points=dict(type='integer',default=17 if kind=='seagrass_grazing' else 25,min=3,max=301,description='Coarse points per focal range'),
+             threshold_method=dict(type='choice',default='Event guided',options=['Event guided','Full scan'],description='Threshold discovery (event guided uses sparse pilots; full scan evaluates every point)'),
+             pilot_points=dict(type='integer',default=5,min=3,max=31,description='Initial equilibrium checks per profile (event guided)'),
+             scan_points=dict(type='integer',default=17 if kind=='seagrass_grazing' else 25,min=3,max=301,description='Plot resolution / fallback scan points'),
              refine_steps=dict(type='integer',default=5,min=0,max=14,description='Boundary bisection steps'),
              min_seagrass=dict(type='float',default=1e-6,min=0,description='Minimum persistent S biomass (mmol N/m²)'),
              probability_curves=dict(type='boolean',default=True,description='Probability curves'),
              robustness_map=dict(type='boolean',default=kind=='seagrass_interactions',description='Two-interaction robustness map'),
              map_x=dict(type='choice',default='g_M',options=list(INTER),description='Map horizontal interaction'),
              map_y=dict(type='choice',default='m_SM',options=list(INTER),description='Map vertical interaction'),
-             map_points=dict(type='integer',default=13,min=3,max=101,description='Map points per axis'),
+             map_points=dict(type='integer',default=13,min=3,max=101,description='Map horizontal plot points'),
+             map_slices=dict(type='integer',default=5,min=3,max=101,description='Map vertical threshold slices (each is a solver profile)'),
              formulations=dict(type='string',default=json.dumps(list(FORMULATIONS)),description='Included grazing formulations'))
     return s
 
@@ -149,11 +152,19 @@ def parse(kind,values):
         v[k]=str(v[k]).lower() in ('true','1','yes')
     if kind!='seagrass_interactions':v['robustness_map']=False
     if v['robustness_map'] and (v['map_x']==v['map_y'] or v['map_x'] not in axes or v['map_y'] not in axes):raise ValueError('Map axes must be two distinct included interactions')
-    for k in ('sample_count','scan_points','refine_steps','map_points','workers'):v[k]=int(v[k])
+    for k in ('sample_count','scan_points','refine_steps','map_points','map_slices','pilot_points','workers'):v[k]=int(v[k])
     if not 2<=v['sample_count']<=20000 or not 3<=v['scan_points']<=301 or not 3<=v['map_points']<=101 or not 0<=v['refine_steps']<=14:raise ValueError('Invalid sampling settings')
     v['min_seagrass']=float(v['min_seagrass'])
     if not math.isfinite(v['min_seagrass']) or v['min_seagrass']<0:raise ValueError('Invalid minimum seagrass biomass')
-    total=v['sample_count']*len(forms)*(sum(1 if k==context else len(contexts) for k in axes)*v['scan_points']+(len(contexts)*v['map_points']**2 if v['robustness_map'] else 0))
-    if needs_nitrogen_reference(axes,context,contexts,v):total+=v['sample_count']*len(forms)*v['scan_points']
-    if total>2000000:raise ValueError(f'{total:,} coarse solves exceeds the 2,000,000 safety limit; reduce the run settings')
+    if v['threshold_method'] not in ('Event guided','Full scan') or not 3<=v['pilot_points']<=31 or not 3<=v['map_slices']<=101:raise ValueError('Invalid threshold discovery settings')
+    if mode=='Certified':v['threshold_method']='Full scan'
+    # Old seeds retain their original x resolution; use at most map_points y slices.
+    v['map_slices']=min(v['map_slices'],v['map_points'])
+    curves=v['sample_count']*len(forms)*(sum(1 if k==context else len(contexts) for k in axes)+int(needs_nitrogen_reference(axes,context,contexts,v)))
+    maps=v['sample_count']*len(contexts)*v['map_slices'] if v['robustness_map'] else 0
+    pilot=v['pilot_points'] if v['threshold_method']=='Event guided' else 10**9
+    total=curves*min(pilot,v['scan_points'])+maps*min(pilot,v['map_points'])
+    worst=curves*v['scan_points']+maps*v['map_points']
+    v.update(estimated_profiles=curves+maps,estimated_curve_profiles=curves,estimated_map_profiles=maps,estimated_full_grid=worst)
+    if worst>2000000:raise ValueError(f'{worst:,} fallback/plot grid points exceeds the 2,000,000 safety limit; reduce settings')
     return p,r,v,axes,contexts,forms,total

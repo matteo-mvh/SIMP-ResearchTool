@@ -58,11 +58,11 @@ class SeagrassForm(SensitivityForm):
         self.settings['context_axis'].trace_add('write',lambda *_:self.reset_context())
         self.reset_context()
         label(tasks,'3. Background ensemble and solver settings',10,True).pack(anchor='w',padx=px(10),pady=px(8))
-        keys=['n_layers','sample_count','random_seed','workers','accuracy','scan_points','refine_steps','min_seagrass','probability_curves']
-        if spec.id=='seagrass_interactions':keys+=['robustness_map','map_x','map_y','map_points']
+        keys=['n_layers','sample_count','random_seed','workers','accuracy','threshold_method','pilot_points','scan_points','refine_steps','min_seagrass','probability_curves']
+        if spec.id=='seagrass_interactions':keys+=['robustness_map','map_x','map_y','map_points','map_slices']
         for k in keys:
             meta=spec.parameters[k];var=tk.StringVar(value=str(meta['default']));self.settings[k]=var
-            description={'sample_count':'Number of matched background parameter sets','scan_points':'Threshold scan points per parameter set','refine_steps':'Threshold refinement steps'}.get(k,meta['description'])
+            description={'sample_count':'Number of matched background parameter sets','scan_points':'Plot points per profile (full-scan fallback resolution)','refine_steps':'Threshold refinement steps'}.get(k,meta['description'])
             label(tasks,description,9,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=(px(7),px(2)))
             options=meta.get('options', ['True','False'] if meta['type']=='boolean' else None)
             if k=='accuracy':
@@ -76,7 +76,7 @@ class SeagrassForm(SensitivityForm):
             label(tasks,'Formulation switches override sampled alpha_G, gamma and beta. Grazing rates match at their reference biomass.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
         self.estimate=tk.StringVar(value='');estimate_label=label(tasks,'',9,muted=True,wraplength=px(300),justify='left');estimate_label.configure(textvariable=self.estimate);estimate_label.pack(anchor='w',padx=px(10),pady=px(10))
         button(tasks,'Check run size',self.check_size).pack(anchor='w',padx=px(10),pady=px(5))
-        label(tasks,'All figures pair invasion and persistence. Thresholds show conditional median and 10–90% range; unresolved and censored cases are exported separately. Equilibria only, no periodic attractor or restoration-basin search.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=px(8))
+        label(tasks,'All figures pair invasion and persistence. Thresholds show conditional median and 10–90% range; unresolved and censored cases are exported separately. Event guided reconstructs unsolved plot points from sparse threshold profiles; narrow or disconnected branches may be missed. Full scan is available for comparison. Equilibria only, no periodic attractor or restoration-basin search.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=px(8))
         if seed_id:
             seed=app.repo.get_seed(seed_id);data={**app.repo.seed_run_settings(seed,spec.id),**json.loads(seed['values_json'])}
             rr=json.loads(data.get('ranges',spec.parameters['ranges']['default']));aa=json.loads(data.get('focal_axes',spec.parameters['focal_axes']['default']));ff=json.loads(data.get('formulations',spec.parameters['formulations']['default']))
@@ -184,7 +184,7 @@ class SeagrassForm(SensitivityForm):
         return validate(self.spec,values)
     def check_size(self):
         try:
-            *_,total=parse(self.spec.id,self.values());self.estimate.set(f'{total:,} coarse equilibrium solves (+ adaptive threshold refinement)')
+            _,_,v,_,_,_,total=parse(self.spec.id,self.values());self.estimate.set(f"{v['estimated_profiles']:,} threshold profiles ({v['estimated_curve_profiles']:,} curves + {v['estimated_map_profiles']:,} map slices)\n{total:,} initial full solves + event validation/fallback\n{v['estimated_full_grid']:,} full-grid plot points")
         except (ValueError,TypeError) as e:self.estimate.set(str(e))
     def save(self,queue):
         from app.core.worker import start_worker
