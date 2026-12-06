@@ -210,6 +210,16 @@ def maps(folder,v,rows):
 
 def render(folder,v):
     folder=Path(folder);n=int(v['sample_count']);figures=folder/'figures';figures.mkdir(exist_ok=True)
+    # Map-only interaction runs have no threshold records. Preserve existing
+    # joint classifier and all pointwise uncertainty information.
+    with (folder/'threshold_brackets.csv').open(encoding='utf-8-sig',newline='') as f:
+        has_curves=next(csv.DictReader(f),None) is not None
+    if not has_curves and (folder/'probability_bounds.csv').exists():
+        joint=joint_rows(folder,n)
+        if joint and all(r['kind']=='map' for r in joint):
+            write(folder,'joint_outcomes.csv',joint)
+            from scripts.seagrass_interaction_maps import render as render_maps
+            return render_maps(folder,v,joint)
     pairs=paired_rows(folder,n);summ=width_summary(pairs);joint=joint_rows(folder,n)
     write(folder,'paired_thresholds.csv',pairs);write(folder,'paired_hysteresis_summary.csv',summ);write(folder,'joint_outcomes.csv',joint)
     from scripts import seagrass_censored as censored

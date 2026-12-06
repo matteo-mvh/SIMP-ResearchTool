@@ -123,6 +123,10 @@ def parse(kind,values):
             for a in (lo,hi):replace(base,**{k:a})
         return lo,hi
     axes={k:check(k,*a) for k,a in axes.items()}
+    if kind=='seagrass_interactions':
+        if not {'g_M','m_SM'}<=set(axes):raise ValueError('Interaction maps require both g_M and m_SM ranges')
+        axes={k:axes[k] for k in ('g_M','m_SM')}
+        v.update(focal_axes=json.dumps(axes),map_x='g_M',map_y='m_SM',robustness_map=True,probability_curves=False)
     context=v['context_axis']; raw=str(v['context_values']).strip()
     contexts=[float(x.strip()) for x in raw.split(',') if x.strip()] if context!='None' else [None]
     if context not in (*CONTEXT_RANGES,'None') or not contexts or len(contexts)>30 or len(set(contexts))!=len(contexts):raise ValueError('Provide 1–30 distinct comparison values')
@@ -160,7 +164,7 @@ def parse(kind,values):
     if mode=='Certified':v['threshold_method']='Full scan'
     # Old seeds retain their original x resolution; use at most map_points y slices.
     v['map_slices']=min(v['map_slices'],v['map_points'])
-    curves=v['sample_count']*len(forms)*(sum(1 if k==context else len(contexts) for k in axes)+int(needs_nitrogen_reference(axes,context,contexts,v)))
+    curves=0 if kind=='seagrass_interactions' else v['sample_count']*len(forms)*(sum(1 if k==context else len(contexts) for k in axes)+int(needs_nitrogen_reference(axes,context,contexts,v)))
     maps=v['sample_count']*len(contexts)*v['map_slices'] if v['robustness_map'] else 0
     pilot=v['pilot_points'] if v['threshold_method']=='Event guided' else 10**9
     total=curves*min(pilot,v['scan_points'])+maps*min(pilot,v['map_points'])

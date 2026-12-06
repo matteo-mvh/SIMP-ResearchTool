@@ -200,10 +200,11 @@ def run(kind,values,ctx):
     with (folder/'background_samples.csv').open('w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=['sample',*base]);w.writeheader();w.writerows({'sample':i,**b} for i,b in enumerate(sampled))
     groups=[]
-    for key,ends in axes.items():
-        for c in ([None] if key==v['context_axis'] else contexts):
-            for form in forms:
-                groups.append(dict(kind='curve',key=key,context=c,form=form,xs=axis_values(key,ends,v['scan_points']).tolist()))
+    if kind!='seagrass_interactions':
+        for key,ends in axes.items():
+            for c in ([None] if key==v['context_axis'] else contexts):
+                for form in forms:
+                    groups.append(dict(kind='curve',key=key,context=c,form=form,xs=axis_values(key,ends,v['scan_points']).tolist()))
     if needs_nitrogen_reference(axes,v['context_axis'],contexts,v):
         for form in forms:
             groups.append(dict(kind='reference',key='N_wc',context=None,form=form,xs=axis_values('N_wc',axes['N_wc'],v['scan_points']).tolist()))

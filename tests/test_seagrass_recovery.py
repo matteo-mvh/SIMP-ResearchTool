@@ -77,13 +77,15 @@ class RecoveryTests(unittest.TestCase):
             for k,extra in cases.items():
                 f=Path(tmp)/k;v=dict(sample_count=2,scan_points=3,refine_steps=0,context_axis='None',ranges='{}',workers=1,**extra)
                 run(k,v,RunContext(f,k,v))
-                for name in ('point_metrics.csv','threshold_brackets.csv','threshold_summary.csv','probability_bounds.csv','summary.json','background_samples.csv'):self.assertTrue((f/name).is_file(),name)
-                self.assertTrue(list((f/'figures').glob('threshold_*.pdf')));self.assertTrue(list((f/'figures').glob('probability_*.png')))
-                if k=='seagrass_interactions':self.assertTrue(list((f/'figures').glob('robustness_*.pdf')))
-                for pattern in ('paired_width_*.png','paired_scatter_*.png','joint_bistability_*.png'):
-                    self.assertTrue(list((f/'figures').glob(pattern)),pattern)
-                for name in ('paired_thresholds.csv','paired_hysteresis_summary.csv','joint_outcomes.csv'):
-                    self.assertTrue((f/name).is_file(),name)
+                for name in ('point_metrics.csv','threshold_brackets.csv','probability_bounds.csv','summary.json','background_samples.csv','joint_outcomes.csv'):self.assertTrue((f/name).is_file(),name)
+                if k=='seagrass_interactions':
+                    self.assertEqual({p.stem for p in (f/'figures').glob('*.png')},{'robustness_fixed_conditions','robustness_all_conditions','grazing_profiles_max_m_SM'})
+                    self.assertEqual(json.loads((f/'summary.json').read_text())['threshold_profiles'],6)
+                    self.assertEqual(json.loads((f/'summary.json').read_text())['actual_solves'],18)
+                    self.assertFalse((f/'threshold_summary.csv').exists())
+                else:
+                    for name in ('threshold_summary.csv','paired_thresholds.csv','paired_hysteresis_summary.csv'):self.assertTrue((f/name).is_file(),name)
+                    for pattern in ('threshold_*.pdf','probability_*.png','paired_width_*.png','paired_scatter_*.png','joint_bistability_*.png'):self.assertTrue(list((f/'figures').glob(pattern)),pattern)
                 with (f/'point_metrics.csv').open() as stream:rows=list(csv.DictReader(stream))
                 self.assertTrue(rows);self.assertIn('invasion',rows[0]);self.assertIn('persistence',rows[0]);self.assertFalse(any(r['error'] for r in rows))
                 if k=='seagrass_grazing':self.assertEqual({r['formulation'] for r in rows},set(list(FORMULATIONS)[:2]))

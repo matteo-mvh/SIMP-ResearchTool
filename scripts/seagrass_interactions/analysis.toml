@@ -1,6 +1,6 @@
 id = "seagrass_interactions"
 name = "Interaction thresholds"
 group = "Seagrass Recovery & Persistence"
-description = "Interaction thresholds, probability curves and two-interaction robustness maps."
+description = "Matched two-interaction robustness maps and grazing curves at maximum interference."
 entrypoint = "run.py"
 form = "seagrass_recovery"

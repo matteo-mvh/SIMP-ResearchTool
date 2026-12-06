@@ -101,7 +101,8 @@ def render(folder, kind, v, groups):
         if rows:
             with (folder / name).open('w', newline='', encoding='utf-8') as f:
                 w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-    plot_tables(folder, v, aggregate, probrows)
+    if kind!='seagrass_interactions':
+        plot_tables(folder, v, aggregate, probrows)
 
 
 def _threshold_panel(ax, v, key, contexts, lookup, direction):
@@ -256,7 +257,11 @@ def plot_tables(folder,v,aggregate,probrows):
 def replot(folder):
     """Rebuild figures from saved tables, without running any equilibrium solver."""
     folder=Path(folder)
-    v=json.loads((folder/'config.json').read_text(encoding='utf-8-sig'))['parameters']
+    config=json.loads((folder/'config.json').read_text(encoding='utf-8-sig'))
+    v=config['parameters']
+    if config.get('analysis_id')=='seagrass_interactions':
+        from scripts.seagrass_interaction_maps import render as render_maps
+        return render_maps(folder,v)
     def read(name):
         with (folder/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
     plot_tables(folder,v,read('threshold_summary.csv'),read('probability_bounds.csv'))

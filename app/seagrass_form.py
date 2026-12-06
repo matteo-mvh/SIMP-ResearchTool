@@ -33,16 +33,18 @@ class SeagrassForm(SensitivityForm):
                 controls=tk.Frame(row,bg='white');controls.pack(fill='x');toggle=button(controls,'',lambda key=k:self.toggle(key),width=7);toggle.pack(side='right');inputs=tk.Frame(controls,bg='white');inputs.pack(side='left',fill='x',expand=True)
                 self.rows[k]=(enabled,fixed,low,high,inputs,toggle);self.render(k)
         label(right,'Selected experiments',12,True).pack(anchor='w',padx=px(10),pady=px(8));tasks=self.scroll_panel(right)
-        initial=json.loads(spec.parameters['focal_axes']['default']);keys=INTER if spec.id=='seagrass_interactions' else ENV
-        label(tasks,'1. Find the critical value of',10,True).pack(anchor='w',padx=px(10),pady=px(4))
-        label(tasks,'Check the parameters whose invasion and persistence thresholds you want. Each is swept separately from minimum to maximum; the others retain their fixed or background values.',9,muted=True,wraplength=px(340),justify='left').pack(fill='x',padx=px(10))
+        initial=json.loads(spec.parameters['focal_axes']['default']);interaction=spec.id=='seagrass_interactions';keys=('g_M','m_SM') if interaction else ENV
+        label(tasks,'1. Interaction map ranges' if interaction else '1. Find the critical value of',10,True).pack(anchor='w',padx=px(10),pady=px(4))
+        label(tasks,'Both interactions are varied simultaneously. The same map grid is reused for the maximum-interference grazing curves.' if interaction else 'Check the parameters whose invasion and persistence thresholds you want. Each is swept separately from minimum to maximum; the others retain their fixed or background values.',9,muted=True,wraplength=px(340),justify='left').pack(fill='x',padx=px(10))
         for k in keys:
             lo,hi=initial.get(k,bounds(k));enabled=tk.BooleanVar(value=k in initial);low=tk.StringVar(value=str(lo));high=tk.StringVar(value=str(hi));self.axes[k]=(enabled,low,high)
             row=tk.Frame(tasks,bg='white');row.pack(fill='x',padx=px(10),pady=px(3));row.columnconfigure(0,minsize=px(75));row.columnconfigure(1,weight=1,uniform='focal');row.columnconfigure(2,weight=1,uniform='focal')
             label(row,'Minimum',8,muted=True).grid(row=0,column=1,sticky='w',padx=2);label(row,'Maximum',8,muted=True).grid(row=0,column=2,sticky='w',padx=2)
-            ttk.Checkbutton(row,text=k,variable=enabled).grid(row=1,column=0,sticky='w');ttk.Entry(row,textvariable=low,width=9).grid(row=1,column=1,sticky='ew',padx=2);ttk.Entry(row,textvariable=high,width=9).grid(row=1,column=2,sticky='ew',padx=2)
-        label(tasks,'2. See how the critical value changes with',10,True).pack(anchor='w',padx=px(10),pady=(px(12),px(4)))
-        label(tasks,'Choose a second parameter and repeat each threshold sweep at fixed values. None = one threshold distribution. If the same parameter is selected in section 1, its own sweep is performed once without conditioning.',9,muted=True,wraplength=px(340),justify='left').pack(fill='x',padx=px(10))
+            if interaction:label(row,k,9).grid(row=1,column=0,sticky='w')
+            else:ttk.Checkbutton(row,text=k,variable=enabled).grid(row=1,column=0,sticky='w')
+            ttk.Entry(row,textvariable=low,width=9).grid(row=1,column=1,sticky='ew',padx=2);ttk.Entry(row,textvariable=high,width=9).grid(row=1,column=2,sticky='ew',padx=2)
+        label(tasks,'2. Compare interaction maps across' if interaction else '2. See how the critical value changes with',10,True).pack(anchor='w',padx=px(10),pady=(px(12),px(4)))
+        label(tasks,'One interaction map per comparison value. None = one map at the baseline conditions.' if interaction else 'Choose a second parameter and repeat each threshold sweep at fixed values. None = one threshold distribution. If the same parameter is selected in section 1, its own sweep is performed once without conditioning.',9,muted=True,wraplength=px(340),justify='left').pack(fill='x',padx=px(10))
         self.settings['context_axis']=tk.StringVar(value=str(spec.parameters['context_axis']['default']))
         self.context_fields=[tk.StringVar() for _ in range(3)]
         self.context_preview=tk.StringVar()
@@ -59,7 +61,7 @@ class SeagrassForm(SensitivityForm):
         self.reset_context()
         label(tasks,'3. Background ensemble and solver settings',10,True).pack(anchor='w',padx=px(10),pady=px(8))
         keys=['n_layers','sample_count','random_seed','workers','accuracy','threshold_method','pilot_points','scan_points','refine_steps','min_seagrass','probability_curves']
-        if spec.id=='seagrass_interactions':keys+=['robustness_map','map_x','map_y','map_points','map_slices']
+        if interaction:keys=['n_layers','sample_count','random_seed','workers','accuracy','threshold_method','pilot_points','refine_steps','min_seagrass','map_points','map_slices']
         for k in keys:
             meta=spec.parameters[k];var=tk.StringVar(value=str(meta['default']));self.settings[k]=var
             description={'sample_count':'Number of matched background parameter sets','scan_points':'Plot points per profile (full-scan fallback resolution)','refine_steps':'Threshold refinement steps'}.get(k,meta['description'])
@@ -76,7 +78,7 @@ class SeagrassForm(SensitivityForm):
             label(tasks,'Formulation switches override sampled alpha_G, gamma and beta. Grazing rates match at their reference biomass.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
         self.estimate=tk.StringVar(value='');estimate_label=label(tasks,'',9,muted=True,wraplength=px(300),justify='left');estimate_label.configure(textvariable=self.estimate);estimate_label.pack(anchor='w',padx=px(10),pady=px(10))
         button(tasks,'Check run size',self.check_size).pack(anchor='w',padx=px(10),pady=px(5))
-        label(tasks,'All figures pair invasion and persistence. Thresholds show conditional median and 10–90% range; unresolved and censored cases are exported separately. Event guided reconstructs unsolved plot points from sparse threshold profiles; narrow or disconnected branches may be missed. Full scan is available for comparison. Equilibria only, no periodic attractor or restoration-basin search.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=px(8))
+        label(tasks,'Figures: one three-panel map per comparison value, a combined bistability map, and grazing curves at maximum m_SM. Event guided uses sparse pilots and validated events; Full scan checks every grid point. Equilibria only.' if interaction else 'All figures pair invasion and persistence. Thresholds show conditional median and 10–90% range; unresolved and censored cases are exported separately. Event guided reconstructs unsolved plot points from sparse threshold profiles; narrow or disconnected branches may be missed. Full scan is available for comparison. Equilibria only, no periodic attractor or restoration-basin search.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=px(8))
         if seed_id:
             seed=app.repo.get_seed(seed_id);data={**app.repo.seed_run_settings(seed,spec.id),**json.loads(seed['values_json'])}
             rr=json.loads(data.get('ranges',spec.parameters['ranges']['default']));aa=json.loads(data.get('focal_axes',spec.parameters['focal_axes']['default']));ff=json.loads(data.get('formulations',spec.parameters['formulations']['default']))
@@ -95,7 +97,7 @@ class SeagrassForm(SensitivityForm):
                     else:enabled.set(False)
                 self.render(k)
             for k,(enabled,lo,hi) in self.axes.items():
-                enabled.set(k in aa)
+                enabled.set(interaction or k in aa)
                 if k in aa:lo.set(aa[k][0]);hi.set(aa[k][1])
             for k,var in self.forms.items():var.set(k in ff)
             if rr:messagebox.showinfo('Loaded background uncertainty','Legacy absolute ranges are displayed as midpoint ± percentage. Environmental ranges and structural switches are now fixed. Review the baselines before creating a new run.',parent=self)
@@ -180,6 +182,7 @@ class SeagrassForm(SensitivityForm):
                 r=relative_range(k,fixed.get(),lo.get())
                 if r is not None:ranges[k]=r
         values.update(ranges=json.dumps(ranges),focal_axes=json.dumps({k:[float(lo.get()),float(hi.get())] for k,(enabled,lo,hi) in self.axes.items() if enabled.get()}))
+        if self.spec.id=='seagrass_interactions':values.update(robustness_map=True,probability_curves=False,map_x='g_M',map_y='m_SM')
         if self.forms:values['formulations']=json.dumps([k for k,var in self.forms.items() if var.get()])
         return validate(self.spec,values)
     def check_size(self):
