@@ -92,6 +92,12 @@ def job_schema(kind):
              formulations=dict(type='string',default=json.dumps(list(FORMULATIONS)),description='Included grazing formulations'))
     return s
 
+def needs_nitrogen_reference(axes,context,contexts,base):
+    if 'N_wc' not in axes or context in ('None','N_wc'):return False
+    ref=float(base[context])
+    return not any(c is not None and math.isclose(c,ref,rel_tol=1e-10,abs_tol=1e-12) for c in contexts)
+
+
 def parse(kind,values):
     schema=job_schema(kind); v={k:values.get(k,m['default']) for k,m in schema.items()}
     mode={'Standard':'Fast','High':'Thorough'}.get(str(v['accuracy']),str(v['accuracy']))
@@ -148,5 +154,6 @@ def parse(kind,values):
     v['min_seagrass']=float(v['min_seagrass'])
     if not math.isfinite(v['min_seagrass']) or v['min_seagrass']<0:raise ValueError('Invalid minimum seagrass biomass')
     total=v['sample_count']*len(forms)*(sum(1 if k==context else len(contexts) for k in axes)*v['scan_points']+(len(contexts)*v['map_points']**2 if v['robustness_map'] else 0))
+    if needs_nitrogen_reference(axes,context,contexts,v):total+=v['sample_count']*len(forms)*v['scan_points']
     if total>2000000:raise ValueError(f'{total:,} coarse solves exceeds the 2,000,000 safety limit; reduce the run settings')
     return p,r,v,axes,contexts,forms,total

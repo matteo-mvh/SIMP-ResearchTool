@@ -57,6 +57,14 @@ def _style(ax):
 def save(fig, folder, name):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    # Remove figure headings. Multi-panel identifiers remain as small labels
+    # inside the axes, so the maps are still interpretable.
+    if fig._suptitle is not None:fig._suptitle.remove();fig._suptitle=None
+    for ax in fig.axes:
+        title=ax.get_title();ax.set_title('')
+        if title and title!='Current formulation':
+            ax.text(.025,.97,title,transform=ax.transAxes,ha='left',va='top',fontsize=8,
+                    bbox=dict(facecolor='white',edgecolor='none',alpha=.85,pad=2))
     # Save to temporary siblings and replace completed files, avoiding partially
     # written images if the viewer refreshes during a replot.
     import matplotlib.pyplot as plt
@@ -237,10 +245,7 @@ def plot_tables(folder,v,aggregate,probrows):
     for r in probrows:
         key,c,form=r['focal'],_context(r),r['formulation']
         if r['kind']=='curve':curves[key,c].append(r)
-        else:maps[key,c,form,r['y_axis']].append(r)
-    for key in dict.fromkeys(k for k,f in thresholds):
-        forms=[f for k,f in thresholds if k==key]
-        for i,form in enumerate(forms):_threshold_figure(plt,folder,v,key,form,thresholds[key,form],f'_{i+1:02d}' if len(forms)>1 else '')
+        elif r['kind']=='map':maps[key,c,form,r['y_axis']].append(r)
     if str(v.get('probability_curves',True)).lower() in ('true','1','yes'):
         for key in dict.fromkeys(k for k,c in curves):
             contexts=sorted((c for k,c in curves if k==key),key=lambda c:-np.inf if c is None else c)

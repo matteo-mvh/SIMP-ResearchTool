@@ -210,7 +210,17 @@ def render(folder,v):
     folder=Path(folder);n=int(v['sample_count']);figures=folder/'figures';figures.mkdir(exist_ok=True)
     pairs=paired_rows(folder,n);summ=width_summary(pairs);joint=joint_rows(folder,n)
     write(folder,'paired_thresholds.csv',pairs);write(folder,'paired_hysteresis_summary.csv',summ);write(folder,'joint_outcomes.csv',joint)
-    widths(figures,v,pairs,summ);scatters(figures,v,pairs);maps(figures,v,joint)
+    from scripts import seagrass_censored as censored
+    brackets=list(read(folder,'threshold_brackets.csv'))
+    samples,thresholds,widths_new=censored.build(brackets,joint,n)
+    write(folder,'censored_thresholds.csv',samples)
+    write(folder,'censored_threshold_summary.csv',thresholds)
+    write(folder,'censored_width_summary.csv',widths_new)
+    censored.threshold_plots(figures,v,thresholds)
+    censored.width_plots(figures,v,widths_new)
+    censored.scatter_plots(figures,v,samples)
+    maps(figures,v,[r for r in joint if r['kind']!='reference'])
+    censored.reference_fraction(figures,v,joint,list(read(folder,'probability_bounds.csv')))
 
 
 if __name__=='__main__':

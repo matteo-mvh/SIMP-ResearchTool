@@ -4,7 +4,7 @@ from dataclasses import asdict
 from pathlib import Path
 from collections import Counter,defaultdict
 import numpy as np
-from model.seagrass_config import parse,FORMULATIONS,DIRECTION
+from model.seagrass_config import parse,FORMULATIONS,DIRECTION,needs_nitrogen_reference
 from model.seagrass_metrics import evaluate
 from scripts.sensitivity_runner import lhs_file,run_parallel
 from app.core.worker_tuning import effective_workers
@@ -94,11 +94,14 @@ def run(kind,values,ctx):
         for c in ([None] if key==v['context_axis'] else contexts):
             for form in forms:
                 groups.append(dict(kind='curve',key=key,context=c,form=form,xs=axis_values(key,ends,v['scan_points']).tolist()))
+    if needs_nitrogen_reference(axes,v['context_axis'],contexts,v):
+        for form in forms:
+            groups.append(dict(kind='reference',key='N_wc',context=None,form=form,xs=axis_values('N_wc',axes['N_wc'],v['scan_points']).tolist()))
     if v['robustness_map']:
         for c in contexts:
             groups.append(dict(kind='map',key=v['map_x'],ykey=v['map_y'],context=c,form=forms[0],xs=axis_values(v['map_x'],axes[v['map_x']],v['map_points']).tolist(),ys=axis_values(v['map_y'],axes[v['map_y']],v['map_points']).tolist()))
     for g in groups:
-        shape=(n,len(g['xs'])) if g['kind']=='curve' else (n,len(g['ys']),len(g['xs']))
+        shape=(n,len(g['xs'])) if g['kind']!='map' else (n,len(g['ys']),len(g['xs']))
         g['results']=np.full((*shape,2),np.nan);g['thresholds']=[None]*n if g['kind']=='curve' else None
     taskspec=[]
     for gi,g in enumerate(groups):
@@ -126,7 +129,7 @@ def run(kind,values,ctx):
                     if j is None:g['results'][i,k]=arr
                     else:g['results'][i,j,k]=arr
                     pw.writerow(dict(group=gi,sample=i,kind=g['kind'],focal=g['key'],context_axis=v['context_axis'],context=g['context'],formulation=g['form'],x=g['xs'][k],y_axis=g.get('ykey',''),y='' if j is None else g['ys'][j],**m))
-                if j is None:
+                if g['kind']=='curve':
                     g['thresholds'][i]=payload['thresholds']
                     for metric,s in payload['thresholds'].items():tw.writerow(dict(group=gi,sample=i,focal=g['key'],context=g['context'],formulation=g['form'],metric=metric,**{**s,'transitions':json.dumps(s['transitions'])}))
             pf.flush();tf.flush();checkpoint()
@@ -141,5 +144,5 @@ def run(kind,values,ctx):
     render(folder,kind,v,groups)
     from scripts.seagrass_paired import render as render_paired
     render_paired(folder,v)
-    summary=dict(analysis=kind,background_samples=n,coarse_solves=estimate,actual_solves=solves,point_errors=errors,workers=workers,solver_mode=v['accuracy'],focal_axes=axes,context_axis=v['context_axis'],context_values=contexts,formulations=forms,min_seagrass=v['min_seagrass'],compute_seconds=time.monotonic()-start,limitations='Equilibrium-only. Invasion requires all detected stable S-free residents to permit invasion; conflicting or marginal resident cases are unresolved. Persistence means detected stable S-containing equilibrium above minimum. Probability bounds reflect unresolved cases, not undetected roots or empirical probability. Threshold quantiles conditional on single resolved transitions; censoring and multiple transitions reported separately. Finite scans can miss transitions. No periodic attractors or basin probabilities.')
+    summary=dict(analysis=kind,background_samples=n,coarse_solves=estimate,actual_solves=solves,point_errors=errors,workers=workers,solver_mode=v['accuracy'],focal_axes=axes,context_axis=v['context_axis'],context_values=contexts,formulations=forms,min_seagrass=v['min_seagrass'],compute_seconds=time.monotonic()-start,limitations='Equilibrium-only. Invasion requires all detected stable S-free residents to permit invasion; conflicting or marginal resident cases are unresolved. Persistence means detected stable S-containing equilibrium above minimum. Probability bounds reflect unresolved cases, not undetected roots or empirical probability. Legacy threshold tables are conditional; censored threshold and width tables cover all samples under the indicated single-transition direction assumption. Scan-limited figures do not estimate thresholds outside the scan. Finite scans can miss transitions. No periodic attractors or basin probabilities.')
     (folder/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8');ctx.checkpoint(100,'Recovery and persistence completed',force=True)
