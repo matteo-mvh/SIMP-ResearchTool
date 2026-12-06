@@ -1,7 +1,7 @@
 """Invasion and persistence from the authoritative SIMP backend only."""
 import numpy as np
 from model.backend import get_backend
-from model.shared_eqn import Parameters
+from model.shared_eqn import Parameters, get_invasion_face_eigenvalues
 
 
 def recovery_metrics(backend,roots,min_seagrass=1e-6,tol=1e-8,certified=False):
@@ -18,8 +18,8 @@ def recovery_metrics(backend,roots,min_seagrass=1e-6,tol=1e-8,certified=False):
             if e.stability.classification=='stable' and y[1]>=min_seagrass:stable_s.append(float(y[1]))
             if e.stability.classification=='nonhyperbolic' and y[1]>=min_seagrass:marginal_s=True
             continue
-        j=np.asarray(backend.jacobian(y)); keep=np.arange(len(y))!=1
-        face=float(np.max(np.linalg.eigvals(j[np.ix_(keep,keep)]).real))
+        j=np.asarray(backend.jacobian(y))
+        face=float(np.max(get_invasion_face_eigenvalues(backend,y,matrix=j).real))
         if abs(face)<=tol:marginal_resident=True
         if face>=-tol:continue
         rate=float(backend.invasion(y,e.community)[1]);rates.append(rate);residents.append(e.community)
@@ -37,10 +37,12 @@ def recovery_metrics(backend,roots,min_seagrass=1e-6,tol=1e-8,certified=False):
                 marginal_resident=marginal_resident,max_S=max(stable_s) if stable_s else None,certification_incomplete=incomplete)
 
 
-def evaluate(values,mode,min_seagrass):
+def evaluate(values,mode,min_seagrass,*,seed_sink=None):
     try:
         p=Parameters.from_mapping(values,allow_extra=True); b=get_backend(p,values.get('n_layers',1),values.get('K_z',1e-4))
         roots=b.solve_equilibria(grid_points=257 if mode=='Fast' else 513,search_mode=mode.lower())
+        if seed_sink is not None:
+            seed_sink.extend((e.community,tuple(e.biomass)) for e in roots if 'S' not in e.community)
         return recovery_metrics(b,roots,min_seagrass,certified=mode=='Certified')
     except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError) as e:
         return dict(invasion=None,persistence=None,error=str(e))

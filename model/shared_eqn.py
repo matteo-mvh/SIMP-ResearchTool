@@ -808,6 +808,225 @@ def get_invasion_rates(parameters, state):
     return {c:float(v) for c,v in zip('MSP', b.invasion(y,_community(b,y))) if v is not None}
 
 
+
+# Direct invasion events. Keep the public interface backend-independent.
+S_INVASION_INDEPENDENT = frozenset(('g_M', 'K_G_S', 'gamma', 'beta', 'k_S'))
+
+
+def get_invasion_face_eigenvalues(parameters, state, *, invader='S', matrix=None):
+    """Fixed-inventory spectrum excluding only the absent invader's directions.
+
+    Other missing producers and all dynamic pools must remain. Unlike
+    get_eigenvalues(resident_only=True), this tests attraction on the entire
+    invader-free face. A supplied Jacobian avoids recomputing it.
+    """
+    if invader not in ('M','S','P'):
+        raise ValueError('Unknown invader')
+    y = np.asarray(state, dtype=float)
+    if matrix is None or invader=='P':
+        b = get_model(parameters)
+        y = get_state_vectors(b,y).state
+    J = np.asarray(b.jacobian(y) if matrix is None else matrix)
+    if J.shape!=(len(y),len(y)) or not np.isfinite(J).all():
+        raise ValueError('Expected a finite fixed-inventory Jacobian')
+    coordinate = (b.P if hasattr(b,'L') else slice(2,3)) if invader=='P' else 'MS'.index(invader)
+    if np.any(y[coordinate]!=0):
+        raise ValueError('Choose an absent producer')
+    keep = np.ones(len(y),dtype=bool)
+    keep[coordinate] = False
+    return _spectrum(J[np.ix_(keep,keep)])
+
+
+def _invasion_parameter_model(b, parameter, value):
+    """Change one continuous parameter while preserving the original backend."""
+    from dataclasses import asdict
+    values = asdict(b.p)
+    if hasattr(b,'L'):
+        values.update(n_layers=b.L,K_z=b.settings.K_z)
+    values[parameter] = float(value)
+    return get_model(values)
+
+
+def _mixed_seagrass_nitrogen_events(b, upper, grid_points):
+    """Find neutral S events in biomass coordinates, not on a nutrient grid.
+
+    At S=0, D=tau*(m_M*M/H+P*loss_P(P)). Thus the optical budget is
+    separable into an M term and a linear/quadratic P term even with shading
+    DON. M/P monocultures have explicit or monotone scalar inversions; MP
+    uses the existing scalar root finder for equality of required DIN.
+    Return None for a degenerate optical chart requiring the general solver.
+    """
+    p = b.p
+    if upper<=0 or p.I_0<=0 or not 0<p.m_S<p.mu_S:
+        return []
+    a = p.k_M+p.k_D*p.tau_D*p.m_M
+    c = p.k_P+p.k_D*p.tau_D*phyto_loss(0.,p)
+    q = p.k_D*p.tau_D*grazing_P_derivative(p)
+    if c==0 and q==0:
+        return None
+    if a==0 and p.m_SM==0:
+        return None
+    def budget(M):
+        loss=seagrass_loss(M,p)
+        if loss>=p.mu_S:return -math.inf
+        return math.log(p.I_0/seagrass_required_light(loss,p))-p.H*p.kw-a*M
+    B=budget(0.)
+    if B<0:return []
+    if B==0:return None  # Neutral empty face can meet a branch endpoint.
+    def P_at(M):
+        z=budget(M)/p.H
+        if not math.isfinite(z) or z < -1e-10:return math.nan
+        z=max(0.,z)
+        if q>0:return 2*z/(c+math.sqrt(c*c+4*q*z)) if z>0 else 0.
+        return z/c
+    def pools(M,P):
+        D=p.tau_D*detritus_source(M,0.,P,p)
+        I,_=resource_expressions(M,0.,P,p,math.exp,D)
+        cm=light_limited_rate(p.mu_M,I[0],p.K_I_M)
+        cp=light_limited_rate(p.mu_P,I[2],p.K_I_P)
+        return D,cm,cp,phyto_loss(P,p)
+    def required_M(cm):
+        # Reuse the same Monod inversion as P with the M half-saturation.
+        return phyto_required_nitrogen(p.m_M,cm,p)*p.K_N_M/p.K_N_P
+    out=[]
+    def add(face,M,P):
+        if not np.isfinite([M,P]).all() or M<0 or P<0:return
+        D,cm,cp,lp=pools(M,P)
+        if 'M' in face:
+            if M<=0 or cm<=p.m_M:return
+            N=required_M(cm)
+        else:
+            if P<=0 or cp<=lp:return
+            N=phyto_required_nitrogen(lp,cp,p)
+        if 'P' in face and (P<=0 or cp<=lp or abs(cp*nutrient_factor(N,p.K_N_P)-lp)>1e-8):return
+        total=M+p.H*(P+D+N)
+        if not math.isfinite(total) or total>upper*(1+1e-10):return
+        y=np.r_[M,0.,P,D] if p.tau_D else np.r_[M,0.,P]
+        out.append((total,face,y))
+    add('P',0.,P_at(0.))
+    hi=float(upper)
+    if p.m_SM>0:hi=min(hi,(p.mu_S-p.m_S)/p.m_SM)
+    # The M-only optical residual is monotone. Use a growth residual at
+    # the upper endpoint rather than a logarithmic singularity.
+    def m_neutral(M):
+        D=p.tau_D*detritus_source(M,0.,0.,p)
+        I,_=resource_expressions(M,0.,0.,p,math.exp,D)
+        return light_limited_rate(p.mu_S,I[1],p.K_I_S)-seagrass_loss(M,p)
+    if m_neutral(hi)<=0:
+        hi=brentq(m_neutral,0.,hi,xtol=1e-12)
+        add('M',hi,0.)
+    if hi>0:
+        def residual(M):
+            P=P_at(M)
+            if not math.isfinite(P):return math.nan
+            _,cm,cp,lp=pools(M,P)
+            # Cross-multiply Monod inversions to avoid poles. The original
+            # producer balances and positive capacities are checked afterwards.
+            return p.K_N_M*p.m_M*(cp-lp)-p.K_N_P*lp*(cm-p.m_M)
+        # Detect a degenerate continuum instead of returning hundreds of roots.
+        trial=np.array([residual(x) for x in np.linspace(0.,hi,5)])
+        if np.isfinite(trial).all() and np.max(np.abs(trial))<2e-13:return None
+        for M in scalar_roots(residual,0.,hi,grid_points=grid_points,refinement_levels=0):
+            if 0<M<hi:add('MP',M,P_at(M))
+    return out
+
+
+def get_invasion_thresholds(parameters=None, parameter='N_wc', bounds=None, *,
+                            invader='S', seeds=(), grid_points=129, search_mode='fast'):
+    """Find feasible branch-specific neutral invasion events in bounds.
+
+    Accepts Parameters, a flat parameter mapping, or a prepared mixed/layered
+    backend, just like get_eigenvalues(). Bounds constrain the event solve,
+    not a nutrient sweep. For mixed S/N_wc, use direct biomass-space
+    reduction (including DON). S/m_SM is analytically invertible on every
+    backend. Other cases use the shared augmented equilibrium/event residual
+    from optional (parameter, community, native state) seeds or endpoint roots.
+
+    Return dictionaries with value, community, state, rate, face_max, method.
+    A negative face_max indicates an attracting invader-free resident. These
+    are candidates, not an exhaustive certificate or an aggregate invasion
+    classification: stability changes, other residents, tangencies, and
+    degenerate branches need additional checks. Empty results do not prove
+    absence. The finite scalar root search may miss close MP events.
+    """
+    from scipy.optimize import least_squares
+    b=get_model(parameters)
+    if invader not in ('M','S','P'):raise ValueError('Unknown invader')
+    if bounds is None or len(bounds)!=2:raise ValueError('Supply (lower, upper) parameter bounds')
+    lo,hi=map(float,bounds)
+    if not np.isfinite([lo,hi]).all() or not 0<=lo<hi:raise ValueError('Invalid threshold bounds')
+    if int(grid_points)!=grid_points or grid_points<3:raise ValueError('Require at least three root discovery points')
+    if parameter not in (*b.p.__dataclass_fields__,'K_z') or parameter in ('gamma','beta'):
+        raise ValueError('Choose a continuous model parameter')
+    left,right=(_invasion_parameter_model(b,parameter,x) for x in (lo,hi))
+    if parameter=='K_z' and not hasattr(b,'L'):return ()
+    if invader=='S' and parameter in S_INVASION_INDEPENDENT:return ()
+    mode=equilibrium_search_mode(search_mode)
+    results=[]
+    def accept(x,face,y,method):
+        try:
+            if not lo<=x<=hi:return
+            model=_invasion_parameter_model(b,parameter,x)
+            y=np.asarray(y,dtype=float)
+            if _community(model,y)!=face or invader in face or not model.physical(y):return
+            if np.max(np.abs(model.rhs(0.,y)))>1e-7:return
+            coords=get_branch_coordinates(model,face,y,explicit_macro=False)
+            r,yr=get_branch_residual(model,face,coords,explicit_macro=False)
+            if (r.size and np.max(np.abs(r))>1e-8) or not np.allclose(y,yr,rtol=1e-7,atol=1e-8):return
+            rate=get_invasion_rates(model,y)[invader]
+            if abs(rate)>1e-8:return
+            eig=get_invasion_face_eigenvalues(model,y,invader=invader)
+            if any(z['community']==face and abs(z['value']-x)<=1e-8*max(1.,abs(x))
+                   and np.allclose(z['state'],y,rtol=1e-6,atol=1e-7) for z in results):return
+            results.append(dict(value=float(x),community=face,state=y.copy(),rate=float(rate),
+                face_max=float(np.max(eig.real)) if eig.size else -math.inf,method=method))
+        except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError,KeyError):return
+    if invader=='S' and parameter=='N_wc' and not hasattr(b,'L'):
+        candidates=_mixed_seagrass_nitrogen_events(b,hi,int(grid_points))
+        if candidates is not None:
+            for x,face,y in candidates:accept(x,face,y,'mixed_reduction')
+            return tuple(sorted(results,key=lambda z:z['value']))
+    hints=list(seeds)
+    if not hints:
+        endpoints=(left,) if invader=='S' and parameter=='m_SM' else (left,right)
+        for model in endpoints:
+            x=model.settings.K_z if parameter=='K_z' else getattr(model.p,parameter)
+            for e in model.solve_equilibria(grid_points=max(65,int(grid_points)),search_mode=mode):
+                if invader not in e.community:hints.append((x,e.community,e.biomass))
+    if invader=='S' and parameter=='m_SM':
+        for x,face,y in hints:
+            if 'S' in face or y[0]<=0:continue
+            model=_invasion_parameter_model(b,parameter,x)
+            rate=get_invasion_rates(model,y)['S']
+            accept(x+rate/y[0],face,y,'interference_inversion')
+        return tuple(sorted(results,key=lambda z:z['value']))
+    # A local event solve is not an exhaustive branch search. The explicit-M
+    # chart stays valid across switches in analytic elimination and DON.
+    for x,face,y in hints:
+        if invader in face or not lo<=x<=hi:continue
+        try:
+            model=_invasion_parameter_model(b,parameter,x)
+            coords=get_branch_coordinates(model,face,y,explicit_macro=False)
+            scale=np.maximum(1.,np.abs(coords))
+            start=np.r_[(x-lo)/(hi-lo),coords/scale]
+            def fun(z):
+                try:
+                    model=_invasion_parameter_model(b,parameter,lo+(hi-lo)*z[0])
+                    r=get_event_residual(model,face,z[1:]*scale,'invasion:'+invader,explicit_macro=False)
+                    if np.isfinite(r).all():return r
+                except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError,KeyError):pass
+                return np.full(len(z),1e3)
+            fit=least_squares(fun,start,bounds=(np.r_[0.,np.full(len(coords),1e-13)],
+                np.r_[1.,np.full(len(coords),np.inf)]),xtol=1e-11,ftol=1e-11,gtol=1e-11,max_nfev=100)
+            if np.max(np.abs(fun(fit.x)))>1e-8:continue
+            x=lo+(hi-lo)*fit.x[0]
+            model=_invasion_parameter_model(b,parameter,x)
+            _,y=get_branch_residual(model,face,fit.x[1:]*scale,explicit_macro=False)
+            accept(x,face,y,'branch_event')
+        except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError,KeyError):continue
+    return tuple(sorted(results,key=lambda z:z['value']))
+
+
 def get_persistence(parameters, state=None, *, eigenvalue_tol=1e-8, ode_tol=1e-8):
     """Return local resident stability, missing-species rates and full equilibrium stability.
 

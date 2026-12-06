@@ -13,5 +13,8 @@
     "--output",
     "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261206_135806_Run_A_MS_0_Standard_uncertainty_4e7b3cf7"
   ],
-  "status": "running"
+  "status": "completed",
+  "ended_at": "2026-12-06T13:21:47+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
 }
