@@ -1,0 +1,35 @@
+{
+  "analysis": "seagrass_interactions",
+  "background_samples": 128,
+  "coarse_solves": 112128,
+  "actual_solves": 114510,
+  "direct_invasion_brackets": 210,
+  "invasion_fallbacks": 185,
+  "invasion_event_calls": 395,
+  "point_errors": 0,
+  "workers": 8,
+  "solver_mode": "Fast",
+  "focal_axes": {
+    "g_M": [
+      0.0,
+      0.3
+    ],
+    "m_SM": [
+      0.0,
+      0.00033
+    ]
+  },
+  "context_axis": "H",
+  "context_values": [
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "formulations": [
+    "Current formulation"
+  ],
+  "min_seagrass": 1e-06,
+  "compute_seconds": 1059.924359699944,
+  "limitations": "Equilibrium-only. Invasion requires all detected stable S-free residents to permit invasion; conflicting or marginal resident cases are unresolved. Persistence means detected stable S-containing equilibrium above minimum. Probability bounds reflect unresolved cases, not undetected roots or empirical probability. Legacy threshold tables are conditional; censored threshold and width tables cover all samples under the indicated single-transition direction assumption. Scan-limited figures do not estimate thresholds outside the scan. Direct neutral invasion candidates refine validated transitions; persistence and joint curves retain the full equilibrium grid. Finite scans and local event solves can miss transitions. No periodic attractors or basin probabilities."
+}
