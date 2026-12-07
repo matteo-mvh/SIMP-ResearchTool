@@ -1,0 +1,20 @@
+{
+  "run_id": "54d3c185aca7472a8c31b424fd9faf35",
+  "analysis_id": "loop_analysis",
+  "created_at": "2026-12-07T14:08:32+00:00",
+  "started_at": "2026-12-07T14:08:32+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\loop_analysis\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261207_150832_LEEA_with_MS_54d3c185\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261207_150832_LEEA_with_MS_54d3c185"
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-07T14:09:59+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
+}
