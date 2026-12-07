@@ -1,7 +1,7 @@
-"""Bounded conflict-driven searches; every new boundary is native pyoomph."""
+"""Bounded conflict-driven searches; trace new boundaries with the reduced event equations."""
 from itertools import combinations
 import numpy as np
-from model import pyoomph_continuation as native
+from model import reduced_continuation_2d as native
 from model.continuation_regions import analyze_regions, JOIN_TOL, SAMPLE_MARGIN
 
 
@@ -96,7 +96,6 @@ def refine_regions(dataset,base,axes,samples,max_steps,checkpoint=lambda _:None,
             def process(guess,bounds):
                 nonlocal added
                 if native.event_covered(guess,dataset['curves'],axes):
-                    if native._session:native._session.stats['covered_seeds']+=1
                     return None
                 event=native.correct_event(base,axes,guess,guess['kind'],guess['invader'],guess['solved_axis'],bounds,prepared=True)
                 if add_event(event,iteration):added+=1;return event

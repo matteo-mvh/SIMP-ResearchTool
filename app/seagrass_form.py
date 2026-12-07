@@ -60,8 +60,10 @@ class SeagrassForm(SensitivityForm):
         self.settings['context_axis'].trace_add('write',lambda *_:self.reset_context())
         self.reset_context()
         label(tasks,'3. Background ensemble and solver settings',10,True).pack(anchor='w',padx=px(10),pady=px(8))
-        keys=['n_layers','sample_count','random_seed','workers','accuracy','threshold_method','pilot_points','scan_points','refine_steps','min_seagrass','probability_curves']
-        if interaction:keys=['n_layers','sample_count','random_seed','workers','accuracy','threshold_method','pilot_points','refine_steps','min_seagrass','map_points','map_slices']
+        keys=['sample_count','random_seed','workers','accuracy','threshold_method','pilot_points','scan_points','refine_steps','min_seagrass','probability_curves']
+        if interaction:keys=['sample_count','random_seed','workers','accuracy','threshold_method','pilot_points','refine_steps','min_seagrass','map_points','map_slices']
+        self.settings['n_layers']=tk.StringVar(value='1')
+        self.settings['K_z']=tk.StringVar(value=str(spec.parameters['K_z']['default']))
         for k in keys:
             meta=spec.parameters[k];var=tk.StringVar(value=str(meta['default']));self.settings[k]=var
             description={'sample_count':'Number of matched background parameter sets','scan_points':'Plot points per profile (full-scan fallback resolution)','refine_steps':'Threshold refinement steps'}.get(k,meta['description'])

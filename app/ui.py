@@ -51,7 +51,7 @@ def human_date(iso):
     except (ValueError,TypeError): return str(iso)[:16]
 
 
-TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid','loop_analysis')) | frozenset(('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'))
+TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid','loop_analysis','continuation_1d','continuation_2d')) | frozenset(('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'))
 
 
 def button(parent,text,cmd,primary=False,**kwargs):
@@ -1090,9 +1090,9 @@ class SeedBrowser(tk.Frame):
         actions=tk.Frame(self,bg=C['bg']);actions.pack(side='bottom',fill='x',pady=(2,0))
         if self.show_continuation_options:
             button(actions,'Use in 2D continuation',
-                   lambda:self.select('continuation_2d'),state='disabled').pack(side='right',padx=(7,0))
+                   lambda:self.select('continuation_2d')).pack(side='right',padx=(7,0))
             button(actions,'Use in 1D continuation',
-                   lambda:self.select('continuation_1d'),primary=True,state='disabled').pack(side='right')
+                   lambda:self.select('continuation_1d'),primary=True).pack(side='right')
             button(actions,'Use in time series',lambda:self.select('timeseries')).pack(side='right',padx=(7,0))
         else:
             button(actions,'Use selected Seed-ID',self.select,primary=True).pack(side='right')

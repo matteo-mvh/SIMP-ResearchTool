@@ -7,7 +7,7 @@ from model.shared_eqn import Parameters
 def job_schema():
     schema=parameter_schema()
     schema.update({
-        'n_layers':dict(type='integer',default=1,min=1,max=40,description='Water layers (1 = well mixed)'),
+        'n_layers':dict(type='integer',default=1,min=1,max=1,description='Mixed water column (fixed to one box)'),
         'K_z':dict(type='float',default=1e-4,min=1e-12,description='Vertical diffusivity (m²/s)'),
         'scenario_enabled':dict(type='boolean',default=False,description='Enable scenario interventions'),
         'scenario_actions':dict(type='string',default='[]',description='Scenario catalogue actions (JSON)'),

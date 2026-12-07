@@ -21,7 +21,7 @@ def job_schema():
             description='Number of independent grid points, including endpoints')
     schema['workers'] = dict(type='choice', default='4', options=['1','2','4','6','8','12','16'],
         description='Independent solver processes (also at a single depth)')
-    schema['accuracy'] = dict(type='choice',default='Fast',options=['Fast','Thorough','Certified'],
+    schema['accuracy'] = dict(type='choice',default='Fast',options=['Fast','Thorough'],
          description='Equilibrium solver mode')
     return schema
 

@@ -1,0 +1,16 @@
+{
+  "H4": {
+    "native_event_candidates": 8,
+    "independent_candidates": 0,
+    "classified_curve_points": 1333,
+    "event_classifications": {
+      "transcritical_forward": 8
+    },
+    "curve_classifications": {
+      "transcritical_forward": 1321,
+      "unresolved": 12
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 8
+  }
+}

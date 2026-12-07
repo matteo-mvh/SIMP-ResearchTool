@@ -22,7 +22,7 @@ CONTINUATION_LABELS = {
     'basin_cycles': 'Search for stable periodic attractors',
     'basin_samples': 'Volume audit samples per parameter point',
     'depths': 'Depths (m)',
-    'depth_workers': 'Workers (depths / native / cycles)',
+    'depth_workers': 'Workers (depths / branches / cycles)',
     'cycle_strategy': 'Periodic analysis method',
     'cycle_grid': 'Stable attractors: coarse grid per axis',
     'cycle_budget': 'Stable attractors: max locations per depth',
@@ -104,7 +104,7 @@ class ContinuationForm(tk.Frame):
         if self.is_loop_analysis:
             groups = [('Depth and solver', ('depth_count','depths','workers','accuracy')),
                       ('Nitrogen inventory', ('x_parameter','x_min','x_max','x_resolution')),
-                      ('Plots', ('community','individual_plots'))]
+                      ('Plots', ('community',))]
         elif self.is_equilibrium_grid:
             groups = [
                 ('Depths and solver workers', ('depth_count','depths','workers','accuracy')),
@@ -128,7 +128,7 @@ class ContinuationForm(tk.Frame):
                 ('Continuation axes', ('x_parameter','x_min','x_max','x_resolution',
                                        'y_parameter','y_min','y_max','y_resolution')),
                 ('Equilibrium discovery', ('discovery_points','transects','discovery_refinement')),
-                ('Native continuation', ('max_steps','adaptive_step_factor','reuse_native')),
+                ('Continuation solver', ('max_steps','adaptive_step_factor')),
                 ('MSP periodic orbits', ('cycle_strategy','cycle_grid','cycle_budget','cycle_refinement',
                                         'periodic_analysis','periodic_mode','periodic_samples',
                                         'periodic_amplitudes','periodic_period_factors','periodic_nodes',
@@ -138,6 +138,10 @@ class ContinuationForm(tk.Frame):
             ]
         model_keys = set(asdict(Parameters()))
         shown = set()
+        for key in ('n_layers','K_z'):
+            if key in spec.parameters:
+                self.controls[key]=tk.StringVar(value=str(spec.parameters[key]['default']))
+                shown.add(key)
 
         def add_group(title, keys):
             keys = [key for key in keys if key in spec.parameters
@@ -198,7 +202,7 @@ class ContinuationForm(tk.Frame):
         help_text=('MS, S, P creates three figures: M and S together, S alone, P alone.\n'
                    'N is available too. Initial biomasses and all plots use mmol N/m².\n'
                    'The same areal initial biomasses apply at every depth.\n'
-                   'Layered runs start with uniform water-column concentrations. Scenarios require one layer.\n'
+                   'The water column is well mixed.\n'
                    '1 / 2 / 4 depths use one / two / 2×2 panels per figure.\n'
                    'Plots are saved as PNG and vector PDF.' if self.is_timeseries else
                    '1 depth → one panel · 2 → side by side · 4 → 2×2\n'
@@ -215,9 +219,9 @@ class ContinuationForm(tk.Frame):
         if self.is_loop_analysis:
             help_text = ('Independent reduced equilibrium solves, analytical six-loop LEEA. No continuation or cycles. '
                          'All equilibria and complex mode influences in CSV; leading real influence in the combined figure. '
-                         'One figure per depth plus equilibrium branches. PNG and PDF. Mixed only: tau_D must be zero.')
+                         'One three-panel figure per community and stability, plus a biomass overview per depth. PNG and PDF. Mixed only: tau_D must be zero.')
         if self.dimensions == 2 and 'depth_workers' in self.controls:
-            help_text += ('\nWorkers share depth panels, native starts and cycle starts. Native reuse: off initially. '
+            help_text += ('\nWorkers share depth panels, event curves and cycle starts. '
                           'Step factor 1: original step limit.')
         help_row=tk.Frame(tasks,bg='white');help_row.pack(fill='x',padx=px(12),pady=px(12))
         help_label=label(help_row,help_text,9,muted=True,justify='left',anchor='w',wraplength=px(250))
@@ -279,7 +283,7 @@ class ContinuationForm(tk.Frame):
         record=self.app.repo.get_seed(self.seed.get().strip())
         if record is None:
             messagebox.showerror('Seed not found','Choose a saved Seed-ID.',parent=self);return False
-        if self.is_loop_analysis:
+        if True:  # Mixed-only seed compatibility check
             try:
                 if float(json.loads(record['values_json']).get('n_layers',1))!=1:
                     messagebox.showerror('Mixed model only','This seed uses multiple layers. Choose a mixed-model seed.',parent=self);return False

@@ -90,7 +90,7 @@ def grazing_pairs(ranges, base=None):
 def job_schema():
     schema = parameter_schema()
     schema.update({
-        'n_layers': dict(type='integer',default=1,min=1,max=40,description='Water layers (1 = well-mixed)'),
+        'n_layers': dict(type='integer',default=1,min=1,max=1,description='Mixed water column (fixed to one box)'),
         'K_z': dict(type='float',default=1e-4,min=1e-12,description='Vertical diffusivity; logarithmic LHS when varied (m²/s)',unit='m²/s',category='Water column'),
         'ranges': dict(type='string', default=json.dumps(default_ranges()),
                        description='Included parameter ranges (thesis Table 3.4)'),
@@ -100,7 +100,7 @@ def job_schema():
                             description='Random seed (reproducible sampling)'),
         'workers': dict(type='integer', default=max(1, min(8, (os.cpu_count() or 2)-1)),
                         min=1, max=os.cpu_count() or 1, description='Parallel CPU workers'),
-        'accuracy': dict(type='choice', default='Fast', options=['Fast', 'Thorough', 'Certified'],
+        'accuracy': dict(type='choice', default='Fast', options=['Fast', 'Thorough'],
                          description='Equilibrium solver mode'),
     })
     return schema

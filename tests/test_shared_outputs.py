@@ -6,8 +6,6 @@ from itertools import product
 import numpy as np
 from scipy.optimize import linear_sum_assignment, root
 from model import shared_eqn as eq
-from model.backend import LayerSettings
-from model.layered import LayeredBackend
 from model.resource_inspection import light_diagnostics
 from scripts.continuation_fluxes import evaluate_fluxes
 
@@ -20,7 +18,7 @@ def spectrum_equal(actual, expected):
 
 class SharedOutputs(unittest.TestCase):
     def test_spectrum_and_analytic_jacobian(self):
-        for L,tau,shade,feedback in product((1,4),(0.,5.),(0.,.04),(0.,.05)):
+        for L,tau,shade,feedback in product((1,),(0.,5.),(0.,.04),(0.,.05)):
             b=eq.get_model(dict(n_layers=L,tau_D=tau,k_D=shade,g_M=feedback,N_wc=120.))
             for M,S,phy in product((0.,11.),(0.,31.),(0.,1.)):
                 P=np.linspace(.8,2.,L)*phy
@@ -35,30 +33,10 @@ class SharedOutputs(unittest.TestCase):
                 ids=np.r_[[M!=0,S!=0],np.full(L,phy!=0),np.ones(b.n-2-L,bool)]
                 spectrum_equal(eq.get_eigenvalues(b,y,resident_only=True),np.linalg.eigvals(J[np.ix_(ids,ids)]))
 
-    def test_three_grazing_laws_shaded_profile_derivative(self):
-        for gamma,beta,alpha in ((0,1,0.),(1,1,.4),(1,2,1.)):
-            b=eq.get_model(dict(n_layers=4,N_wc=160.,tau_D=3.,k_D=.02,gamma=gamma,beta=beta,alpha_G=alpha))
-            z=np.r_[np.log([1.2,1.15,1.1,1.05]),.25]
-            self.assertGreater(b.reconstruct(40.,np.exp(z[:4]),True)[0],0.)
-            f=lambda v:b.profile_residual(v,True,True)
-            J=b.profile_residual(z,True,True,True)
-            h=1e-6
-            P=np.exp(z[:4]); M=.25*b.p.N_wc
-            S,D,N=b.reconstruct(M,P,True)
-            budget=eq.get_light_budget(b,b.pack(M,S,P,D,N))
-            ip,im,iss=b.light(M,S,P,D)
-            np.testing.assert_allclose(budget['irradiance'],np.r_[im,iss,ip])
-            depth=b.h*b.p.k_D*D
-            np.testing.assert_allclose(budget['detritus'],np.r_[depth.sum(),depth.sum(),np.cumsum(depth)-depth/2])
-            np.testing.assert_allclose(J,np.column_stack([(f(z+h*v)-f(z-h*v))/(2*h) for v in np.eye(5)]),
-                                       rtol=2e-6,atol=2e-7)
 
     def test_single_volume_reference_and_optical_diagnostics(self):
         p=eq.Parameters(tau_D=3.,k_D=.04,N_wc=140.)
         y=np.array([17.,52.,2.,3.])
-        volume=LayeredBackend(p,LayerSettings())
-        np.testing.assert_allclose(eq.rhs(0.,y,p),volume.rhs(0.,y),atol=1e-14)
-        np.testing.assert_allclose(eq.jacobian(y,p),volume.jacobian(y),atol=1e-14)
         unshaded=eq.resources(y,replace(p,k_D=0.))[0]
         optical=p.H*p.k_D*y[3]*np.array([1.,1.,.5])
         d=light_diagnostics(y,p)
@@ -68,7 +46,7 @@ class SharedOutputs(unittest.TestCase):
 
     def test_branch_reconstruction_and_full_budget(self):
         for L,tau,shade,kM,gM in ((1,0.,.1,.002,.05),(1,4.,0.,.002,.05),(1,4.,0.,0.,.05),
-                                   (1,4.,.005,.002,.05),(3,4.,.005,.002,.05),(3,4.,.005,.002,0.)):
+                                   (1,4.,.005,.002,.05),(1,4.,.005,.002,0.)):
             b=eq.get_model(dict(n_layers=L,N_wc=90.,tau_D=tau,k_D=shade,k_M=kM,g_M=gM))
             roots=eq.get_equilibria(b,grid_points=65,refinement_levels=1)
             for e in roots:
@@ -121,4 +99,4 @@ class SharedOutputs(unittest.TestCase):
         self.assertIsNone(eq.get_orbit_exclusion(p,'MSP'))
         self.assertIsNotNone(eq.get_orbit_exclusion(p,'MP'))
         self.assertIsNone(eq.get_orbit_exclusion(replace(p,tau_D=3.),'MP'))
-        self.assertIsNone(eq.get_orbit_exclusion(dict(n_layers=3),'MP'))
+        with self.assertRaises(ValueError):eq.get_orbit_exclusion(dict(n_layers=3),'MP')

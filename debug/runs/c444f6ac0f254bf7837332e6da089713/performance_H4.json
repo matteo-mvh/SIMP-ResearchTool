@@ -1,0 +1,8 @@
+{
+  "engine": "reduced_pseudo_arclength",
+  "discovery_seconds": 0.8559391999151558,
+  "tracing_seconds": 11.295403399970382,
+  "equilibrium_seconds": 35.23390529979952,
+  "oscillation_seconds": 24.07192079978995,
+  "elapsed_seconds": 59.30584089993499
+}

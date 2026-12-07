@@ -124,14 +124,9 @@ class ParameterInspection(tk.Frame):
         label(form, 'Grazing pairs: (γ, β) = (0,1), (1,1), (1,2).\n'
               'Defaults: Settings → Parameter settings (or thesis reference).',
               9, muted=True, justify='left').pack(anchor='w', padx=px(10), pady=px(12))
-        label(form, 'Water-column layers', 11, True).pack(anchor='w', padx=px(10), pady=(px(14),px(4)))
-        for name, description in (('n_layers','Layers (1 = original mixed box)'),('K_z','Vertical diffusivity (m²/s)')):
-            row=tk.Frame(form,bg='white'); row.pack(fill='x',padx=px(10),pady=px(4))
-            label(row,description,9).pack(side='left')
-            var=tk.StringVar(value=saved.get(name,str(LAYER_DEFAULTS[name])))
-            self.variables[name]=var
-            ttk.Entry(row,textvariable=var,width=10).pack(side='right')
-            var.trace_add('write',self.changed)
+        # Hidden legacy keys keep mixed seed/reset handling compatible.
+        for name,value in LAYER_DEFAULTS.items():
+            self.variables[name]=tk.StringVar(value=str(value))
         row=tk.Frame(form,bg='white'); row.pack(fill='x',padx=px(10),pady=px(4))
         label(row,'Equilibrium solver',9).pack(side='left')
         from model.shared_eqn import equilibrium_search_mode
@@ -139,7 +134,7 @@ class ParameterInspection(tk.Frame):
         except ValueError: selected='Fast'
         if selected=='Legacy':selected='Fast'
         mode=tk.StringVar(value=selected); self.variables['solver_mode']=mode
-        ttk.Combobox(row,textvariable=mode,values=('Fast','Thorough','Certified'),state='readonly',width=10).pack(side='right')
+        ttk.Combobox(row,textvariable=mode,values=('Fast','Thorough'),state='readonly',width=10).pack(side='right')
         mode.trace_add('write',self.changed)
         self._build_inspection_tabs(right)
         self.changed()
@@ -184,10 +179,7 @@ class ParameterInspection(tk.Frame):
                 self._orbit_inspection.render()
             else:
                 from app.resource_inspection_view import render_resource_page
-                if self._inspection_backend.n > 4:
-                    render_profiles(self,self._inspection_rows,self._inspection_params,mode,self._inspection_backend)
-                else:
-                    render_resource_page(self, self._inspection_rows, self._inspection_params, mode)
+                render_resource_page(self, self._inspection_rows, self._inspection_params, mode)
         except Exception as exc:
             self._clear_inspection_pages()
             self.label(self.results, f'Cannot display inspection: {exc}', 10,

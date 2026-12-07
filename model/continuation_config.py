@@ -43,7 +43,7 @@ def job_schema(dimensions):
         ),
         'max_steps': dict(
             type='integer', default=1200, min=20, max=20000,
-            description='Maximum native steps per direction',
+            description='Maximum continuation steps per direction',
         ),
     })
 
@@ -187,7 +187,7 @@ def parse_job(values, dimensions):
     p = Parameters(**model)
 
     if any(axis.name=='tau_D' and axis.low==0 for axis in axes):
-        raise ValueError('Native continuation in tau_D needs a positive lower bound. Run the exact zero case separately or include zero in an equilibrium grid.')
+        raise ValueError('Continuation in tau_D needs a positive lower bound. Run the exact zero case separately or include zero in an equilibrium grid.')
     # Reject degenerate reduced-solver endpoints.
     for axis in axes:
         for endpoint in (axis.low, axis.high):

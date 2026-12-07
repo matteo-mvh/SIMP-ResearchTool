@@ -473,15 +473,9 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
     if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or phyto_loss(0, p) <= 0:
         raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P*(1-alpha_G) > 0')
     if search_mode is not None:search_mode=equilibrium_search_mode(search_mode)
-    if search_mode=='certified':
-        from model.backend import MixedBackend
-        return MixedBackend(p).solve_equilibria(grid_points=grid_points,refinement_levels=refinement_levels,growth_tol=growth_tol,ode_tol=ode_tol,biomass_tol=biomass_tol,eigenvalue_tol=eigenvalue_tol,search_mode='certified')
     if p.tau_D and p.k_D:
-        # A single finite volume has exactly the mixed equations and zero diffusion.
-        from model.backend import LayerSettings
-        from model.layered import LayeredBackend
-        return LayeredBackend(p,LayerSettings()).solve_equilibria(grid_points,refinement_levels,
-            growth_tol,ode_tol,biomass_tol,eigenvalue_tol,search_mode=search_mode)
+        return _mixed_shaded_equilibria(p,grid_points,refinement_levels,growth_tol,
+            ode_tol,biomass_tol,eigenvalue_tol,search_mode=search_mode)
     if p.tau_D:
         from model.detritus import equilibria_with_detritus
         return equilibria_with_detritus(p, grid_points, refinement_levels, growth_tol,
@@ -588,49 +582,31 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
 
 # Analysis outputs. A prepared backend can be reused throughout a parameter sweep.
 def get_model(parameters=None):
-    """Prepare a mixed or layered model from Parameters or a flat parameter mapping.
-
-    Pass n_layers and K_z (m²/s) in the mapping. A previously prepared backend
-    is returned directly, allowing repeated calls to reuse its diffusion operators.
-    """
+    """Prepare the mixed SIMP model; old one-box metadata is tolerated."""
     from model.backend import MixedBackend, get_backend
-    if isinstance(parameters, (Parameters, type(None))):
-        return MixedBackend(parameters or Parameters())
-    if isinstance(parameters, Mapping):
-        values = dict(parameters)
-        layers = values.pop('n_layers', 1)
-        diffusivity = values.pop('K_z', 1e-4)
-        return get_backend(Parameters.from_mapping(values), layers, diffusivity)
-    from model.layered import LayeredBackend
-    if isinstance(parameters, (MixedBackend, LayeredBackend)):
-        return parameters
-    raise TypeError('Expected Parameters, a parameter mapping, or a SIMP backend')
+    if isinstance(parameters, (Parameters,type(None))):return MixedBackend(parameters or Parameters())
+    if isinstance(parameters,Mapping):
+        values=dict(parameters); layers=values.pop('n_layers',1); kz=values.pop('K_z',1e-4)
+        return get_backend(Parameters.from_mapping(values),layers,kz)
+    if isinstance(parameters,MixedBackend):return parameters
+    raise TypeError('Expected Parameters, a parameter mapping or a mixed SIMP backend')
 
 
 @dataclass(frozen=True)
 class StateVectors:
-    """Areal (M,S,P,D,N), physical (M,S,P layers,D layers,N layers), and ODE coordinates."""
+    """Areal (M,S,P,D,N), physical (M,S,P,D,N), and ODE coordinates."""
     areal: np.ndarray
     layered: np.ndarray
     state: np.ndarray
 
 
-def get_state_vectors(parameters, state):
-    """Return all three representations; physical profiles include bottom DIN and zero inactive D."""
-    b = get_model(parameters)
-    y = np.asarray(state, dtype=float)
-    if y.shape != (b.n,) or not np.isfinite(y).all():
-        raise ValueError(f'Expected {b.n} finite independent state entries')
-    if hasattr(b, 'L'):
-        M,S,P,D,N = b.unpack(y)
-        h = b.h
-    else:
-        M,S = y[:2]
-        P = y[2:3]
-        D = y[3:4] if b.p.tau_D else np.zeros(1)
-        N = nutrient_inventory(M,P,b.p)-D
-        h = b.p.H
-    return StateVectors(np.array([M,S,h*P.sum(),h*D.sum(),h*N.sum()]), np.r_[M,S,P,D,N], y.copy())
+def get_state_vectors(parameters,state):
+    """Areal inventories, one-box physical values, and native ODE state."""
+    b=get_model(parameters); y=np.asarray(state,float); p=b.p
+    if y.shape!=(b.n,) or not np.isfinite(y).all():raise ValueError(f'Expected {b.n} finite state entries')
+    M,S,P=y[:3];D=y[3] if p.tau_D else 0.;N=nutrient_inventory(M,P,p)-D
+    # Keep the old .layered field as a compatibility alias for one-box data.
+    return StateVectors(np.array([M,S,p.H*P,p.H*D,p.H*N]),np.array([M,S,P,D,N]),y.copy())
 
 
 @dataclass(frozen=True)
@@ -652,7 +628,7 @@ def get_equilibria(parameters=None, **options):
     """Discover isolated feasible roots. Return one EquilibriumOutput per root, including unstable roots.
 
     Repeated community names denote distinct roots. grid_points and refinement_levels
-    control discovery. The layered search also takes search_mode ('fast', 'thorough', 'legacy').
+    control finite discovery. Mixed search modes are fast, thorough and legacy.
     """
     b = get_model(parameters)
     return tuple(EquilibriumOutput(e.community,get_state_vectors(b,e.biomass),e.stability,
@@ -660,10 +636,8 @@ def get_equilibria(parameters=None, **options):
                  for e in b.solve_equilibria(**options))
 
 
-def _community(b, y):
-    """Identify exact resident groups; a partly populated P profile is resident."""
-    P = y[b.P] if hasattr(b, 'L') else y[2]
-    return ''.join(c for c,active in zip('MSP',(y[0]!=0,y[1]!=0,np.any(P!=0))) if active) or '0'
+def _community(b,y):
+    return ''.join(c for c,v in zip('MSP',y[:3]) if v!=0) or '0'
 
 
 def _spectrum(matrix):
@@ -674,138 +648,30 @@ def _spectrum(matrix):
     return np.linalg.eigvals(matrix).astype(complex)
 
 
-def get_eigenvalues(parameters=None, state=None, *, resident_only=False, matrix=None, **search_options):
-    """Return the full fixed-inventory spectrum (per day) at one native state.
-
-    Without a state, return a tuple of spectra in get_equilibria order. With
-    resident_only=True, omit absent producer directions and retain dynamic pools.
-    A supplied matrix reuses a full ODE Jacobian already available to the caller.
-    Eigenvalue order carries no meaning. An arbitrary state's spectrum is instantaneous.
-    """
-    if matrix is not None:
-        J=np.asarray(matrix)
-        if state is None or J.shape!=(len(state),len(state)) or not np.isfinite(J).all() or search_options:
-            raise ValueError('Supply a finite square dynamical matrix matching the state')
-        if not resident_only:
-            return _spectrum(J)
-        b=get_model(parameters)
-        if b.n!=len(state): raise ValueError('Resident projection requires matching layer settings')
-        y=np.asarray(state)
-        keep=np.ones(b.n,dtype=bool); keep[:2]=y[:2]!=0
-        phy=b.P if hasattr(b,'L') else slice(2,3)
-        keep[phy]=np.any(y[phy]!=0)
-        return _spectrum(J[np.ix_(keep,keep)])
-    b = get_model(parameters)
+def get_eigenvalues(parameters=None,state=None,*,resident_only=False,matrix=None,**search_options):
+    """Full fixed-inventory mixed ODE spectrum, or exact resident block."""
     if state is None:
-        roots = get_equilibria(b, **search_options)
-        if resident_only:
-            return tuple(get_eigenvalues(b,e.vectors.state,resident_only=True) for e in roots)
+        if matrix is not None:raise ValueError('A matrix requires a state')
+        b=get_model(parameters); roots=get_equilibria(b,**search_options)
+        if resident_only:return tuple(get_eigenvalues(b,e.biomass,resident_only=True) for e in roots)
         return tuple(np.asarray(e.stability.eigenvalues) for e in roots)
-    if search_options:
-        raise TypeError('Search options apply only when discovering equilibria')
-    y = np.asarray(state, dtype=float)
-    if y.shape != (b.n,) or not np.isfinite(y).all():
-        raise ValueError(f'Expected {b.n} finite independent state entries')
-    p = b.p
-    face = _community(b,y)
-    layers = hasattr(b,'L')
-    pf = b.P if layers else slice(2,3)
-    keep = np.ones(b.n,dtype=bool)
-    modes = []
-    # With neither N-consuming producer present, D and DIN perturbations
-    # diffuse independently up to triangular forcing; the mean DIN is constrained.
-    if 'M' not in face and 'P' not in face:
-        if layers:
-            M,S,P,D,N = b.unpack(y)
-            GM,GS,GP = b.rates(M,S,P,N,D=D)
-            local = GP-phyto_loss(0.,p)
-            diffusion = -4*b.a*np.sin(np.arange(b.L)*np.pi/(2*b.L))**2
-            modes.extend(diffusion[1:])
-            if p.tau_D:
-                modes.extend(diffusion-1/p.tau_D)
-            if not resident_only:
-                from scipy.linalg import eigvalsh_tridiagonal
-                modes.extend(eigvalsh_tridiagonal(b.A.diagonal()+local,b.A.diagonal(1)))
-                modes.append(GM-p.m_M-grazing(S,p))
-            IS = b.light(M,S,P,D)[2]
-        else:
-            S = y[1]
-            light,N = resources(y,p)
-            IS = light[1]
-            if p.tau_D:
-                modes.append(-1/p.tau_D)
-            if not resident_only:
-                GM,_,GP = production_expressions(light,N,p)
-                modes.extend((GM-p.m_M-grazing(S,p),GP-phyto_loss(0.,p)))
-        if 'S' in face or not resident_only:
-            modes.append(light_limited_rate(p.mu_S,IS,p.K_I_S)-p.m_S
-                         -S*p.mu_S*p.k_S*p.K_I_S*IS/(p.K_I_S+IS)**2)
-        return np.asarray(modes,dtype=complex)
-
-    if not layers and not p.tau_D and len(face)==1:
-        # A monoculture has three scalar blocks. Only the resident per-capita
-        # derivative in its own coordinate enters the dynamic diagonal.
-        light,N=resources(y,p)
-        rates=np.asarray(production_expressions(light,N,p))-background_losses(p)-np.asarray(interaction_losses(*y,p))
-        i='MSP'.index(face)
-        ki=(p.K_I_M,p.K_I_S,p.K_I_P)[i]
-        kn=(p.K_N_M,1.,p.K_N_P)[i]
-        L=light_factor(light[i],ki)
-        dlog=(-p.k_M/2,-p.k_S,-p.H*p.k_P/2)[i]
-        mu=(p.mu_M,p.mu_S,p.mu_P)[i]
-        slope=mu*L*(1-L)*dlog*(1. if i==1 else nutrient_factor(N,kn))
-        if i!=1:
-            slope-=mu*L*kn/(kn+N)**2*(1/p.H if i==0 else 1.)
-        if i==2: slope-=grazing_P_derivative(p)
-        rates[i]+=y[i]*slope
-        return np.asarray(rates[i:i+1] if resident_only else rates,dtype=complex)
-
-    J = b.jacobian(y)
-    if layers and 'M' not in face:
-        # On M=0, W_i=N_i+P_i+D_i follows pure diffusion. With fixed
-        # inventory, W has L-1 modes; S is downstream of the plankton.
-        idx=np.arange(b.P.start,b.D.stop)
-        block=J[np.ix_(idx,idx)].copy()
-        coupling=J[idx,b.N]
-        block[:,:b.L-1]-=coupling
-        if p.tau_D: block[:,b.L:2*b.L-1]-=coupling
-        modes.extend(_spectrum(block))
-        modes.extend(-4*b.a*np.sin(np.arange(1,b.L)*np.pi/(2*b.L))**2)
-        if not resident_only: modes.append(J[0,0])
-        if 'S' in face or not resident_only: modes.append(J[1,1])
-        return np.asarray(modes,dtype=complex)
-    if face=='MSP' and p.g_M:
-        return _spectrum(J)
-    for i,c in enumerate('MS'):
-        # If M is absent, S cannot feed back on resident producers or D.
-        # With g_M=0 this triangular structure also holds when M is present.
-        downstream = c=='S' and ('M' not in face or p.g_M==0)
-        if c not in face or downstream:
-            keep[i] = False
-            if c in face or not resident_only:
-                modes.append(J[i,i])
-    if 'P' not in face:
-        keep[pf] = False
-        if not resident_only:
-            if layers:
-                from scipy.linalg import eigvalsh_tridiagonal
-                block = J[pf,pf]
-                modes.extend(eigvalsh_tridiagonal(block.diagonal(),block.diagonal(1)))
-            else:
-                modes.append(J[2,2])
-    modes.extend(_spectrum(J[np.ix_(keep,keep)]))
-    return np.asarray(modes,dtype=complex)
+    if search_options:raise TypeError('Search options apply only to equilibrium discovery')
+    y=np.asarray(state,float)
+    if matrix is None:
+        b=get_model(parameters); J=b.jacobian(y)
+    else:
+        J=np.asarray(matrix)
+    if y.ndim!=1 or len(y) not in (3,4) or J.shape!=(len(y),len(y)) or not np.isfinite(J).all():raise ValueError('Invalid mixed state/Jacobian')
+    if resident_only:
+        keep=np.r_[y[:3]!=0,np.ones(len(y)-3,dtype=bool)]
+        J=J[np.ix_(keep,keep)]
+    return _spectrum(J)
 
 
-def get_invasion_rates(parameters, state):
-    """Return missing-species growth rates (per day), keyed by M, S, P; use at a resident equilibrium.
-
-    For layered P the rate is the largest eigenvalue of its rare-population diffusion
-    and growth operator. For a time-varying resident use transverse Floquet multipliers.
-    """
-    b = get_model(parameters)
-    y = get_state_vectors(b,state).state
-    return {c:float(v) for c,v in zip('MSP', b.invasion(y,_community(b,y))) if v is not None}
+def get_invasion_rates(parameters,state):
+    """Exact absent-species per-capita rates in the mixed box."""
+    b=get_model(parameters);y=get_state_vectors(b,state).state
+    return {c:float(v) for c,v in zip('MSP',b.invasion(y,_community(b,y))) if v is not None}
 
 
 
@@ -813,38 +679,20 @@ def get_invasion_rates(parameters, state):
 S_INVASION_INDEPENDENT = frozenset(('g_M', 'K_G_S', 'gamma', 'beta', 'k_S'))
 
 
-def get_invasion_face_eigenvalues(parameters, state, *, invader='S', matrix=None):
-    """Fixed-inventory spectrum excluding only the absent invader's directions.
-
-    Other missing producers and all dynamic pools must remain. Unlike
-    get_eigenvalues(resident_only=True), this tests attraction on the entire
-    invader-free face. A supplied Jacobian avoids recomputing it.
-    """
-    if invader not in ('M','S','P'):
-        raise ValueError('Unknown invader')
-    y = np.asarray(state, dtype=float)
-    if matrix is None or invader=='P':
-        b = get_model(parameters)
-        y = get_state_vectors(b,y).state
-    J = np.asarray(b.jacobian(y) if matrix is None else matrix)
-    if J.shape!=(len(y),len(y)) or not np.isfinite(J).all():
-        raise ValueError('Expected a finite fixed-inventory Jacobian')
-    coordinate = (b.P if hasattr(b,'L') else slice(2,3)) if invader=='P' else 'MS'.index(invader)
-    if np.any(y[coordinate]!=0):
-        raise ValueError('Choose an absent producer')
-    keep = np.ones(len(y),dtype=bool)
-    keep[coordinate] = False
-    return _spectrum(J[np.ix_(keep,keep)])
+def get_invasion_face_eigenvalues(parameters,state,*,invader='S',matrix=None):
+    """Spectrum excluding only the requested absent invader direction."""
+    if invader not in 'MSP' or len(invader)!=1:raise ValueError('Unknown invader')
+    b=get_model(parameters);y=get_state_vectors(b,state).state; i='MSP'.index(invader)
+    if y[i]!=0:raise ValueError('Choose an absent producer')
+    J=np.asarray(b.jacobian(y) if matrix is None else matrix)
+    if J.shape!=(len(y),len(y)) or not np.isfinite(J).all():raise ValueError('Invalid Jacobian')
+    keep=np.arange(len(y))!=i;return _spectrum(J[np.ix_(keep,keep)])
 
 
-def _invasion_parameter_model(b, parameter, value):
-    """Change one continuous parameter while preserving the original backend."""
-    from dataclasses import asdict
-    values = asdict(b.p)
-    if hasattr(b,'L'):
-        values.update(n_layers=b.L,K_z=b.settings.K_z)
-    values[parameter] = float(value)
-    return get_model(values)
+def _invasion_parameter_model(b,parameter,value):
+    from dataclasses import replace
+    if parameter not in b.p.__dataclass_fields__:raise ValueError('Choose an active mixed-model parameter')
+    return get_model(replace(b.p,**{parameter:float(value)}))
 
 
 def _mixed_seagrass_nitrogen_events(b, upper, grid_points):
@@ -935,10 +783,10 @@ def get_invasion_thresholds(parameters=None, parameter='N_wc', bounds=None, *,
                             invader='S', seeds=(), grid_points=129, search_mode='fast'):
     """Find feasible branch-specific neutral invasion events in bounds.
 
-    Accepts Parameters, a flat parameter mapping, or a prepared mixed/layered
+    Accepts Parameters, a flat parameter mapping, or a prepared mixed
     backend, just like get_eigenvalues(). Bounds constrain the event solve,
     not a nutrient sweep. For mixed S/N_wc, use direct biomass-space
-    reduction (including DON). S/m_SM is analytically invertible on every
+    reduction (including DON). S/m_SM is analytically invertible on the mixed
     backend. Other cases use the shared augmented equilibrium/event residual
     from optional (parameter, community, native state) seeds or endpoint roots.
 
@@ -956,10 +804,9 @@ def get_invasion_thresholds(parameters=None, parameter='N_wc', bounds=None, *,
     lo,hi=map(float,bounds)
     if not np.isfinite([lo,hi]).all() or not 0<=lo<hi:raise ValueError('Invalid threshold bounds')
     if int(grid_points)!=grid_points or grid_points<3:raise ValueError('Require at least three root discovery points')
-    if parameter not in (*b.p.__dataclass_fields__,'K_z') or parameter in ('gamma','beta'):
+    if parameter not in b.p.__dataclass_fields__ or parameter in ('gamma','beta'):
         raise ValueError('Choose a continuous model parameter')
     left,right=(_invasion_parameter_model(b,parameter,x) for x in (lo,hi))
-    if parameter=='K_z' and not hasattr(b,'L'):return ()
     if invader=='S' and parameter in S_INVASION_INDEPENDENT:return ()
     mode=equilibrium_search_mode(search_mode)
     results=[]
@@ -981,7 +828,7 @@ def get_invasion_thresholds(parameters=None, parameter='N_wc', bounds=None, *,
             results.append(dict(value=float(x),community=face,state=y.copy(),rate=float(rate),
                 face_max=float(np.max(eig.real)) if eig.size else -math.inf,method=method))
         except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError,KeyError):return
-    if invader=='S' and parameter=='N_wc' and not hasattr(b,'L'):
+    if invader=='S' and parameter=='N_wc':
         candidates=_mixed_seagrass_nitrogen_events(b,hi,int(grid_points))
         if candidates is not None:
             for x,face,y in candidates:accept(x,face,y,'mixed_reduction')
@@ -1038,15 +885,14 @@ def get_persistence_thresholds(parameters, parameter, bounds, *, seeds,
     the reduced resident balance plus a full-spectrum stability or minimum-S
     event. Full spectrum includes missing-species invasion modes, fold and
     Hopf modes. The caller must validate aggregate persistence on both sides.
-    No independent equations or layer-specific residuals are duplicated.
+    No independent equations are duplicated.
     """
     from scipy.optimize import least_squares
     b=get_model(parameters); lo,hi=map(float,bounds)
     if not np.isfinite([lo,hi,min_seagrass]).all() or not 0<=lo<hi or min_seagrass<0:
         raise ValueError('Invalid event interval or minimum S')
-    if parameter not in (*b.p.__dataclass_fields__,'K_z') or parameter in ('gamma','beta'):
+    if parameter not in b.p.__dataclass_fields__ or parameter in ('gamma','beta'):
         raise ValueError('Choose a continuous model parameter')
-    if parameter=='K_z' and not hasattr(b,'L'):return ()
     _invasion_parameter_model(b,parameter,lo);_invasion_parameter_model(b,parameter,hi)
     results=[]
     # Prefer stable seeds near the transition; callers supply only nearby roots.
@@ -1106,88 +952,48 @@ def get_persistence(parameters, state=None, *, eigenvalue_tol=1e-8, ode_tol=1e-8
                 invasion=get_invasion_rates(b,y),full=classify_stability(y,b,eigenvalue_tol=eigenvalue_tol))
 
 
-def get_branch_coordinates(parameters, community, state, *, explicit_macro=True):
-    """Extract native-unit continuation coordinates for a named face from an ODE state.
+def get_branch_coordinates(parameters,community,state,*,explicit_macro=True):
+    """Native reduced coordinates: M when required, then P when resident."""
+    b=get_model(parameters);y=get_state_vectors(b,state).state
+    if community not in ('0','M','S','P','MS','MP','SP','MSP'):raise ValueError('Unknown resident community')
+    eliminate=explicit_macro and _eliminate_macro(b,community)
+    return np.r_[y[:1] if 'M' in community and not eliminate else [],y[2:3] if 'P' in community else []]
 
-    Order is resident M followed by P layer(s), omitting M when its mixed-box
-    P-balance inversion is explicit. S, organic N and all DIN are reconstructed.
+
+def _eliminate_macro(b,face):
+    p=b.p
+    return ('M' in face and 'P' in face and (p.tau_D==0 or
+        (p.k_D==0 and ('S' not in face or p.g_M==0 or p.k_M==0))))
+
+
+def get_branch_residual(parameters,community,coordinates,*,explicit_macro=True):
+    """Square mixed resident residual, reconstructing S, D and N algebraically.
+
+    M is also eliminated when the P balance has an explicit inversion. Keep
+    explicit_macro=False when an axis changes the valid elimination chart.
     """
-    b = get_model(parameters)
-    y = get_state_vectors(b,state).state
-    if community not in ('0','M','S','P','MS','MP','SP','MSP'):
-        raise ValueError('Unknown resident community')
-    eliminate = explicit_macro and _eliminate_macro(b,community)
-    P = y[b.P] if hasattr(b,'L') else y[2:3]
-    return np.r_[y[:1] if 'M' in community and not eliminate else [], P if 'P' in community else []]
-
-
-def _eliminate_macro(b, face):
-    """Test whether P balance and inventory give a single explicit mixed M(P)."""
-    return (not hasattr(b,'L') and 'M' in face and 'P' in face and
-            (b.p.tau_D==0 or (b.p.k_D==0 and ('S' not in face or b.p.g_M==0 or b.p.k_M==0))))
-
-
-def get_branch_residual(parameters, community, coordinates, *, explicit_macro=True):
-    """Return (square resident residual in per-day units, reconstructed independent state).
-
-    Set explicit_macro=False to keep M as a coordinate while crossing a change
-    of algebraic chart (for example k_D=0). For fixed community use F(x,parameter)=0 for a curve in one parameter, or
-    add an event condition in two parameters. Use the same coordinate chart
-    across a continuation step. Invalid light inversions or zero resident P are rejected.
-    """
-    b = get_model(parameters)
-    p = b.p
-    if community not in ('0','M','S','P','MS','MP','SP','MSP'):
-        raise ValueError('Unknown resident community')
-    layers = hasattr(b,'L')
-    L = b.L if layers else 1
-    eliminate = explicit_macro and _eliminate_macro(b,community)
-    use_M = 'M' in community and not eliminate
-    use_P = 'P' in community
-    x = np.asarray(coordinates,dtype=float)
-    if x.shape != (int(use_M)+L*use_P,) or not np.isfinite(x).all():
-        raise ValueError('Incorrect or nonfinite continuation coordinates for this face')
-    M = x[0] if use_M else 0.
-    P = x[-L:] if use_P else np.zeros(L)
-    if use_P and np.min(P)<=0:
-        raise ValueError('Positive P coordinates required on a resident P branch')
+    p=get_model(parameters).p
+    if community not in ('0','M','S','P','MS','MP','SP','MSP'):raise ValueError('Unknown resident community')
+    eliminate=explicit_macro and _eliminate_macro(get_model(p),community)
+    use_M='M' in community and not eliminate;use_P='P' in community
+    x=np.asarray(coordinates,float)
+    if x.shape!=(int(use_M)+int(use_P),) or not np.isfinite(x).all():raise ValueError('Invalid reduced coordinates')
+    M=float(x[0]) if use_M else 0.;P=float(x[-1]) if use_P else 0.
+    if use_P and P<=0:raise ValueError('Positive P coordinate required')
     if eliminate:
-        cap = phyto_capacity(P[0],p,np.exp)
-        loss = phyto_loss(P[0],p)
-        if cap<=loss:
-            raise ValueError('P balance requires attainable net production')
-        required = phyto_required_nitrogen(loss,cap,p)
-        R = macroalgae_from_nitrogen(P[0],required+p.tau_D*P[0]*loss,p)
-        lm = p.m_M
+        cap=phyto_capacity(P,p,np.exp);loss=phyto_loss(P,p)
+        if cap<=loss:raise ValueError('P balance requires attainable net production')
+        N=phyto_required_nitrogen(loss,cap,p)
+        R=macroalgae_from_nitrogen(P,N+p.tau_D*P*loss,p);lm=p.m_M
         if p.tau_D and 'S' in community and p.g_M and p.k_M==0:
-            IM = resource_expressions(0.,0.,P[0],p,np.exp)[0][0]
-            lm = production_rate(p.mu_M,IM,p.K_I_M,required,p.K_N_M)
-        M = R/(1+p.tau_D*lm)
-    S = seagrass_biomass(M,P.mean(),p) if 'S' in community else 0.
-    if 'S' in community and p.tau_D and p.k_D and np.isfinite(S):
-        S = shaded_seagrass(S,M,np.mean(P*phyto_loss(P,p)),p)
-        if S<=0:
-            raise ValueError('No positive shaded S on this branch')
-    if not np.isfinite(S):
-        raise ValueError('S light balance has no finite biomass on this chart')
-    if layers:
-        source = P*phyto_loss(P,p)
-        source[-1] += M*(p.m_M+grazing(S,p))/b.h
-        D = b.green@source if p.tau_D else np.zeros(L)
-        N = (p.N_wc-M)/p.H-P-D
-        y = b.pack(M,S,P,D,N)
-        GM,_,GP = b.rates(M,S,P,N,D=D)
-        fp = GP-phyto_loss(P,p)+(b.A@P)/P if use_P else []
-    else:
-        D = p.tau_D*detritus_source(M,S,P[0],p)
-        if eliminate and p.tau_D:
-            D = p.tau_D*(M*lm/p.H+P[0]*loss)
-        y = np.r_[M,S,P,D] if p.tau_D else np.r_[M,S,P]
-        light,N = resources(y,p)
-        GM,_,GP = production_expressions(light,N,p)
-        fp = [GP-phyto_loss(P[0],p)] if use_P and not eliminate else []
-    fm = [GM-p.m_M-grazing(S,p)] if 'M' in community else []
-    return np.r_[fm,fp], y
+            IM=resource_expressions(0.,0.,P,p,np.exp)[0][0]
+            lm=production_rate(p.mu_M,IM,p.K_I_M,N,p.K_N_M)
+        M=R/(1+p.tau_D*lm)
+    y=_mixed_reconstruct(M,P,community,p,strict=True)
+    if eliminate and p.tau_D:y[3]=p.tau_D*(M*lm/p.H+P*loss)
+    light,N=resources(y,p);GM,_,GP=production_expressions(light,N,p)
+    return np.r_[[GM-p.m_M-grazing(y[1],p)] if 'M' in community else [],
+                 [GP-phyto_loss(P,p)] if use_P and not eliminate else []],y
 
 
 def shaded_seagrass(unshaded, M, mean_P_loss, p):
@@ -1243,48 +1049,19 @@ def get_event_residual(parameters, community, coordinates, event, *, target=0j, 
     return np.r_[r,value]
 
 
-def get_orbit_exclusion(parameters, community='MSP', *, margin=1e-10):
-    """Return a sufficient reason excluding a nonconstant cycle on this exact face, or None.
-
-    Planar exclusions apply to the mixed box. Bounds use the full accessible
-    inventory; layered P uses an upper comparison diffusion-growth operator.
-    None signifies an open question, irrespective of how many equilibria were found.
-    """
-    b = get_model(parameters)
-    p = b.p
-    if community not in ('0','M','S','P','MS','MP','SP','MSP'):
-        raise ValueError('Unknown resident community')
-    if not np.isfinite(margin) or margin<0:
-        raise ValueError('margin must be finite and nonnegative')
-    if community in ('0','S'):
-        return 'Organic N decays, DIN mixes, and seagrass alone is scalar.'
-    if p.N_wc==0:
-        return 'Zero inventory excludes resident macroalgae and phytoplankton.'
-    if hasattr(b,'L'):
-        from scipy.linalg import eigvalsh_tridiagonal
-        # A periodic local DIN need not obey the equilibrium uniform-total identity.
-        C = p.N_wc/b.h
-        I,IM,IS = b.light(0.,0.,np.zeros(b.L))
-        upper = [production_rate(p.mu_M,IM,p.K_I_M,C,p.K_N_M)-p.m_M,
-                 light_limited_rate(p.mu_S,IS,p.K_I_S)-p.m_S]
-        if 'P' in community:
-            u = production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
-            upper.append(eigvalsh_tridiagonal(b.A.diagonal()+u,b.A.diagonal(1),
-                         select='i',select_range=(b.L-1,b.L-1))[0])
-    else:
-        upper = growth_upper_bounds(p,np.exp)
-    for c,rate in zip('MSP',upper):
-        if c in community and rate < -margin:
-            return f'{c} has a strictly negative upper growth bound.'
-    if hasattr(b,'L'):
-        return None
-    if community in ('M','P','SP'):
-        return 'A scalar producer or its producer–detritus plane excludes a periodic driver.'
+def get_orbit_exclusion(parameters,community='MSP',*,margin=1e-10):
+    """Sufficient exclusions on exact mixed faces; None means unresolved."""
+    p=get_model(parameters).p
+    if community not in ('0','M','S','P','MS','MP','SP','MSP'):raise ValueError('Unknown resident community')
+    if not np.isfinite(margin) or margin<0:raise ValueError('Invalid margin')
+    if community in ('0','S'):return 'Organic N decays and seagrass alone is scalar.'
+    if p.N_wc==0:return 'Zero inventory excludes M and P.'
+    for c,rate in zip('MSP',growth_upper_bounds(p,np.exp)):
+        if c in community and rate < -margin:return f'{c} has a strictly negative upper growth bound.'
+    if community in ('M','P','SP'):return 'Scalar producer or producer–detritus plane excludes a periodic driver.'
     if not p.tau_D:
-        if community!='MSP':
-            return 'The mixed two-producer face is competitive or triangular.'
-        if p.g_M==0 or (p.k_M==p.k_P==p.m_SM==0):
-            return 'Seagrass coupling is one-way; the mixed M–P plane excludes a periodic driver.'
+        if community!='MSP':return 'Mixed two-producer face is competitive or triangular.'
+        if p.g_M==0 or (p.k_M==p.k_P==p.m_SM==0):return 'One-way S coupling; mixed M–P plane excludes a periodic driver.'
     return None
 
 
@@ -1317,7 +1094,7 @@ def get_orbits(parameters=None, *, broad=False, wall_seconds=None, equilibria=No
     return search_orbits(b,roots,broad=broad,wall_seconds=wall_seconds)
 
 def get_rhs(parameters, state, t=0.):
-    """Return all native time derivatives, including mixing and dynamic organic N.
+    """Return all native time derivatives, including dynamic organic N.
 
     For repeated integration prepare b=get_model(parameters) and pass b.rhs
     directly to solve_ivp so the light and diffusion setup is reused.
@@ -1330,223 +1107,507 @@ def get_jacobian(parameters, state):
     return get_model(parameters).jacobian(state)
 
 
-def get_light_budget(parameters, state):
-    """Return optical depths by source and irradiance at M, S and each P midpoint.
+def get_light_budget(parameters,state):
+    """Mixed optical budget in M, S and midpoint P order."""
+    b=get_model(parameters);p=b.p;y=get_state_vectors(b,state).state
+    M,S,P=y[:3];D=y[3] if p.tau_D else 0.;w=np.array([1.,1.,.5])
+    terms=dict(background=w*p.H*p.kw,phytoplankton=w*p.H*p.k_P*P,
+        detritus=w*p.H*p.k_D*D,macroalgae=np.array([p.k_M*M/2,p.k_M*M,0.]),
+        seagrass=np.array([0.,p.k_S*S,0.]))
+    total=sum(terms.values());return dict(receivers=('M','S','P1'),**terms,total=total,irradiance=p.I_0*np.exp(-total))
 
-    Arrays follow the receiver labels. The detritus contribution is independently
-    available even when it is zero. total is dimensionless optical depth and
-    irradiance has the same units as I_0.
-    """
-    b=get_model(parameters)
-    p=b.p
-    v=get_state_vectors(b,state)
-    L=getattr(b,'L',1)
-    M,S=v.areal[:2]
-    P,D,_=v.layered[2:].reshape(3,L)
-    h=p.H/L
-    def column(local):
-        """Integrate layer optical depths to the bed and each layer midpoint."""
-        return np.r_[local.sum(),local.sum(),np.cumsum(local)-local/2]
-    terms=dict(background=column(np.full(L,h*p.kw)),phytoplankton=column(h*p.k_P*P),
-               detritus=column(h*p.k_D*D),macroalgae=np.r_[p.k_M*M/2,p.k_M*M,np.zeros(L)],
-               seagrass=np.r_[0.,p.k_S*S,np.zeros(L)])
-    total=sum(terms.values())
-    return dict(receivers=('M','S',*(f'P{i+1}' for i in range(L))),**terms,
-                total=total,irradiance=p.I_0*np.exp(-total))
-
-# Surface-coordinate equilibrium reduction (no change to the dynamical RHS).
-SURFACE_SOLVER_VERSION = 'surface-shooting-v1'
+# Mixed equilibrium search options.
 
 
 def equilibrium_search_mode(value):
-    """Normalize current UI choices and old saved job settings."""
-    modes={'standard':'fast','fast':'fast','high':'thorough','thorough':'thorough',
-           'certified':'certified','legacy':'legacy'}
-    try: return modes[str(value).lower()]
-    except KeyError: raise ValueError(f'Unknown equilibrium search mode: {value}') from None
+    """Legacy names retain their meaning; removed certification cannot be silently downgraded."""
+    modes={'standard':'fast','fast':'fast','high':'thorough','thorough':'thorough','legacy':'legacy'}
+    if str(value).lower()=='certified':raise ValueError('Layer-based certification was archived; select Fast or Thorough')
+    try:return modes[str(value).lower()]
+    except KeyError:raise ValueError(f'Unknown equilibrium search mode: {value}') from None
 
 
-def surface_profile(p,L,h,a,M,P1,D1=0.,*,normalized=False,with_P=True):
-    """Top-to-bottom shooting, including no-flux surface and midpoint light.
-
-    Return P,D,N, bottom P flux balance, and bottom D balance BEFORE benthic
-    recycling. The normalized P recurrence remains meaningful at P1=0.
-    No clipping of physical equations; an invalid shot is rejected.
-    """
-    C=(p.N_wc-M)/p.H; P=[]; D=[]; N=[]; optical=0.
-    u0=u=1. if with_P else 0.; d0=d=D1 if p.tau_D else 0.
-    for i in range(L):
-        x=P1*u; n=C-x-d
-        if not np.isfinite([x,d,n,u]).all() or min(x,d,n)<-1e-12*max(1.,C):
-            raise ValueError('Nonphysical shooting trajectory')
-        n=max(0.,n)  # roundoff only at the physical boundary
-        opt=h*(p.kw+p.k_P*x+p.k_D*d)
-        I=p.I_0*np.exp(-optical-opt/2); optical+=opt
-        loss=phyto_loss(x,p); r=production_rate(p.mu_P,I,p.K_I_P,n,p.K_N_P)-loss
-        P.append(x); D.append(d); N.append(n)
-        fp=a*(u0-u)+u*r
-        fd=a*(d0-d)+x*loss-d/p.tau_D if p.tau_D else 0.
-        if i<L-1:
-            u0,u=u,u-fp/a
-            if p.tau_D: d0,d=d,d-fd/a
-    return np.array(P),np.array(D),np.array(N),float(fp if normalized else P1*fp),float(fd)
 
 
-def surface_residual(backend, M, P1, D1=0., *, with_M=True, with_S=False, with_P=True):
-    """Exact low-dimensional shooting residual and reconstructed profile.
-
-    P-free faces use no P balance. D balance contains the benthic loss source
-    only in the bottom layer. S is eliminated from the actual column light.
-    """
-    b=backend; p=b.p
-    P,D,N,fp,fd=surface_profile(p,b.L,b.h,b.a,M,P1,D1,normalized=True,with_P=with_P)
-    if not with_P: P=np.zeros(b.L)
-    _,IM,_=b.light(M,0.,P,D)
-    loss=seagrass_loss(M,p); S=0.
-    if with_S and 0<loss<p.mu_S and p.I_0>0:
-        raw=(np.log(p.I_0*(p.mu_S-loss)/(p.K_I_S*loss))-b.h*np.sum(p.kw+p.k_P*P+p.k_D*D)-p.k_M*M)/p.k_S
-        S=max(0.,float(raw))
-    LM=p.m_M+grazing(S,p)
-    fm=production_rate(p.mu_M,IM,p.K_I_M,N[-1],p.K_N_M)-LM
-    residual=[]
-    if with_P: residual.append(fp)
-    if p.tau_D: residual.append(fd+M*LM/b.h)
-    if with_M: residual.append(fm)
-    return np.array(residual),P,D,N,S
 
 
-def unique_phyto_profile(backend,M,*,hint=None):
-    """No-DON positive P profile at fixed M; scalar shooting first.
-
-    The ordered-light Wronskian argument gives at most one positive profile.
-    A finite-volume solve is used if forward shooting is ill-conditioned.
-    Returns zero only when the empty-profile invasion operator is nonpositive.
-    """
-    from scipy.linalg import eigvalsh_tridiagonal
-    from scipy.optimize import least_squares
-    b=backend; p=b.p; L=b.L; C=(p.N_wc-M)/p.H
-    if p.tau_D: raise ValueError('Uniqueness argument requires no DON')
-    if C<=0: return np.zeros(L)
-    I,_,_=b.light(0.,0.,np.zeros(L)); r=production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
-    invasion=float(eigvalsh_tridiagonal(b.A.diagonal()+r,np.full(L-1,b.a),select='i',select_range=(L-1,L-1))[0])
-    if invasion<=0: return np.zeros(L)
-    def shot(x,return_profile=False):
-        u0=u=1.; opt=0.; profile=[]
-        for i in range(L):
-            y=x*u
-            if u<=0: return -1. if not return_profile else None
-            if y>C: return 1. if not return_profile else None
-            optical=b.h*(p.kw+p.k_P*y); I=p.I_0*np.exp(-opt-optical/2); opt+=optical
-            r=production_rate(p.mu_P,I,p.K_I_P,C-y,p.K_N_P)-phyto_loss(y,p)
-            profile.append(y); f=b.a*(u0-u)+u*r
-            if i<L-1: u0,u=u,u-f/b.a
-            if not np.isfinite(u): return None if return_profile else (1. if u>0 else -1.)
-        return np.array(profile) if return_profile else -f
-    def valid(P):
-        if P is None or min(P)<=0 or max(P)>C: return False
-        _,_,GP=b.rates(M,0.,P,C-P)
-        return np.max(np.abs(GP-phyto_loss(P,p)+(b.A@P)/P))<=2e-9 and np.max(np.abs(P*(GP-phyto_loss(P,p))+b.A@P))<=2e-9
-    try:
-        x=brentq(shot,0.,C,xtol=max(5e-324,1e-14*C),rtol=4*np.finfo(float).eps)
-        P=shot(x,True)
-        if valid(P): return P
-    except (ValueError,ArithmeticError): pass
-    # Stable boundary-value fallback, with analytic profile Jacobian.
-    floor=max(1e-14, C*1e-14); ceil=C*(1-1e-14)
-    if floor>=ceil: raise RuntimeError('Positive P branch too close to extinction')
-    starts=[]
-    if hint is not None: starts.append(np.asarray(hint))
-    starts.extend(C*f*np.exp(-b.depth/p.H) for f in (.1,.5,.9,.01))
-    for q in starts:
-        x=np.log(np.clip(q,floor*1.01,ceil*.999999))
-        fit=least_squares(lambda z:b.profile_residual(z,False,False)[:L] if M==0 else _fixed_m_profile(b,M,z),x,
-            jac=(lambda z:b.profile_residual(z,False,False,True)[:L]) if M==0 else (lambda z:b.profile_residual(np.r_[z,M/p.N_wc],True,False,True)[:L,:L]),
-            bounds=(np.log(floor),np.log(ceil)),xtol=1e-12,ftol=1e-12,gtol=1e-12,max_nfev=120)
-        P=np.exp(fit.x)
-        if valid(P): return P
-    raise RuntimeError('Positive fixed-M P profile unresolved; use full-profile fallback')
 
 
-def _fixed_m_profile(b,M,z):
-    P=np.exp(z); N=(b.p.N_wc-M)/b.p.H-P
-    _,_,GP=b.rates(M,0.,P,N)
-    return GP-phyto_loss(P,b.p)+(b.A@P)/P
 
 
-def surface_candidates(b,mode='fast'):
-    """Find P-resident candidates. Return (candidates, fallback_required).
-
-    No-DON: nested scalar search over M; DON: dimension <=3 with surface
-    coordinates. Candidate acceptance always belongs to the original backend.
-    """
-    from scipy.linalg import eigvalsh_tridiagonal
-    from scipy.optimize import least_squares
-    p=b.p; C=p.N_wc/p.H; out=[]; unresolved=False
-    if C<=0: return out,False
-    I,_,_=b.light(0.,0.,np.zeros(b.L)); r=production_rate(p.mu_P,I,p.K_I_P,C,p.K_N_P)-phyto_loss(0.,p)
-    if eigvalsh_tridiagonal(b.A.diagonal()+r,np.full(b.L-1,b.a),select='i',select_range=(b.L-1,b.L-1))[0]<=0:return out,False
-    if not p.tau_D:
-        cache={}
-        def profile(M):
-            M=float(M)
-            if M not in cache:
-                hint=cache[min(cache,key=lambda q:abs(q-M))] if cache else None
-                cache[M]=unique_phyto_profile(b,M,hint=hint)
-            return cache[M]
-        try:
-            P=profile(0.)
-            if np.min(P)>0:
-                out.extend([('P',0.,P,False),('SP',0.,P,True)])
-                I,_,_=b.light(0.,0.,np.zeros(b.L))
-                def inv(M):
-                    r=production_rate(p.mu_P,I,p.K_I_P,(p.N_wc-M)/p.H,p.K_N_P)-phyto_loss(0.,p)
-                    return float(eigvalsh_tridiagonal(b.A.diagonal()+r,np.full(b.L-1,b.a),select='i',select_range=(b.L-1,b.L-1))[0])
-                upper=brentq(inv,0.,p.N_wc,xtol=1e-12)
-                cache[upper]=np.zeros(b.L)  # exact extinction endpoint of the positive branch
-                for with_S in (False,True):
-                    def f(M):
-                        P=profile(M); S,D,N=b.reconstruct(M,P,with_S)
-                        GM,_,_=b.rates(M,S,P,N,D=D)
-                        return float(GM-p.m_M-grazing(S,p))
-                    for M in scalar_roots(f,0.,upper,grid_points=33 if mode=='fast' else 129,refinement_levels=1,residual_tol=2e-10):
-                        P=profile(M)
-                        if M>0 and min(P)>0: out.append(('MSP' if with_S else 'MP',M,P,with_S))
-        except (ValueError,RuntimeError,ArithmeticError,np.linalg.LinAlgError): unresolved=True
-        return out,unresolved
-    # DON: P1 and D1, plus M on M-resident faces. Bounds use inventory.
-    # Ill-conditioned single shooting cannot replace the established profile
-    # solver; keep it as an independent audit for DON until benchmarked.
-    from dataclasses import replace
-    try:proposals=solve_equilibria(replace(p,k_D=0.),grid_points=65,refinement_levels=0)
-    except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError):proposals=[]
-    for with_M in (False,True):
-        for with_S in ((False,True) if with_M else (False,)):
-            dim=2+int(with_M); label=('M' if with_M else '')+('S' if with_S else '')+'P'
-            def unpack(x): return (p.N_wc*x[0],C*x[1],C*x[2]) if with_M else (0.,C*x[0],C*x[1])
-            def fun(x):
-                try:
-                    r,*_=surface_residual(b,*unpack(x),with_M=with_M,with_S=with_S)
-                    return r/np.r_[1.,max(1.,C),[1.] if with_M else []]
-                except (ValueError,ArithmeticError): return np.full(dim,1e3)
-            starts=[([m,q,d] if with_M else [q,d]) for m in ((.1,.5,.8) if with_M else (0.,)) for q,d in ((.02,.1),(.1,.2),(.35,.25),(.05,.6))]
-            # Uniform mixed-box equilibria provide feasible surface guesses.
-            # Use nonshading mixed proposals even for k_D>0; the actual shooting
-            # residual always evaluates the true k_D and benthic recycling.
-            for e in proposals:
-                if e.community==label:
-                    M,S,P,D=e.biomass
-                    starts.insert(0,[M/p.N_wc,P/C,D/C] if with_M else [P/C,D/C])
-            for x in starts:
-                try:
-                    fit=least_squares(fun,x,bounds=(np.full(dim,1e-12),np.ones(dim)),max_nfev=60 if mode=='fast' else 150,ftol=1e-11,xtol=1e-11,gtol=1e-11)
-                    if np.max(abs(fun(fit.x)))>1e-9: continue
-                    M,P1,D1=unpack(fit.x); _,P,D,N,S=surface_residual(b,M,P1,D1,with_M=with_M,with_S=with_S)
-                    out.append((label,M,P,with_S))
-                    if not with_M: out.append(('SP',M,P,True))
-                except (ValueError,ArithmeticError,np.linalg.LinAlgError): continue
-    return out,True
 
 class EquilibriumSearchResult(list):
     """List-compatible equilibria with per-call, thread-safe coverage metadata."""
     def __init__(self,items=(),*,certification=None,mode='fast'):
         super().__init__(items);self.certification=certification;self.mode=mode
+
+
+def _mixed_reconstruct(M,P,face,p,*,strict):
+    """Reconstruct eliminated pools from existing light and recycling formulas."""
+    S=seagrass_biomass(M,P,p) if 'S' in face else 0.
+    if not np.isfinite(S):
+        if strict:raise ValueError('S light balance has no finite biomass')
+        S=0.
+    if 'S' in face and p.tau_D and p.k_D:
+        S=shaded_seagrass(S,M,P*phyto_loss(P,p),p)
+        if strict and S<=0:raise ValueError('No positive shaded S on this branch')
+    if not strict:S=max(0.,S)
+    D=p.tau_D*detritus_source(M,S,P,p)
+    return np.array([M,S,P,D] if p.tau_D else [M,S,P],float)
+
+
+def _mixed_shaded_equilibria(p,grid_points,refinement_levels,growth_tol,ode_tol,biomass_tol,eigenvalue_tol,search_mode=None):
+    """Mixed-only finite search for optically active DON. 1D faces use scalar
+    roots; MP uses nested monotone P balance; MSP uses a reduced 2D multistart.
+    No diffusion/profile solver, no certification, no altered ecological RHS.
+    """
+    from dataclasses import replace
+    from scipy.optimize import least_squares
+    out=[]
+    def evaluate(M,P,face):
+        y=_mixed_reconstruct(M,P,face,p,strict=False)
+        I,N=resources(y,p)
+        # Continuous discovery extension only; accepted roots use original RHS.
+        growth=np.asarray(production_expressions(I,max(0.,N),p))-background_losses(p)-np.asarray(interaction_losses(M,y[1],P,p))
+        return y,growth
+    def accept(face,y):
+        y=np.asarray(y,float);present=np.array([c in face for c in 'MSP'])
+        if (not np.isfinite(y).all() or np.min(y)<0 or np.any(y[:3][present]<=biomass_tol) or np.any(y[:3][~present]!=0)):return
+        _,N=resources(y,p)
+        if N < -biomass_tol:return
+        growth=_arc_norm(per_capita(y,p)[present]);resid=_arc_norm(rhs(0.,y,p))
+        if growth>growth_tol or resid>ode_tol:return
+        if any(np.allclose(y,e.biomass,rtol=1e-8,atol=biomass_tol) for e in out):return
+        out.append(Equilibrium(face,tuple(y),float(N),classify_stability(y,p,eigenvalue_tol=eigenvalue_tol),resid,growth))
+    accept('0',_mixed_reconstruct(0.,0.,'0',p,strict=False));accept('S',_mixed_reconstruct(0.,0.,'S',p,strict=False))
+    if p.N_wc<=0:return out
+    Mmax=p.N_wc/(1+p.tau_D*p.m_M);Pmax=p.N_wc/p.H
+    def mono(face,i,upper):
+        def f(x):return evaluate(x if i==0 else 0.,x if i==2 else 0.,face)[1][i]
+        if f(0)<=0 or f(upper)>=0:return None
+        return brentq(f,0.,upper,xtol=1e-13,rtol=4*np.finfo(float).eps)
+    m0=mono('M',0,Mmax);p0=mono('P',2,Pmax)
+    if m0 is not None:accept('M',evaluate(m0,0.,'M')[0])
+    if p0 is not None:
+        accept('P',evaluate(0.,p0,'P')[0]);accept('SP',evaluate(0.,p0,'SP')[0])
+    if m0 is not None:
+        for M in scalar_roots(lambda m:evaluate(m,0.,'MS')[1][0],0.,m0,grid_points=grid_points,refinement_levels=refinement_levels):
+            accept('MS',evaluate(M,0.,'MS')[0])
+    if m0 is None or p0 is None:return out
+    # On MP, D is monotone in P at fixed M; P balance has at most one root.
+    def P_at(M):
+        def f(P):return evaluate(M,P,'MP')[1][2]
+        return brentq(f,0.,p0,xtol=1e-13) if f(0)>0 and f(p0)<0 else p0 if M==0 else 0.
+    def p_inv(M):return evaluate(M,0.,'MP')[1][2]
+    high=brentq(p_inv,0.,Mmax,xtol=1e-13) if p_inv(Mmax)<0 else Mmax
+    def fm(M):return evaluate(M,P_at(M),'MP')[1][0]
+    for M in scalar_roots(fm,0.,high,grid_points=grid_points,refinement_levels=refinement_levels):
+        P=P_at(M);accept('MP',evaluate(M,P,'MP')[0])
+    if p.g_M==0:
+        for e in tuple(out):
+            if e.community=='MP':accept('MSP',evaluate(e.biomass[0],e.biomass[2],'MSP')[0])
+        return out
+    # S-dependent recycling can destroy the P monotonicity on MSP. Do not
+    # assume it. Search two normalized coordinates with no layering.
+    def unpack(z):return float(z[0]*m0),float(z[1]*p0)
+    def f(z):return evaluate(*unpack(z),'MSP')[1][[0,2]]
+    n=9 if search_mode=='thorough' else 5
+    starts=[(m,q) for m in np.linspace(.001,.999,n) for q in np.linspace(.001,.999,n)]
+    for e in solve_equilibria(replace(p,k_D=0.),grid_points=min(grid_points,129),refinement_levels=0):
+        if e.community=='MSP':starts.insert(0,(np.clip(e.biomass[0]/m0,1e-10,1.),np.clip(e.biomass[2]/p0,1e-10,1.)))
+    for z in starts:
+        try:
+            fit=least_squares(f,z,bounds=(np.full(2,1e-12),np.ones(2)),xtol=1e-12,ftol=1e-12,gtol=1e-12,max_nfev=100)
+            if _arc_norm(f(fit.x))<=growth_tol:
+                accept('MSP',evaluate(*unpack(fit.x),'MSP')[0])
+        except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError):continue
+    return sorted(out,key=lambda e:(len(e.community),e.community,e.biomass))
+
+# ===== SIMP mixed-only reduced pseudo-arclength continuation =====
+# The installer appends this section to model/shared_eqn.py. No ecological
+# equations are independently implemented here.
+
+
+def _arc_norm(x):
+    return float(np.max(np.abs(x), initial=0.))
+
+
+def _arc_diff(fun, z, f=None, *, analytic=True):
+    """Small scaled residual Jacobian; one-sided differences at chart edges."""
+    z=np.asarray(z,float); f=fun(z) if f is None else f
+    J=np.empty((len(f),len(z))); known=0
+    chart=getattr(fun,'__self__',None)
+    if analytic and chart is not None and hasattr(chart,'analytical_columns'):
+        try:
+            cols=chart.analytical_columns(z)
+            if cols.shape[0]!=len(f) or not np.isfinite(cols).all():raise ValueError('Invalid analytical derivative')
+            known=cols.shape[1]; J[:,:known]=cols
+        except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError):known=0
+    for i in range(known,len(z)):
+        h=2e-6*max(1.,abs(z[i])); d=np.zeros_like(z); d[i]=h
+        for _ in range(8):
+            a=b=None
+            try:a=fun(z+d)
+            except (ValueError,ArithmeticError,RuntimeError):pass
+            try:b=fun(z-d)
+            except (ValueError,ArithmeticError,RuntimeError):pass
+            if a is not None and b is not None: J[:,i]=(a-b)/(2*h);break
+            if a is not None:J[:,i]=(a-f)/h;break
+            if b is not None:J[:,i]=(f-b)/h;break
+            h*=.25;d[i]=h
+        else:raise ValueError('Cannot differentiate reduced chart')
+    return J
+
+
+def _arc_tangent(fun,z,previous=None):
+    J=_arc_diff(fun,z)
+    if len(J)==0:t=np.ones(1)
+    else:
+        _,s,v=np.linalg.svd(J,full_matrices=True)
+        if s[-1]<=1e-11*max(1.,s[0]):raise ValueError('Singular reduced chart; possible degenerate branch')
+        t=v[-1]
+    if previous is not None and np.dot(t,previous)<0:t=-t
+    elif previous is None and t[-1]<0:t=-t
+    return t/np.linalg.norm(t)
+
+
+def _arc_correct(fun, start, normal, anchor, *, tol=2e-11, iterations=12):
+    """Newton on F(z)=0 plus one affine pseudo-arclength section."""
+    z=np.array(start,float,copy=True)
+    def augmented(x):return np.r_[fun(x),np.dot(normal,x-anchor)]
+    for i in range(iterations+1):
+        f=augmented(z)
+        if _arc_norm(f)<=tol:return z,i
+        if i==iterations:break
+        J=np.vstack((_arc_diff(fun,z,f[:-1]),normal))
+        dz=np.linalg.solve(J,-f)
+        for k in range(12):
+            trial=z+dz*2.**(-k)
+            try:
+                ft=augmented(trial)
+                if _arc_norm(ft)<_arc_norm(f):z=trial;break
+            except (ValueError,ArithmeticError,RuntimeError):pass
+        else:raise ValueError('Newton line search stalled')
+    raise ValueError('Pseudo-arclength corrector did not converge')
+
+
+class _MixedArcChart:
+    """One fixed algebraic chart per community and parameter interval."""
+    def __init__(self, base, axis, face, explicit, scale):
+        from dataclasses import replace
+        self.base,self.axis,self.face,self.explicit=base,axis,face,explicit
+        self.scale=np.asarray(scale,float); self.replace=replace
+        self.present=np.array([c in face for c in 'MSP'])
+    def params(self,u):
+        return self.replace(self.base,**{self.axis.name:float(self.axis.physical(u))})
+    def coordinate(self,u,y):
+        p=self.params(u)
+        return np.r_[get_branch_coordinates(p,self.face,y,explicit_macro=self.explicit)/self.scale,u]
+    def evaluate(self,z):
+        p=self.params(z[-1]); x=z[:-1]*self.scale
+        r,y=get_branch_residual(p,self.face,x,explicit_macro=self.explicit)
+        if not np.isfinite(r).all() or not np.isfinite(y).all():raise ValueError('Nonfinite reduced residual')
+        # Avoid poles/unphysical extensions during Newton. A small negative
+        # resident biomass can occur in unshaded signed charts near extinction;
+        # it is never accepted as an output point.
+        _,n=resources(y,p)
+        if n < -1e-9 or np.min(y[:3]) < -1e-6*max(1.,p.N_wc,1/p.k_S):
+            raise ValueError('Outside physical chart')
+        if self.present[1] and p.tau_D and p.k_D and y[1]<=0:
+            raise ValueError('Shaded seagrass branch ended')
+        return r,y,p
+    def fun(self,z):return self.evaluate(z)[0]
+    def analytical_columns(self,z):
+        """Differentiate exact eliminations by a Schur complement of shared J.
+
+        Free M/P columns are analytical. For N_wc the parameter column is also
+        analytical; other parameter columns use a local finite difference.
+        An irregular chart falls back to reduced residual differences.
+        """
+        r,y,p=self.evaluate(z)
+        eliminate=self.explicit and _eliminate_macro(get_model(p),self.face)
+        # In this special off-shell chart D uses production instead of loss;
+        # its implicit constraint is not the original D dynamic residual.
+        if eliminate and p.tau_D and 'S' in self.face and p.g_M and p.k_M==0:
+            raise ValueError('Use numerical derivative for modified D chart')
+        ids=[i for i,c in enumerate('MSP') if c in self.face]
+        if any(abs(y[i])<1e-9 for i in ids):raise ValueError('Presence boundary')
+        J=jacobian(y,p).copy(); rates=per_capita(y,p)
+        for i in ids:
+            J[i,i]-=rates[i];J[i]/=y[i]
+        free=([0] if 'M' in self.face and not eliminate else [])+([2] if 'P' in self.face else [])
+        keep=([0] if 'M' in self.face else [])+([2] if 'P' in self.face and not eliminate else [])
+        eliminated=([1] if 'S' in self.face else [])+([3] if p.tau_D else [])+([0] if eliminate else [])
+        constraints=([1] if 'S' in self.face else [])+([3] if p.tau_D else [])+([2] if eliminate else [])
+        A=J[np.ix_(keep,free)]
+        if eliminated:
+            B=J[np.ix_(keep,eliminated)];C=J[np.ix_(constraints,eliminated)]
+            A=A-B@np.linalg.solve(C,J[np.ix_(constraints,free)])
+        A=A*self.scale[None,:]
+        if self.axis.name!='N_wc':return A
+        light,N=resources(y,p); q=np.zeros(len(y))
+        for i,mu,ki,kn in ((0,p.mu_M,p.K_I_M,p.K_N_M),(2,p.mu_P,p.K_I_P,p.K_N_P)):
+            if i in ids:q[i]=light_limited_rate(mu,light[i],ki)*kn/(p.H*(kn+N)**2)
+        b=q[keep]
+        if eliminated:b=b-B@np.linalg.solve(C,q[constraints])
+        return np.column_stack((A,b*(self.axis.high-self.axis.low)))
+    def record(self,z):
+        r,y,p=self.evaluate(z)
+        if not -1e-10<=z[-1]<=1+1e-10:raise ValueError('Parameter outside requested range')
+        return _arc_record(p,self.axis,float(np.clip(z[-1],0,1)),self.face,y)
+
+
+def _arc_record(p,axis,u,face,y):
+    """Existing CSV convention, checked with the original RHS and full spectrum."""
+    y=np.asarray(y,float); present=np.array([c in face for c in 'MSP'])
+    _,N=resources(y,p); rates=per_capita(y,p)
+    residual=_arc_norm(rhs(0.,y,p)); growth=_arc_norm(rates[present])
+    if (not np.isfinite(y).all() or np.min(y)<-1e-10 or N < -1e-9 or
+        np.any(y[:3][present]<=1e-8) or np.any(y[:3][~present]!=0) or
+        residual>1e-7 or growth>1e-8):raise ValueError('Failed physical/stationarity check')
+    stability=classify_stability(y,p,matrix=jacobian(y,p))
+    row=dict(community=face,H=float(p.H),M=float(y[0]),S=float(y[1]),P=float(y[2]),
+             N=float(N),P_area=float(y[2]*p.H),N_area=float(N*p.H),
+             x=float(axis.physical(u)),u=float(u),stability=stability.classification,
+             max_real=stability.spectral_abscissa,residual=residual)
+    if p.tau_D:row.update(D=float(y[3]),D_area=float(y[3]*p.H))
+    for i,v in enumerate(stability.eigenvalues,1):row.update({f'eig{i}_real':float(v.real),f'eig{i}_imag':float(v.imag)})
+    for i,c in enumerate('MSP'):row['invasion_'+c]=None if present[i] else float(rates[i])
+    return row
+
+
+def _arc_state(row):return np.array([row[c] for c in ('MSPD' if 'D' in row else 'MSP')],float)
+
+
+def _arc_geometry(row):return np.r_[row['u'],np.log1p(np.maximum(0.,_arc_state(row)))/5]
+
+
+def _arc_covered(row,paths,tol=0.0015):
+    """Polyline distance in parameter/log-biomass space, not parameter alone."""
+    z=_arc_geometry(row)
+    for path in paths:
+        if not path or path[0]['community']!=row['community']:continue
+        a=np.array([_arc_geometry(r) for r in path]); d=np.diff(a,axis=0)
+        if np.min(np.linalg.norm(a-z,axis=1))<tol:return True
+        if len(d):
+            t=np.clip(np.sum((z-a[:-1])*d,axis=1)/np.maximum(np.sum(d*d,axis=1),1e-30),0,1)
+            if np.min(np.linalg.norm(a[:-1]+t[:,None]*d-z,axis=1))<tol:return True
+    return False
+
+
+def _arc_trace(chart,seed,max_steps,checkpoint):
+    z0=chart.coordinate(seed['u'],_arc_state(seed)); f0=chart.fun(z0)
+    if _arc_norm(f0)>1e-8:raise ValueError('Seed not on selected reduced chart')
+    cap = min(.05, 1 / max(8, int(chart.axis.resolution)))
+    path, notes = _trace_arc(chart.fun, chart.record, z0, seed, 1, cap, max_steps,
+                             checkpoint, f'Reduced {chart.face} branch')
+    for note in notes:
+        note.update(community=chart.face, reduced_dimension=len(chart.scale),
+                    explicit_macro=chart.explicit)
+    return path, notes
+
+
+def _first_arc_boundary(z, trial, n_controls):
+    """First box face crossed by the secant, including outward starts on edges."""
+    crossings = []
+    for i in range(len(z) - n_controls, len(z)):
+        if trial[i] < 0 or trial[i] > 1:
+            edge = float(np.clip(trial[i], 0, 1))
+            if trial[i] != z[i]:
+                crossings.append(((edge-z[i])/(trial[i]-z[i]), i, edge))
+    return min(crossings) if crossings else None
+
+
+def _trace_arc(fun, record, z0, seed, n_controls, cap, max_steps, checkpoint, label,
+               step_cap=None):
+    """Trace both arms with the same Newton corrector in one or two controls."""
+    tangent = _arc_tangent(fun, z0)
+    floor = 1e-9
+    arms, notes = [], []
+    for sign in (-1, 1):
+        z, t = z0.copy(), sign*tangent
+        ds, path, reason = cap/2, [seed], 'step_limit'
+        for step in range(max_steps):
+            if step % 16 == 0:
+                checkpoint(f'{label} - step {step+1}')
+            prediction = z + ds*t
+            try:
+                trial = prediction
+                crossing = _first_arc_boundary(z, trial, n_controls)
+                if crossing is None:
+                    trial, iterations = _arc_correct(fun, prediction, t, prediction)
+                    crossing = _first_arc_boundary(z, trial, n_controls)
+                if crossing is not None:
+                    fraction, index, edge = crossing
+                    if abs(z[index]-edge) < 1e-12:
+                        reason = 'range_boundary'
+                        break
+                    anchor = z + fraction*(trial-z)
+                    anchor[index] = edge
+                    normal = np.zeros_like(z)
+                    normal[index] = 1.
+                    trial, iterations = _arc_correct(fun, anchor, normal, anchor)
+                displacement = np.linalg.norm(trial-z)
+                if displacement > 2.5*ds+1e-9:
+                    raise ValueError('Excessive corrector displacement')
+                row = record(trial)
+                next_t = _arc_tangent(fun, trial, t)
+                alignment = np.dot(next_t, t)
+                if alignment < .6 and ds > floor*4:
+                    raise ValueError('High curvature')
+                if displacement < 1e-12:
+                    reason = 'no_progress'
+                    break
+            except (ValueError, ArithmeticError, RuntimeError, np.linalg.LinAlgError) as exc:
+                ds *= .5
+                if ds < floor:
+                    reason = 'chart_or_presence_boundary: ' + str(exc)[:140]
+                    break
+                continue
+            path.append(row)
+            z, t = trial, next_t
+            if crossing is not None:
+                reason = 'range_boundary'
+                break
+            if (len(path) > 12 and np.linalg.norm(z-z0) < ds*.7
+                    and np.dot(t, sign*tangent) > .8):
+                path.append(seed)
+                reason = 'closed_loop'
+                break
+            limit = step_cap(path) if step_cap else cap
+            ds = min(limit, ds*(1.4 if iterations <= 3 and alignment > .98
+                                else .8 if iterations >= 7 or alignment < .85 else 1.))
+        arms.append(path)
+        notes.append(dict(direction=sign, reason=reason, points=len(path)))
+        if reason == 'closed_loop':
+            return path, notes
+    return list(reversed(arms[0])) + arms[1][1:], notes
+
+
+def _arc_event_values(p,face,y):
+    """Continuous event functions, from original dynamic Jacobian.
+
+    The normalized resident determinant removes the vanishing population
+    factor at transcritical boundaries. Hurwitz determinants detect neutral
+    conjugate pairs even if the remaining eigenvalue is unstable.
+    """
+    rates=per_capita(y,p); J=jacobian(y,p)
+    out={('invasion',c):float(rates[i]) for i,c in enumerate('MSP') if c not in face}
+    ids=[i for i,c in enumerate('MSP') if c in face]
+    if p.tau_D:ids.append(3)
+    if not ids:return out
+    A=J[np.ix_(ids,ids)]; D=A.copy()
+    for k,i in enumerate(ids):
+        if i<3:D[k,k]-=rates[i];D[k]/=y[i]
+    out['fold','']=float(np.linalg.det(D/np.maximum(np.linalg.norm(D,axis=1),1e-4)[:,None]))
+    c=np.poly(A/max(.01,float(np.max(np.abs(A)))))
+    if len(ids)==2:out['hopf','']=float(c[1])
+    if len(ids)==3:out['hopf','']=float(c[1]*c[2]-c[3])
+    if len(ids)==4:
+        _,a,b,c1,d=c;out['hopf','']=float(a*b*c1-c1*c1-a*a*d)
+    return out
+
+
+def _arc_event_valid(p,face,y,kind,invader):
+    if kind=='invasion':return abs(per_capita(y,p)['MSP'.index(invader)])<=1e-7
+    e=get_eigenvalues(p,y,resident_only=True,matrix=jacobian(y,p))
+    if kind=='fold':return sum(abs(e)<1e-7)==1 and sum(abs(e.real)<1e-7)==1
+    return sum((abs(e.real)<1e-7)&(abs(e.imag)>1e-6))==2 and sum(abs(e.real)<1e-7)==2
+
+
+def locate_events_1d(base,axes,samples,solved_axis,checkpoint=lambda _:None,*,branch_trace=True,**_):
+    """Correct sign-changing candidates on actual local arclength sections."""
+    if len(axes)!=1 or solved_axis!=0:raise ValueError('Reduced event locator is 1D only')
+    axis=axes[0]; events=[]; notes=[]
+    from dataclasses import replace
+    for aa,bb in zip(samples[:-1],samples[1:]):
+        if not aa or not bb:continue
+        a,b=aa[0],bb[0]; face=a['community']
+        if face!=b['community']:continue
+        pa=replace(base,**{axis.name:axis.physical(a['u'])});pb=replace(base,**{axis.name:axis.physical(b['u'])})
+        ya,yb=_arc_state(a),_arc_state(b)
+        va,vb=_arc_event_values(pa,face,ya),_arc_event_values(pb,face,yb)
+        for kind,invader in sorted(va.keys()&vb.keys()):
+            f,g=va[kind,invader],vb[kind,invader]
+            if not np.isfinite(f+g) or f*g>0 or abs(f)+abs(g)<1e-12:continue
+            # Explicit-M chart works across elimination switches and is small.
+            scale=np.maximum(1.,np.maximum(abs(get_branch_coordinates(pa,face,ya,explicit_macro=False)),abs(get_branch_coordinates(pb,face,yb,explicit_macro=False))))
+            chart=_MixedArcChart(base,axis,face,False,scale)
+            za=chart.coordinate(a['u'],ya);zb=chart.coordinate(b['u'],yb)
+            delta=zb-za; length=np.linalg.norm(delta)
+            if length<1e-12:continue
+            t=delta/length
+            def section(s):
+                anchor=za+s*delta
+                z,_=_arc_correct(chart.fun,anchor,t,anchor,tol=5e-12)
+                r,y,p=chart.evaluate(z)
+                return _arc_event_values(p,face,y)[kind,invader],z,y,p
+            try:
+                checkpoint(f'Reduced {kind} correction · {face}')
+                q=brentq(lambda s:section(s)[0],0.,1.,xtol=1e-11)
+                _,z,y,p=section(q); row=chart.record(z)
+                if not _arc_event_valid(p,face,y,kind,invader):raise ValueError('Neutral spectrum did not validate')
+                row.update(kind=kind,invader=invader,solved_axis=0,source='reduced_arclength',
+                           event_status='neutral_candidate')
+                if not any(e['kind']==kind and e['invader']==invader and e['community']==face and
+                           np.linalg.norm(_arc_geometry(e)-_arc_geometry(row))<1e-6 for e in events):events.append(row)
+            except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError) as exc:
+                notes.append(dict(community=face,kind=kind,invader=invader,reason=str(exc)[:180],x=a['x']))
+    return events,notes
+
+
+def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _:None,branch_workers=1):
+    """Reduced, mixed-only continuation, compatible with the existing 1D runner.
+
+    A finite global discovery pass seeds stable AND unstable branches. Subsequent
+    points are predictor/corrector steps, not complete equilibrium searches.
+    branch_workers is accepted for API compatibility; tracing is currently serial.
+    """
+    from dataclasses import replace
+    import time
+    if not isinstance(base,Parameters):base=get_model(base).p
+    if axis.name not in base.__dataclass_fields__ or axis.name in ('gamma','beta'):
+        raise ValueError('Choose a continuous mixed-model parameter')
+    if not 0<=axis.low<axis.high or axis.resolution<8 or discovery_points<3 or max_steps<1:
+        raise ValueError('Invalid continuation settings')
+    left,right=[replace(base,**{axis.name:float(axis.physical(u))}) for u in (0.,1.)]
+    if bool(left.tau_D)!=bool(right.tau_D):raise ValueError('tau_D=0 changes ODE dimension; run separately')
+    begin=time.perf_counter(); scan=[]; diagnostics=[]
+    t=np.linspace(0,1,int(discovery_points)); us=np.unique(np.round(np.r_[t,(1-np.cos(np.pi*t))/2],14))
+    for i,u in enumerate(us):
+        checkpoint(f'Equilibrium overview {i+1}/{len(us)}')
+        p=replace(base,**{axis.name:float(axis.physical(u))})
+        for e in solve_equilibria(p,grid_points=257,refinement_levels=1):
+            scan.append(_arc_record(p,axis,u,e.community,e.biomass))
+    discovery_seconds=time.perf_counter()-begin
+    paths=[[r for r in scan if r['community']=='0']]
+    seeds=sorted((r for r in scan if r['community']!='0'),key=lambda r:(abs(r['u']-.5),r['community']))
+    # Use one chart throughout a trace. If a scanned parameter can switch the
+    # explicit macro elimination, retain M as a coordinate over the whole run.
+    scales={}
+    for i,seed in enumerate(seeds):
+        checkpoint(f'Checking start {i+1}/{len(seeds)}')
+        if _arc_covered(seed,paths):continue
+        face=seed['community']; p=replace(base,**{axis.name:axis.physical(seed['u'])})
+        explicit=all(_eliminate_macro(get_model(q),face) for q in (left,p,right))
+        if axis.name in ('tau_D','k_D','k_M','g_M'):explicit=False if not all(_eliminate_macro(get_model(q),face) for q in (left,p,right)) else explicit
+        for chart_mode in dict.fromkeys((explicit,False)):
+            coords=get_branch_coordinates(p,face,_arc_state(seed),explicit_macro=chart_mode)
+            key=(face,chart_mode)
+            if key not in scales:
+                other=[get_branch_coordinates(replace(base,**{axis.name:axis.physical(r['u'])}),face,_arc_state(r),explicit_macro=chart_mode) for r in seeds if r['community']==face]
+                scales[key]=np.maximum(1.,np.median(np.abs(other),axis=0))
+            scale=np.maximum(scales[key],abs(coords))
+            chart=_MixedArcChart(base,axis,face,chart_mode,scale)
+            try:
+                path,notes=_arc_trace(chart,seed,max_steps,checkpoint);diagnostics.extend(notes)
+                if len(path)>1:paths.append(path);break
+            except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError) as exc:
+                diagnostics.append(dict(community=face,x=seed['x'],reason=str(exc)[:180]))
+        else:diagnostics.append(dict(community=face,x=seed['x'],reason='untraced_discovery_root'))
+    for row in seeds:
+        if not _arc_covered(row,paths):diagnostics.append(dict(community=row['community'],x=row['x'],reason='uncovered_discovery_root'))
+    return dict(H=base.H,paths=paths,scan=scan,diagnostics=diagnostics,
+                engine='reduced_pseudo_arclength_v1',discovery_seconds=discovery_seconds,
+                tracing_seconds=time.perf_counter()-begin-discovery_seconds)
+

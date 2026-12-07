@@ -46,7 +46,10 @@ class SharedIntegration(unittest.TestCase):
                 np.testing.assert_allclose(polynomial(r['gains']),np.poly(r['J']),rtol=1e-9,atol=1e-10)
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d);export(folder,paths,4);plot(folder,paths,4,1,50,'All',False)
-            for name in ('loop_analysis_H4','equilibrium_branches_H4'):
+            from scripts.loop_analysis_plots import state_segments
+            names = ['equilibrium_branches_H4'] + [f'loop_analysis_H4_{c}_{s}' for c,s in state_segments(paths)]
+            self.assertFalse((folder/'figures'/'loop_analysis_H4.png').exists())
+            for name in names:
                 for ext in ('png','pdf'):self.assertTrue((folder/'figures'/f'{name}.{ext}').is_file())
             self.assertTrue((folder/'loop_analysis_H4.csv').is_file())
     def test_registration(self):

@@ -8,7 +8,7 @@ import numpy as np
 from shapely.geometry import LineString, box, Point
 from shapely.ops import unary_union, polygonize, snap
 from shapely import set_precision
-from model.pyoomph_continuation import discover, covered
+from model.continuation_discovery import discover, covered
 
 # Both tolerances are in normalized parameter coordinates, not physical units.
 JOIN_TOL=2e-5

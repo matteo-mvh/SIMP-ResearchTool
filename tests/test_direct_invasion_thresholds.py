@@ -48,18 +48,13 @@ class DirectInvasionTests(unittest.TestCase):
         e=min((e for e in events if e['community']=='MP'),key=lambda e:abs(e['value']-expected))
         self.assertAlmostEqual(e['value'],expected,places=5);self.verify(p,'N_wc',e)
 
-    def test_interference_mixed_and_layered(self):
-        for n in (1,3):
+    def test_interference_mixed(self):
+        for n in (1,):
             p={**asdict(Parameters(mu_P=0.,N_wc=100.,H=2.)), 'n_layers':n,'K_z':1e-4}
             e=next(e for e in get_invasion_thresholds(p,'m_SM',(0,.01)) if e['community']=='M')
             self.verify(p,'m_SM',e);self.assertLess(e['face_max'],0)
             self.assertEqual(get_invasion_thresholds(p,'g_M',(0,.2)),())
 
-    def test_layered_nitrogen_event(self):
-        p={**asdict(Parameters(mu_M=0.,H=2.)), 'n_layers':3,'K_z':1e-4}
-        e=next(e for e in get_invasion_thresholds(p,'N_wc',(1,200)) if e['community']=='P')
-        self.verify(p,'N_wc',e)
-        self.assertEqual(e['method'],'branch_event')
 
     def test_runner_uses_direct_bracket(self):
         p=Parameters(mu_P=0.)

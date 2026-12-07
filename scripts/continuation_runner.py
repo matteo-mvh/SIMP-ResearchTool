@@ -1,4 +1,4 @@
-"""Shared 1D/2D native equilibrium workflow and verified MSP attractor search.
+"""Shared 1D/2D reduced equilibrium workflow and verified MSP attractor search.
 2D supports pointwise stable cycles or native periodic continuation.
 All ecological equations originate in model.shared_eqn.
 """
@@ -1508,13 +1508,11 @@ def plot_stable_attractors(data, axis, folder):
 # ==============================================================
 
 def _run_depth(p, axes, options, dimensions, folder, report):
-    from model.pyoomph_continuation import (
-        continue_1d,
-        continue_2d,
-        locate_events,
-        native_session,
-    )
-    from model.continuation_refinement import (refine_regions,)
+    if dimensions == 1:
+        from model.shared_eqn import continue_1d, locate_events_1d as locate_events
+    else:
+        from model.reduced_continuation_2d import continue_2d
+        from model.continuation_refinement import refine_regions
     seed_workers = options.get('_seed_workers', 1)
     branch_workers = options.get('_branch_workers', 1)
 
@@ -1544,7 +1542,7 @@ def _run_depth(p, axes, options, dimensions, folder, report):
         elif 'correction' in message:
             local_progress = max(local_progress, .76 if dimensions == 1 else .15,)
 
-        elif 'Native 2D' in message:
+        elif 'Reduced 2D' in message:
             local_progress = max(local_progress, .45)
 
         phase = f'H={depth:g} m · {message}'
@@ -1554,200 +1552,187 @@ def _run_depth(p, axes, options, dimensions, folder, report):
         report(.75*local_progress, phase,)
 
     # ----------------------------------------------------------
-    # Native equilibrium continuation
-    # ----------------------------------------------------------
-    with native_session(
-        reuse=(
-            dimensions == 2
-            and str(
-                options.get('reuse_native', 'off')
-            ) == 'on'
+    # Reduced equilibrium continuation
+    stats = {'engine': 'reduced_pseudo_arclength'}
+    common = dict(
+        discovery_points=int(
+            options['discovery_points']
         ),
-        step_factor=(
-            float(
-                options.get('adaptive_step_factor', 1)
+        max_steps=int(
+            options['max_steps']
+        ),
+        checkpoint=checkpoint,
+    )
+    common['branch_workers'] = branch_workers
+    if dimensions == 1:
+        data = continue_1d(p, axes[0], **common)
+        stats.update(discovery_seconds=data['discovery_seconds'],tracing_seconds=data['tracing_seconds'])
+        if (
+            any(
+                r['community'] != '0'
+                for r in data['scan']
             )
-            if dimensions == 2 else 1
-        ),
-    ) as stats:
-        common = dict(
-            discovery_points=int(
-                options['discovery_points']
-            ),
-            max_steps=int(
-                options['max_steps']
-            ),
-            checkpoint=checkpoint,
-        )
-        common['branch_workers'] = branch_workers
-        if dimensions == 1:
-            data = continue_1d(p, axes[0], **common)
-            if (
-                any(
-                    r['community'] != '0'
-                    for r in data['scan']
-                )
-                and not any(
-                    path
-                    and path[0]['community'] != '0'
-                    and len(path) > 1
-                    for path in data['paths']
-                )
-            ):
-                raise RuntimeError('No native branches could be traced. ' 'Inspect the worker log.')
+            and not any(
+                path
+                and path[0]['community'] != '0'
+                and len(path) > 1
+                for path in data['paths']
+            )
+        ):
+            raise RuntimeError('No reduced branches could be traced. ' 'Inspect the worker log.')
 
-            events = []
-            for path in data['paths']:
-                found, notes = locate_events(
-                    p,
-                    axes,
-                    [[row] for row in path],
-                    0,
-                    checkpoint,
-                    branch_trace=True,
-                )
-                for event in found:
-                    if not any(
-                        e['kind'] == event['kind']
-                        and e['community'] == event['community']
-                        and e['invader'] == event['invader']
-                        and abs(e['u']-event['u']) < 1e-5
-                        for e in events
-                    ):
-                        events.append(event)
-
-                data['diagnostics'].extend(notes)
-
-            data['events'] = events
-            rows = [
-                dict(
-                    row,
-                    branch=branch,
-                    point=i,
-                    method=(
-                        'exact_empty'
-                        if row['community'] == '0'
-                        else 'pyoomph_arclength'
-                    ),
-                )
-                for branch, path in enumerate(
-                    data['paths'], 1
-                )
-                for i, row in enumerate(path)
-            ]
-            write_csv(folder/f'branches_H{depth:g}.csv', rows,)
-
-        else:
-            discovery_start = time.monotonic()
-            data = continue_2d(
+        events = []
+        for path in data['paths']:
+            found, notes = locate_events(
                 p,
                 axes,
-                transects=int(
-                    options['transects']
-                ),
-                discovery_refinement=int(
-                    options['discovery_refinement']
-                ),
-                **common,
-            )
-            discovery_seconds = (time.monotonic()-discovery_start)
-            refinement_start = time.monotonic()
-
-            def save_refinement_checkpoint(current, history):
-                write_csv(
-                    folder/f'curves_H{depth:g}.csv',
-                    [
-                        dict(
-                            row,
-                            curve=curve,
-                            point=i,
-                            method='pyoomph_event_arclength',
-                        )
-                        for curve, path in enumerate(
-                            current['curves'], 1
-                        )
-                        for i, row in enumerate(path)
-                    ],
-                )
-                write_json(
-                    folder/f'refinement_checkpoint_H{depth:g}.json',
-                    dict(
-                        rounds=history,
-                        curve_count=len(
-                            current['curves']
-                        ),
-                        status='partial_checkpoint',
-                    ),
-                )
-
-            save_refinement_checkpoint(data, [])
-            data = refine_regions(
-                data,
-                p,
-                axes,
-                int(options['region_samples']),
-                int(options['max_steps']),
+                [[row] for row in path],
+                0,
                 checkpoint,
-                max_rounds=int(
-                    options['refinement_rounds']
-                ),
-                searches_per_round=int(
-                    options['refinement_searches']
-                ),
-                on_round=save_refinement_checkpoint,
+                branch_trace=True,
             )
-            refinement_seconds = (time.monotonic()-refinement_start)
-            write_json(folder/f'geometry_H{depth:g}.json', data.get('geometry_diagnostics', []),)
-            write_json(folder/f'refinement_H{depth:g}.json', data['refinement'],)
-            rows = [
-                dict(
-                    row,
-                    curve=curve,
-                    point=i,
-                    method='pyoomph_event_arclength',
-                )
-                for curve, path in enumerate(
-                    data['curves'], 1
-                )
-                for i, row in enumerate(path)
-            ]
-            write_csv(folder/f'curves_H{depth:g}.csv', rows,)
+            for event in found:
+                if not any(
+                    e['kind'] == event['kind']
+                    and e['community'] == event['community']
+                    and e['invader'] == event['invader']
+                    and abs(e['u']-event['u']) < 1e-5
+                    and all(abs(e[c]-event[c]) <= 1e-6*max(1.,abs(e[c]),abs(event[c])) for c in ('MSPD' if 'D' in event else 'MSP'))
+                    for e in events
+                ):
+                    events.append(event)
+
+            data['diagnostics'].extend(notes)
+
+        data['events'] = events
+        rows = [
+            dict(
+                row,
+                branch=branch,
+                point=i,
+                method=(
+                    'exact_empty'
+                    if row['community'] == '0'
+                    else 'reduced_pseudo_arclength'
+                ),
+            )
+            for branch, path in enumerate(
+                data['paths'], 1
+            )
+            for i, row in enumerate(path)
+        ]
+        write_csv(folder/f'branches_H{depth:g}.csv', rows,)
+
+    else:
+        discovery_start = time.monotonic()
+        data = continue_2d(
+            p,
+            axes,
+            transects=int(
+                options['transects']
+            ),
+            discovery_refinement=int(options['discovery_refinement']),
+            step_factor=float(options.get('adaptive_step_factor', 1)),
+            **common,
+        )
+        discovery_seconds = (time.monotonic()-discovery_start)
+        refinement_start = time.monotonic()
+
+        def save_refinement_checkpoint(current, history):
             write_csv(
-                folder/f'region_samples_H{depth:g}.csv',
+                folder/f'curves_H{depth:g}.csv',
                 [
                     dict(
-                        s['selected'] or {},
-                        region=i,
-                        label=r['label'],
-                        u=s['u'],
-                        v=s['v'],
-                        signature=s['signature'],
+                        row,
+                        curve=curve,
+                        point=i,
+                        method='reduced_event_arclength',
                     )
-                    for i, r in enumerate(
-                        data['regions'], 1
+                    for curve, path in enumerate(
+                        current['curves'], 1
                     )
-                    for s in r['samples']
+                    for i, row in enumerate(path)
                 ],
             )
             write_json(
-                folder/f'regions_H{depth:g}.json',
-                [
-                    dict(
-                        label=r['label'],
-                        normalized_polygon_wkt=(
-                            r['polygon'].wkt
-                        ),
-                        area=r['polygon'].area,
-                        signatures=r['signatures'],
-                        reasons=r['reasons'],
-                    )
-                    for r in data['regions']
-                ],
+                folder/f'refinement_checkpoint_H{depth:g}.json',
+                dict(
+                    rounds=history,
+                    curve_count=len(
+                        current['curves']
+                    ),
+                    status='partial_checkpoint',
+                ),
             )
 
-        write_csv(folder/f'overview_H{depth:g}.csv', data['scan'],)
-        write_csv(folder/f'events_H{depth:g}.csv', data['events'],)
-        write_json(folder/f'diagnostics_H{depth:g}.json', data['diagnostics'],)
+        save_refinement_checkpoint(data, [])
+        data = refine_regions(
+            data,
+            p,
+            axes,
+            int(options['region_samples']),
+            int(options['max_steps']),
+            checkpoint,
+            max_rounds=int(
+                options['refinement_rounds']
+            ),
+            searches_per_round=int(
+                options['refinement_searches']
+            ),
+            on_round=save_refinement_checkpoint,
+        )
+        refinement_seconds = (time.monotonic()-refinement_start)
+        write_json(folder/f'geometry_H{depth:g}.json', data.get('geometry_diagnostics', []),)
+        write_json(folder/f'refinement_H{depth:g}.json', data['refinement'],)
+        rows = [
+            dict(
+                row,
+                curve=curve,
+                point=i,
+                method='reduced_event_arclength',
+            )
+            for curve, path in enumerate(
+                data['curves'], 1
+            )
+            for i, row in enumerate(path)
+        ]
+        write_csv(folder/f'curves_H{depth:g}.csv', rows,)
+        write_csv(
+            folder/f'region_samples_H{depth:g}.csv',
+            [
+                dict(
+                    s['selected'] or {},
+                    region=i,
+                    label=r['label'],
+                    u=s['u'],
+                    v=s['v'],
+                    signature=s['signature'],
+                )
+                for i, r in enumerate(
+                    data['regions'], 1
+                )
+                for s in r['samples']
+            ],
+        )
+        write_json(
+            folder/f'regions_H{depth:g}.json',
+            [
+                dict(
+                    label=r['label'],
+                    normalized_polygon_wkt=(
+                        r['polygon'].wkt
+                    ),
+                    area=r['polygon'].area,
+                    signatures=r['signatures'],
+                    reasons=r['reasons'],
+                )
+                for r in data['regions']
+            ],
+        )
+
+    write_csv(folder/f'overview_H{depth:g}.csv', data['scan'],)
+    write_csv(folder/f'events_H{depth:g}.csv', data['events'],)
+    write_json(folder/f'diagnostics_H{depth:g}.json', data['diagnostics'],)
 
     # ----------------------------------------------------------
     # Classify bifurcations before the periodic search
@@ -1808,7 +1793,7 @@ def _run_depth(p, axes, options, dimensions, folder, report):
 
     periodic_checkpoint('Starting automatic periodic analysis')
     try:
-        if p.tau_D:
+        if p.tau_D and (dimensions == 1 or options.get('cycle_strategy') != 'off'):
             from model.detritus_orbits import scan_cycles
             scan_cycles(data,p,axes,options,periodic_checkpoint,folder)
         elif dimensions == 1:
@@ -2085,8 +2070,10 @@ def run(values, ctx, dimensions):
         plot_2d(datasets, axes, ctx.folder/'figures',)
 
     flux_summary = {}
+    loop_summary = {}
     if dimensions == 1:
         from scripts.continuation_fluxes import write_diagnostics
+        from scripts.loop_analysis_runner import continuation_diagnostics
         for i,d in enumerate(datasets):
             start_flux=time.monotonic()
             try:
@@ -2099,10 +2086,13 @@ def run(values, ctx, dimensions):
                 traceback.print_exc()
                 (ctx.folder/f'flux_diagnostics_error_H{d["H"]:g}.txt').write_text(traceback.format_exc(),encoding='utf-8')
                 flux_summary[str(d['H'])]=dict(error=str(exc),seconds=time.monotonic()-start_flux)
+            loop_summary[str(d['H'])] = continuation_diagnostics(
+                d, base, axes[0], ctx.folder,
+                lambda message: ctx.checkpoint(94+5*i/len(datasets), message))
 
     summary = dict(
-        engine='pyoomph native pseudo-arclength',
-        periodic_engine='four_state_return_and_floquet' if base.tau_D else (
+        engine='reduced pseudo-arclength',
+        periodic_engine='four_state_return_and_floquet' if base.tau_D and (dimensions == 1 or options.get('cycle_strategy') != 'off') else (
             'adaptive_ode_shooting'
             if dimensions == 1
             else {'stable':'adaptive_ode_shooting_2d', 'off':'disabled',
@@ -2132,7 +2122,7 @@ def run(values, ctx, dimensions):
         ),
         depth_workers=workers,
         seed_workers=options["_seed_workers"],
-        branch_workers=options["_branch_workers"],
+        branch_workers=(1 if dimensions==1 else options["_branch_workers"]),
         performance={
             str(d['H']): d['performance']
             for d in datasets
@@ -2171,9 +2161,11 @@ def run(values, ctx, dimensions):
             for d in datasets
         }
 
-    if dimensions == 1:summary['flux_diagnostics']=flux_summary
+    if dimensions == 1:
+        summary['flux_diagnostics'] = flux_summary
+        summary['loop_analysis'] = loop_summary
     write_json(ctx.folder/'summary.json', summary,)
-    ctx.checkpoint(100, 'Completed native continuation', force=True,)
+    ctx.checkpoint(100, 'Completed continuation', force=True,)
     return datasets
 
 

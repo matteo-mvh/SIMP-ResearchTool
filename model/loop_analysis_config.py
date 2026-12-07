@@ -18,8 +18,7 @@ def job_schema():
              x_resolution=dict(type='integer',default=201,min=2,max=5001,description='Independent nitrogen samples including endpoints'),
              accuracy=dict(type='choice',default='Thorough',options=['Fast','Thorough'],description='Shared scalar root search accuracy'),
              workers=dict(type='choice',default='4',options=['1','2','4','6','8','12','16'],description='Independent equilibrium solver processes'),
-             community=dict(type='choice',default='All',options=list(COMMUNITIES),description='Community displayed in loop plots; CSV always includes every state'),
-             individual_plots=dict(type='choice',default='off',options=['off','on'],description='Also export each analysis panel separately'))
+             community=dict(type='choice',default='All',options=list(COMMUNITIES),description='Community displayed in separate stable/unstable figures; CSV always includes every state'))
     return apply_schema(s)
 
 
@@ -33,7 +32,7 @@ def parse(values):
     lo,hi=float(v['x_min']),float(v['x_max']); n=int(v['x_resolution'])
     if v['x_parameter']!='N_wc' or not math.isfinite(lo) or not math.isfinite(hi) or not 0<=lo<hi or not 2<=n<=5001:
         raise ValueError('Choose an increasing nonnegative N_wc range and 2–5001 points')
-    for k in ('accuracy','workers','community','individual_plots'):
+    for k in ('accuracy','workers','community'):
         if str(v[k]) not in s[k]['options']: raise ValueError(f'Invalid {k}')
     model={k:float(v[k]) for k in asdict(Parameters())}
     model.update(H=depths[0],N_wc=(lo+hi)/2)

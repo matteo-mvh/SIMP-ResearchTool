@@ -1,9 +1,22 @@
 """Independent loop gains and exact simple-eigenvalue LEEA for mixed MSP."""
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+from itertools import permutations
 
 LOOPS = ('M self', 'S self', 'P self', 'M–S', 'M–P', 'M–P–S')
 ORDERS = np.array([1, 1, 1, 2, 2, 3])
+
+# Keep L1-L6 identical across formulations. Append simple cycles involving D,
+# with the smallest node first to avoid counting cyclic rotations twice.
+_MSP_CYCLES = ((0,), (1,), (2,), (0,1), (0,2), (0,2,1))
+_D_CYCLES = tuple(
+    cycle for size in range(1,5) for cycle in permutations(range(4), size)
+    if 3 in cycle and cycle[0] == min(cycle)
+    and (1,2) not in zip(cycle, cycle[1:]+cycle[:1])
+)
+DON_CYCLES = _MSP_CYCLES + _D_CYCLES
+DON_LOOPS = LOOPS + tuple('D self' if len(c)==1 else '-'.join('MSPD'[i] for i in c)
+                          for c in _D_CYCLES)
 
 
 def loop_gains(J):
@@ -49,7 +62,37 @@ def order_modes(eig, previous=None):
 
 
 def analyse(J, previous=None):
+    if np.shape(J) == (4,4):
+        return analyse_don(np.asarray(J, dtype=float), previous)
     l = loop_gains(J)
     eig = order_modes(np.linalg.eigvals(J), previous)
     mu = influences(l,eig)
     return l,eig,mu
+
+
+def analyse_don(J, previous):
+    """Simple-cycle expansion of det(zI-J), including the recycling pool.
+
+    For cycle C, the partial derivative of this polynomial with respect to
+    its gain is minus the characteristic polynomial on the complementary
+    nodes. This includes all disjoint-loop products without dividing by gains.
+    """
+    if not np.isfinite(J).all() or J[2,1] != 0:
+        raise ValueError('Unexpected four-state Jacobian or S-to-P link')
+    eig = order_modes(np.linalg.eigvals(J), previous)
+    gains = np.array([np.prod([J[b,a] for a,b in zip(c,c[1:]+c[:1])]) for c in DON_CYCLES])
+    mu = np.full((4,len(gains)), complex(np.nan,np.nan))
+    scale = max(max(abs(eig)), max(abs(J.diagonal())), 1e-12)
+    for i, z in enumerate(eig):
+        differences = z-np.delete(eig,i)
+        if min(abs(differences)) <= 1e-7*scale:
+            continue
+        denominator = np.prod(differences)
+        matrix = z*np.eye(4)-J
+        minors = {}
+        for j, cycle in enumerate(DON_CYCLES):
+            complement = tuple(k for k in range(4) if k not in cycle)
+            if complement not in minors:
+                minors[complement] = np.linalg.det(matrix[np.ix_(complement,complement)])
+            mu[i,j] = gains[j]*minors[complement]/denominator
+    return gains,eig,mu

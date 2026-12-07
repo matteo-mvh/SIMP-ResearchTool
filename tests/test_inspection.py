@@ -21,14 +21,16 @@ class InspectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             seed_parameters({'values_json': '{"sample_count": 100}'})
 
-    def test_layered_seed_and_delayed_mixed_nutrient_tab(self):
+    def test_archived_layered_seed_and_delayed_mixed_nutrient_tab(self):
         from app.layered_inspection import split_values
         from app.resource_inspection_view import _nutrients
         from unittest.mock import patch
         seed={'values_json':'{"n_layers":3,"K_z":0.00002,"tau_D":8,"k_D":0.003}'}
         values,_,ignored=seed_parameters(seed,column=True)
+        with self.assertRaises(ValueError):split_values(values)
+        values["n_layers"]=1
         p,backend=split_values(values)
-        self.assertEqual((backend.L,backend.settings.K_z,ignored),(3,2e-5,[]))
+        self.assertEqual((backend.n,ignored),(4,[]))
         with patch('app.resource_inspection_view._figure') as figure:
             _nutrients(None,None,p)
             figure.assert_called_once()

@@ -8,7 +8,7 @@ from model.shared_eqn import Parameters
 from model.parameter_metadata import GROUPS
 from model.sensitivity_config import default_ranges,parse_job,suggested_range
 
-INSPECTION_GROUPS=GROUPS+(('Water column', (('K_z','Vertical diffusivity (logarithmic sampling)','m²/s'),)),)
+INSPECTION_GROUPS=GROUPS
 from app.continuation_form import ContinuationForm
 from app.analysis_layout import equal_panels
 from app.core.job_eta import (bind_creation_estimate, sensitivity_values,)
@@ -64,12 +64,14 @@ class SensitivityForm(tk.Frame):
         label(right,'Run settings',12,True).pack(anchor='w',padx=px(12),pady=px(12))
         # Independently scroll settings at small window heights or high DPI.
         tasks=self.scroll_panel(right)
-        for key in ('n_layers','sample_count','random_seed','workers','accuracy'):
+        self.settings['n_layers']=tk.StringVar(value='1')
+        self.settings['K_z']=tk.StringVar(value=str(spec.parameters['K_z']['default']))
+        for key in ('sample_count','random_seed','workers','accuracy'):
             meta=spec.parameters[key];var=tk.StringVar(value=str(meta['default']));self.settings[key]=var
             label(tasks,meta['description'],10).pack(anchor='w',padx=px(12),pady=(px(10),px(3)))
             widget=ttk.Combobox(tasks,textvariable=var,values=meta['options'],state='readonly') if 'options' in meta else ttk.Entry(tasks,textvariable=var)
             widget.pack(fill='x',padx=px(12))
-        help_label=label(tasks,'Uniform LHS for continuous parameters; K_z is logarithmic when included (layers > 1). gamma and beta are jointly sampled over the three supported response types.\nStarting ranges follow thesis Table 3.4 and environmental controls. H and I_0 are fixed initially; H has an editable thesis range. alpha_G and P_ref are fixed unless enabled.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nFast / Thorough / Certified: nested scalar search without DON; reduced surface search and profile fallback with DON. Certified adds interval coverage checks and may remain unresolved.\n\nRun configuration becomes a seed immediately; generated samples are indexed at completion. Figures: PNG + PDF. No stable root is unresolved; Certified also flags incomplete coverage. Orbits are not searched.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
+        help_label=label(tasks,'Uniform LHS for continuous mixed-model parameters. gamma and beta are jointly sampled over the three supported response types.\nStarting ranges follow thesis Table 3.4 and environmental controls. H and I_0 are fixed initially; H has an editable thesis range. alpha_G and P_ref are fixed unless enabled.\n\nBistability means at least two strictly stable equilibria. ΔS is the largest seagrass difference between them (mmol N/m²).\n\nFast / Thorough: reduced mixed-box equilibrium search. Finite discovery is not a completeness certificate.\n\nRun configuration becomes a seed immediately; generated samples are indexed at completion. Figures: PNG + PDF. No stable root is unresolved. Orbits are not searched.',9,muted=True,wraplength=px(300),justify='left',anchor='w')
         help_label.pack(fill='x',padx=px(12),pady=px(15))
         tasks.bind('<Configure>',lambda e:help_label.configure(wraplength=max(1,e.width-px(24))),add='+')
         from app.core.worker_tuning import bind_defaults

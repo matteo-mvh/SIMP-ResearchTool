@@ -5,7 +5,7 @@ from model.shared_eqn import Parameters
 from model.sensitivity_config import job_schema as sensitivity_schema, parse_job as parse_sensitivity, suggested_range
 
 IDS=('seagrass_environment','seagrass_interactions','seagrass_grazing')
-ENV=('N_wc','kw','H','I_0','tau_D','K_z')
+ENV=('N_wc','kw','H','I_0','tau_D')
 INTER=('g_M','m_SM','k_M','k_P','g_P','k_S','K_G_S','alpha_G','k_D')
 FORMULATIONS={f'{p} P / {m} M':dict(alpha_G=a,gamma=g,beta=b)
               for p,a in [('Linear',0),('Quadratic',1)]
@@ -17,7 +17,7 @@ DIRECTION={'N_wc':-1,'kw':-1,'H':-1,'I_0':1}
 CONTEXT_RANGES = {
     'H': ('2', '8', '2'), 'N_wc': ('100', '1000', '100'),
     'kw': ('0.1', '1.0', '0.1'), 'I_0': ('100', '600', '100'),
-    'tau_D': ('0', '30', '5'), 'K_z': ('0.0001', '0.001', '0.0001'),
+    'tau_D': ('0', '30', '5'),
 }
 
 
@@ -73,7 +73,7 @@ def bounds(key):
 
 def job_schema(kind):
     s=sensitivity_schema(); s['sample_count']={**s['sample_count'],'default':64,'min':2,'max':20000}
-    s['accuracy']={'type':'choice','default':'Fast','options':['Fast','Thorough','Certified'],'description':'Equilibrium solver mode (Certified requires surface-solver update)'}
+    s['accuracy']={'type':'choice','default':'Fast','options':['Fast','Thorough'],'description':'Mixed equilibrium solver mode'}
     # Environmental controls are never sampled in seagrass threshold ensembles.
     s['ranges']={**s['ranges'],'default':'{}','description':'Explicit background ranges generated from baseline ± percentage'}
     choices=INTER if kind=='seagrass_interactions' else ENV
@@ -104,7 +104,7 @@ def needs_nitrogen_reference(axes,context,contexts,base):
 def parse(kind,values):
     schema=job_schema(kind); v={k:values.get(k,m['default']) for k,m in schema.items()}
     mode={'Standard':'Fast','High':'Thorough'}.get(str(v['accuracy']),str(v['accuracy']))
-    if mode not in ('Fast','Thorough','Certified'):raise ValueError('Invalid solver mode')
+    if mode not in ('Fast','Thorough'):raise ValueError('Invalid solver mode')
     if mode=='Certified':
         from model import shared_eqn
         if not hasattr(shared_eqn,'EquilibriumSearchResult'):raise ValueError('Certified requires install_simp_surface_solver.py')

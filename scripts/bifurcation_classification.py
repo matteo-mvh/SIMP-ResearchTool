@@ -427,6 +427,9 @@ def classify_with_refinement(f, j, uv, kind, residents, invader, step):
 def classify_event(row, base, axes):
     """Apply local normal-form classification to a SIMP event."""
     output = dict(row)
+    if base.tau_D:
+        return dict(output, classification='unresolved', classification_status='unresolved',
+                    classification_reason='Four-state neutral candidate. Normal-form classification is three-state only.')
     try:
         y = state_of(row)
         uv = coordinates_of(row, axes)
@@ -992,15 +995,15 @@ def classify_output(folder, dimensions=None, report=print, reuse_preflight=False
         raw_events = read_csv(folder/f'events_{suffix}.csv')
         raw_curves = read_csv(folder/f'curves_{suffix}.csv')
         branches = read_csv(folder/f'branches_{suffix}.csv')
-        events = [classify_event(dict(row, source='native_event'), p, axes,) for row in raw_events]
+        events = [classify_event(dict(row, source=row.get('source','native_event')), p, axes,) for row in raw_events]
         curves = []
         for i, row in enumerate(raw_curves):
-            curves.append(classify_event(dict(row, source='native_curve'), p, axes,))
+            curves.append(classify_event(dict(row, source=row.get('source','native_curve')), p, axes,))
             if i and i % 100 == 0:
                 report(f'Classifying curve points ' f'{i}/{len(raw_curves)}')
 
         added, failures = [], []
-        if dimensions == 1:
+        if dimensions == 1 and not p.tau_D:
             added, failures = audit_1d(branches, events, p, axes[0])
             events = merge_classified_events(events, added)
             events.sort(key=lambda row: float(row['u']))

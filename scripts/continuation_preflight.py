@@ -19,7 +19,7 @@ def prepare_equilibrium_results(data, base, axes, folder):
     suffix = f'H{base.H:g}'
     native_events = [
         classify_event(
-            dict(row, source='native_event'),
+            dict(row, source=row.get('source','native_event')),
             base,
             axes,
         )
@@ -29,7 +29,7 @@ def prepare_equilibrium_results(data, base, axes, folder):
     for curve in data.get('curves', []):
         curves.append([
             classify_event(
-                dict(row, source='native_curve'),
+                dict(row, source=row.get('source','native_curve')),
                 base,
                 axes,
             )

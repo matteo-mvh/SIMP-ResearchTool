@@ -26,9 +26,9 @@ class EventGuidedTests(unittest.TestCase):
         a=evaluate_task(0,t)[7];b=evaluate_task(0,dict(t,threshold_method='Full scan'))[7]
         self.assertEqual([(m['invasion'],m['persistence']) for m in a['coarse']],[(m['invasion'],m['persistence']) for m in b['coarse']])
         self.assertLessEqual(a['solves'],b['solves'])
-    def test_persistence_event_mixed_and_layered(self):
+    def test_persistence_event_mixed(self):
         # S-only light boundary at positive minimum. Analytic solution for I0.
-        for layers in (1,3):
+        for layers in (1,):
             p=Parameters(N_wc=0.,H=2.);v={**asdict(p),'n_layers':layers,'K_z':1e-4};b=get_model(v)
             seed=next(e for e in b.solve_equilibria(search_mode='fast') if e.community=='S')
             minimum=10.;expected=p.K_I_S*p.m_S/(p.mu_S-p.m_S)*np.exp(p.H*p.kw+p.k_S*minimum)

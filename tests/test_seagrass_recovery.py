@@ -30,9 +30,6 @@ class RecoveryTests(unittest.TestCase):
         self.assertNotIn('error',a);self.assertNotIn('error',b)
         self.assertEqual(a['resident_count'],b['resident_count']);self.assertEqual(a['invasion'],b['invasion'])
         if a['lambda_min'] is not None:self.assertAlmostEqual(a['lambda_min'],b['lambda_min'],places=6)
-    def test_layered_metrics_match_direct_stability(self):
-        p=Parameters(N_wc=50.,H=2.);b=get_backend(p,3,1e-4);roots=b.solve_equilibria(grid_points=257,search_mode='fast')
-        r=recovery_metrics(b,roots);self.assertEqual(r['persistence']==1,any('S' in e.community and e.stability.classification=='stable' and e.biomass[1]>=1e-6 for e in roots))
     def test_thresholds_and_probability(self):
         xs=[0,1,2,3]; f=lambda lo,hi,a,b,m:(lo,hi)
         d=lambda flags:transition_summary(xs,[{'invasion':x} for x in flags],'invasion',f)
@@ -65,10 +62,9 @@ class RecoveryTests(unittest.TestCase):
             for key in ENV:
                 with self.assertRaisesRegex(ValueError,'Environmental variables cannot be background sampled'):
                     parse(kind,dict(values,ranges=json.dumps({key:[.1,1.]})))
-        with self.assertRaisesRegex(ValueError,'multiple layers'):
-            parse('seagrass_environment',dict(base,context_axis='K_z',context_values='0.0001,0.0002',n_layers=1))
-        *_,contexts,forms,total=parse('seagrass_environment',dict(base,context_axis='K_z',context_values='0.0001,0.0002',n_layers=3))
-        self.assertEqual(contexts,[.0001,.0002]);self.assertEqual(total,12)
+        for layers in (1,3):
+            with self.assertRaises(ValueError):
+                parse('seagrass_environment',dict(base,context_axis='K_z',context_values='0.0001,0.0002',n_layers=layers))
 
     def test_three_jobs_export_paired_figures(self):
         from app.core.control import RunContext
