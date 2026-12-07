@@ -1,0 +1,18 @@
+{
+  "id": "54d3c185aca7472a8c31b424fd9faf35",
+  "name": "LEEA (with MS)",
+  "analysis_id": "loop_analysis",
+  "status": "completed",
+  "progress": 100.0,
+  "phase": "Completed",
+  "error": "",
+  "exit_code": 0,
+  "created_at": "2026-12-07T14:08:32+00:00",
+  "started_at": "2026-12-07T14:08:32+00:00",
+  "ended_at": "2026-12-07T14:09:59+00:00",
+  "exported_at": 1796652600.0174212,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": []
+}
