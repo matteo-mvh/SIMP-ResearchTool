@@ -55,7 +55,8 @@ class ContinuationForm(tk.Frame):
         self.is_timeseries = spec.form == 'timeseries'
         self.is_basin_scan = spec.form == 'basin_scan'
         self.is_equilibrium_grid = spec.form == 'equilibrium_grid'
-        self.dimensions = 0 if self.is_timeseries else 1 if spec.form in ('continuation_1d','basin_scan') else 2
+        self.is_loop_analysis = spec.form == 'loop_analysis'
+        self.dimensions = 0 if self.is_timeseries else 1 if spec.form in ('continuation_1d','basin_scan','loop_analysis') else 2
         self.controls, self.widgets = {}, {}
         self.seed = tk.StringVar(value='')
         self.name = tk.StringVar()
@@ -70,6 +71,7 @@ class ContinuationForm(tk.Frame):
         self.note = tk.StringVar(value='Choose a seed or edit the model. Continuation axes and depth are set on the right.')
         if self.is_timeseries:self.note.set('Choose a seed or edit the model. Time, initial biomasses, plots and depths are set on the right.')
         if self.is_equilibrium_grid:self.note.set('Choose a seed or edit model parameters. Set independent grid axes, depths and solver workers on the right.')
+        if self.is_loop_analysis:self.note.set('Mixed three-state model only (tau_D = 0). Edit parameters or load a seed; choose nitrogen range on the right.')
         label(self, '', 9, muted=True, bg=C['bg'], textvariable=self.note,
               wraplength=px(900), justify='left').pack(anchor='w', pady=(0, px(8)))
         bottom = tk.Frame(self, bg='white'); bottom.pack(side='bottom', fill='x', pady=(px(8),0))
@@ -99,7 +101,11 @@ class ContinuationForm(tk.Frame):
         tasks=self.scroll_panel(right)
         # Display task controls in logical groups, using the registered schema
         # as the single source of defaults, choices and supported settings.
-        if self.is_equilibrium_grid:
+        if self.is_loop_analysis:
+            groups = [('Depth and solver', ('depth_count','depths','workers','accuracy')),
+                      ('Nitrogen inventory', ('x_parameter','x_min','x_max','x_resolution')),
+                      ('Plots', ('community','individual_plots'))]
+        elif self.is_equilibrium_grid:
             groups = [
                 ('Depths and solver workers', ('depth_count','depths','workers','accuracy')),
                 ('Water column', ('n_layers','K_z')),
@@ -146,6 +152,7 @@ class ContinuationForm(tk.Frame):
                            CONTINUATION_LABELS.get(key, key.replace('_', ' ').capitalize()))
                 if self.is_basin_scan and key=='x_resolution':caption='Control range intervals (intervals + 1 points)'
                 if self.is_equilibrium_grid and key in ('x_resolution','y_resolution'):caption=key[0].upper()+' grid points (including endpoints)'
+                if self.is_loop_analysis and key=='x_resolution':caption='Nitrogen samples (including endpoints)'
                 caption_label=label(row,caption,9,wraplength=px(250),justify='left',anchor='w')
                 caption_label.pack(fill='x')
                 wrap_labels(row,caption_label)
@@ -205,6 +212,10 @@ class ContinuationForm(tk.Frame):
             help_text = ('Independent equilibrium solves at every grid location. X points × Y points × depths. '
                          'Workers operate across grid points, including at a single depth. '
                          'No native continuation, periodic analysis or interpolation. PNG, PDF and CSV output.')
+        if self.is_loop_analysis:
+            help_text = ('Independent reduced equilibrium solves, analytical six-loop LEEA. No continuation or cycles. '
+                         'All equilibria and complex mode influences in CSV; leading real influence in the combined figure. '
+                         'One figure per depth plus equilibrium branches. PNG and PDF. Mixed only: tau_D must be zero.')
         if self.dimensions == 2 and 'depth_workers' in self.controls:
             help_text += ('\nWorkers share depth panels, native starts and cycle starts. Native reuse: off initially. '
                           'Step factor 1: original step limit.')
@@ -268,6 +279,12 @@ class ContinuationForm(tk.Frame):
         record=self.app.repo.get_seed(self.seed.get().strip())
         if record is None:
             messagebox.showerror('Seed not found','Choose a saved Seed-ID.',parent=self);return False
+        if self.is_loop_analysis:
+            try:
+                if float(json.loads(record['values_json']).get('n_layers',1))!=1:
+                    messagebox.showerror('Mixed model only','This seed uses multiple layers. Choose a mixed-model seed.',parent=self);return False
+            except (ValueError,TypeError,AttributeError):
+                messagebox.showerror('Invalid seed','Unable to read the water-column settings.',parent=self);return False
         try:values,_,_=seed_parameters(record)
         except (ValueError,KeyError,TypeError) as exc:
             messagebox.showerror('Cannot load seed',str(exc),parent=self);return False
@@ -317,6 +334,9 @@ class ContinuationForm(tk.Frame):
             elif self.is_equilibrium_grid:
                 from model.equilibrium_grid_config import parse_grid
                 parse_grid(values)
+            elif self.is_loop_analysis:
+                from model.loop_analysis_config import parse
+                parse(values)
             else:parse_job(values,self.dimensions)
             job=self.app.repo.create_job(self.name.get(),self.spec,values,seed_id=self.seed.get().strip())
             if queue:self.app.repo.enqueue([job['id']]);start_worker()

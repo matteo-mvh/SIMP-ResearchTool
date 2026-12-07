@@ -71,6 +71,9 @@ def recommend(profile, analysis, v, allowed):
                   if grid else integer('sample_count'))
         tasks = math.ceil(points / (32 if grid else 16))
         seconds = points * (2 if v['accuracy'] in ('Thorough', 'High') else 1) / rate
+    elif analysis == 'loop_analysis':
+        tasks = integer('x_resolution') * integer('depth_count')
+        seconds = tasks * (2 if v['accuracy']=='Thorough' else 1) / rate
     elif analysis == 'equation_sensitivity':
         from model.equation_sensitivity_config import parse_job
         *_, tasks = parse_job(v)

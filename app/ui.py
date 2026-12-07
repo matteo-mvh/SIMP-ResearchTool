@@ -10,6 +10,7 @@ from app.grazing_choice import grazing_choice
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatchcase
+from functools import cached_property
 from tkinter import ttk, messagebox, simpledialog
 from pathlib import Path
 from datetime import datetime
@@ -50,7 +51,7 @@ def human_date(iso):
     except (ValueError,TypeError): return str(iso)[:16]
 
 
-TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid')) | frozenset(('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'))
+TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid','loop_analysis')) | frozenset(('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'))
 
 
 def button(parent,text,cmd,primary=False,**kwargs):
@@ -73,6 +74,10 @@ def card(parent,**opts):
 
 
 class Application(tk.Tk):
+    @cached_property
+    def analyses(self):
+        return discover()
+
     def __init__(self):
         super().__init__()
         self.title('SIMP Control Center')
@@ -107,7 +112,6 @@ class Application(tk.Tk):
         except (OSError, ValueError):
             pattern = '*'
         self.first_plot = pattern if isinstance(pattern, str) and pattern else '*'
-        self.analyses=discover()
         self.page='Overview'
         self.selected_analysis=None
         self.controls={}
@@ -363,7 +367,7 @@ class Application(tk.Tk):
             from app.sensitivity_form import SensitivityForm
             SensitivityForm(self.body,self,spec,seed_id).pack(fill='both',expand=True)
             return
-        if spec.form in ('continuation_1d', 'continuation_2d', 'timeseries', 'basin_scan', 'equilibrium_grid'):
+        if spec.form in ('continuation_1d', 'continuation_2d', 'timeseries', 'basin_scan', 'equilibrium_grid', 'loop_analysis'):
             from app.continuation_form import ContinuationForm
             ContinuationForm(self.body, self, spec, seed_id).pack(fill='both', expand=True)
             return

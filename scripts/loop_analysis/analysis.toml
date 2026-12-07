@@ -1,0 +1,6 @@
+id = "loop_analysis"
+name = "Structural loop analysis"
+group = "Continuation"
+description = "Independent equilibria across nitrogen inventory; analytical six-loop gains and eigenvalue influences. Mixed three-state SIMP only; no continuation or time integration."
+entrypoint = "run.py"
+form = "loop_analysis"

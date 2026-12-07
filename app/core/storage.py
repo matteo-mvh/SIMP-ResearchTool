@@ -88,6 +88,8 @@ class Repository:
             db.execute('CREATE INDEX IF NOT EXISTS ix_seeds_source ON seeds(source_job_id, seed_id)')
             db.execute('CREATE INDEX IF NOT EXISTS ix_seeds_bistable ON seeds(source_job_id, bistable)')
             db.execute('CREATE INDEX IF NOT EXISTS ix_seeds_kind ON seeds(seed_kind, source_job_id)')
+            db.execute('CREATE INDEX IF NOT EXISTS ix_seeds_page ON seeds(created_at DESC, seed_id ASC)')
+            db.execute('CREATE INDEX IF NOT EXISTS ix_seeds_source_date ON seeds(source_job_id, created_at DESC)')
             if 'stages_json' not in {row['name'] for row in db.execute('PRAGMA table_info(runtime_history)')}:
                 db.execute("ALTER TABLE runtime_history ADD COLUMN stages_json TEXT NOT NULL DEFAULT '{}'")
         # Repoint records when the user copied an installation to another folder.
@@ -137,8 +139,8 @@ class Repository:
             for row in db.execute('SELECT id,output_dir FROM jobs').fetchall():
                 prior=Path(row['output_dir'])
                 candidate=self.runs_dir/prior.name
-                if (candidate.is_dir() and candidate.resolve()!=prior.resolve()
-                        and prior.parent.name=='runs'):
+                if (prior.parent.name=='runs' and candidate!=prior and candidate.is_dir()
+                        and candidate.resolve()!=prior.resolve()):
                     db.execute('UPDATE jobs SET output_dir=? WHERE id=?',
                                (str(candidate),row['id']))
 
@@ -396,9 +398,11 @@ class Repository:
         with self.connect() as db:
             rows=db.execute('''SELECT s.source_job_id, COALESCE(j.name,'(archived source)') AS source_name,
                   COALESCE(j.analysis_id,'') AS source_analysis_id,
-                  COUNT(*) AS seed_count, MAX(s.created_at) AS created_at
-                  FROM seeds s LEFT JOIN jobs j ON j.id=s.source_job_id
-                  GROUP BY s.source_job_id ORDER BY created_at DESC LIMIT ?''',(limit,)).fetchall()
+                  s.seed_count, s.created_at
+                  FROM (SELECT source_job_id, COUNT(*) AS seed_count, MAX(created_at) AS created_at
+                        FROM seeds GROUP BY source_job_id) s
+                  LEFT JOIN jobs j ON j.id=s.source_job_id
+                  ORDER BY s.created_at DESC LIMIT ?''',(limit,)).fetchall()
         return [dict(x) for x in rows]
 
     def seed_count(self, source_job_id=None):

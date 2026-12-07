@@ -133,7 +133,6 @@ def render(folder,v,joint=None):
                 im=draw_map(ax,x,y,a[...,2*i],a[...,2*i+1],TITLES[i]);ax.set_xlabel(X_LABEL)
             axs[0].set_ylabel(Y_LABEL)
             fig.colorbar(im,ax=list(axs),format=PercentFormatter(1),label='Fraction of parameter sets',shrink=.88)
-            fig.suptitle(f'Interaction robustness | {context_label(v,c)}{form_title}{note}{provenance}',fontsize=12,fontweight='semibold')
             name='robustness_'+context_tag(v,c)+suffix;save_figure(fig,figures,name);expected.append(name)
         # Single cross-depth bistability overview, rather than duplicated six-panel figures.
         n=len(items);nc=min(4,n);nr=(n+nc-1)//nc
@@ -145,7 +144,6 @@ def render(folder,v,joint=None):
             if len(active)%nc==1 or nc==1:ax.set_ylabel(Y_LABEL)
         for ax in list(axs.flat)[n:]:ax.set_visible(False)
         fig.colorbar(im,ax=active,format=PercentFormatter(1),label='Bistability fraction',shrink=.88)
-        fig.suptitle('Bistability robustness | all comparison conditions'+form_title+note+provenance,fontsize=12,fontweight='semibold')
         name='robustness_all_'+('depths' if v['context_axis']=='H' else 'conditions')+suffix;save_figure(fig,figures,name);expected.append(name)
         # Use the exact top row of each existing map. No adaptive scans or re-solving.
         ymax=max(y[-1] for c,x,y,a in items)
@@ -161,11 +159,26 @@ def render(folder,v,joint=None):
         for i,ax in enumerate(axs):
             ax.set(title=TITLES[i],xlabel=X_LABEL,ylim=(-.025,1.025));ax.yaxis.set_major_formatter(PercentFormatter(1));ax.grid(alpha=.18);ax.spines[['top','right']].set_visible(False)
         axs[0].set_ylabel('Fraction of parameter sets')
-        if n<=8:axs[2].legend(loc='best',fontsize=8,frameon=False)
+        # SIMP interaction plot styling v3.1
+        handles, _ = axs[0].get_legend_handles_labels()
+        axis = v['context_axis']
+        if axis == 'H':
+            legend_title = 'Depth (m)'
+        elif axis == 'N_wc':
+            legend_title = r'N inventory (mmol N m$^{-2}$)'
         else:
-            norm=Normalize(0,n-1);sm=ScalarMappable(norm=norm,cmap=matplotlib.colors.ListedColormap(colors))
-            inds=np.unique(np.linspace(0,n-1,min(n,8)).astype(int));cb=fig.colorbar(sm,ax=list(axs),ticks=inds,shrink=.85)
-            cb.ax.set_yticklabels([context_label(v,items[i][0]) for i in inds],fontsize=8)
-        fig.suptitle(f'Grazing response at maximum interference | $m_{{SM}}$ = {ymax:.5g}{form_title}'+('\nShading = additional unresolved cases' if unresolved else '')+provenance,fontsize=12,fontweight='semibold')
+            from scripts.seagrass_plots import axis_label
+            legend_title = 'Conditions' if axis == 'None' else axis_label(axis)
+        labels = ['Fixed' if c is None else f'{c:g}' for c,_,_,_ in items]
+        # Reserve a separate axes for the legend, so it never covers data.
+        cols = max(1, math.ceil(n/13))
+        fig.set_size_inches(11.5 + 1.35*cols, max(3.8, .25*math.ceil(n/cols)+.65))
+        gs = fig.add_gridspec(1, 4, width_ratios=(1,1,1,.48*cols))
+        for i, ax in enumerate(axs):
+            ax.set_subplotspec(gs[0,i])
+        legend_ax = fig.add_subplot(gs[3]); legend_ax.axis('off')
+        legend_ax.legend(handles, labels, loc='center left', frameon=False,
+                         fontsize=8, title=legend_title, title_fontsize=8,
+                         ncol=cols, columnspacing=.8, handlelength=2.2)
         name='grazing_profiles_max_m_SM'+suffix;save_figure(fig,figures,name);expected.append(name)
     return expected

@@ -55,6 +55,9 @@ def discover(directory=None) -> dict[str, Analysis]:
             if form == 'timeseries':
                 from model.timeseries_config import job_schema
                 pars = {**job_schema(), **pars}
+            if form == 'loop_analysis':
+                from model.loop_analysis_config import job_schema
+                pars = {**job_schema(), **pars}
             if form == 'equilibrium_grid':
                 from model.equilibrium_grid_config import job_schema
                 pars = {**job_schema(), **pars}

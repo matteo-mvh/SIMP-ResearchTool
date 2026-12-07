@@ -125,6 +125,8 @@ def workload(parameters, analysis):
             *_,total=parse(analysis,parameters)
             return max(1.,total/1000)/n('workers',1)
         except (ValueError,TypeError,KeyError):return 1.
+    if analysis == 'loop_analysis':
+        return n('x_resolution',201)*len(depth_values(parameters))/n('workers',1)*(2 if parameters.get('accuracy')=='Thorough' else 1)
     if analysis == 'equilibrium_grid':
         return n('x_resolution',201)*n('y_resolution',201)*len(depth_values(parameters))/n('workers',4)*(2 if parameters.get('accuracy') in ('High','Thorough','Certified') else 1)
 
