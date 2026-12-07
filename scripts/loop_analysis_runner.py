@@ -77,74 +77,8 @@ def export(folder,paths,H):
 
 
 def plot(folder,paths,H,lo,hi,community,individual):
-    from scripts.continuation_plots import save,VARIABLE_COLORS,STYLES
-    import matplotlib.pyplot as plt
-    from matplotlib.lines import Line2D
-    colors=['#d58b32','#278360','#3c72bf','#a23e70','#7c58ac','#429a97']
-    modes=['#333333','#7774ac','#b8813b']
-    selected=[p for p in paths if community=='All' or p[0]['community']==community]
-    xlabel=r'Total nitrogen inventory $N_{wc}$ (mmol N m$^{-2}$)'
-    styles=[Line2D([],[],color='.25',ls=STYLES[k],label=k) for k in ('stable','unstable','nonhyperbolic')]
-    def draw(ax,path,vals,color,mode_break=False):
-        x=np.array([r['x'] for r in path]); z=np.asarray(vals,float)
-        # Never bridge a change of dominant mode or stability class.
-        # A tiny marker also preserves isolated finite samples near repeated roots.
-        start=0
-        for i in range(1,len(x)+1):
-            change=i==len(x) or path[i]['stability']!=path[i-1]['stability'] or (mode_break and path[i]['lead']!=path[i-1]['lead'])
-            if change:
-                if i-start==1:ax.plot(x[start:i],z[start:i],'.',color=color,ms=2)
-                else:ax.plot(x[start:i],z[start:i],ls=STYLES[path[start]['stability']],color=color,lw=1.2,alpha=.85,marker='.',ms=1.5)
-                start=i
-    def panel(ax,kind):
-        if kind==0:
-            for path in selected:
-                for j,color in enumerate(colors):draw(ax,path,[r['gains'][j] for r in path],color)
-            ax.set_ylabel('Signed loop gain')
-            handles=[Line2D([],[],color=c,label=f'L{j+1}: {name} (d$^{{-{ORDERS[j]}}}$)') for j,(name,c) in enumerate(zip(LOOPS,colors))]
-            ax.set_title('a) Loop gains (different loop lengths have different units)',loc='left',fontsize=10)
-        elif kind==1:
-            for path in selected:
-                for j,color in enumerate(modes):draw(ax,path,[r['eig'][j].real for r in path],color)
-            has_imag=False
-            for path in selected:
-                for j,color in enumerate(modes):
-                    imag=np.asarray([r['eig'][j].imag for r in path]); has_imag |= bool(np.any(abs(imag)>1e-9))
-                    if np.any(abs(imag)>1e-9):
-                        ax.plot([r['x'] for r in path],np.where(abs(imag)>1e-9,imag,np.nan),ls='-.',color=color,lw=.8,alpha=.55)
-            ax.set_ylabel(r'$\lambda$ (d$^{-1}$)')
-            handles=[Line2D([],[],color=c,label=f'Mode {j+1}') for j,c in enumerate(modes)]
-            if has_imag:handles.append(Line2D([],[],color='.4',ls='-.',label='Imaginary part'))
-            ax.set_title('b) Eigenvalues (all modes)',loc='left',fontsize=10)
-        else:
-            for path in selected:
-                for j,color in enumerate(colors):draw(ax,path,[r['mu'][r['lead'],j].real for r in path],color,True)
-            ax.set_ylabel(r'Re($L_j\,\partial\lambda/\partial L_j$) (d$^{-1}$)')
-            handles=[Line2D([],[],color=c,label=f'L{j+1}: {name}') for j,(name,c) in enumerate(zip(LOOPS,colors))]
-            ax.set_title('c) Loop influence on the leading eigenvalue',loc='left',fontsize=10)
-        ax.axhline(0,color='.55',lw=.65,zorder=0); ax.grid(alpha=.14);ax.set_xlim(lo,hi)
-        ax.legend(handles=handles,ncol=3,fontsize=7,loc='best',frameon=False)
-        if not selected:ax.text(.5,.5,'No sampled equilibrium for this community',transform=ax.transAxes,ha='center')
-    with plt.rc_context({'font.size':9,'pdf.fonttype':42,'ps.fonttype':42}):
-        fig,ax=plt.subplots(3,1,figsize=(10,9),sharex=True,layout='constrained')
-        for j,a in enumerate(ax):panel(a,j)
-        ax[-1].set_xlabel(xlabel)
-        fig.suptitle(f'Structural loop analysis · H = {H:g} m · {community}\nSolid: stable · dotted: unstable · dashed: marginal; sampled branches')
-        save(fig,folder/'figures',f'loop_analysis_H{H:g}')
-        if individual:
-            for j,name in enumerate(('loop_gains','eigenvalues','loop_influence')):
-                fig,a=plt.subplots(figsize=(10,3.8),layout='constrained');panel(a,j);a.set_xlabel(xlabel)
-                fig.suptitle(f'H = {H:g} m · {community} · solid stable / dotted unstable / dashed marginal')
-                save(fig,folder/'figures',f'{name}_H{H:g}')
-        fig,ax=plt.subplots(3,1,figsize=(9,7),sharex=True,layout='constrained')
-        for i,(a,k) in enumerate(zip(ax,('M','S','P_area'))):
-            for path in paths:
-                if 'MSP'[i] in path[0]['community']:
-                    draw(a,path,[r['y'][i]*(H if i==2 else 1) for r in path],VARIABLE_COLORS[k])
-            a.set_ylabel(f'{"MSP"[i]} (mmol N m$^{{-2}}$)');a.set_xlim(lo,hi);a.grid(alpha=.14)
-        ax[0].legend(handles=styles,frameon=False,ncol=3);ax[-1].set_xlabel(xlabel)
-        fig.suptitle(f'All sampled equilibrium branches · H = {H:g} m (positive biomass shown)')
-        save(fig,folder/'figures',f'equilibrium_branches_H{H:g}')
+    from scripts.loop_analysis_plots import plot as plot_stable
+    return plot_stable(folder,paths,H,lo,hi,community,individual)
 
 
 def run(values,ctx):
