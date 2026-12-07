@@ -72,9 +72,9 @@ def event_handles(datasets):
     return list(entries.values())
 
 
-def draw_branches(ax, dataset, component, community_colors=False, zero_strip=False):
+def draw_branches(ax, dataset, component, community_colors=False, zero_strip=False, *, periodic=True):
     positions = {'0':0, 'M':1, 'P':2, 'MP':3}
-    if not zero_strip:
+    if not zero_strip and periodic:
         draw_periodic_envelopes(ax, dataset, component, community_colors)
     for path in dataset['paths']:
         if not path:
@@ -582,6 +582,8 @@ def plot_seagrass(datasets, axis, folder, with_attractors=False):
     count = len(datasets)
     nrow, ncol = {1:(1,1), 2:(1,2), 4:(2,2)}[count]
     height = (7.2 if count < 4 else 11.) if with_attractors else (6.5 if count < 4 else 10.)
+    if axis.name == 'N_wc':
+        height *= .76
     fig = plt.figure(figsize=(12, height))
     outer = fig.add_gridspec(nrow, ncol, left=.08, right=.73, top=.94,
                              bottom=.13 if with_attractors else .10, hspace=.40, wspace=.30)
@@ -591,10 +593,11 @@ def plot_seagrass(datasets, axis, folder, with_attractors=False):
         sub = cell.subgridspec(len(ratios), 1, height_ratios=ratios, hspace=.08)
         upper = fig.add_subplot(sub[0])
         lower = fig.add_subplot(sub[1], sharex=upper)
-        draw_branches(upper, data, 'S', True)
+        draw_branches(upper, data, 'S', True, periodic=with_attractors or axis.name!='N_wc')
         draw_branches(lower, data, 'S', True, True)
-        upper.set_title(f'H = {data["H"]:g} m')
-        upper.set_ylabel('Seagrass S [mmol N m$^{-2}$]')
+        if axis.name != 'N_wc':
+            upper.set_title(f'H = {data["H"]:g} m')
+        upper.set_ylabel((f'H = {data["H"]:g} m\n' if count>1 else '')+'Seagrass S [mmol N m$^{-2}$]')
         upper.tick_params(axis='x', labelbottom=False)
         upper.set_ylim(bottom=0)
         lower.set_yticks([0,1,2,3], ['0','M','P','MP'])
@@ -610,11 +613,13 @@ def plot_seagrass(datasets, axis, folder, with_attractors=False):
     used = {path[0]['community'] for data in datasets for path in data['paths'] if path}
     handles = [Line2D([],[],color=STATE_COLORS[c],lw=2,label=c) for c in STATE_COLORS if c in used]
     handles += [Line2D([],[],color='black',ls=STYLES[s],label=s.title()) for s in STYLES]
-    handles += periodic_handles(datasets)+event_handles(datasets)
+    if with_attractors or axis.name!='N_wc':
+        handles += periodic_handles(datasets)
+    handles += event_handles(datasets)
     if with_attractors:
         handles += attractor_handles(datasets)
     fig.legend(handles=handles, loc='center left', bbox_to_anchor=(.75,.53), frameon=False, fontsize=8)
-    if with_attractors:
+    if with_attractors and axis.name != 'N_wc':
         fig.text(.08,.025,'Attractor strip: tested locations; shading is a visual guide. '
                  'An unsuccessful cycle search does not establish absence.', fontsize=8, va='bottom')
     suffix = '_with_attractors' if with_attractors else ''
@@ -625,6 +630,9 @@ def plot_1d(datasets, axis, folder):
     """Original biomass panels and both requested seagrass layouts."""
     with plt.rc_context({'pdf.fonttype':42,'ps.fonttype':42,'font.size':9}):
         for data in datasets:
+            if axis.name == 'N_wc':
+                # The nutrient worker draws biomass on the linked stable tracks.
+                continue
             fig, axes = plt.subplots(2,2,figsize=(12,8),sharex=True,layout='constrained')
             titles = ('Macroalgae','Seagrass','Phytoplankton','Dissolved nitrogen')
             for ax, component, title in zip(axes.flat, VARIABLE_COLORS, titles):

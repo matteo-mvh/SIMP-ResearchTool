@@ -91,7 +91,7 @@ def plot(folder,paths,H,lo,hi,community='All',individual=False):
     return plot_states(folder,paths,H,lo,hi,community)
 
 
-def continuation_diagnostics(data, base, axis, folder, checkpoint):
+def continuation_diagnostics(data, base, axis, folder, checkpoint, *, render=True):
     """Evaluate the full ODE Jacobian on the accepted points in arclength order."""
     from model.shared_eqn import jacobian
     from scripts.loop_analysis_plots import plot_state, state_segments
@@ -114,7 +114,7 @@ def continuation_diagnostics(data, base, axis, folder, checkpoint):
             previous = eig
         paths.append(rows)
     export(folder, paths, depth, axis)
-    groups = state_segments(paths)
+    groups = state_segments(paths) if render else {}
     for (face, stability), segments in sorted(groups.items()):
         checkpoint(f'Plotting LEEA at H={depth:g} m, {face} {stability}')
         plot_state(folder, segments, depth, axis.low, axis.high, face, stability, axis)

@@ -72,18 +72,19 @@ def prepare_equilibrium_results(data, base, axes, folder):
 
     # These figures remain available even if the subsequent periodic
     # calculation is cancelled or encounters a native failure.
-    plot_classification(classified_events, curve_rows, branch_rows, axes, base.H, figures,)
-    from scripts.continuation_plots import plot_1d, plot_2d
-    with TemporaryDirectory(prefix='equilibrium_preview_', dir=folder) as directory:
-        preview = Path(directory)
-        if dimensions == 1:
-            plot_1d([data], axes[0], preview)
-        else:
-            plot_2d([data], axes, preview)
+    if dimensions != 1 or axes[0].name != 'N_wc':
+        plot_classification(classified_events, curve_rows, branch_rows, axes, base.H, figures,)
+        from scripts.continuation_plots import plot_1d, plot_2d
+        with TemporaryDirectory(prefix='equilibrium_preview_', dir=folder) as directory:
+            preview = Path(directory)
+            if dimensions == 1:
+                plot_1d([data], axes[0], preview)
+            else:
+                plot_2d([data], axes, preview)
 
-        for path in preview.iterdir():
-            target = figures/f'preview_{suffix}__{path.name}'
-            path.replace(target)
+            for path in preview.iterdir():
+                target = figures/f'preview_{suffix}__{path.name}'
+                path.replace(target)
 
     summary = dict(
         native_event_candidates=len(native_events),

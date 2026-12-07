@@ -165,7 +165,7 @@ def diagnostic_figure(paths,cycle_rows,community,H,axis,folder):
     return name
 
 
-def write_diagnostics(data,base,axis,folder,checkpoint=lambda _:None):
+def write_diagnostics(data,base,axis,folder,checkpoint=lambda _:None, *, render=True):
     H=float(data['H']);folder=Path(folder);figures=folder/'figures'
     paths=equilibrium_diagnostics(data,base,axis)
     rows=[r for path in paths for r in path]
@@ -179,10 +179,10 @@ def write_diagnostics(data,base,axis,folder,checkpoint=lambda _:None):
     names=[]
     from scripts.continuation_plots import plt
     with plt.rc_context({'pdf.fonttype':42,'ps.fonttype':42,'font.size':9}):
-        for c in dict.fromkeys(path[0]['community'] for path in paths):
+        for c in (dict.fromkeys(path[0]['community'] for path in paths) if render else ()):
             checkpoint(f'H={H:g} m · Flux diagnostics · {c}')
             names.append(diagnostic_figure([path for path in paths if path[0]['community']==c],None,c,H,axis,figures))
-        if cycles:
+        if cycles and render:
             checkpoint(f'H={H:g} m · Periodic flux diagnostics')
             names.append(diagnostic_figure([],cycles,'MSP',H,axis,figures))
     return dict(equilibrium_rows=len(rows),cycle_rows=len(cycles),missing_cycle_flux_locations=missing,

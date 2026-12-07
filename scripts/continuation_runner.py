@@ -1362,6 +1362,8 @@ def analyze_stable_attractors(data, base, axis, checkpoint, folder, options=None
 # ==============================================================
 
 def plot_stable_attractors(data, axis, folder):
+    if axis.name == 'N_wc':
+        return  # The nutrient seagrass figure already includes the attractor strip.
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -2071,13 +2073,15 @@ def run(values, ctx, dimensions):
 
     flux_summary = {}
     loop_summary = {}
+    stable_summary = {}
     if dimensions == 1:
         from scripts.continuation_fluxes import write_diagnostics
         from scripts.loop_analysis_runner import continuation_diagnostics
         for i,d in enumerate(datasets):
+            nutrient = axes[0].name == 'N_wc'
             start_flux=time.monotonic()
             try:
-                result=write_diagnostics(d,base,axes[0],ctx.folder,
+                result=write_diagnostics(d,base,axes[0],ctx.folder,render=not nutrient,
                     checkpoint=lambda msg:ctx.checkpoint(94+5*i/len(datasets),msg,force=True))
                 flux_summary[str(d['H'])]=dict(result,seconds=time.monotonic()-start_flux)
             except StopRequested:
@@ -2088,7 +2092,11 @@ def run(values, ctx, dimensions):
                 flux_summary[str(d['H'])]=dict(error=str(exc),seconds=time.monotonic()-start_flux)
             loop_summary[str(d['H'])] = continuation_diagnostics(
                 d, base, axes[0], ctx.folder,
-                lambda message: ctx.checkpoint(94+5*i/len(datasets), message))
+                lambda message: ctx.checkpoint(94+5*i/len(datasets), message),render=not nutrient)
+            if nutrient:
+                from scripts.stable_branch_plots import render
+                stable_summary[str(d['H'])] = render(d,base,axes[0],ctx.folder/'figures',
+                    lambda message: ctx.checkpoint(94+5*i/len(datasets),message))
 
     summary = dict(
         engine='reduced pseudo-arclength',
@@ -2164,6 +2172,8 @@ def run(values, ctx, dimensions):
     if dimensions == 1:
         summary['flux_diagnostics'] = flux_summary
         summary['loop_analysis'] = loop_summary
+        if stable_summary:
+            summary['stable_branch_diagnostics'] = stable_summary
     write_json(ctx.folder/'summary.json', summary,)
     ctx.checkpoint(100, 'Completed continuation', force=True,)
     return datasets

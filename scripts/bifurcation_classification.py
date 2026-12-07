@@ -1027,7 +1027,8 @@ def classify_output(folder, dimensions=None, report=print, reuse_preflight=False
                 for r in events
             ),
         )
-        plot_classification(events, curves, branches, axes, depth, folder/'figures',)
+        if dimensions != 1 or axes[0].name != 'N_wc':
+            plot_classification(events, curves, branches, axes, depth, folder/'figures',)
 
     (folder/'bifurcation_summary.json').write_text(
         json.dumps(summaries, indent=2),
