@@ -1,0 +1,33 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "local_searches": 1,
+      "endpoint_retries": 0,
+      "new_curves": 0,
+      "new_checks": 138,
+      "unresolved_area_before": 0.6931691055513355,
+      "unresolved_area_after": 0.6931692477590102
+    },
+    {
+      "round": 2,
+      "local_searches": 5,
+      "endpoint_retries": 0,
+      "new_curves": 1,
+      "new_checks": 200,
+      "unresolved_area_before": 0.6931692477590102,
+      "unresolved_area_after": 0.6931691099244985
+    },
+    {
+      "round": 3,
+      "local_searches": 9,
+      "endpoint_retries": 0,
+      "new_curves": 0,
+      "new_checks": 59,
+      "unresolved_area_before": 0.6931691099244985,
+      "unresolved_area_after": 0.6931691099244985
+    }
+  ],
+  "curve_count": 10,
+  "status": "partial_checkpoint"
+}

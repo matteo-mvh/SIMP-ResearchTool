@@ -1,0 +1,80 @@
+{
+  "H1": {
+    "native_event_candidates": 10,
+    "independent_candidates": 0,
+    "classified_curve_points": 1785,
+    "event_classifications": {
+      "transcritical_backward": 2,
+      "transcritical_forward": 4,
+      "saddle_node": 3,
+      "unresolved": 1
+    },
+    "curve_classifications": {
+      "transcritical_backward": 156,
+      "transcritical_forward": 552,
+      "unresolved": 173,
+      "saddle_node": 812,
+      "hopf_subcritical": 35,
+      "hopf_supercritical": 57
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 9
+  },
+  "H2": {
+    "native_event_candidates": 10,
+    "independent_candidates": 0,
+    "classified_curve_points": 2696,
+    "event_classifications": {
+      "saddle_node": 3,
+      "transcritical_backward": 1,
+      "transcritical_forward": 4,
+      "hopf_supercritical": 1,
+      "hopf_subcritical": 1
+    },
+    "curve_classifications": {
+      "unresolved": 109,
+      "saddle_node": 589,
+      "transcritical_backward": 111,
+      "transcritical_forward": 438,
+      "hopf_subcritical": 1207,
+      "hopf_supercritical": 242
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 10
+  },
+  "H4": {
+    "native_event_candidates": 8,
+    "independent_candidates": 0,
+    "classified_curve_points": 1485,
+    "event_classifications": {
+      "saddle_node": 4,
+      "transcritical_forward": 3,
+      "transcritical_backward": 1
+    },
+    "curve_classifications": {
+      "saddle_node": 751,
+      "transcritical_forward": 562,
+      "unresolved": 47,
+      "transcritical_backward": 125
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 8
+  },
+  "H6": {
+    "native_event_candidates": 6,
+    "independent_candidates": 0,
+    "classified_curve_points": 781,
+    "event_classifications": {
+      "transcritical_forward": 5,
+      "saddle_node": 1
+    },
+    "curve_classifications": {
+      "unresolved": 16,
+      "transcritical_forward": 684,
+      "saddle_node": 59,
+      "transcritical_backward": 22
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 6
+  }
+}
