@@ -1,0 +1,20 @@
+{
+  "native_event_candidates": 13,
+  "independent_candidates": 0,
+  "classified_curve_points": 3723,
+  "event_classifications": {
+    "transcritical_backward": 2,
+    "transcritical_forward": 6,
+    "saddle_node": 4,
+    "hopf_subcritical": 1
+  },
+  "curve_classifications": {
+    "transcritical_backward": 253,
+    "transcritical_forward": 1927,
+    "unresolved": 147,
+    "saddle_node": 1219,
+    "hopf_subcritical": 177
+  },
+  "audit_correction_failures": 0,
+  "verified_events": 13
+}
