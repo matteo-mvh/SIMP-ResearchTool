@@ -1,0 +1,1093 @@
+{
+  "engine": "reduced pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting_2d",
+  "dimensions": 2,
+  "depths": [
+    1.0,
+    2.0,
+    4.0,
+    6.0
+  ],
+  "axes": [
+    {
+      "name": "N_wc",
+      "low": 10.0,
+      "high": 800.0,
+      "resolution": 101
+    },
+    {
+      "name": "g_P",
+      "low": 0.0,
+      "high": 0.8,
+      "resolution": 101
+    }
+  ],
+  "seconds": 402.0807211000938,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D stable mode verifies pointwise attracting cycles only; native Hopf mode searches branches connected to sampled Hopf seeds; full native mode additionally searches disconnected branches. None of these finite searches proves global absence of periodic orbits.",
+  "diagnostics": 96,
+  "depth_workers": 4,
+  "seed_workers": 2,
+  "branch_workers": 2,
+  "performance": {
+    "1.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 313.91517310007475,
+      "oscillation_seconds": 27.608914100099355,
+      "elapsed_seconds": 341.52410210017115,
+      "discovery_seconds": 119.35561059997417,
+      "refinement_seconds": 80.22043240000494
+    },
+    "2.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 298.33780770003796,
+      "oscillation_seconds": 46.06619550008327,
+      "elapsed_seconds": 344.4040119999554,
+      "discovery_seconds": 103.92902200017124,
+      "refinement_seconds": 94.88610280002467
+    },
+    "4.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 232.22213379992172,
+      "oscillation_seconds": 17.254478000104427,
+      "elapsed_seconds": 249.47662279987708,
+      "discovery_seconds": 116.06432470004074,
+      "refinement_seconds": 12.77060619997792
+    },
+    "6.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 120.74150780006312,
+      "oscillation_seconds": 9.847129200119525,
+      "elapsed_seconds": 130.5886456000153,
+      "discovery_seconds": 64.67851900006644,
+      "refinement_seconds": 5.401950599858537
+    }
+  },
+  "periodic": {
+    "1.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 54,
+        "checked_locations": 54,
+        "completed_locations": 54,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 36,
+        "search_attempts": 87,
+        "native_attempts": 0,
+        "shooting_attempts": 1,
+        "elapsed_seconds": 27.40686329989694,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [],
+        "incomplete_locations": [
+          [
+            0.5446020418,
+            0.646609196
+          ],
+          [
+            0.545829466,
+            0.074340992
+          ],
+          [
+            0.5472251367,
+            0.034066629
+          ],
+          [
+            0.0243587179,
+            0.5069569305
+          ],
+          [
+            0.5446583201,
+            0.0111517482
+          ],
+          [
+            0.007281722,
+            0.5084158415
+          ],
+          [
+            0.3475815882,
+            0.0167778285
+          ],
+          [
+            0.8085750395,
+            0.0243136205
+          ],
+          [
+            0.05171434,
+            0.01146852
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0898281693,
+            0.0134865365
+          ],
+          [
+            0.0891208029,
+            0.0138501679
+          ],
+          [
+            0.088740164,
+            0.013848328
+          ],
+          [
+            0.0890488316,
+            0.0139993264
+          ],
+          [
+            0.080473671,
+            0.053058264
+          ],
+          [
+            0.0929383372,
+            0.0138175585
+          ],
+          [
+            0.0437329196,
+            0.530118211
+          ],
+          [
+            0.0644212555,
+            0.700177053
+          ],
+          [
+            0.0890225124,
+            0.6968684885
+          ],
+          [
+            0.0872712693,
+            0.014726738
+          ],
+          [
+            0.08931415,
+            0.241425607
+          ],
+          [
+            0.0907596962,
+            0.053367828
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.0925442064,
+            0.0297157295
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.544881532,
+            0.241425607
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            0.007281722,
+            0.0171639502
+          ],
+          [
+            0.0847190253,
+            0.0133971815
+          ],
+          [
+            0.0890360674,
+            0.004810775
+          ],
+          [
+            0.0891141106,
+            0.0132454844
+          ],
+          [
+            0.0898943053,
+            0.013246656
+          ],
+          [
+            0.9854022052,
+            0.0208289645
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    },
+    "2.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 60,
+        "checked_locations": 60,
+        "completed_locations": 60,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 24,
+        "search_attempts": 156,
+        "native_attempts": 0,
+        "shooting_attempts": 2,
+        "elapsed_seconds": 45.86168650002219,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [
+          [
+            0.0835589245,
+            0.031108346
+          ],
+          [
+            0.0838261365,
+            0.181308573
+          ],
+          [
+            0.0840471125,
+            0.032145444
+          ],
+          [
+            0.2802376323,
+            0.0371017515
+          ],
+          [
+            0.541994242,
+            0.020071287
+          ],
+          [
+            0.541994242,
+            0.178487129
+          ],
+          [
+            0.541994242,
+            0.603691089
+          ],
+          [
+            0.5427234835,
+            0.076010406
+          ],
+          [
+            0.806559326,
+            0.052262854
+          ],
+          [
+            0.9403644205,
+            0.0473203545
+          ]
+        ],
+        "incomplete_locations": [
+          [
+            0.0810670899,
+            0.0104304789
+          ],
+          [
+            0.0791735549,
+            0.0104760811
+          ],
+          [
+            0.0762181723,
+            0.0108439238
+          ],
+          [
+            0.0735909786,
+            0.0114848977
+          ],
+          [
+            0.0718740766,
+            0.0120788074
+          ],
+          [
+            0.0601169873,
+            0.0302976968
+          ],
+          [
+            0.0997209477,
+            0.0302976968
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.080339005,
+            0.0310836005
+          ],
+          [
+            0.078707323,
+            0.030847607
+          ],
+          [
+            0.0804697664,
+            0.0500299345
+          ],
+          [
+            0.0651275816,
+            0.55770095
+          ],
+          [
+            0.072565214,
+            0.1211104095
+          ],
+          [
+            0.080754672,
+            0.063275984
+          ],
+          [
+            0.0816695827,
+            0.0500013075
+          ],
+          [
+            0.0822352218,
+            0.6058704405
+          ],
+          [
+            0.082702501,
+            0.031377383
+          ],
+          [
+            0.082977007,
+            0.0596752475
+          ],
+          [
+            0.082977007,
+            0.1489651967
+          ],
+          [
+            0.0841700617,
+            0.123282869
+          ],
+          [
+            0.0834766994,
+            0.0497770391
+          ],
+          [
+            0.0848888425,
+            0.0656722195
+          ],
+          [
+            0.0850961341,
+            0.0493808748
+          ],
+          [
+            0.0862654167,
+            0.0489754605
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0080080772,
+            0.044807341
+          ],
+          [
+            0.0179005505,
+            0.516732673
+          ],
+          [
+            0.0423950593,
+            0.5143393665
+          ],
+          [
+            0.05705523,
+            0.021254849
+          ],
+          [
+            0.0752266616,
+            0.0306770585
+          ],
+          [
+            0.0788082416,
+            0.030500709
+          ],
+          [
+            0.0801374445,
+            0.021254849
+          ],
+          [
+            0.082977007,
+            0.020071287
+          ],
+          [
+            0.0795398907,
+            0.030376593
+          ],
+          [
+            0.078249953,
+            0.0311360555
+          ],
+          [
+            0.0832466988,
+            0.6058704405
+          ],
+          [
+            0.0768016823,
+            0.0325439685
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": true
+      }
+    },
+    "4.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 46,
+        "checked_locations": 46,
+        "completed_locations": 46,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 35,
+        "search_attempts": 48,
+        "native_attempts": 0,
+        "shooting_attempts": 0,
+        "elapsed_seconds": 17.06749329995364,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [],
+        "incomplete_locations": [
+          [
+            0.5320985923,
+            0.5687192095
+          ],
+          [
+            0.5320052715,
+            0.198289109
+          ],
+          [
+            0.5320052715,
+            0.0596752475
+          ],
+          [
+            0.01821807,
+            0.544677228
+          ],
+          [
+            0.8588846562,
+            0.1230672375
+          ],
+          [
+            0.0394023162,
+            0.5412653495
+          ],
+          [
+            0.6765857296,
+            0.124575086
+          ],
+          [
+            0.009004914,
+            0.1096273295
+          ],
+          [
+            0.1642869698,
+            0.0927502005
+          ],
+          [
+            0.0463205791,
+            0.0442578005
+          ],
+          [
+            0.0601077806,
+            0.0442578005
+          ],
+          [
+            0.0636988227,
+            0.148131906
+          ],
+          [
+            0.0628001512,
+            0.084043232
+          ],
+          [
+            0.0563378636,
+            0.083500851
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            0.052911398,
+            0.6259014385
+          ],
+          [
+            0.054473507,
+            0.3414704815
+          ],
+          [
+            0.0610841284,
+            0.1614967915
+          ],
+          [
+            0.0640351985,
+            0.2261225555
+          ],
+          [
+            0.0640870157,
+            0.7995121275
+          ],
+          [
+            0.1412140207,
+            0.798245353
+          ],
+          [
+            0.0641124895,
+            0.4166483105
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    },
+    "6.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 38,
+        "checked_locations": 38,
+        "completed_locations": 38,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 35,
+        "search_attempts": 14,
+        "native_attempts": 0,
+        "shooting_attempts": 0,
+        "elapsed_seconds": 9.6345378998667,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [],
+        "incomplete_locations": [
+          [
+            0.520539052,
+            0.435912871
+          ],
+          [
+            0.520539052,
+            0.72250297
+          ],
+          [
+            0.520539052,
+            0.099279208
+          ],
+          [
+            0.011324104,
+            0.603691089
+          ],
+          [
+            0.009486126,
+            0.222306012
+          ],
+          [
+            0.0243971284,
+            0.593391167
+          ],
+          [
+            0.0284370154,
+            0.105160829
+          ],
+          [
+            0.037613606,
+            0.095259839
+          ],
+          [
+            0.039698052,
+            0.321640201
+          ],
+          [
+            0.0405865454,
+            0.7063133675
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0256071182,
+            0.7698025975
+          ],
+          [
+            0.033013922,
+            0.593024593
+          ],
+          [
+            0.0372337795,
+            0.298509703
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  },
+  "refinement": {
+    "1.0": {
+      "rounds": [
+        {
+          "round": 1,
+          "local_searches": 8,
+          "endpoint_retries": 1,
+          "new_curves": 2,
+          "new_checks": 292,
+          "unresolved_area_before": 0.026981103542770623,
+          "unresolved_area_after": 1.886639821104332e-07
+        },
+        {
+          "round": 2,
+          "local_searches": 12,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 113,
+          "unresolved_area_before": 1.886639821104332e-07,
+          "unresolved_area_after": 1.886639821104332e-07
+        },
+        {
+          "round": 3,
+          "local_searches": 8,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 38,
+          "unresolved_area_before": 1.886639821104332e-07,
+          "unresolved_area_after": 1.886639821104332e-07
+        }
+      ],
+      "equilibrium_checks": 1519,
+      "stop_reason": "stalled",
+      "unresolved_regions": 2,
+      "unresolved_area": 1.886639821104332e-07,
+      "geometry_actions": 8
+    },
+    "2.0": {
+      "rounds": [
+        {
+          "round": 1,
+          "local_searches": 8,
+          "endpoint_retries": 0,
+          "new_curves": 2,
+          "new_checks": 281,
+          "unresolved_area_before": 0.0627333594600504,
+          "unresolved_area_after": 6.803996200314503e-07
+        },
+        {
+          "round": 2,
+          "local_searches": 8,
+          "endpoint_retries": 0,
+          "new_curves": 1,
+          "new_checks": 156,
+          "unresolved_area_before": 6.803996200314503e-07,
+          "unresolved_area_after": 6.767264455060415e-07
+        },
+        {
+          "round": 3,
+          "local_searches": 5,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 48,
+          "unresolved_area_before": 6.767264455060415e-07,
+          "unresolved_area_after": 6.767264455060415e-07
+        }
+      ],
+      "equilibrium_checks": 1581,
+      "stop_reason": "round_limit",
+      "unresolved_regions": 2,
+      "unresolved_area": 6.767264455060415e-07,
+      "geometry_actions": 10
+    },
+    "4.0": {
+      "rounds": [],
+      "equilibrium_checks": 1059,
+      "stop_reason": "resolved",
+      "unresolved_regions": 0,
+      "unresolved_area": 0,
+      "geometry_actions": 5
+    },
+    "6.0": {
+      "rounds": [],
+      "equilibrium_checks": 828,
+      "stop_reason": "resolved",
+      "unresolved_regions": 0,
+      "unresolved_area": 0,
+      "geometry_actions": 4
+    }
+  },
+  "unresolved_area": {
+    "1.0": 1.886639821104332e-07,
+    "2.0": 6.767264455060415e-07,
+    "4.0": 0,
+    "6.0": 0
+  }
+}
