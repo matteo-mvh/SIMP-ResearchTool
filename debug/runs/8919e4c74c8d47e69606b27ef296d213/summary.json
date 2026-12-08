@@ -1,0 +1,1165 @@
+{
+  "engine": "reduced pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting_2d",
+  "dimensions": 2,
+  "depths": [
+    1.0,
+    2.0,
+    4.0,
+    6.0
+  ],
+  "axes": [
+    {
+      "name": "N_wc",
+      "low": 10.0,
+      "high": 800.0,
+      "resolution": 101
+    },
+    {
+      "name": "g_P",
+      "low": 0.0,
+      "high": 0.8,
+      "resolution": 101
+    }
+  ],
+  "seconds": 470.93198279989883,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D stable mode verifies pointwise attracting cycles only; native Hopf mode searches branches connected to sampled Hopf seeds; full native mode additionally searches disconnected branches. None of these finite searches proves global absence of periodic orbits.",
+  "diagnostics": 96,
+  "depth_workers": 4,
+  "seed_workers": 2,
+  "branch_workers": 2,
+  "performance": {
+    "1.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 364.87833360000513,
+      "oscillation_seconds": 48.825901000062004,
+      "elapsed_seconds": 413.7042502001859,
+      "discovery_seconds": 121.43102040002123,
+      "refinement_seconds": 124.9627429000102
+    },
+    "2.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 335.1870834999718,
+      "oscillation_seconds": 41.655748300021514,
+      "elapsed_seconds": 376.84284000005573,
+      "discovery_seconds": 108.37159739993513,
+      "refinement_seconds": 124.75897379987873
+    },
+    "4.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 217.27103760000318,
+      "oscillation_seconds": 23.581868199864402,
+      "elapsed_seconds": 240.8529127999209,
+      "discovery_seconds": 108.67504660016857,
+      "refinement_seconds": 25.255990700097755
+    },
+    "6.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 120.24952640011907,
+      "oscillation_seconds": 12.835189700126648,
+      "elapsed_seconds": 133.08472320018336,
+      "discovery_seconds": 60.02229169989005,
+      "refinement_seconds": 9.361208100104704
+    }
+  },
+  "periodic": {
+    "1.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 60,
+        "checked_locations": 60,
+        "completed_locations": 60,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 24,
+        "search_attempts": 154,
+        "native_attempts": 0,
+        "shooting_attempts": 2,
+        "elapsed_seconds": 48.60294599994086,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [
+          [
+            0.1188278517,
+            0.015098114
+          ],
+          [
+            0.120810027,
+            0.018194348
+          ],
+          [
+            0.8085750395,
+            0.0243136205
+          ],
+          [
+            0.9854022052,
+            0.0208289645
+          ]
+        ],
+        "incomplete_locations": [
+          [
+            0.050854553,
+            0.5084158415
+          ],
+          [
+            0.0912654832,
+            0.0134847815
+          ],
+          [
+            0.561488157,
+            0.035619092
+          ],
+          [
+            0.5605820565,
+            0.0116687759
+          ],
+          [
+            0.561316712,
+            0.0592805
+          ],
+          [
+            0.353572513,
+            0.016855831
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0914070962,
+            0.0336771915
+          ],
+          [
+            0.096321247,
+            0.0141295595
+          ],
+          [
+            0.0928563019,
+            0.0334612065
+          ],
+          [
+            0.0860185991,
+            0.039781239
+          ],
+          [
+            0.0959176594,
+            0.0315324865
+          ],
+          [
+            0.0969723844,
+            0.0334299019
+          ],
+          [
+            0.0976970385,
+            0.0332201638
+          ],
+          [
+            0.1012948012,
+            0.0329360021
+          ],
+          [
+            0.1024291927,
+            0.0328419511
+          ],
+          [
+            0.1114366095,
+            0.039873267
+          ],
+          [
+            0.1089662585,
+            0.0149837805
+          ],
+          [
+            0.1114366095,
+            0.0591473467
+          ],
+          [
+            0.1114366095,
+            0.5283762375
+          ],
+          [
+            0.1212700812,
+            0.531973354
+          ],
+          [
+            0.1218987685,
+            0.0592805
+          ],
+          [
+            0.1220702135,
+            0.035619092
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.5606876872,
+            0.533724538
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            0.221321247,
+            0.0141295595
+          ],
+          [
+            0.096321247,
+            0.1391295595
+          ],
+          [
+            0.158821247,
+            0.0141295595
+          ],
+          [
+            0.033821247,
+            0.0141295595
+          ],
+          [
+            0.096321247,
+            0.0766295595
+          ],
+          [
+            0.0076121837,
+            0.0208613465
+          ],
+          [
+            0.0849695787,
+            0.0133971815
+          ],
+          [
+            0.0954580024,
+            0.004810775
+          ],
+          [
+            0.1018548813,
+            0.0130366187
+          ],
+          [
+            0.1114366095,
+            0.005219802
+          ],
+          [
+            0.0953781396,
+            0.0134599075
+          ],
+          [
+            0.1018315893,
+            0.013046341
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": true
+      }
+    },
+    "2.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 60,
+        "checked_locations": 60,
+        "completed_locations": 60,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 30,
+        "search_attempts": 128,
+        "native_attempts": 0,
+        "shooting_attempts": 4,
+        "elapsed_seconds": 41.34247639984824,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [
+          [
+            0.555903449,
+            0.134206042
+          ],
+          [
+            0.5559237185,
+            0.574198791
+          ],
+          [
+            0.806559326,
+            0.052262854
+          ],
+          [
+            0.9403644205,
+            0.0473203545
+          ]
+        ],
+        "incomplete_locations": [
+          [
+            0.087750766,
+            0.010540859
+          ],
+          [
+            0.082331165,
+            0.0108895786
+          ],
+          [
+            0.0797396542,
+            0.0112639865
+          ],
+          [
+            0.0786539664,
+            0.01137466
+          ],
+          [
+            0.0739110395,
+            0.01213558
+          ],
+          [
+            0.0812269683,
+            0.0112233589
+          ],
+          [
+            0.0466916075,
+            0.516732673
+          ],
+          [
+            0.0798496444,
+            0.030820931
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0812269683,
+            0.0508273193
+          ],
+          [
+            0.0819375462,
+            0.0508422642
+          ],
+          [
+            0.088381502,
+            0.0321868365
+          ],
+          [
+            0.0839805423,
+            0.0504380445
+          ],
+          [
+            0.0850056889,
+            0.0505162802
+          ],
+          [
+            0.0871057526,
+            0.0501395665
+          ],
+          [
+            0.0875352473,
+            0.050150134
+          ],
+          [
+            0.0764950546,
+            0.088919601
+          ],
+          [
+            0.0867994463,
+            0.0738357185
+          ],
+          [
+            0.096470446,
+            0.033414616
+          ],
+          [
+            0.102190314,
+            0.0745740195
+          ],
+          [
+            0.102563224,
+            0.1384090729
+          ],
+          [
+            0.1117750655,
+            0.134206042
+          ],
+          [
+            0.102563224,
+            0.564087129
+          ],
+          [
+            0.111795173,
+            0.5765542965
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            0.0080080772,
+            0.044807341
+          ],
+          [
+            0.0752266616,
+            0.0306770585
+          ],
+          [
+            0.085846287,
+            0.021254849
+          ],
+          [
+            0.092473314,
+            0.0306751915
+          ],
+          [
+            0.102563224,
+            0.020071287
+          ],
+          [
+            0.10613914,
+            0.034062856
+          ],
+          [
+            0.1113936895,
+            0.0758142335
+          ],
+          [
+            0.1117395087,
+            0.1189588096
+          ],
+          [
+            0.286146323,
+            0.0372920825
+          ],
+          [
+            0.5558716165,
+            0.020071287
+          ],
+          [
+            0.5558716165,
+            0.079477228
+          ],
+          [
+            0.0824240809,
+            0.0307604505
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": true
+      }
+    },
+    "4.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 50,
+        "checked_locations": 50,
+        "completed_locations": 50,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 31,
+        "search_attempts": 80,
+        "native_attempts": 0,
+        "shooting_attempts": 0,
+        "elapsed_seconds": 23.3891425000038,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [],
+        "incomplete_locations": [
+          [
+            0.5437860155,
+            0.198289109
+          ],
+          [
+            0.5437860155,
+            0.376506931
+          ],
+          [
+            0.5437860155,
+            0.0596752475
+          ],
+          [
+            0.0294744125,
+            0.5426469835
+          ],
+          [
+            0.8588846562,
+            0.1230672375
+          ],
+          [
+            0.009004914,
+            0.1096273295
+          ],
+          [
+            0.6765857296,
+            0.124575086
+          ],
+          [
+            0.1698118166,
+            0.0932660995
+          ],
+          [
+            0.0791183615,
+            0.039873267
+          ],
+          [
+            0.0850344725,
+            0.1898907385
+          ],
+          [
+            0.0634348551,
+            0.0442578005
+          ],
+          [
+            0.0864597072,
+            0.3515344165
+          ],
+          [
+            0.0825594612,
+            0.087768518
+          ],
+          [
+            0.0688175708,
+            0.0903424305
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            0.0573656842,
+            0.0835662965
+          ],
+          [
+            0.0575564964,
+            0.239233578
+          ],
+          [
+            0.0648438209,
+            0.1736560285
+          ],
+          [
+            0.065652951,
+            0.6435199445
+          ],
+          [
+            0.0766662633,
+            0.19439937
+          ],
+          [
+            0.077959343,
+            0.340118696
+          ],
+          [
+            0.0870829715,
+            0.708073281
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.0786215164,
+            0.698172291
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.5437860155,
+            0.70270099
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0563378636,
+            0.083500851
+          ],
+          [
+            0.068286065,
+            0.084790208
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    },
+    "6.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 43,
+        "checked_locations": 43,
+        "completed_locations": 43,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 0,
+        "msp_skipped_locations": 35,
+        "search_attempts": 37,
+        "native_attempts": 0,
+        "shooting_attempts": 1,
+        "elapsed_seconds": 12.669083799934015,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [],
+        "incomplete_locations": [
+          [
+            0.5285956165,
+            0.435912871
+          ],
+          [
+            0.5285956165,
+            0.801710891
+          ],
+          [
+            0.5285956165,
+            0.099279208
+          ],
+          [
+            0.01570732,
+            0.594948442
+          ],
+          [
+            0.009486126,
+            0.222306012
+          ],
+          [
+            0.053630751,
+            0.3913141755
+          ],
+          [
+            0.05031252,
+            0.099279208
+          ],
+          [
+            0.0387914575,
+            0.095259839
+          ],
+          [
+            0.0556303929,
+            0.7870793135
+          ],
+          [
+            0.0416394248,
+            0.211521278
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.75,
+            0.0
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0371856086,
+            0.5407797055
+          ],
+          [
+            0.040373828,
+            0.3427741505
+          ],
+          [
+            0.0351119007,
+            0.7995868405
+          ],
+          [
+            0.046287788,
+            0.949030876
+          ],
+          [
+            0.0470071905,
+            0.4151453055
+          ],
+          [
+            0.0486539471,
+            0.745577856
+          ],
+          [
+            0.0557300323,
+            0.9927397125
+          ],
+          [
+            0.0574418419,
+            0.9974083219
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  },
+  "refinement": {
+    "1.0": {
+      "rounds": [
+        {
+          "round": 1,
+          "local_searches": 9,
+          "endpoint_retries": 1,
+          "new_curves": 2,
+          "new_checks": 285,
+          "unresolved_area_before": 0.12504238552599178,
+          "unresolved_area_after": 0.09905989119385493
+        },
+        {
+          "round": 2,
+          "local_searches": 1,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 103,
+          "unresolved_area_before": 0.09905989119385493,
+          "unresolved_area_after": 0.09905989119385493
+        },
+        {
+          "round": 3,
+          "local_searches": 1,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 3,
+          "unresolved_area_before": 0.09905989119385493,
+          "unresolved_area_after": 0.09905989119385493
+        }
+      ],
+      "equilibrium_checks": 1451,
+      "stop_reason": "stalled",
+      "unresolved_regions": 2,
+      "unresolved_area": 0.09905989119385493,
+      "geometry_actions": 8
+    },
+    "2.0": {
+      "rounds": [
+        {
+          "round": 1,
+          "local_searches": 12,
+          "endpoint_retries": 1,
+          "new_curves": 2,
+          "new_checks": 290,
+          "unresolved_area_before": 0.08913851512992747,
+          "unresolved_area_after": 0.08758847156742817
+        },
+        {
+          "round": 2,
+          "local_searches": 6,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 106,
+          "unresolved_area_before": 0.08758847156742817,
+          "unresolved_area_after": 0.08758847156742817
+        },
+        {
+          "round": 3,
+          "local_searches": 6,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 44,
+          "unresolved_area_before": 0.08758847156742817,
+          "unresolved_area_after": 0.08758847156742817
+        }
+      ],
+      "equilibrium_checks": 1556,
+      "stop_reason": "stalled",
+      "unresolved_regions": 2,
+      "unresolved_area": 0.08758847156742817,
+      "geometry_actions": 8
+    },
+    "4.0": {
+      "rounds": [
+        {
+          "round": 1,
+          "local_searches": 4,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 146,
+          "unresolved_area_before": 1.3987760376295405e-08,
+          "unresolved_area_after": 1.3987760376295405e-08
+        },
+        {
+          "round": 2,
+          "local_searches": 12,
+          "endpoint_retries": 0,
+          "new_curves": 0,
+          "new_checks": 45,
+          "unresolved_area_before": 1.3987760376295405e-08,
+          "unresolved_area_after": 1.3987760376295405e-08
+        }
+      ],
+      "equilibrium_checks": 1345,
+      "stop_reason": "stalled",
+      "unresolved_regions": 1,
+      "unresolved_area": 1.3987760376295405e-08,
+      "geometry_actions": 5
+    },
+    "6.0": {
+      "rounds": [],
+      "equilibrium_checks": 913,
+      "stop_reason": "resolved",
+      "unresolved_regions": 0,
+      "unresolved_area": 0,
+      "geometry_actions": 3
+    }
+  },
+  "unresolved_area": {
+    "1.0": 0.09905989119385493,
+    "2.0": 0.08758847156742817,
+    "4.0": 1.3987760376295405e-08,
+    "6.0": 0
+  }
+}

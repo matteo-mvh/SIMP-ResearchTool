@@ -1,0 +1,350 @@
+[
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.06590081153886,
+      0.06658097384664
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.06590081153886,
+      0.06658097384664
+    ],
+    "reason": "Corrected event left its discovery bracket"
+  },
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.06658097384664,
+      0.06726113615441
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.06658097384664,
+      0.06726113615441
+    ],
+    "reason": "Corrected event left its discovery bracket"
+  },
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.0625,
+      0.06318016230777
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.05791754382707,
+      0.05868128652256
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.03183616756868,
+      0.03272531987949
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MSP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.03183616756868,
+      0.03272531987949
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.04264268991729,
+      0.04417017530827
+    ],
+    "reason": "Corrected event left its discovery bracket"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.05639005843609,
+      0.05791754382707
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 63,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 37,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "step_limit",
+    "points": 1201,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 39,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 794,
+    "community": "MSP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 43,
+    "community": "MSP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "MS",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "MS",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 111,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 100,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 115,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 111,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 73,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 144,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 169,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.076581444056,
+      0.076884883596
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 2
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.076581444056,
+      0.076884883596
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 2
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.076884883596,
+      0.077188323136
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 5
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.076884883596,
+      0.077188323136
+    ],
+    "reason": "Pseudo-arclength corrector did not converge",
+    "refinement_round": 1,
+    "search": 5
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.076505584172,
+      0.076733163826
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 2,
+    "search": 2
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.076505584172,
+      0.076733163826
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 2,
+    "search": 2
+  }
+]

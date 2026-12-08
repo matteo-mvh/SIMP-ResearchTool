@@ -1,0 +1,26 @@
+{
+  "id": "28773ef783de46fc98db0b1beda678a2",
+  "name": "gP/N - Run 11",
+  "analysis_id": "continuation_2d",
+  "status": "completed",
+  "progress": 100.0,
+  "phase": "Completed",
+  "error": "",
+  "exit_code": 0,
+  "created_at": "2026-12-08T11:27:18+00:00",
+  "started_at": "2026-12-08T13:27:54+00:00",
+  "ended_at": "2026-12-08T13:35:44+00:00",
+  "exported_at": 1796736944.261193,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": [
+    "curves_H1.csv",
+    "curves_H2.csv",
+    "curves_H4.csv",
+    "overview_H1.csv",
+    "overview_H2.csv",
+    "overview_H4.csv",
+    "overview_H6.csv"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "H1": {
+    "native_event_candidates": 13,
+    "independent_candidates": 0,
+    "classified_curve_points": 3723,
+    "event_classifications": {
+      "transcritical_backward": 2,
+      "transcritical_forward": 6,
+      "saddle_node": 4,
+      "hopf_subcritical": 1
+    },
+    "curve_classifications": {
+      "transcritical_backward": 253,
+      "transcritical_forward": 1927,
+      "unresolved": 147,
+      "saddle_node": 1219,
+      "hopf_subcritical": 177
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 13
+  },
+  "H2": {
+    "native_event_candidates": 13,
+    "independent_candidates": 0,
+    "classified_curve_points": 3362,
+    "event_classifications": {
+      "transcritical_backward": 2,
+      "transcritical_forward": 5,
+      "saddle_node": 5,
+      "hopf_subcritical": 1
+    },
+    "curve_classifications": {
+      "unresolved": 105,
+      "transcritical_backward": 196,
+      "transcritical_forward": 1842,
+      "saddle_node": 977,
+      "hopf_subcritical": 242
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 13
+  },
+  "H4": {
+    "native_event_candidates": 10,
+    "independent_candidates": 0,
+    "classified_curve_points": 3057,
+    "event_classifications": {
+      "transcritical_forward": 4,
+      "transcritical_backward": 1,
+      "saddle_node": 5
+    },
+    "curve_classifications": {
+      "transcritical_forward": 1463,
+      "unresolved": 98,
+      "transcritical_backward": 179,
+      "saddle_node": 1317
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 10
+  },
+  "H6": {
+    "native_event_candidates": 7,
+    "independent_candidates": 0,
+    "classified_curve_points": 966,
+    "event_classifications": {
+      "transcritical_forward": 5,
+      "saddle_node": 2
+    },
+    "curve_classifications": {
+      "transcritical_forward": 740,
+      "transcritical_backward": 33,
+      "unresolved": 25,
+      "saddle_node": 168
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 7
+  }
+}

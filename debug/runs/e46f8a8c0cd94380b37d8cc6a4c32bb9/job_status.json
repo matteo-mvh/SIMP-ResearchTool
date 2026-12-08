@@ -1,0 +1,21 @@
+{
+  "id": "e46f8a8c0cd94380b37d8cc6a4c32bb9",
+  "name": "gP/N - Run 7",
+  "analysis_id": "continuation_2d",
+  "status": "failed",
+  "progress": 67.75,
+  "phase": "Failed",
+  "error": "Exit code 1; see stderr.log",
+  "exit_code": 1,
+  "created_at": "2026-12-08T11:04:19+00:00",
+  "started_at": "2026-12-08T12:46:48+00:00",
+  "ended_at": "2026-12-08T12:56:56+00:00",
+  "exported_at": 1796734616.6731958,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": [
+    "curves_H4.csv",
+    "overview_H6.csv"
+  ]
+}

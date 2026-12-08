@@ -1,0 +1,63 @@
+[
+  {
+    "action": "endpoint_join",
+    "distance": 3.646084922730756e-11,
+    "family": [
+      "SP",
+      "invasion",
+      "M"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 4.7702190704641355e-06,
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 6.393067766890842e-06,
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 2.975132400218178e-07,
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "SP",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 2,
+    "area": 6.306278789282738e-10
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "local_searches": 12,
+      "endpoint_retries": 0,
+      "new_curves": 3,
+      "new_checks": 389,
+      "unresolved_area_before": 0.02598695757863124,
+      "unresolved_area_after": 2.264287366360981e-08
+    },
+    {
+      "round": 2,
+      "local_searches": 6,
+      "endpoint_retries": 0,
+      "new_curves": 0,
+      "new_checks": 87,
+      "unresolved_area_before": 2.264287366360981e-08,
+      "unresolved_area_after": 2.264287366360981e-08
+    },
+    {
+      "round": 3,
+      "local_searches": 4,
+      "endpoint_retries": 0,
+      "new_curves": 0,
+      "new_checks": 14,
+      "unresolved_area_before": 2.264287366360981e-08,
+      "unresolved_area_after": 2.264287366360981e-08
+    }
+  ],
+  "curve_count": 13,
+  "status": "partial_checkpoint"
+}

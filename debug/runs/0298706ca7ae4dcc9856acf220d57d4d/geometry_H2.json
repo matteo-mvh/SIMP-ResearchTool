@@ -1,0 +1,71 @@
+[
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 5.033141805496004e-11,
+    "family": [
+      "SP",
+      "invasion",
+      "M"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 2.501073946856829e-06,
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 5.703277650065441e-06,
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 9.800395764927667e-06,
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "SP",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 2,
+    "area": 5.534520369965985e-11
+  }
+]

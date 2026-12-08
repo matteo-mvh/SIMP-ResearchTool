@@ -1,0 +1,115 @@
+{
+  "status": "completed_with_unresolved_searches",
+  "settings": {
+    "grid": 5,
+    "location_budget": 60,
+    "refinement_rounds": 2,
+    "location_workers": 2,
+    "priority": "MSP Re(lambda)/Im(lambda), then nearby verified cycles",
+    "msp_seed_policy": "Require a detected positive MSP equilibrium; missing roots unresolved."
+  },
+  "algorithm": "2D prioritized rolling MSP Poincare search",
+  "timing": null,
+  "active_attempt": null,
+  "slowest_searches": [],
+  "coverage": {
+    "scheduled_locations": 60,
+    "checked_locations": 60,
+    "completed_locations": 60,
+    "verified_periodic_locations": 0,
+    "analytical_exclusions": 60,
+    "msp_skipped_locations": 0,
+    "search_attempts": 0,
+    "native_attempts": 0,
+    "shooting_attempts": 0,
+    "elapsed_seconds": 5.916142599890009,
+    "deferred_candidate_locations": [
+      [
+        0.0233935012,
+        0.207605211
+      ],
+      [
+        0.0245864857,
+        0.2044353875
+      ],
+      [
+        0.0257862785,
+        0.201525987
+      ],
+      [
+        0.026941414,
+        0.1989653945
+      ],
+      [
+        0.0280661006,
+        0.1966794995
+      ],
+      [
+        0.0293143523,
+        0.1943617155
+      ],
+      [
+        0.0305486757,
+        0.1922775335
+      ],
+      [
+        0.0315487054,
+        0.1907285725
+      ],
+      [
+        0.0329357788,
+        0.1887708315
+      ],
+      [
+        0.0341409133,
+        0.1872353195
+      ],
+      [
+        0.034800345,
+        0.18645049
+      ],
+      [
+        0.0456701705,
+        0.095259839
+      ],
+      [
+        0.053630751,
+        0.3913141755
+      ],
+      [
+        0.0556468954,
+        0.794586122
+      ],
+      [
+        0.5285956165,
+        0.099279208
+      ],
+      [
+        0.5285956165,
+        0.435912871
+      ],
+      [
+        0.5285956165,
+        0.801710891
+      ]
+    ],
+    "pending_branches": [],
+    "incomplete_arms": [],
+    "limit_reached": true,
+    "unvisited_locations_count": 0,
+    "unvisited_locations_examples": [],
+    "incomplete_locations_count": 0,
+    "incomplete_locations_examples": []
+  },
+  "attempts": 0,
+  "attempt_types": {},
+  "attempt_outcomes": {},
+  "total_worker_seconds": 0,
+  "median_attempt_seconds": null,
+  "location_statuses": {
+    "analytically_excluded": 60
+  },
+  "branches": [],
+  "hopf": [],
+  "recent_attempts": []
+}

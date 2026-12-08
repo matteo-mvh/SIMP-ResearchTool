@@ -1,0 +1,21 @@
+[
+  {
+    "action": "endpoint_join",
+    "distance": 1.0514725972940034e-11,
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ],
+    "target_family": [
+      "SP",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 43,
+    "area": 3.477275770242081e-10
+  }
+]

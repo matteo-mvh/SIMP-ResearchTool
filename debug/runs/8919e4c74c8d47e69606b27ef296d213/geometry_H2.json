@@ -1,0 +1,93 @@
+[
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 7.558272034174195e-11,
+    "family": [
+      "SP",
+      "invasion",
+      "M"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 2.501073946856829e-06,
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 5.703277650065441e-06,
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 3.110819130825498e-08,
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "target_family": [
+      "MP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 4,
+    "area": 5.944772711314069e-11
+  },
+  {
+    "action": "dangling_endpoint",
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "u": 0.0712487303137845,
+    "v": 0.11872540389923625,
+    "stability_relevant": true
+  },
+  {
+    "action": "dangling_endpoint",
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "u": 0.07894579089523499,
+    "v": 0.03128681223867,
+    "stability_relevant": true
+  }
+]

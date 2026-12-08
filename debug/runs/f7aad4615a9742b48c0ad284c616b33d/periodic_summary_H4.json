@@ -1,0 +1,155 @@
+{
+  "status": "completed_with_unresolved_searches",
+  "settings": {
+    "grid": 5,
+    "location_budget": 60,
+    "refinement_rounds": 2,
+    "location_workers": 2,
+    "priority": "MSP Re(lambda)/Im(lambda), then nearby verified cycles",
+    "msp_seed_policy": "Require a detected positive MSP equilibrium; missing roots unresolved."
+  },
+  "algorithm": "2D prioritized rolling MSP Poincare search",
+  "timing": null,
+  "active_attempt": null,
+  "slowest_searches": [],
+  "coverage": {
+    "scheduled_locations": 60,
+    "checked_locations": 60,
+    "completed_locations": 60,
+    "verified_periodic_locations": 0,
+    "analytical_exclusions": 60,
+    "msp_skipped_locations": 0,
+    "search_attempts": 0,
+    "native_attempts": 0,
+    "shooting_attempts": 0,
+    "elapsed_seconds": 4.736812100047246,
+    "deferred_candidate_locations": [
+      [
+        0.037360192,
+        0.086875103
+      ],
+      [
+        0.0388288683,
+        0.086196566
+      ],
+      [
+        0.0401760436,
+        0.085652748
+      ],
+      [
+        0.0416498692,
+        0.085137855
+      ],
+      [
+        0.0430601654,
+        0.084717989
+      ],
+      [
+        0.0444234861,
+        0.0843752505
+      ],
+      [
+        0.0458833371,
+        0.0840726045
+      ],
+      [
+        0.0473019331,
+        0.083838126
+      ],
+      [
+        0.0486719394,
+        0.0836639335
+      ],
+      [
+        0.0501832885,
+        0.0835276135
+      ],
+      [
+        0.0514551825,
+        0.0834555805
+      ],
+      [
+        0.0527306899,
+        0.083420508
+      ],
+      [
+        0.0546743498,
+        0.083432801
+      ],
+      [
+        0.0559541818,
+        0.0834822375
+      ],
+      [
+        0.0562634611,
+        0.0834955965
+      ],
+      [
+        0.057355873,
+        0.083549308
+      ],
+      [
+        0.1147824506,
+        0.0442578005
+      ],
+      [
+        0.134812196,
+        0.092534644
+      ],
+      [
+        0.1621023205,
+        0.2036392135
+      ],
+      [
+        0.1640889388,
+        0.101808326
+      ],
+      [
+        0.1703648222,
+        0.6575083875
+      ],
+      [
+        0.229325439,
+        0.0955036995
+      ],
+      [
+        0.5866799415,
+        0.0596752475
+      ],
+      [
+        0.5866799415,
+        0.218091089
+      ],
+      [
+        0.5866799415,
+        0.66309703
+      ],
+      [
+        0.6802856663,
+        0.124807091
+      ],
+      [
+        0.8588846562,
+        0.1230672375
+      ]
+    ],
+    "pending_branches": [],
+    "incomplete_arms": [],
+    "limit_reached": true,
+    "unvisited_locations_count": 0,
+    "unvisited_locations_examples": [],
+    "incomplete_locations_count": 0,
+    "incomplete_locations_examples": []
+  },
+  "attempts": 0,
+  "attempt_types": {},
+  "attempt_outcomes": {},
+  "total_worker_seconds": 0,
+  "median_attempt_seconds": null,
+  "location_statuses": {
+    "analytically_excluded": 60
+  },
+  "branches": [],
+  "hopf": [],
+  "recent_attempts": []
+}
