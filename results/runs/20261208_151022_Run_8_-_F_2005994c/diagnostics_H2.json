@@ -1,0 +1,416 @@
+[
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.06794129846218,
+      0.07338259692436
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event"
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.06794129846218,
+      0.07338259692436
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 120,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 110,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 117,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 78,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 53,
+    "community": "MS",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 52,
+    "community": "MS",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 71,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "step_limit",
+    "points": 1187,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 99,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 62,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 38,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 98,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "MS",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "MS",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 195,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 106,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 126,
+    "community": "MSP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 223,
+    "community": "MSP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "0",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 6,
+    "community": "0",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 6,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "P"
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.978867149411,
+      0.980299600796
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 3
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.978867149411,
+      0.980299600796
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 3
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.97600224664,
+      0.981732052182
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 4
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.97600224664,
+      0.981732052182
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 4
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 374,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "direction": 1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 59,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.061644097425,
+      0.061883025633
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 9
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.061644097425,
+      0.061883025633
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 1,
+    "search": 9
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 3,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "direction": 1,
+    "reason": "step_limit",
+    "points": 1201,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 3,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "direction": 1,
+    "reason": "step_limit",
+    "points": 1201,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.976718472333,
+      0.980657713643
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 2,
+    "search": 2
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.976718472333,
+      0.980657713643
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 2,
+    "search": 2
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.975733662005,
+      0.979180498152
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 3,
+    "search": 2
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.975733662005,
+      0.979180498152
+    ],
+    "reason": "Full dynamic Jacobian did not validate the event",
+    "refinement_round": 3,
+    "search": 2
+  }
+]
