@@ -1,0 +1,79 @@
+{
+  "H1": {
+    "native_event_candidates": 12,
+    "independent_candidates": 0,
+    "classified_curve_points": 4197,
+    "event_classifications": {
+      "transcritical_forward": 5,
+      "saddle_node": 4,
+      "transcritical_backward": 1,
+      "unresolved": 1,
+      "hopf_subcritical": 1
+    },
+    "curve_classifications": {
+      "transcritical_forward": 2139,
+      "unresolved": 276,
+      "saddle_node": 1479,
+      "transcritical_backward": 107,
+      "hopf_subcritical": 196
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 11
+  },
+  "H2": {
+    "native_event_candidates": 13,
+    "independent_candidates": 0,
+    "classified_curve_points": 4669,
+    "event_classifications": {
+      "transcritical_backward": 1,
+      "transcritical_forward": 6,
+      "saddle_node": 5,
+      "hopf_subcritical": 1
+    },
+    "curve_classifications": {
+      "unresolved": 190,
+      "transcritical_backward": 120,
+      "transcritical_forward": 3149,
+      "saddle_node": 1032,
+      "hopf_subcritical": 178
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 13
+  },
+  "H4": {
+    "native_event_candidates": 9,
+    "independent_candidates": 0,
+    "classified_curve_points": 2802,
+    "event_classifications": {
+      "transcritical_backward": 1,
+      "transcritical_forward": 4,
+      "saddle_node": 4
+    },
+    "curve_classifications": {
+      "unresolved": 58,
+      "transcritical_backward": 137,
+      "transcritical_forward": 1418,
+      "saddle_node": 1189
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 9
+  },
+  "H6": {
+    "native_event_candidates": 7,
+    "independent_candidates": 0,
+    "classified_curve_points": 1012,
+    "event_classifications": {
+      "transcritical_forward": 4,
+      "saddle_node": 2,
+      "transcritical_backward": 1
+    },
+    "curve_classifications": {
+      "transcritical_forward": 701,
+      "transcritical_backward": 70,
+      "unresolved": 22,
+      "saddle_node": 219
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 7
+  }
+}
