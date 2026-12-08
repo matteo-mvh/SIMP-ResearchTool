@@ -1,0 +1,319 @@
+[
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.01316396904163,
+      0.01405312135244
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.01405312135244,
+      0.01494227366325
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.01583142597406,
+      0.01672057828487
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.02294464446056,
+      0.02383379677137
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.02472294908218,
+      0.02561210139299
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.01938803521731,
+      0.02027718752812
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.02116633983893,
+      0.02205549214975
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "community": "MP",
+    "kind": "fold",
+    "invader": "",
+    "solved_axis": 1,
+    "bounds": [
+      0.02739040601462,
+      0.02827955832543
+    ],
+    "reason": "Pseudo-arclength corrector did not converge"
+  },
+  {
+    "direction": -1,
+    "reason": "step_limit",
+    "points": 1201,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 38,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 33,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 113,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 104,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 115,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 124,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 116,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 712,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 58,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 100,
+    "community": "MSP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 149,
+    "community": "MSP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 186,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S",
+    "refinement_round": 1
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 198,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S",
+    "refinement_round": 1
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 33,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "direction": 1,
+    "reason": "chart_or_presence_boundary: Full dynamic Jacobian did not validate the event",
+    "points": 113,
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "refinement_round": 1
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.101118738035,
+      0.101145606415
+    ],
+    "reason": "Newton line search stalled",
+    "refinement_round": 1,
+    "search": 8
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.101150029384,
+      0.101231724627
+    ],
+    "reason": "Newton line search stalled",
+    "refinement_round": 1,
+    "search": 9
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.101150029384,
+      0.101231724627
+    ],
+    "reason": "Newton line search stalled",
+    "refinement_round": 1,
+    "search": 9
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.101068334141,
+      0.101150029384
+    ],
+    "reason": "Newton line search stalled",
+    "refinement_round": 1,
+    "search": 12
+  },
+  {
+    "community": "MSP",
+    "kind": "hopf",
+    "invader": "",
+    "solved_axis": 0,
+    "bounds": [
+      0.101068334141,
+      0.101150029384
+    ],
+    "reason": "Newton line search stalled",
+    "refinement_round": 1,
+    "search": 12
+  }
+]
