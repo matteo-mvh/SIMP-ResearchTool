@@ -1,0 +1,2523 @@
+{
+  "status": "completed_with_unresolved_searches",
+  "settings": {
+    "grid": 5,
+    "location_budget": 60,
+    "refinement_rounds": 2,
+    "location_workers": 4,
+    "priority": "MSP Re(lambda)/Im(lambda), then nearby verified cycles",
+    "msp_seed_policy": "Require a detected positive MSP equilibrium; missing roots unresolved."
+  },
+  "algorithm": "2D prioritized rolling MSP Poincare search",
+  "timing": null,
+  "active_attempt": null,
+  "slowest_searches": [
+    {
+      "kind": "poincare_shooting_manual",
+      "uv": [
+        0.0744712595,
+        0.5
+      ],
+      "guess_seconds": 0.0,
+      "correction_seconds": 23.15484569990076,
+      "verification_seconds": 7.190087500028312,
+      "shooting_evaluations": 32,
+      "ivp_totals": {
+        "return_map": {
+          "seconds": 23.072553800651804,
+          "rhs_calls": 31729,
+          "rhs_seconds": 11.166417479747906,
+          "nfev": 31729,
+          "njev": 2513,
+          "nlu": 2513,
+          "steps": 20829,
+          "solves": 64
+        },
+        "floquet": {
+          "seconds": 7.106017499929294,
+          "rhs_calls": 4924,
+          "rhs_seconds": 6.236404193332419,
+          "nfev": 4924,
+          "njev": 132,
+          "nlu": 132,
+          "steps": 1955,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "floquet",
+        "requested_days": 2133.7622457450366,
+        "dimension": 12,
+        "method": "LSODA",
+        "seconds": 7.106017499929294,
+        "rhs_calls": 4924,
+        "rhs_seconds": 6.236404193332419,
+        "integrated_days": 2133.7622457450366,
+        "nfev": 4924,
+        "njev": 132,
+        "nlu": 132,
+        "steps": 1955,
+        "success": true,
+        "min_step": 4.485005567183143e-07,
+        "max_step": 7.310139600564639,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "floquet",
+          "requested_days": 2133.7622457450366,
+          "dimension": 12,
+          "method": "LSODA",
+          "seconds": 7.106017499929294,
+          "rhs_calls": 4924,
+          "rhs_seconds": 6.236404193332419,
+          "integrated_days": 2133.7622457450366,
+          "nfev": 4924,
+          "njev": 132,
+          "nlu": 132,
+          "steps": 1955,
+          "success": true,
+          "min_step": 4.485005567183143e-07,
+          "max_step": 7.310139600564639,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 1.0532966000027955,
+          "rhs_calls": 1121,
+          "rhs_seconds": 0.526426502969116,
+          "nfev": 1121,
+          "njev": 99,
+          "nlu": 99,
+          "steps": 714,
+          "success": true,
+          "integrated_days": 2145.6676996318306,
+          "min_step": 0.0036121589411662464,
+          "max_step": 14.73352389041986,
+          "message": "A termination event occurred."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 0.8534742000047117,
+          "rhs_calls": 1005,
+          "rhs_seconds": 0.4151578024029732,
+          "nfev": 1005,
+          "njev": 79,
+          "nlu": 79,
+          "steps": 668,
+          "success": true,
+          "integrated_days": 2133.663812831565,
+          "min_step": 0.0023579054921566284,
+          "max_step": 12.374626665890105,
+          "message": "A termination event occurred."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 0.8471727001015097,
+          "rhs_calls": 1082,
+          "rhs_seconds": 0.40797190042212605,
+          "nfev": 1082,
+          "njev": 102,
+          "nlu": 102,
+          "steps": 715,
+          "success": true,
+          "integrated_days": 2133.6610745388434,
+          "min_step": 0.0023363750779354514,
+          "max_step": 13.780739751745159,
+          "message": "A termination event occurred."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 0.835072600049898,
+          "rhs_calls": 1079,
+          "rhs_seconds": 0.40772130037657917,
+          "nfev": 1079,
+          "njev": 80,
+          "nlu": 80,
+          "steps": 699,
+          "success": true,
+          "integrated_days": 2133.6622457450367,
+          "min_step": 0.0023576936903592777,
+          "max_step": 13.638050660430622,
+          "message": "A termination event occurred."
+        }
+      ],
+      "last_return_residual": 2.0590796694780478e-07,
+      "root_success": false,
+      "root_status": 2,
+      "root_message": "The number of calls to function has reached maxfev = 32.",
+      "final_return_residual": 2.2935963860798436e-08,
+      "return_condition": 307.716382493907,
+      "correction_reason": "corrected",
+      "variational_jacobian_seconds": 3.3221957120113075,
+      "verified_closure": 1.537686718684761e-07,
+      "floquet_check": {
+        "floquet": [
+          [
+            1.0000001059023473,
+            0.0
+          ],
+          [
+            0.5438190525492425,
+            0.0
+          ],
+          [
+            -3.2995895763831665e-18,
+            0.0
+          ]
+        ],
+        "stability": "stable",
+        "trivial_index": 0,
+        "trivial_error": 1.0590234733598436e-07,
+        "spectral_radius": 0.5438190525492425
+      },
+      "contraction_scaled_closure": 8.060328377417376e-08,
+      "verification_reason": "verified_stable_cycle",
+      "reason": "verified_stable_cycle",
+      "seconds": 30.3449826000724
+    },
+    {
+      "kind": "reuse",
+      "uv": [
+        0.0744712595,
+        0.625
+      ],
+      "guess_seconds": 15.967811400070786,
+      "correction_seconds": 0.0,
+      "verification_seconds": 5.633454900002107,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 15.914404599927366,
+          "rhs_calls": 12634,
+          "rhs_seconds": 5.148254890460521,
+          "nfev": 12634,
+          "njev": 877,
+          "nlu": 877,
+          "steps": 9086,
+          "solves": 1
+        },
+        "floquet": {
+          "seconds": 5.498262299923226,
+          "rhs_calls": 3558,
+          "rhs_seconds": 4.737498503178358,
+          "nfev": 3558,
+          "njev": 82,
+          "nlu": 82,
+          "steps": 1745,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "floquet",
+        "requested_days": 1169.7654563641663,
+        "dimension": 12,
+        "method": "LSODA",
+        "seconds": 5.498262299923226,
+        "rhs_calls": 3558,
+        "rhs_seconds": 4.737498503178358,
+        "integrated_days": 1169.7654563641663,
+        "nfev": 3558,
+        "njev": 82,
+        "nlu": 82,
+        "steps": 1745,
+        "success": true,
+        "min_step": 7.358040140703001e-07,
+        "max_step": 3.4680018608333967,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 12802.57347447022,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 15.914404599927366,
+          "rhs_calls": 12634,
+          "rhs_seconds": 5.148254890460521,
+          "integrated_days": 12802.57347447022,
+          "nfev": 12634,
+          "njev": 877,
+          "nlu": 877,
+          "steps": 9086,
+          "success": true,
+          "min_step": 2.528753095258296e-05,
+          "max_step": 5.460893733223202,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "floquet",
+          "requested_days": 1169.7654563641663,
+          "dimension": 12,
+          "method": "LSODA",
+          "seconds": 5.498262299923226,
+          "rhs_calls": 3558,
+          "rhs_seconds": 4.737498503178358,
+          "integrated_days": 1169.7654563641663,
+          "nfev": 3558,
+          "njev": 82,
+          "nlu": 82,
+          "steps": 1745,
+          "success": true,
+          "min_step": 7.358040140703001e-07,
+          "max_step": 3.4680018608333967,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 11,
+      "return_errors": [
+        1.0557358764984315e-07,
+        8.965253428527831e-08,
+        2.2182984338314782e-08
+      ],
+      "period_drift": 5.92891664652484e-08,
+      "candidate_period": 1169.7654563641663,
+      "candidate_amplitude": 2.829717842320081,
+      "trajectory_reason": "recurrent",
+      "variational_jacobian_seconds": 2.5262223940808326,
+      "verified_closure": 1.2845468244648828e-08,
+      "floquet_check": {
+        "floquet": [
+          [
+            1.00000001601147,
+            0.0
+          ],
+          [
+            0.07319784659489029,
+            0.0
+          ],
+          [
+            -7.170314344524978e-19,
+            0.0
+          ]
+        ],
+        "stability": "stable",
+        "trivial_index": 0,
+        "trivial_error": 1.6011469927690314e-08,
+        "spectral_radius": 0.07319784659489029
+      },
+      "contraction_scaled_closure": 4.907018270707817e-09,
+      "verification_reason": "verified_stable_cycle",
+      "reason": "verified_stable_cycle",
+      "seconds": 21.60130690014921,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5625
+      ],
+      "guess_seconds": 14.607504300074652,
+      "correction_seconds": 0.0,
+      "verification_seconds": 6.984174499986693,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 14.518065699841827,
+          "rhs_calls": 16453,
+          "rhs_seconds": 4.948683202732354,
+          "nfev": 16453,
+          "njev": 1024,
+          "nlu": 1024,
+          "steps": 10894,
+          "solves": 2
+        },
+        "floquet": {
+          "seconds": 6.877659399993718,
+          "rhs_calls": 4205,
+          "rhs_seconds": 5.988993685692549,
+          "nfev": 4205,
+          "njev": 144,
+          "nlu": 144,
+          "steps": 1701,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "floquet",
+        "requested_days": 1596.2239643314151,
+        "dimension": 12,
+        "method": "LSODA",
+        "seconds": 6.877659399993718,
+        "rhs_calls": 4205,
+        "rhs_seconds": 5.988993685692549,
+        "integrated_days": 1596.2239643314151,
+        "nfev": 4205,
+        "njev": 144,
+        "nlu": 144,
+        "steps": 1701,
+        "success": true,
+        "min_step": 5.678790040433922e-07,
+        "max_step": 3.9935839664057937,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 11179.862277613714,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 9.745351899880916,
+          "rhs_calls": 10886,
+          "rhs_seconds": 3.3142379035707563,
+          "integrated_days": 11179.862277613714,
+          "nfev": 10886,
+          "njev": 697,
+          "nlu": 697,
+          "steps": 7227,
+          "success": true,
+          "min_step": 0.00931077308674044,
+          "max_step": 11.747108482614749,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "floquet",
+          "requested_days": 1596.2239643314151,
+          "dimension": 12,
+          "method": "LSODA",
+          "seconds": 6.877659399993718,
+          "rhs_calls": 4205,
+          "rhs_seconds": 5.988993685692549,
+          "integrated_days": 1596.2239643314151,
+          "nfev": 4205,
+          "njev": 144,
+          "nlu": 144,
+          "steps": 1701,
+          "success": true,
+          "min_step": 5.678790040433922e-07,
+          "max_step": 3.9935839664057937,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "trajectory",
+          "requested_days": 6251.0207287434305,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 4.772713799960911,
+          "rhs_calls": 5567,
+          "rhs_seconds": 1.634445299161598,
+          "integrated_days": 6251.0207287434305,
+          "nfev": 5567,
+          "njev": 327,
+          "nlu": 327,
+          "steps": 3667,
+          "success": true,
+          "min_step": 0.00014103368047710898,
+          "max_step": 9.881907542561294,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 7,
+      "return_errors": [
+        1.4850309462133282e-06,
+        6.532917318224918e-08,
+        7.721960804119021e-08
+      ],
+      "period_drift": 8.540099956100278e-07,
+      "candidate_period": 1596.2239643314151,
+      "candidate_amplitude": 4.800400896728006,
+      "trajectory_reason": "recurrent",
+      "variational_jacobian_seconds": 3.1390736028552055,
+      "verified_closure": 7.400346824226745e-08,
+      "floquet_check": {
+        "floquet": [
+          [
+            1.0000000509068012,
+            0.0
+          ],
+          [
+            0.07501974168429236,
+            0.0
+          ],
+          [
+            3.5315560030268776e-20,
+            0.0
+          ]
+        ],
+        "stability": "stable",
+        "trivial_index": 0,
+        "trivial_error": 5.0906801218886244e-08,
+        "spectral_radius": 0.07501974168429236
+      },
+      "contraction_scaled_closure": 1.6697960412253872e-08,
+      "verification_reason": "verified_stable_cycle",
+      "reason": "verified_stable_cycle",
+      "seconds": 21.591751700034365,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5625
+      ],
+      "guess_seconds": 17.77535939984955,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 17.660694100428373,
+          "rhs_calls": 17317,
+          "rhs_seconds": 5.965151358162984,
+          "nfev": 17317,
+          "njev": 1079,
+          "nlu": 1079,
+          "steps": 11492,
+          "solves": 2
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 11170.541392873136,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 9.843824100214988,
+        "rhs_calls": 8865,
+        "rhs_seconds": 3.196712075266987,
+        "integrated_days": 11170.541392873136,
+        "nfev": 8865,
+        "njev": 679,
+        "nlu": 679,
+        "steps": 6263,
+        "success": true,
+        "min_step": 0.008091154915002969,
+        "max_step": 9.818436489055046,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 11170.541392873136,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 9.843824100214988,
+          "rhs_calls": 8865,
+          "rhs_seconds": 3.196712075266987,
+          "integrated_days": 11170.541392873136,
+          "nfev": 8865,
+          "njev": 679,
+          "nlu": 679,
+          "steps": 6263,
+          "success": true,
+          "min_step": 0.008091154915002969,
+          "max_step": 9.818436489055046,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "trajectory",
+          "requested_days": 6251.0207287434305,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 7.816870000213385,
+          "rhs_calls": 8452,
+          "rhs_seconds": 2.768439282895997,
+          "integrated_days": 6251.0207287434305,
+          "nfev": 8452,
+          "njev": 400,
+          "nlu": 400,
+          "steps": 5229,
+          "success": true,
+          "min_step": 0.00011262055705916708,
+          "max_step": 7.376443673517315,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 7,
+      "return_errors": [
+        1.1217627210236003e-05,
+        2.969385293827287e-05,
+        2.936495382810378e-05
+      ],
+      "period_drift": 3.58586610009759e-05,
+      "candidate_period": 1596.252351584535,
+      "candidate_amplitude": 4.800483930872037,
+      "trajectory_reason": "duplicate_return_candidate",
+      "reason": "duplicate_return_candidate",
+      "seconds": 17.775653099874035,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5625
+      ],
+      "guess_seconds": 15.933072499930859,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 15.835841599851847,
+          "rhs_calls": 17270,
+          "rhs_seconds": 5.345753406640142,
+          "nfev": 17270,
+          "njev": 997,
+          "nlu": 997,
+          "steps": 11397,
+          "solves": 2
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 11168.864046702376,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 8.672165700001642,
+        "rhs_calls": 9536,
+        "rhs_seconds": 2.840422999346629,
+        "integrated_days": 11168.864046702376,
+        "nfev": 9536,
+        "njev": 655,
+        "nlu": 655,
+        "steps": 6576,
+        "success": true,
+        "min_step": 0.004419402556028874,
+        "max_step": 8.90478552359582,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 11168.864046702376,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 8.672165700001642,
+          "rhs_calls": 9536,
+          "rhs_seconds": 2.840422999346629,
+          "integrated_days": 11168.864046702376,
+          "nfev": 9536,
+          "njev": 655,
+          "nlu": 655,
+          "steps": 6576,
+          "success": true,
+          "min_step": 0.004419402556028874,
+          "max_step": 8.90478552359582,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "trajectory",
+          "requested_days": 6251.0207287434305,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 7.163675899850205,
+          "rhs_calls": 7734,
+          "rhs_seconds": 2.5053304072935134,
+          "integrated_days": 6251.0207287434305,
+          "nfev": 7734,
+          "njev": 342,
+          "nlu": 342,
+          "steps": 4821,
+          "success": true,
+          "min_step": 0.0001582339150950376,
+          "max_step": 7.800221604661147,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 7,
+      "return_errors": [
+        8.34563030993607e-06,
+        8.85450369203511e-06,
+        1.2825153596907057e-06
+      ],
+      "period_drift": 5.8482466758214e-06,
+      "candidate_period": 1596.2251469638413,
+      "candidate_amplitude": 4.800404357860351,
+      "trajectory_reason": "duplicate_return_candidate",
+      "reason": "duplicate_return_candidate",
+      "seconds": 15.933362300042063,
+      "shooting_evaluations": 0
+    }
+  ],
+  "coverage": {
+    "scheduled_locations": 78,
+    "checked_locations": 60,
+    "completed_locations": 60,
+    "verified_periodic_locations": 3,
+    "analytical_exclusions": 1,
+    "msp_skipped_locations": 42,
+    "search_attempts": 69,
+    "native_attempts": 0,
+    "shooting_attempts": 2,
+    "elapsed_seconds": 158.79085889994167,
+    "deferred_candidate_locations": [
+      [
+        0.0013574245,
+        0.981966919
+      ],
+      [
+        0.0310283615,
+        0.039873267
+      ],
+      [
+        0.0310283615,
+        0.544677228
+      ],
+      [
+        0.0507743782,
+        0.1293286325
+      ],
+      [
+        0.0609958103,
+        0.89725427
+      ],
+      [
+        0.0617744368,
+        0.9754644995
+      ],
+      [
+        0.0618830256,
+        0.9891848776
+      ],
+      [
+        0.0633438466,
+        0.8201648475
+      ],
+      [
+        0.0633906725,
+        0.8626586925
+      ],
+      [
+        0.0673548898,
+        0.497712976
+      ],
+      [
+        0.0700670487,
+        0.0405912835
+      ],
+      [
+        0.0701880664,
+        0.159403047
+      ],
+      [
+        0.0730786563,
+        0.51308642
+      ],
+      [
+        0.0741230434,
+        0.77307301
+      ],
+      [
+        0.0768156324,
+        0.5317735645
+      ],
+      [
+        0.0844233634,
+        0.943239417
+      ],
+      [
+        0.0848170364,
+        0.1545397825
+      ],
+      [
+        0.0880475906,
+        0.8153187205
+      ],
+      [
+        0.0884774389,
+        0.4445137365
+      ],
+      [
+        0.0942634917,
+        0.208168833
+      ],
+      [
+        0.0944015957,
+        0.5051450365
+      ],
+      [
+        0.0949103037,
+        0.0405912835
+      ],
+      [
+        0.1011197368,
+        0.5791543515
+      ],
+      [
+        0.1049172554,
+        0.288064847
+      ],
+      [
+        0.1094764643,
+        0.227060306
+      ],
+      [
+        0.1117108022,
+        0.0873173185
+      ],
+      [
+        0.111824209,
+        0.087356913
+      ],
+      [
+        0.5558716165,
+        0.0596752475
+      ],
+      [
+        0.5558716165,
+        0.33690297
+      ],
+      [
+        0.5558716165,
+        0.603691089
+      ],
+      [
+        0.5558716165,
+        0.900720792
+      ],
+      [
+        0.5558716165,
+        0.979928713
+      ]
+    ],
+    "pending_branches": [],
+    "incomplete_arms": [],
+    "limit_reached": true,
+    "unvisited_locations_count": 18,
+    "unvisited_locations_examples": [
+      [
+        0.0119712595,
+        0.625
+      ],
+      [
+        0.025054454,
+        0.2233825191
+      ],
+      [
+        0.025054454,
+        0.3483825191
+      ],
+      [
+        0.0357934889,
+        0.225266024
+      ],
+      [
+        0.0357934889,
+        0.350266024
+      ],
+      [
+        0.0744712595,
+        0.4375
+      ],
+      [
+        0.0744712595,
+        0.6875
+      ],
+      [
+        0.087554454,
+        0.1608825191
+      ],
+      [
+        0.087554454,
+        0.2858825191
+      ],
+      [
+        0.087554454,
+        0.4108825191
+      ]
+    ],
+    "incomplete_locations_count": 56,
+    "incomplete_locations_examples": [
+      [
+        0.1271326027,
+        0.2248121444
+      ],
+      [
+        0.0854334298,
+        0.8285386785
+      ],
+      [
+        0.0461702037,
+        0.8233547851
+      ],
+      [
+        0.0437549483,
+        0.8048684544
+      ],
+      [
+        0.0833369377,
+        0.8061874675
+      ],
+      [
+        0.0496444454,
+        0.6539960306
+      ],
+      [
+        0.0892216175,
+        0.6554524401
+      ],
+      [
+        0.0586897554,
+        0.2251319541
+      ],
+      [
+        0.0414543482,
+        0.9726450517
+      ],
+      [
+        0.0414434937,
+        0.9678484682
+      ]
+    ]
+  },
+  "attempts": 69,
+  "attempt_types": {
+    "manual": 65,
+    "poincare_shooting_manual": 2,
+    "reuse": 2
+  },
+  "attempt_outcomes": {
+    "insufficient_returns": 19,
+    "inconsistent_return_period": 10,
+    "f(a) and f(b) must have different signs": 7,
+    "stationary_or_boundary_candidate": 10,
+    "duplicate_return_candidate": 4,
+    "no_transverse_return": 1,
+    "Nonpositive or nonfinite logarithmic biomass": 12,
+    "approximate_return": 3,
+    "verified_stable_cycle": 3
+  },
+  "total_worker_seconds": 235.2903744999785,
+  "median_attempt_seconds": 1.0050782000180334,
+  "location_statuses": {
+    "not_searched_no_msp": 42,
+    "analytically_excluded": 1,
+    "cycle_not_confirmed": 14,
+    "verified_periodic": 3
+  },
+  "branches": [],
+  "hopf": [],
+  "recent_attempts": [
+    {
+      "kind": "manual",
+      "uv": [
+        1.0,
+        1.0
+      ],
+      "guess_seconds": 0.0,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 0.9026927000377327,
+          "rhs_calls": 857,
+          "rhs_seconds": 0.34558369987644255,
+          "nfev": 0,
+          "njev": 0,
+          "nlu": 0,
+          "steps": 0,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 2400.0,
+        "dimension": 3,
+        "method": "LSODA",
+        "error": "Nonpositive or nonfinite logarithmic biomass",
+        "seconds": 0.9026927000377327,
+        "rhs_calls": 857,
+        "rhs_seconds": 0.34558369987644255
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 2400.0,
+          "dimension": 3,
+          "method": "LSODA",
+          "error": "Nonpositive or nonfinite logarithmic biomass",
+          "seconds": 0.9026927000377327,
+          "rhs_calls": 857,
+          "rhs_seconds": 0.34558369987644255
+        }
+      ],
+      "reason": "Nonpositive or nonfinite logarithmic biomass",
+      "seconds": 0.903496699873358,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        1.0,
+        1.0
+      ],
+      "guess_seconds": 0.0,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 0.7963417998980731,
+          "rhs_calls": 801,
+          "rhs_seconds": 0.2893455973826349,
+          "nfev": 0,
+          "njev": 0,
+          "nlu": 0,
+          "steps": 0,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 2400.0,
+        "dimension": 3,
+        "method": "LSODA",
+        "error": "Nonpositive or nonfinite logarithmic biomass",
+        "seconds": 0.7963417998980731,
+        "rhs_calls": 801,
+        "rhs_seconds": 0.2893455973826349
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 2400.0,
+          "dimension": 3,
+          "method": "LSODA",
+          "error": "Nonpositive or nonfinite logarithmic biomass",
+          "seconds": 0.7963417998980731,
+          "rhs_calls": 801,
+          "rhs_seconds": 0.2893455973826349
+        }
+      ],
+      "reason": "Nonpositive or nonfinite logarithmic biomass",
+      "seconds": 0.7994554000906646,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5
+      ],
+      "guess_seconds": 6.704739199951291,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 6.621352299815044,
+          "rhs_calls": 5256,
+          "rhs_seconds": 2.2678623923566192,
+          "nfev": 5256,
+          "njev": 431,
+          "nlu": 431,
+          "steps": 3476,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 10695.91291197828,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 6.621352299815044,
+        "rhs_calls": 5256,
+        "rhs_seconds": 2.2678623923566192,
+        "integrated_days": 10695.91291197828,
+        "nfev": 5256,
+        "njev": 431,
+        "nlu": 431,
+        "steps": 3476,
+        "success": true,
+        "min_step": 0.00019216149909316146,
+        "max_step": 15.773209491288071,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 10695.91291197828,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 6.621352299815044,
+          "rhs_calls": 5256,
+          "rhs_seconds": 2.2678623923566192,
+          "integrated_days": 10695.91291197828,
+          "nfev": 5256,
+          "njev": 431,
+          "nlu": 431,
+          "steps": 3476,
+          "success": true,
+          "min_step": 0.00019216149909316146,
+          "max_step": 15.773209491288071,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 6,
+      "return_errors": [
+        0.16992915660319655,
+        0.07813747758193311,
+        0.039105052809500246
+      ],
+      "period_drift": 0.029846372791557663,
+      "candidate_period": 2154.8833699912484,
+      "candidate_amplitude": 4.318611810898671,
+      "trajectory_reason": "approximate_return",
+      "reason": "approximate_return",
+      "seconds": 6.704795100027695,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5
+      ],
+      "guess_seconds": 6.381768499966711,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 6.3285685000009835,
+          "rhs_calls": 4689,
+          "rhs_seconds": 2.1713300144765526,
+          "nfev": 4689,
+          "njev": 403,
+          "nlu": 403,
+          "steps": 3107,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 10695.91291197828,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 6.3285685000009835,
+        "rhs_calls": 4689,
+        "rhs_seconds": 2.1713300144765526,
+        "integrated_days": 10695.91291197828,
+        "nfev": 4689,
+        "njev": 403,
+        "nlu": 403,
+        "steps": 3107,
+        "success": true,
+        "min_step": 0.00030997642712725045,
+        "max_step": 16.21094602814992,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 10695.91291197828,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 6.3285685000009835,
+          "rhs_calls": 4689,
+          "rhs_seconds": 2.1713300144765526,
+          "integrated_days": 10695.91291197828,
+          "nfev": 4689,
+          "njev": 403,
+          "nlu": 403,
+          "steps": 3107,
+          "success": true,
+          "min_step": 0.00030997642712725045,
+          "max_step": 16.21094602814992,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 6,
+      "return_errors": [
+        0.12559887889690843,
+        0.08108139176512004,
+        0.04887802105862688
+      ],
+      "period_drift": 0.024063413604804573,
+      "candidate_period": 2105.531559189185,
+      "candidate_amplitude": 4.013852381646089,
+      "trajectory_reason": "approximate_return",
+      "reason": "approximate_return",
+      "seconds": 6.381838999921456,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5
+      ],
+      "guess_seconds": 7.308481300016865,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 7.274896500166506,
+          "rhs_calls": 5934,
+          "rhs_seconds": 2.5847629941999912,
+          "nfev": 5934,
+          "njev": 374,
+          "nlu": 374,
+          "steps": 3731,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 10695.91291197828,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 7.274896500166506,
+        "rhs_calls": 5934,
+        "rhs_seconds": 2.5847629941999912,
+        "integrated_days": 10695.91291197828,
+        "nfev": 5934,
+        "njev": 374,
+        "nlu": 374,
+        "steps": 3731,
+        "success": true,
+        "min_step": 0.00012425518663696552,
+        "max_step": 21.45293925779174,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 10695.91291197828,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 7.274896500166506,
+          "rhs_calls": 5934,
+          "rhs_seconds": 2.5847629941999912,
+          "integrated_days": 10695.91291197828,
+          "nfev": 5934,
+          "njev": 374,
+          "nlu": 374,
+          "steps": 3731,
+          "success": true,
+          "min_step": 0.00012425518663696552,
+          "max_step": 21.45293925779174,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 4,
+      "return_errors": [
+        3.475906036647868,
+        0.4425651603395722,
+        0.1661207010571584
+      ],
+      "period_drift": 0.49300870121593166,
+      "candidate_period": 2217.431962825107,
+      "candidate_amplitude": 4.685559032262232,
+      "trajectory_reason": "inconsistent_return_period",
+      "reason": "inconsistent_return_period",
+      "seconds": 7.308501599822193,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5
+      ],
+      "guess_seconds": 4.775227200007066,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 4.742683500051498,
+          "rhs_calls": 4533,
+          "rhs_seconds": 1.538267504191026,
+          "nfev": 4533,
+          "njev": 306,
+          "nlu": 306,
+          "steps": 2872,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 10695.91291197828,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 4.742683500051498,
+        "rhs_calls": 4533,
+        "rhs_seconds": 1.538267504191026,
+        "integrated_days": 10695.91291197828,
+        "nfev": 4533,
+        "njev": 306,
+        "nlu": 306,
+        "steps": 2872,
+        "success": true,
+        "min_step": 9.408478339175442e-05,
+        "max_step": 40.294187202418925,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 10695.91291197828,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 4.742683500051498,
+          "rhs_calls": 4533,
+          "rhs_seconds": 1.538267504191026,
+          "integrated_days": 10695.91291197828,
+          "nfev": 4533,
+          "njev": 306,
+          "nlu": 306,
+          "steps": 2872,
+          "success": true,
+          "min_step": 9.408478339175442e-05,
+          "max_step": 40.294187202418925,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 17,
+      "return_errors": [
+        9.04967406523756,
+        0.48643034162114884,
+        0.1775288269591535
+      ],
+      "period_drift": 1.0913820485532297,
+      "candidate_period": 2222.725282574542,
+      "candidate_amplitude": 4.713648298914587,
+      "trajectory_reason": "inconsistent_return_period",
+      "reason": "inconsistent_return_period",
+      "seconds": 4.775275600142777,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "poincare_shooting_manual",
+      "uv": [
+        0.0744712595,
+        0.5
+      ],
+      "guess_seconds": 0.0,
+      "correction_seconds": 23.15484569990076,
+      "verification_seconds": 7.190087500028312,
+      "shooting_evaluations": 32,
+      "ivp_totals": {
+        "return_map": {
+          "seconds": 23.072553800651804,
+          "rhs_calls": 31729,
+          "rhs_seconds": 11.166417479747906,
+          "nfev": 31729,
+          "njev": 2513,
+          "nlu": 2513,
+          "steps": 20829,
+          "solves": 64
+        },
+        "floquet": {
+          "seconds": 7.106017499929294,
+          "rhs_calls": 4924,
+          "rhs_seconds": 6.236404193332419,
+          "nfev": 4924,
+          "njev": 132,
+          "nlu": 132,
+          "steps": 1955,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "floquet",
+        "requested_days": 2133.7622457450366,
+        "dimension": 12,
+        "method": "LSODA",
+        "seconds": 7.106017499929294,
+        "rhs_calls": 4924,
+        "rhs_seconds": 6.236404193332419,
+        "integrated_days": 2133.7622457450366,
+        "nfev": 4924,
+        "njev": 132,
+        "nlu": 132,
+        "steps": 1955,
+        "success": true,
+        "min_step": 4.485005567183143e-07,
+        "max_step": 7.310139600564639,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "floquet",
+          "requested_days": 2133.7622457450366,
+          "dimension": 12,
+          "method": "LSODA",
+          "seconds": 7.106017499929294,
+          "rhs_calls": 4924,
+          "rhs_seconds": 6.236404193332419,
+          "integrated_days": 2133.7622457450366,
+          "nfev": 4924,
+          "njev": 132,
+          "nlu": 132,
+          "steps": 1955,
+          "success": true,
+          "min_step": 4.485005567183143e-07,
+          "max_step": 7.310139600564639,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 1.0532966000027955,
+          "rhs_calls": 1121,
+          "rhs_seconds": 0.526426502969116,
+          "nfev": 1121,
+          "njev": 99,
+          "nlu": 99,
+          "steps": 714,
+          "success": true,
+          "integrated_days": 2145.6676996318306,
+          "min_step": 0.0036121589411662464,
+          "max_step": 14.73352389041986,
+          "message": "A termination event occurred."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 0.8534742000047117,
+          "rhs_calls": 1005,
+          "rhs_seconds": 0.4151578024029732,
+          "nfev": 1005,
+          "njev": 79,
+          "nlu": 79,
+          "steps": 668,
+          "success": true,
+          "integrated_days": 2133.663812831565,
+          "min_step": 0.0023579054921566284,
+          "max_step": 12.374626665890105,
+          "message": "A termination event occurred."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 0.8471727001015097,
+          "rhs_calls": 1082,
+          "rhs_seconds": 0.40797190042212605,
+          "nfev": 1082,
+          "njev": 102,
+          "nlu": 102,
+          "steps": 715,
+          "success": true,
+          "integrated_days": 2133.6610745388434,
+          "min_step": 0.0023363750779354514,
+          "max_step": 13.780739751745159,
+          "message": "A termination event occurred."
+        },
+        {
+          "stage": "return_map",
+          "requested_days": 3447.7133919859975,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 0.835072600049898,
+          "rhs_calls": 1079,
+          "rhs_seconds": 0.40772130037657917,
+          "nfev": 1079,
+          "njev": 80,
+          "nlu": 80,
+          "steps": 699,
+          "success": true,
+          "integrated_days": 2133.6622457450367,
+          "min_step": 0.0023576936903592777,
+          "max_step": 13.638050660430622,
+          "message": "A termination event occurred."
+        }
+      ],
+      "last_return_residual": 2.0590796694780478e-07,
+      "root_success": false,
+      "root_status": 2,
+      "root_message": "The number of calls to function has reached maxfev = 32.",
+      "final_return_residual": 2.2935963860798436e-08,
+      "return_condition": 307.716382493907,
+      "correction_reason": "corrected",
+      "variational_jacobian_seconds": 3.3221957120113075,
+      "verified_closure": 1.537686718684761e-07,
+      "floquet_check": {
+        "floquet": [
+          [
+            1.0000001059023473,
+            0.0
+          ],
+          [
+            0.5438190525492425,
+            0.0
+          ],
+          [
+            -3.2995895763831665e-18,
+            0.0
+          ]
+        ],
+        "stability": "stable",
+        "trivial_index": 0,
+        "trivial_error": 1.0590234733598436e-07,
+        "spectral_radius": 0.5438190525492425
+      },
+      "contraction_scaled_closure": 8.060328377417376e-08,
+      "verification_reason": "verified_stable_cycle",
+      "reason": "verified_stable_cycle",
+      "seconds": 30.3449826000724
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0982934889,
+        0.350266024
+      ],
+      "guess_seconds": 3.674853599863127,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 3.6671712999232113,
+          "rhs_calls": 2717,
+          "rhs_seconds": 1.2974677979946136,
+          "nfev": 2717,
+          "njev": 232,
+          "nlu": 232,
+          "steps": 1804,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 4376.743146392487,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 3.6671712999232113,
+        "rhs_calls": 2717,
+        "rhs_seconds": 1.2974677979946136,
+        "integrated_days": 4376.743146392487,
+        "nfev": 2717,
+        "njev": 232,
+        "nlu": 232,
+        "steps": 1804,
+        "success": true,
+        "min_step": 6.28245563368306e-05,
+        "max_step": 23.6680203353435,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 4376.743146392487,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 3.6671712999232113,
+          "rhs_calls": 2717,
+          "rhs_seconds": 1.2974677979946136,
+          "integrated_days": 4376.743146392487,
+          "nfev": 2717,
+          "njev": 232,
+          "nlu": 232,
+          "steps": 1804,
+          "success": true,
+          "min_step": 6.28245563368306e-05,
+          "max_step": 23.6680203353435,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 2,
+      "trajectory_reason": "insufficient_returns",
+      "reason": "insufficient_returns",
+      "seconds": 3.6748897000215948,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0982934889,
+        0.350266024
+      ],
+      "guess_seconds": 3.935372200096026,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 3.925198799930513,
+          "rhs_calls": 2817,
+          "rhs_seconds": 1.3351710038259625,
+          "nfev": 2817,
+          "njev": 233,
+          "nlu": 233,
+          "steps": 1862,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 4376.743146392487,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 3.925198799930513,
+        "rhs_calls": 2817,
+        "rhs_seconds": 1.3351710038259625,
+        "integrated_days": 4376.743146392487,
+        "nfev": 2817,
+        "njev": 233,
+        "nlu": 233,
+        "steps": 1862,
+        "success": true,
+        "min_step": 0.00016153582288554508,
+        "max_step": 22.477441904900388,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 4376.743146392487,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 3.925198799930513,
+          "rhs_calls": 2817,
+          "rhs_seconds": 1.3351710038259625,
+          "integrated_days": 4376.743146392487,
+          "nfev": 2817,
+          "njev": 233,
+          "nlu": 233,
+          "steps": 1862,
+          "success": true,
+          "min_step": 0.00016153582288554508,
+          "max_step": 22.477441904900388,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 2,
+      "trajectory_reason": "insufficient_returns",
+      "reason": "insufficient_returns",
+      "seconds": 3.935410500038415,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0982934889,
+        0.350266024
+      ],
+      "guess_seconds": 3.710972100030631,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 3.6925500999204814,
+          "rhs_calls": 3577,
+          "rhs_seconds": 1.3422542079351842,
+          "nfev": 3577,
+          "njev": 131,
+          "nlu": 131,
+          "steps": 2055,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 4376.743146392487,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 3.6925500999204814,
+        "rhs_calls": 3577,
+        "rhs_seconds": 1.3422542079351842,
+        "integrated_days": 4376.743146392487,
+        "nfev": 3577,
+        "njev": 131,
+        "nlu": 131,
+        "steps": 2055,
+        "success": true,
+        "min_step": 0.00011104419491971828,
+        "max_step": 24.315239702180406,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 4376.743146392487,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 3.6925500999204814,
+          "rhs_calls": 3577,
+          "rhs_seconds": 1.3422542079351842,
+          "integrated_days": 4376.743146392487,
+          "nfev": 3577,
+          "njev": 131,
+          "nlu": 131,
+          "steps": 2055,
+          "success": true,
+          "min_step": 0.00011104419491971828,
+          "max_step": 24.315239702180406,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 1,
+      "trajectory_reason": "insufficient_returns",
+      "reason": "insufficient_returns",
+      "seconds": 3.71120350016281,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0982934889,
+        0.350266024
+      ],
+      "guess_seconds": 2.4012448999565095,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 2.3913556998595595,
+          "rhs_calls": 2285,
+          "rhs_seconds": 0.9008764941245317,
+          "nfev": 2285,
+          "njev": 51,
+          "nlu": 51,
+          "steps": 1246,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 4376.743146392487,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 2.3913556998595595,
+        "rhs_calls": 2285,
+        "rhs_seconds": 0.9008764941245317,
+        "integrated_days": 4376.743146392487,
+        "nfev": 2285,
+        "njev": 51,
+        "nlu": 51,
+        "steps": 1246,
+        "success": true,
+        "min_step": 8.697918529723742e-05,
+        "max_step": 24.31523970218086,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 4376.743146392487,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 2.3913556998595595,
+          "rhs_calls": 2285,
+          "rhs_seconds": 0.9008764941245317,
+          "integrated_days": 4376.743146392487,
+          "nfev": 2285,
+          "njev": 51,
+          "nlu": 51,
+          "steps": 1246,
+          "success": true,
+          "min_step": 8.697918529723742e-05,
+          "max_step": 24.31523970218086,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 5,
+      "return_errors": [
+        0.5219432670263906,
+        0.15910796280307596,
+        0.14722418141201052
+      ],
+      "period_drift": 2.5077004870632216,
+      "candidate_period": 23.337959791987032,
+      "candidate_amplitude": 0.14722747952502013,
+      "trajectory_reason": "inconsistent_return_period",
+      "reason": "inconsistent_return_period",
+      "seconds": 2.401290399953723,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.087554454,
+        0.3483825191
+      ],
+      "guess_seconds": 5.452343000099063,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 5.439156599808484,
+          "rhs_calls": 3984,
+          "rhs_seconds": 1.8000573883764446,
+          "nfev": 3984,
+          "njev": 323,
+          "nlu": 323,
+          "steps": 2698,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 5574.308242552492,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 5.439156599808484,
+        "rhs_calls": 3984,
+        "rhs_seconds": 1.8000573883764446,
+        "integrated_days": 5574.308242552492,
+        "nfev": 3984,
+        "njev": 323,
+        "nlu": 323,
+        "steps": 2698,
+        "success": true,
+        "min_step": 6.430252359425469e-05,
+        "max_step": 12.973234967982535,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 5574.308242552492,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 5.439156599808484,
+          "rhs_calls": 3984,
+          "rhs_seconds": 1.8000573883764446,
+          "integrated_days": 5574.308242552492,
+          "nfev": 3984,
+          "njev": 323,
+          "nlu": 323,
+          "steps": 2698,
+          "success": true,
+          "min_step": 6.430252359425469e-05,
+          "max_step": 12.973234967982535,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 3,
+      "trajectory_reason": "insufficient_returns",
+      "reason": "insufficient_returns",
+      "seconds": 5.452383199939504,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.087554454,
+        0.3483825191
+      ],
+      "guess_seconds": 4.620775000192225,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 4.611901400145143,
+          "rhs_calls": 3714,
+          "rhs_seconds": 1.4266699021682143,
+          "nfev": 3714,
+          "njev": 303,
+          "nlu": 303,
+          "steps": 2481,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 5574.308242552492,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 4.611901400145143,
+        "rhs_calls": 3714,
+        "rhs_seconds": 1.4266699021682143,
+        "integrated_days": 5574.308242552492,
+        "nfev": 3714,
+        "njev": 303,
+        "nlu": 303,
+        "steps": 2481,
+        "success": true,
+        "min_step": 7.247203971559383e-05,
+        "max_step": 12.888429719305805,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 5574.308242552492,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 4.611901400145143,
+          "rhs_calls": 3714,
+          "rhs_seconds": 1.4266699021682143,
+          "integrated_days": 5574.308242552492,
+          "nfev": 3714,
+          "njev": 303,
+          "nlu": 303,
+          "steps": 2481,
+          "success": true,
+          "min_step": 7.247203971559383e-05,
+          "max_step": 12.888429719305805,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 3,
+      "trajectory_reason": "insufficient_returns",
+      "reason": "insufficient_returns",
+      "seconds": 4.620811600005254,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.087554454,
+        0.3483825191
+      ],
+      "guess_seconds": 4.785242399899289,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 4.776746999938041,
+          "rhs_calls": 4531,
+          "rhs_seconds": 1.770785594591871,
+          "nfev": 4531,
+          "njev": 169,
+          "nlu": 169,
+          "steps": 2688,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 5574.308242552492,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 4.776746999938041,
+        "rhs_calls": 4531,
+        "rhs_seconds": 1.770785594591871,
+        "integrated_days": 5574.308242552492,
+        "nfev": 4531,
+        "njev": 169,
+        "nlu": 169,
+        "steps": 2688,
+        "success": true,
+        "min_step": 0.00010464881619223717,
+        "max_step": 16.664715161467484,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 5574.308242552492,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 4.776746999938041,
+          "rhs_calls": 4531,
+          "rhs_seconds": 1.770785594591871,
+          "integrated_days": 5574.308242552492,
+          "nfev": 4531,
+          "njev": 169,
+          "nlu": 169,
+          "steps": 2688,
+          "success": true,
+          "min_step": 0.00010464881619223717,
+          "max_step": 16.664715161467484,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 1,
+      "trajectory_reason": "insufficient_returns",
+      "reason": "insufficient_returns",
+      "seconds": 4.785263300174847,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.087554454,
+        0.3483825191
+      ],
+      "guess_seconds": 2.906259800074622,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 2.900902200024575,
+          "rhs_calls": 2860,
+          "rhs_seconds": 1.0037189035210758,
+          "nfev": 2860,
+          "njev": 127,
+          "nlu": 127,
+          "steps": 1719,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 5574.308242552492,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 2.900902200024575,
+        "rhs_calls": 2860,
+        "rhs_seconds": 1.0037189035210758,
+        "integrated_days": 5574.308242552492,
+        "nfev": 2860,
+        "njev": 127,
+        "nlu": 127,
+        "steps": 1719,
+        "success": true,
+        "min_step": 8.090919172344953e-05,
+        "max_step": 30.544776837849895,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 5574.308242552492,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 2.900902200024575,
+          "rhs_calls": 2860,
+          "rhs_seconds": 1.0037189035210758,
+          "integrated_days": 5574.308242552492,
+          "nfev": 2860,
+          "njev": 127,
+          "nlu": 127,
+          "steps": 1719,
+          "success": true,
+          "min_step": 8.090919172344953e-05,
+          "max_step": 30.544776837849895,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 10,
+      "return_errors": [
+        0.018772597458562246,
+        0.023891073595040335,
+        0.008860432781940264
+      ],
+      "period_drift": 1.6934135375671548,
+      "candidate_period": 2.8127561680620374,
+      "candidate_amplitude": 0.008860436400360166,
+      "trajectory_reason": "inconsistent_return_period",
+      "reason": "inconsistent_return_period",
+      "seconds": 2.9067194999661297,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "reuse",
+      "uv": [
+        0.0744712595,
+        0.625
+      ],
+      "guess_seconds": 15.967811400070786,
+      "correction_seconds": 0.0,
+      "verification_seconds": 5.633454900002107,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 15.914404599927366,
+          "rhs_calls": 12634,
+          "rhs_seconds": 5.148254890460521,
+          "nfev": 12634,
+          "njev": 877,
+          "nlu": 877,
+          "steps": 9086,
+          "solves": 1
+        },
+        "floquet": {
+          "seconds": 5.498262299923226,
+          "rhs_calls": 3558,
+          "rhs_seconds": 4.737498503178358,
+          "nfev": 3558,
+          "njev": 82,
+          "nlu": 82,
+          "steps": 1745,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "floquet",
+        "requested_days": 1169.7654563641663,
+        "dimension": 12,
+        "method": "LSODA",
+        "seconds": 5.498262299923226,
+        "rhs_calls": 3558,
+        "rhs_seconds": 4.737498503178358,
+        "integrated_days": 1169.7654563641663,
+        "nfev": 3558,
+        "njev": 82,
+        "nlu": 82,
+        "steps": 1745,
+        "success": true,
+        "min_step": 7.358040140703001e-07,
+        "max_step": 3.4680018608333967,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 12802.57347447022,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 15.914404599927366,
+          "rhs_calls": 12634,
+          "rhs_seconds": 5.148254890460521,
+          "integrated_days": 12802.57347447022,
+          "nfev": 12634,
+          "njev": 877,
+          "nlu": 877,
+          "steps": 9086,
+          "success": true,
+          "min_step": 2.528753095258296e-05,
+          "max_step": 5.460893733223202,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "floquet",
+          "requested_days": 1169.7654563641663,
+          "dimension": 12,
+          "method": "LSODA",
+          "seconds": 5.498262299923226,
+          "rhs_calls": 3558,
+          "rhs_seconds": 4.737498503178358,
+          "integrated_days": 1169.7654563641663,
+          "nfev": 3558,
+          "njev": 82,
+          "nlu": 82,
+          "steps": 1745,
+          "success": true,
+          "min_step": 7.358040140703001e-07,
+          "max_step": 3.4680018608333967,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 11,
+      "return_errors": [
+        1.0557358764984315e-07,
+        8.965253428527831e-08,
+        2.2182984338314782e-08
+      ],
+      "period_drift": 5.92891664652484e-08,
+      "candidate_period": 1169.7654563641663,
+      "candidate_amplitude": 2.829717842320081,
+      "trajectory_reason": "recurrent",
+      "variational_jacobian_seconds": 2.5262223940808326,
+      "verified_closure": 1.2845468244648828e-08,
+      "floquet_check": {
+        "floquet": [
+          [
+            1.00000001601147,
+            0.0
+          ],
+          [
+            0.07319784659489029,
+            0.0
+          ],
+          [
+            -7.170314344524978e-19,
+            0.0
+          ]
+        ],
+        "stability": "stable",
+        "trivial_index": 0,
+        "trivial_error": 1.6011469927690314e-08,
+        "spectral_radius": 0.07319784659489029
+      },
+      "contraction_scaled_closure": 4.907018270707817e-09,
+      "verification_reason": "verified_stable_cycle",
+      "reason": "verified_stable_cycle",
+      "seconds": 21.60130690014921,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "reuse",
+      "uv": [
+        0.0744712595,
+        0.5625
+      ],
+      "guess_seconds": 11.21658210013993,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 11.17192199989222,
+          "rhs_calls": 10169,
+          "rhs_seconds": 3.6741346861235797,
+          "nfev": 10169,
+          "njev": 726,
+          "nlu": 726,
+          "steps": 7101,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 12802.57347447022,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 11.17192199989222,
+        "rhs_calls": 10169,
+        "rhs_seconds": 3.6741346861235797,
+        "integrated_days": 12802.57347447022,
+        "nfev": 10169,
+        "njev": 726,
+        "nlu": 726,
+        "steps": 7101,
+        "success": true,
+        "min_step": 3.592154337909525e-05,
+        "max_step": 11.251377366750603,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 12802.57347447022,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 11.17192199989222,
+          "rhs_calls": 10169,
+          "rhs_seconds": 3.6741346861235797,
+          "integrated_days": 12802.57347447022,
+          "nfev": 10169,
+          "njev": 726,
+          "nlu": 726,
+          "steps": 7101,
+          "success": true,
+          "min_step": 3.592154337909525e-05,
+          "max_step": 11.251377366750603,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 8,
+      "return_errors": [
+        2.791424424053446e-06,
+        3.39013193517701e-07,
+        1.2205857933267339e-06
+      ],
+      "period_drift": 9.16978486698028e-07,
+      "candidate_period": 1596.2227256890037,
+      "candidate_amplitude": 4.80039730147133,
+      "trajectory_reason": "approximate_return",
+      "reason": "approximate_return",
+      "seconds": 11.21664599981159,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5625
+      ],
+      "guess_seconds": 15.933072499930859,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 15.835841599851847,
+          "rhs_calls": 17270,
+          "rhs_seconds": 5.345753406640142,
+          "nfev": 17270,
+          "njev": 997,
+          "nlu": 997,
+          "steps": 11397,
+          "solves": 2
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 11168.864046702376,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 8.672165700001642,
+        "rhs_calls": 9536,
+        "rhs_seconds": 2.840422999346629,
+        "integrated_days": 11168.864046702376,
+        "nfev": 9536,
+        "njev": 655,
+        "nlu": 655,
+        "steps": 6576,
+        "success": true,
+        "min_step": 0.004419402556028874,
+        "max_step": 8.90478552359582,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 11168.864046702376,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 8.672165700001642,
+          "rhs_calls": 9536,
+          "rhs_seconds": 2.840422999346629,
+          "integrated_days": 11168.864046702376,
+          "nfev": 9536,
+          "njev": 655,
+          "nlu": 655,
+          "steps": 6576,
+          "success": true,
+          "min_step": 0.004419402556028874,
+          "max_step": 8.90478552359582,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "trajectory",
+          "requested_days": 6251.0207287434305,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 7.163675899850205,
+          "rhs_calls": 7734,
+          "rhs_seconds": 2.5053304072935134,
+          "integrated_days": 6251.0207287434305,
+          "nfev": 7734,
+          "njev": 342,
+          "nlu": 342,
+          "steps": 4821,
+          "success": true,
+          "min_step": 0.0001582339150950376,
+          "max_step": 7.800221604661147,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 7,
+      "return_errors": [
+        8.34563030993607e-06,
+        8.85450369203511e-06,
+        1.2825153596907057e-06
+      ],
+      "period_drift": 5.8482466758214e-06,
+      "candidate_period": 1596.2251469638413,
+      "candidate_amplitude": 4.800404357860351,
+      "trajectory_reason": "duplicate_return_candidate",
+      "reason": "duplicate_return_candidate",
+      "seconds": 15.933362300042063,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5625
+      ],
+      "guess_seconds": 17.77535939984955,
+      "correction_seconds": 0.0,
+      "verification_seconds": 0.0,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 17.660694100428373,
+          "rhs_calls": 17317,
+          "rhs_seconds": 5.965151358162984,
+          "nfev": 17317,
+          "njev": 1079,
+          "nlu": 1079,
+          "steps": 11492,
+          "solves": 2
+        }
+      },
+      "last_ivp": {
+        "stage": "trajectory",
+        "requested_days": 11170.541392873136,
+        "dimension": 3,
+        "method": "LSODA",
+        "seconds": 9.843824100214988,
+        "rhs_calls": 8865,
+        "rhs_seconds": 3.196712075266987,
+        "integrated_days": 11170.541392873136,
+        "nfev": 8865,
+        "njev": 679,
+        "nlu": 679,
+        "steps": 6263,
+        "success": true,
+        "min_step": 0.008091154915002969,
+        "max_step": 9.818436489055046,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 11170.541392873136,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 9.843824100214988,
+          "rhs_calls": 8865,
+          "rhs_seconds": 3.196712075266987,
+          "integrated_days": 11170.541392873136,
+          "nfev": 8865,
+          "njev": 679,
+          "nlu": 679,
+          "steps": 6263,
+          "success": true,
+          "min_step": 0.008091154915002969,
+          "max_step": 9.818436489055046,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "trajectory",
+          "requested_days": 6251.0207287434305,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 7.816870000213385,
+          "rhs_calls": 8452,
+          "rhs_seconds": 2.768439282895997,
+          "integrated_days": 6251.0207287434305,
+          "nfev": 8452,
+          "njev": 400,
+          "nlu": 400,
+          "steps": 5229,
+          "success": true,
+          "min_step": 0.00011262055705916708,
+          "max_step": 7.376443673517315,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 7,
+      "return_errors": [
+        1.1217627210236003e-05,
+        2.969385293827287e-05,
+        2.936495382810378e-05
+      ],
+      "period_drift": 3.58586610009759e-05,
+      "candidate_period": 1596.252351584535,
+      "candidate_amplitude": 4.800483930872037,
+      "trajectory_reason": "duplicate_return_candidate",
+      "reason": "duplicate_return_candidate",
+      "seconds": 17.775653099874035,
+      "shooting_evaluations": 0
+    },
+    {
+      "kind": "manual",
+      "uv": [
+        0.0744712595,
+        0.5625
+      ],
+      "guess_seconds": 14.607504300074652,
+      "correction_seconds": 0.0,
+      "verification_seconds": 6.984174499986693,
+      "ivp_totals": {
+        "trajectory": {
+          "seconds": 14.518065699841827,
+          "rhs_calls": 16453,
+          "rhs_seconds": 4.948683202732354,
+          "nfev": 16453,
+          "njev": 1024,
+          "nlu": 1024,
+          "steps": 10894,
+          "solves": 2
+        },
+        "floquet": {
+          "seconds": 6.877659399993718,
+          "rhs_calls": 4205,
+          "rhs_seconds": 5.988993685692549,
+          "nfev": 4205,
+          "njev": 144,
+          "nlu": 144,
+          "steps": 1701,
+          "solves": 1
+        }
+      },
+      "last_ivp": {
+        "stage": "floquet",
+        "requested_days": 1596.2239643314151,
+        "dimension": 12,
+        "method": "LSODA",
+        "seconds": 6.877659399993718,
+        "rhs_calls": 4205,
+        "rhs_seconds": 5.988993685692549,
+        "integrated_days": 1596.2239643314151,
+        "nfev": 4205,
+        "njev": 144,
+        "nlu": 144,
+        "steps": 1701,
+        "success": true,
+        "min_step": 5.678790040433922e-07,
+        "max_step": 3.9935839664057937,
+        "message": "The solver successfully reached the end of the integration interval."
+      },
+      "slowest_ivps": [
+        {
+          "stage": "trajectory",
+          "requested_days": 11179.862277613714,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 9.745351899880916,
+          "rhs_calls": 10886,
+          "rhs_seconds": 3.3142379035707563,
+          "integrated_days": 11179.862277613714,
+          "nfev": 10886,
+          "njev": 697,
+          "nlu": 697,
+          "steps": 7227,
+          "success": true,
+          "min_step": 0.00931077308674044,
+          "max_step": 11.747108482614749,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "floquet",
+          "requested_days": 1596.2239643314151,
+          "dimension": 12,
+          "method": "LSODA",
+          "seconds": 6.877659399993718,
+          "rhs_calls": 4205,
+          "rhs_seconds": 5.988993685692549,
+          "integrated_days": 1596.2239643314151,
+          "nfev": 4205,
+          "njev": 144,
+          "nlu": 144,
+          "steps": 1701,
+          "success": true,
+          "min_step": 5.678790040433922e-07,
+          "max_step": 3.9935839664057937,
+          "message": "The solver successfully reached the end of the integration interval."
+        },
+        {
+          "stage": "trajectory",
+          "requested_days": 6251.0207287434305,
+          "dimension": 3,
+          "method": "LSODA",
+          "seconds": 4.772713799960911,
+          "rhs_calls": 5567,
+          "rhs_seconds": 1.634445299161598,
+          "integrated_days": 6251.0207287434305,
+          "nfev": 5567,
+          "njev": 327,
+          "nlu": 327,
+          "steps": 3667,
+          "success": true,
+          "min_step": 0.00014103368047710898,
+          "max_step": 9.881907542561294,
+          "message": "The solver successfully reached the end of the integration interval."
+        }
+      ],
+      "peak_count": 7,
+      "return_errors": [
+        1.4850309462133282e-06,
+        6.532917318224918e-08,
+        7.721960804119021e-08
+      ],
+      "period_drift": 8.540099956100278e-07,
+      "candidate_period": 1596.2239643314151,
+      "candidate_amplitude": 4.800400896728006,
+      "trajectory_reason": "recurrent",
+      "variational_jacobian_seconds": 3.1390736028552055,
+      "verified_closure": 7.400346824226745e-08,
+      "floquet_check": {
+        "floquet": [
+          [
+            1.0000000509068012,
+            0.0
+          ],
+          [
+            0.07501974168429236,
+            0.0
+          ],
+          [
+            3.5315560030268776e-20,
+            0.0
+          ]
+        ],
+        "stability": "stable",
+        "trivial_index": 0,
+        "trivial_error": 5.0906801218886244e-08,
+        "spectral_radius": 0.07501974168429236
+      },
+      "contraction_scaled_closure": 1.6697960412253872e-08,
+      "verification_reason": "verified_stable_cycle",
+      "reason": "verified_stable_cycle",
+      "seconds": 21.591751700034365,
+      "shooting_evaluations": 0
+    }
+  ]
+}

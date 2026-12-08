@@ -1,0 +1,8 @@
+C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\bifurcation_classification.py:966: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+  fig.savefig(Path(str(name)+'.png'), dpi=270, bbox_inches='tight')
+C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\bifurcation_classification.py:966: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+  fig.savefig(Path(str(name)+'.png'), dpi=270, bbox_inches='tight')
+C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\bifurcation_classification.py:967: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+  fig.savefig(Path(str(name)+'.pdf'), bbox_inches='tight')
+C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\bifurcation_classification.py:967: UserWarning: Creating legend with loc="best" can be slow with large amounts of data.
+  fig.savefig(Path(str(name)+'.pdf'), bbox_inches='tight')

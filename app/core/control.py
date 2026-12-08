@@ -220,21 +220,12 @@ class RunContext:
         if self.is_continuation:
             payload['eta'] = self.eta_data
 
-        target = self.folder/'progress.json'
-        temporary = self.folder/'progress.tmp'
-        temporary.write_text(json.dumps(payload), encoding='utf-8',)
-
-        # Retry brief Windows / OneDrive sharing conflicts.
-        for attempt in range(5):
-            try:
-                temporary.replace(target)
-                break
-
-            except PermissionError:
-                if attempt == 4:
-                    return
-
-                time.sleep(.02*2**attempt)
+        # GUI telemetry is advisory, including the temporary-file creation.
+        from app.core.continuation_io import atomic_bytes
+        try:
+            atomic_bytes(self.folder/'progress.json', json.dumps(payload).encode('utf-8'), timeout=.5)
+        except (OSError, TypeError, ValueError):
+            return
 
 
 def load_args():

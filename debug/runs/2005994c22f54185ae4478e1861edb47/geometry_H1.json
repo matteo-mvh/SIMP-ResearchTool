@@ -1,0 +1,130 @@
+[
+  {
+    "action": "endpoint_join",
+    "distance": 6.312370723569623e-10,
+    "family": [
+      "SP",
+      "invasion",
+      "M"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 6.165214832562436e-07,
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 1.0923702287373892e-08,
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "target_family": [
+      "MSP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 8.734069023574875e-12,
+    "family": [
+      "MS",
+      "invasion",
+      "P"
+    ],
+    "target_family": [
+      "M",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 2.5350987650540547e-07,
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 2.465647358553437e-06,
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "MS",
+      "invasion",
+      "P"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 1.792121581798622e-07,
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "SP",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 6.570161081853598e-12,
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ],
+    "target_family": [
+      "M",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 6,
+    "area": 2.782081252792579e-11
+  },
+  {
+    "action": "dangling_endpoint",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "u": 0.20090485214102027,
+    "v": 0.567601210682112,
+    "stability_relevant": true
+  }
+]

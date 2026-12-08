@@ -1,0 +1,138 @@
+[
+  {
+    "action": "endpoint_join",
+    "distance": 1.0882004811804183e-09,
+    "family": [
+      "SP",
+      "invasion",
+      "M"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 7.150106845184185e-07,
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 2.9070620910509604e-11,
+    "family": [
+      "MS",
+      "invasion",
+      "P"
+    ],
+    "target_family": [
+      "M",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 1.4512003288979304e-06,
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "SP",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 5.6776111589940115e-12,
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ],
+    "target_family": [
+      "M",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 7.818253916856618e-09,
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "target_family": [
+      "MSP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 1.3420223266003006e-11,
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "target_family": [
+      "MS",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 4,
+    "area": 3.1764156693643186e-12
+  },
+  {
+    "action": "dangling_endpoint",
+    "family": [
+      "MSP",
+      "hopf",
+      ""
+    ],
+    "u": 0.10734352832678933,
+    "v": 0.22409733176735303,
+    "stability_relevant": true
+  },
+  {
+    "action": "dangling_endpoint",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "u": 0.20539184422028953,
+    "v": 0.5655623860316206,
+    "stability_relevant": true
+  },
+  {
+    "action": "dangling_endpoint",
+    "family": [
+      "MSP",
+      "fold",
+      ""
+    ],
+    "u": 0.06317118865462606,
+    "v": 0.9943856586537805,
+    "stability_relevant": false
+  }
+]

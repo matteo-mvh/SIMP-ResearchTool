@@ -982,6 +982,12 @@ def classify_output(folder, dimensions=None, report=print, reuse_preflight=False
             raise ValueError('Cannot determine continuation dimension')
 
     base, depths, axes, options = parse_job(config['parameters'], dimensions)
+    execution = folder/'depth_execution.json'
+    if execution.is_file():
+        status = json.loads(execution.read_text(encoding='utf-8'))
+        if status.get('status') in ('partial_failure', 'failed'):
+            completed = {float(v) for v in status['completed_depths']}
+            depths = [d for d in depths if float(d) in completed]
     summaries = {}
     for depth in depths:
         p = replace(base, H=depth)
@@ -1148,6 +1154,10 @@ def classified_main(dimensions):
                 100., message, force=True
             ),
         )
+        status = json.loads((ctx.folder/'depth_execution.json').read_text(encoding='utf-8'))
+        if status['status'] != 'completed':
+            ctx.checkpoint(95., 'Partial continuation; completed depths classified', force=True)
+            return 1
         ctx.checkpoint(100., 'Continuation and bifurcation classification completed', force=True,)
 
     except StopRequested:

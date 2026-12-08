@@ -19,6 +19,10 @@ import multiprocessing as mp
 import traceback
 import pickle
 import tempfile
+import queue
+import sys
+
+from app.core.continuation_io import atomic_bytes as _atomic_bytes, atomic_write as _atomic_write
 
 import numpy as np
 
@@ -67,37 +71,21 @@ MAX_PERIOD = 1e5
 # ==============================================================
 
 def write_csv(path, rows):
-    path = Path(path)
     if not rows:
-        path.write_text('', encoding='utf-8')
+        _atomic_bytes(path, b'')
         return
-
     fields = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open('w', newline='', encoding='utf-8') as stream:
+    def emit(stream):
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows({
-            key: json.dumps(value)
-            if isinstance(value, (list, dict, tuple))
-            else value
+            key: json.dumps(value) if isinstance(value, (list, dict, tuple)) else value
             for key, value in row.items()
         } for row in rows)
+    _atomic_write(path, emit, text=True)
 
 
-def _atomic_bytes(path, data):
-    path = Path(path)
-    temporary = path.with_name(path.name+'.tmp')
-    temporary.write_bytes(data)
-    for attempt in range(8):
-        try:
-            os.replace(temporary, path)
-            return
 
-        except PermissionError:
-            if attempt == 7:
-                raise
-
-            time.sleep(.025*(attempt+1))
 
 
 def write_json(path, payload):
@@ -1509,6 +1497,62 @@ def plot_stable_attractors(data, axis, folder):
 # Equilibrium continuation for one water depth
 # ==============================================================
 
+def _discovery_checkpoint_key(p, axes, options):
+    import hashlib
+    import importlib.metadata
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    h = hashlib.sha256()
+    sources = sorted((root / 'model').rglob('*.py'))
+    sources += [Path(__file__).resolve(), root / 'app/core/worker_tuning.py',
+                root / 'app/core/continuation_io.py']
+    for path in sources:
+        h.update(str(path.relative_to(root)).encode('utf-8'))
+        h.update(path.read_bytes())
+    versions = {}
+    for name in ('numpy', 'scipy', 'shapely', 'numba'):
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            versions[name] = None
+    h.update(json.dumps(dict(p=vars(p), axes=[vars(a) for a in axes], options=options,
+                            python=sys.version, versions=versions), sort_keys=True,
+                        default=_discovery_json_default).encode('utf-8'))
+    return h.hexdigest()
+
+
+def _discovery_json_default(value):
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    raise TypeError(f'Unsupported discovery checkpoint value: {type(value).__name__}')
+
+
+def _discovery_load(path, key, depth):
+    import gzip
+    import hashlib
+    payload = json.loads(gzip.decompress(path.read_bytes()).decode('utf-8'))
+    if payload.get('schema') != 1 or payload.get('key') != key:
+        return None
+    raw = payload['data'].encode('utf-8')
+    if hashlib.sha256(raw).hexdigest() != payload['sha256']:
+        return None
+    data = json.loads(raw)
+    if float(data['H']) != float(depth) or not all(isinstance(data.get(k), list)
+            for k in ('curves', 'events', 'diagnostics', 'scan')):
+        return None
+    return data
+
+
+def _discovery_save(path, key, data):
+    import gzip
+    import hashlib
+    raw = json.dumps(data, default=_discovery_json_default, separators=(',', ':')).encode('utf-8')
+    payload = dict(schema=1, key=key, sha256=hashlib.sha256(raw).hexdigest(), data=raw.decode('utf-8'))
+    _atomic_bytes(path, gzip.compress(json.dumps(payload, separators=(',', ':')).encode('utf-8'), compresslevel=3))
+
+
 def _run_depth(p, axes, options, dimensions, folder, report):
     if dimensions == 1:
         from model.shared_eqn import continue_1d, locate_events_1d as locate_events
@@ -1627,16 +1671,35 @@ def _run_depth(p, axes, options, dimensions, folder, report):
 
     else:
         discovery_start = time.monotonic()
-        data = continue_2d(
-            p,
-            axes,
-            transects=int(
-                options['transects']
-            ),
-            discovery_refinement=int(options['discovery_refinement']),
-            step_factor=float(options.get('adaptive_step_factor', 1)),
-            **common,
-        )
+        # Reuse only a complete, matching discovery snapshot in this output folder.
+        # Refinement is deliberately rerun from its original initial conditions.
+        cache_path = folder/f'discovery_checkpoint_H{depth:g}.json.gz'
+        cache_key = None
+        data = None
+        try:
+            cache_key = _discovery_checkpoint_key(p, axes, options)
+            if cache_path.is_file():
+                data = _discovery_load(cache_path, cache_key, depth)
+        except Exception as exc:
+            print(f'H={depth:g}: discovery checkpoint unavailable: {exc}', file=sys.stderr)
+        if data is None:
+            data = continue_2d(
+                p,
+                axes,
+                transects=int(
+                    options['transects']
+                ),
+                discovery_refinement=int(options['discovery_refinement']),
+                step_factor=float(options.get('adaptive_step_factor', 1)),
+                **common,
+            )
+            if cache_key is not None:
+                try:
+                    _discovery_save(cache_path, cache_key, data)
+                except Exception as exc:
+                    print(f'H={depth:g}: could not save optional discovery checkpoint: {exc}', file=sys.stderr)
+        else:
+            checkpoint('Reusing validated 2D discovery checkpoint')
         discovery_seconds = (time.monotonic()-discovery_start)
         refinement_start = time.monotonic()
 
@@ -1888,147 +1951,172 @@ def _run_depth(p, axes, options, dimensions, folder, report):
 # Parallel depth calculations
 # ==============================================================
 
-def _child(p, axes, options, dimensions, folder, work, index,):
-    last = 0.
+def _record_depth_failure(folder, failures, depth, detail):
+    """Keep the failing depth explicit without interrupting healthy siblings."""
+    key = f'{depth:g}'
+    failures[key] = str(detail)
+    print(f'Depth H={key} failed: {detail}', file=sys.stderr)
+    try:
+        _atomic_bytes(folder/f'depth_failure_H{key}.txt', str(detail).encode('utf-8'))
+    except OSError as exc:
+        print(f'Could not save depth failure diagnostic: {exc}', file=sys.stderr)
 
+
+def _worker_temp_root():
+    # Windows LocalAppData is normally outside the OneDrive-synced project.
+    if os.name == 'nt' and os.environ.get('LOCALAPPDATA'):
+        path = Path(os.environ['LOCALAPPDATA'])/'Temp'
+        if path.is_dir():
+            return str(path)
+    return tempfile.gettempdir()
+
+
+def _offer_worker_progress(progress_queue, item):
+    """Progress is advisory: never wait for the parent or fail the solver."""
+    try:
+        progress_queue.put_nowait(item)
+    except (queue.Full, OSError, ValueError, EOFError):
+        pass
+
+
+def _child(p, axes, options, dimensions, folder, work, index, progress_queue, stop_event):
+    last = 0.
     def report(progress, phase):
         nonlocal last
-        if (work/'stop.request').exists():
-            from app.core.control import StopRequested
+        if stop_event.is_set():
             raise StopRequested('Parallel depth stopped')
         now = time.monotonic()
         if now-last >= .5 or progress == 1.:
-            _atomic_bytes(work/f'{index}.progress', json.dumps([progress, phase]).encode('utf-8'),)
+            _offer_worker_progress(progress_queue, (index, progress, phase))
             last = now
 
     try:
-        data = _run_depth(p, axes, options, dimensions, folder, report,)
-        _atomic_bytes(
-            work/f'{index}.result',
-            pickle.dumps(
-                data,
-                protocol=pickle.HIGHEST_PROTOCOL,
-            ),
-        )
-
+        data = _run_depth(p, axes, options, dimensions, folder, report)
+        _atomic_bytes(work/f'{index}.result', pickle.dumps(data, protocol=pickle.HIGHEST_PROTOCOL))
     except BaseException:
-        _atomic_bytes(work/f'{index}.error', traceback.format_exc().encode('utf-8'),)
+        # Reporting a failure must not mask its original traceback.
+        try:
+            _atomic_bytes(work/f'{index}.error', traceback.format_exc().encode('utf-8'))
+        except OSError:
+            pass
         raise
+    finally:
+        # On normal exit the parent drains this worker's small queue. On a
+        # cancelled job do not wait for an abandoned telemetry consumer.
+        if stop_event.is_set():
+            progress_queue.cancel_join_thread()
 
 
 def _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,):
     mpctx = mp.get_context('spawn')
-    active = {}
+    active, results, failures, phases = {}, {}, {}, {}
     progress = [0.]*len(depths)
-    results = {}
     next_index = 0
-    with tempfile.TemporaryDirectory(prefix='simp_workers_', dir=ctx.folder,) as temp:
-        work = Path(temp)
-        try:
-            while len(results) < len(depths):
-                while (next_index < len(depths) and len(active) < workers):
-                    i = next_index
-                    next_index += 1
-                    process = mpctx.Process(
-                        target=_child,
-                        args=(
-                            replace(
-                                base, H=depths[i]
-                            ),
-                            axes,
-                            options,
-                            dimensions,
-                            ctx.folder,
-                            work,
-                            i,
-                        ),
-                    )
-                    keys = (
-                        'OMP_NUM_THREADS',
-                        'OPENBLAS_NUM_THREADS',
-                        'MKL_NUM_THREADS',
-                        'BLIS_NUM_THREADS',
-                        'NUMEXPR_NUM_THREADS',
-                        'PYTHONFAULTHANDLER',
-                    )
-                    old = {k: os.environ.get(k) for k in keys}
-                    try:
-                        os.environ.update({k: '1' for k in keys})
-                        process.start()
-
-                    finally:
-                        for k, v in old.items():
-                            if v is None:
-                                os.environ.pop(k, None)
-
-                            else:
-                                os.environ[k] = v
-
-                    active[i] = process
-
-                phases = []
-                for i, process in list(active.items()):
-                    path = work/f'{i}.progress'
-                    if path.exists():
+    channels = {}
+    stop_event = mpctx.Event()
+    try:
+        with tempfile.TemporaryDirectory(prefix='simp_workers_', dir=_worker_temp_root(),
+                                         ignore_cleanup_errors=True) as temp:
+            work = Path(temp)
+            try:
+                while len(results)+len(failures) < len(depths):
+                    # Respect pause/cancel before launching another depth.
+                    ctx.checkpoint(5+80*sum(progress)/len(depths),
+                                   f'Parallel depths {len(results)+len(failures)}/{len(depths)} · '
+                                   + ' | '.join(phases[i] for i in sorted(active) if i in phases))
+                    while next_index < len(depths) and len(active) < workers:
+                        i = next_index
+                        next_index += 1
+                        progress_queue = mpctx.Queue(maxsize=8)
+                        process = mpctx.Process(target=_child, args=(replace(base, H=depths[i]), axes,
+                            options, dimensions, ctx.folder, work, i, progress_queue, stop_event))
+                        keys = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS',
+                                'BLIS_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'PYTHONFAULTHANDLER')
+                        old = {k: os.environ.get(k) for k in keys}
                         try:
-                            fraction, phase = json.loads(path.read_text(encoding='utf-8'))
-                            progress[i] = max(progress[i], fraction,)
-                            phases.append(phase)
+                            os.environ.update({k: '1' for k in keys})
+                            process.start()
+                            active[i] = process
+                            channels[i] = progress_queue
+                        except Exception:
+                            _record_depth_failure(ctx.folder, failures, depths[i], traceback.format_exc())
+                            progress[i] = 1.
+                            process.close()
+                            progress_queue.close()
+                            progress_queue.join_thread()
+                        finally:
+                            for k, v in old.items():
+                                if v is None:
+                                    os.environ.pop(k, None)
+                                else:
+                                    os.environ[k] = v
 
-                        except (OSError, ValueError):
-                            pass
-
-                    if not process.is_alive():
+                    # Isolate each telemetry channel: a dead worker cannot
+                    # contaminate another worker's queue. No final message is
+                    # required, since the essential result file is authoritative.
+                    for i, process in list(active.items()):
+                        if process.is_alive():
+                            for _ in range(16):
+                                try:
+                                    index, fraction, phase = channels[i].get_nowait()
+                                except (queue.Empty, OSError, ValueError, EOFError):
+                                    break
+                                if index == i:
+                                    progress[i] = max(progress[i], float(fraction))
+                                    phases[i] = phase
+                            continue
                         process.join()
                         error = work/f'{i}.error'
                         result = work/f'{i}.result'
-                        if (process.exitcode != 0 or not result.exists()):
-                            detail = (
-                                error.read_text(
-                                    encoding='utf-8'
-                                )
-                                if error.exists()
-                                else f'exit code {process.exitcode}'
-                            )
-                            raise RuntimeError(f'Depth H={depths[i]:g} ' f'worker failed: {detail}')
-
-                        results[i] = pickle.loads(result.read_bytes())
+                        try:
+                            if process.exitcode != 0 or not result.is_file():
+                                detail = error.read_text(encoding='utf-8') if error.is_file() else f'exit code {process.exitcode}'
+                                _record_depth_failure(ctx.folder, failures, depths[i], detail)
+                            else:
+                                data = pickle.loads(result.read_bytes())
+                                if float(data['H']) != float(depths[i]):
+                                    raise ValueError('Worker result has unexpected depth')
+                                results[i] = data
+                        except Exception:
+                            _record_depth_failure(ctx.folder, failures, depths[i], traceback.format_exc())
                         progress[i] = 1.
                         process.close()
                         del active[i]
-
-                ctx.checkpoint(
-                    5+80*sum(progress)/len(depths),
-                    f'Parallel depths '
-                    f'{len(results)}/{len(depths)} · '
-                    + ' | '.join(phases[:workers]),
-                )
-                if len(results) < len(depths):
-                    time.sleep(.25)
-
-        finally:
-            if active:
-                (work/'stop.request').touch()
-                deadline = time.monotonic()+3
+                        channel = channels.pop(i)
+                        channel.close()
+                        channel.join_thread()
+                        phases.pop(i, None)
+                    if len(results)+len(failures) < len(depths):
+                        time.sleep(.25)
+            finally:
+                if active:
+                    stop_event.set()
+                    deadline = time.monotonic()+3
+                    for process in active.values():
+                        process.join(timeout=max(0., deadline-time.monotonic()))
                 for process in active.values():
-                    process.join(timeout=max(0.,deadline-time.monotonic()))
-            for process in active.values():
-                if process.is_alive():
-                    # Windows: terminate the entire depth process tree, including native starts.
-                    if os.name == 'nt':
-                        import subprocess
-                        try: subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=8,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-                        except (OSError,subprocess.TimeoutExpired): pass
-                    if process.is_alive(): process.terminate()
-
-                process.join(timeout=3)
-                if process.is_alive():
-                    process.kill()
-                    process.join()
-
-                process.close()
-
-    return [results[i] for i in range(len(depths))]
+                    if process.is_alive():
+                        # Keep original Windows process-tree cancellation for nested starts.
+                        if os.name == 'nt':
+                            import subprocess
+                            try:
+                                subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8,
+                                    creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                            except (OSError, subprocess.TimeoutExpired):
+                                pass
+                        if process.is_alive():
+                            process.terminate()
+                    process.join(timeout=3)
+                    if process.is_alive():
+                        process.kill()
+                        process.join()
+                    process.close()
+    finally:
+        for channel in channels.values():
+            channel.close()
+            channel.join_thread()
+    return [results[i] for i in sorted(results)], failures
 
 # ==============================================================
 # Main continuation workflow
@@ -2044,30 +2132,52 @@ def run(values, ctx, dimensions):
     workers, per_depth = continuation_allocation(budget, len(depths))
     options['_seed_workers'] = per_depth
     options['_branch_workers'] = per_depth
+    failures = {}
     if workers > 1:
-        datasets = _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,)
-
+        datasets, failures = _parallel_depths(base, depths, axes, options, dimensions, ctx, workers)
     else:
         datasets = []
         for index, depth in enumerate(depths):
-
             def report(fraction, phase):
-                ctx.checkpoint(5+80*(index+fraction)/len(depths), phase,)
+                ctx.checkpoint(5+80*(index+fraction)/len(depths), phase)
+            try:
+                datasets.append(_run_depth(replace(base, H=depth), axes, options,
+                                           dimensions, ctx.folder, report))
+            except StopRequested:
+                raise
+            except Exception:
+                _record_depth_failure(ctx.folder, failures, depth, traceback.format_exc())
 
-            datasets.append(_run_depth(
-                replace(base, H=depth),
-                axes,
-                options,
-                dimensions,
-                ctx.folder,
-                report,
-            ))
+    # Persist the outcome before plotting or independent bifurcation classification.
+    # A failed depth is never presented as a completed numerical result.
+    depth_status = dict(requested_depths=depths,
+                        completed_depths=[float(d['H']) for d in datasets],
+                        failed_depths=failures,
+                        status='partial_failure' if failures and datasets else ('failed' if failures else 'completed'))
+    write_json(ctx.folder/'depth_execution.json', depth_status)
+    if not datasets:
+        write_json(ctx.folder/'summary.json', dict(depth_status, dimensions=dimensions,
+                   depths=depths, axes=[vars(a) for a in axes]))
+        raise RuntimeError('No depth calculation completed; see depth_failure_H*.txt')
 
     from scripts.continuation_plots import (plot_1d, plot_2d,)
     ctx.checkpoint(90, 'Rendering PNG and PDF figures', force=True,)
-    if dimensions == 1:
+    if failures:
+        # Existing combined layouts accept only 1, 2 or 4 panels. Render
+        # completed depths individually, including a 3-of-4 success case.
+        for d in datasets:
+            folder = ctx.folder/'figures'/f'partial_H{d["H"]:g}'
+            try:
+                if dimensions == 1:
+                    plot_1d([d], axes[0], folder)
+                else:
+                    plot_2d([d], axes, folder)
+            except Exception:
+                detail = traceback.format_exc()
+                print(detail, file=sys.stderr)
+                _atomic_bytes(ctx.folder/f'partial_plot_error_H{d["H"]:g}.txt', detail.encode('utf-8'))
+    elif dimensions == 1:
         plot_1d(datasets, axes[0], ctx.folder/'figures',)
-
     else:
         plot_2d(datasets, axes, ctx.folder/'figures',)
 
@@ -2174,8 +2284,12 @@ def run(values, ctx, dimensions):
         summary['loop_analysis'] = loop_summary
         if stable_summary:
             summary['stable_branch_diagnostics'] = stable_summary
+    summary.update(depth_status)
     write_json(ctx.folder/'summary.json', summary,)
-    ctx.checkpoint(100, 'Completed continuation', force=True,)
+    if failures:
+        ctx.checkpoint(95, 'Continuation finished with failed depths', force=True)
+    else:
+        ctx.checkpoint(100, 'Completed continuation', force=True,)
     return datasets
 
 
@@ -2188,4 +2302,5 @@ def main(dimensions):
     except StopRequested:
         return 130
 
-    return 0
+    status = json.loads((ctx.folder/'depth_execution.json').read_text(encoding='utf-8'))
+    return 0 if status['status'] == 'completed' else 1

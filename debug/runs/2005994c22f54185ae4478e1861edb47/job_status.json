@@ -1,0 +1,23 @@
+{
+  "id": "2005994c22f54185ae4478e1861edb47",
+  "name": "Run 8 - F",
+  "analysis_id": "continuation_2d",
+  "status": "completed",
+  "progress": 100.0,
+  "phase": "Completed",
+  "error": "",
+  "exit_code": 0,
+  "created_at": "2026-12-08T14:10:22+00:00",
+  "started_at": "2026-12-08T14:46:26+00:00",
+  "ended_at": "2026-12-08T15:12:37+00:00",
+  "exported_at": 1796742757.803815,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": [
+    "curves_H1.csv",
+    "curves_H2.csv",
+    "overview_H1.csv",
+    "overview_H2.csv"
+  ]
+}
