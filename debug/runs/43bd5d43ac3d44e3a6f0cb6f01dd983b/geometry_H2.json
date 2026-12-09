@@ -1,0 +1,115 @@
+[
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.02909628522328424,
+    "v": 0.14108748663560228,
+    "correction_distance": 2.7755575615628914e-17,
+    "chord_distance": 4.790810528178922e-07,
+    "resident_distance": 1.0709811396312306e-06,
+    "solved_axis": 0
+  },
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.009107802871990027,
+    "v": 0.0033392074653277944,
+    "correction_distance": 4.454232122030888e-13,
+    "chord_distance": 2.3404874086968946e-06,
+    "resident_distance": 2.347543405496298e-06,
+    "solved_axis": 0
+  },
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.02909628522530377,
+    "v": 0.14108748665155055,
+    "correction_distance": 3.0878077872387166e-16,
+    "chord_distance": 1.276908303547004e-14,
+    "resident_distance": 2.8380877780232264e-14,
+    "solved_axis": 0
+  },
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.009107802873036672,
+    "v": 0.00333920747219078,
+    "correction_distance": 2.2121193765656244e-14,
+    "chord_distance": 4.84669098420391e-15,
+    "resident_distance": 4.853196477403414e-15,
+    "solved_axis": 0
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 3,
+    "area": 2.2903296616749694e-17
+  }
+]
