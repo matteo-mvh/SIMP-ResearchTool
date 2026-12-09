@@ -853,8 +853,9 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def plot_classification(events, curves, branches, axes, depth, folder):
+def plot_classification(events, curves, branches, axes, depth, folder, panel=None):
     """Create separate figures without altering the original plots."""
+    from scripts.continuation_plots import axis_label, panel_label
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -898,7 +899,7 @@ def plot_classification(events, curves, branches, axes, depth, folder):
             ax.grid(alpha=.15)
             ax.set_xlim(axes[0].low, axes[0].high)
 
-        panels[-1].set_xlabel(axes[0].name)
+        panels[-1].set_xlabel(axis_label(axes[0]))
         handles, labels = panels[0].get_legend_handles_labels()
         if handles:
             fig.legend(handles, labels, loc='upper center', ncol=3, frameon=False)
@@ -951,8 +952,8 @@ def plot_classification(events, curves, branches, axes, depth, folder):
                 zorder=3,
             )
 
-        ax.set_xlabel(axes[0].name)
-        ax.set_ylabel(axes[1].name)
+        ax.set_xlabel(axis_label(axes[0]))
+        ax.set_ylabel(axis_label(axes[1]))
         ax.set_xlim(axes[0].low, axes[0].high)
         ax.set_ylim(axes[1].low, axes[1].high)
         ax.grid(alpha=.12)
@@ -960,7 +961,7 @@ def plot_classification(events, curves, branches, axes, depth, folder):
         if handles:
             ax.legend(fontsize=8, frameon=False)
 
-        ax.set_title(f'Bifurcation classification · H={depth:g} m')
+        ax.set_title(panel_label(panel or {'H': depth}))
 
     name = folder/f'bifurcation_classification_H{depth:g}'
     fig.savefig(Path(str(name)+'.png'), dpi=270, bbox_inches='tight')

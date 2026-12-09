@@ -159,6 +159,7 @@ def annotate_states(header, axes, tracks, selected, events, axis):
 
 
 def render(data, base, axis, folder, checkpoint=lambda _:None):
+    from scripts.continuation_plots import axis_label, panel_label
     base = replace(base,H=data['H'])
     events = data.get('events',[])
     # Plot annotations and diagnostic arrays belong to these copies only.
@@ -193,7 +194,8 @@ def render(data, base, axis, folder, checkpoint=lambda _:None):
                           frameon=False,fontsize=8,ncol=2 if len(unique)>10 else 1)
         for ax in axes[:-1]:
             ax.tick_params(labelbottom=False)
-        axes[-1].set_xlabel(r'Total nitrogen inventory $N_{wc}$ (mmol N m$^{-2}$)')
+        axes[-1].set_xlabel(axis_label(axis))
+        header.set_title(panel_label(data))
         handles = ([Line2D([],[],color='.25',ls=styles[i%len(styles)],label=f'Branch {i+1}')
                     for i in selected] if len(tracks)>1 else [])
         handles.extend(event_handles.values())

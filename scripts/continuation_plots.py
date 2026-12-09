@@ -27,9 +27,38 @@ EVENT_STYLES={'fold':('-',2.,'#151515','Fold'), 'hopf':((0,(6,3)),1.9,'#bc244e',
               'invasion':((0,(1.3,2.3)),1.7,'#111111','Invasion')}
 
 
+UNITS = {
+    'm': r'\mathrm{m}', 'days': r'\mathrm{d}', '1/day': r'\mathrm{d}^{-1}',
+    '1/m': r'\mathrm{m}^{-1}', 'mmol N/m\u00b2': r'\mathrm{mmol\,N\,m}^{-2}',
+    'mmol N/m\u00b3': r'\mathrm{mmol\,N\,m}^{-3}',
+    '\u00b5mol photons/m\u00b2/s': r'\mu\mathrm{mol\,photons\,m}^{-2}\,\mathrm{s}^{-1}',
+    'm\u00b2/mmol N': r'\mathrm{m}^{2}\,(\mathrm{mmol\,N})^{-1}',
+    'm\u00b2/mmol N/day': r'\mathrm{m}^{2}\,(\mathrm{mmol\,N})^{-1}\,\mathrm{d}^{-1}',
+    '0\u20131': '', '0 or 1': '', '1 or 2': '',
+}
+SHORT_NAMES = {'N_wc': 'Nitrogen inventory', 'tau_D': 'DON turnover time',
+               'g_P': 'Phytoplankton grazing'}
+for species, adjective in [('M', 'Macroalgal'), ('S', 'Seagrass'), ('P', 'Phytoplankton')]:
+    for prefix, process in [('mu', 'max. growth'), ('m', 'mortality'), ('k', 'shading'),
+                            ('K_I', 'light half-saturation'), ('K_N', 'N half-saturation')]:
+        SHORT_NAMES[f'{prefix}_{species}'] = f'{adjective} {process}'
+
+
 def axis_label(axis):
-    metadata=parameter_schema()[axis.name]
-    return f'{axis.name} [{metadata["unit"]}]'
+    meta = parameter_schema()[axis.name]
+    name = SHORT_NAMES.get(axis.name, meta['description'])
+    unit = UNITS[meta['unit']]
+    return name + ' ($' + unit + '$)' if unit else name
+
+
+def parameter_symbol(key):
+    if key == 'kw':
+        return 'k_{w}'
+    head, *subscripts = key.split('_')
+    if head in ('alpha', 'beta', 'gamma', 'mu', 'tau'):
+        head = '\\' + head
+    sub = ','.join(r'\mathrm{' + s + '}' if s in ('wc', 'ref') else s for s in subscripts)
+    return head + ('_{' + sub + '}' if sub else '')
 
 
 def save(fig,folder,name):
@@ -579,9 +608,13 @@ def depth_axes(count):
 
 def panel_label(data):
     parameter = data.get('panel_parameter', 'H')
-    if parameter == 'H':
-        return f'H = {data["H"]:g} m'
-    return f'{parameter} = {data["panel_value"]:g}'
+    number = format(data.get('panel_value', data['H']), 'g')
+    if 'e' in number:
+        mantissa, exponent = number.split('e')
+        number = rf'{mantissa}\times 10^{{{int(exponent)}}}'
+    unit = UNITS[parameter_schema()[parameter]['unit']]
+    quantity = number + (r'\,' + unit if unit else '')
+    return '$' + parameter_symbol(parameter) + ' = ' + quantity + '$'
 
 
 def plot_seagrass(datasets, axis, folder, with_attractors=False):
@@ -602,9 +635,8 @@ def plot_seagrass(datasets, axis, folder, with_attractors=False):
         lower = fig.add_subplot(sub[1], sharex=upper)
         draw_branches(upper, data, 'S', True, periodic=with_attractors or axis.name!='N_wc')
         draw_branches(lower, data, 'S', True, True)
-        if axis.name != 'N_wc':
-            upper.set_title(panel_label(data))
-        upper.set_ylabel((panel_label(data)+'\n' if count>1 or data.get('panel_parameter','H')!='H' else '')+'Seagrass S [mmol N m$^{-2}$]')
+        upper.set_title(panel_label(data))
+        upper.set_ylabel(r'Seagrass biomass (mmol N m$^{-2}$)')
         upper.tick_params(axis='x', labelbottom=False)
         upper.set_ylim(bottom=0)
         lower.set_yticks([0,1,2,3], ['0','M','P','MP'])
