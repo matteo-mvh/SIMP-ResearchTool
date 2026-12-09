@@ -73,9 +73,9 @@ def correct_event(base, axes, seed, kind, invader, solved_axis, bounds=None, *, 
     return chart.record(z)
 
 
-def trace_event(base, axes, seed, max_steps, checkpoint, step_factor=1.):
+def trace_event(base, axes, seed, max_steps, checkpoint, step_factor=1., *, max_step_scale=1.):
     chart = EventChart(base, axes, seed)
-    cap = min(.05, 1/max(a.resolution for a in axes))
+    cap = min(.05, 1/max(a.resolution for a in axes))*max_step_scale
     family = {k: seed[k] for k in ('community', 'kind', 'invader')}
     path, notes = _trace_arc(chart.fun, chart.record, chart.start, seed, 2, cap, max_steps,
                              checkpoint, f"Reduced 2D {chart.kind} {chart.face}",
@@ -85,7 +85,7 @@ def trace_event(base, axes, seed, max_steps, checkpoint, step_factor=1.):
 
 def event_covered(seed, curves, axes):
     same = [c for c in curves if all(c[0][k] == seed[k] for k in ('community','kind','invader'))]
-    return covered(seed, same, axes, tolerance=.0002)
+    return covered(seed, same, axes, tolerance=.0002, interior=True)
 
 
 def locate_events(base, axes, samples, solved_axis, checkpoint, max_attempts=None, *, on_prepared):

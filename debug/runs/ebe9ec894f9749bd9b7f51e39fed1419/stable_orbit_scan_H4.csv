@@ -1,0 +1,18 @@
+H,u,uv,x,stable_equilibria,stable_equilibrium_count,equilibrium_search_error,oscillatory_instability,analytical_exclusion,msp_equilibrium_found,stable_cycle_found,coexistence_eq_and_cycle,attractor_class,sampling_stage,status,seconds
+4.0,0.0,[0.0],1.0,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.011019199853762984
+4.0,0.0625,[0.0625],19.6875,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.01509879995137453
+4.0,0.125,[0.125],38.375,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.0198169001378119
+4.0,0.1875,[0.1875],57.0625,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.030649000080302358
+4.0,0.25,[0.25],75.75,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.025942999869585037
+4.0,0.3125,[0.3125],94.4375,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.01606629998423159
+4.0,0.375,[0.375],113.125,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.01135329995304346
+4.0,0.4375,[0.4375],131.8125,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.03019209997728467
+4.0,0.5,[0.5],150.5,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.018295299960300326
+4.0,0.5625,[0.5625],169.1875,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.03790830005891621
+4.0,0.625,[0.625],187.875,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.003292500041425228
+4.0,0.6875,[0.6875],206.5625,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.04027100000530481
+4.0,0.75,[0.75],225.25,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.011746800038963556
+4.0,0.8125,[0.8125],243.9375,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.0059043001383543015
+4.0,0.875,[0.875],262.625,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.0104825000744313
+4.0,0.9375,[0.9375],281.3125,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.01412559999153018
+4.0,1.0,[1.0],300.0,SP,1,,False,M has a strictly negative upper growth bound.,False,False,False,stable_equilibrium_cycle_not_confirmed,coarse,analytically_excluded,0.012424200074747205

@@ -20,9 +20,12 @@ def family(curve):
     return tuple(curve[0].get(k) for k in ('community','kind','invader'))
 
 
-def curve_network(curves):
+def curve_network(curves, base=None, axes=None):
     domain=box(0,0,1,1)
     items=[];notes=[]
+    if base is not None and axes is not None:
+        from model.continuation_junctions import repair_presence_junctions
+        curves,notes=repair_presence_junctions(curves,base,axes,JOIN_TOL)
     for curve in curves:
         if len(curve)<2:continue
         coords=np.array([(r['u'],r['v']) for r in curve],float)
@@ -113,7 +116,7 @@ def signature(roots):
 
 
 def analyze_regions(dataset,base,axes,samples,checkpoint,lookup=None):
-    polygons,incomplete,notes=curve_network(dataset['curves'])
+    polygons,incomplete,notes=curve_network(dataset['curves'],base,axes)
     rng=np.random.default_rng(1042)
     # Include all earlier interior witnesses, including initial transect
     # samples, so random resampling cannot accidentally hide conflicts.
@@ -125,7 +128,7 @@ def analyze_regions(dataset,base,axes,samples,checkpoint,lookup=None):
         coords=[(point.x,point.y)]
         coords.extend(uv for uv in sorted(previous) if poly.contains(Point(*uv))
                       and poly.boundary.distance(Point(*uv))>SAMPLE_MARGIN)
-        coords=list(dict.fromkeys(coords))
+        coords=list(dict.fromkeys(tuple(round(float(t),12) for t in uv) for uv in coords))
         # Prefer samples well inside polygons; narrow polygons receive a
         # smaller proportional margin rather than no independent samples.
         margin=min(SAMPLE_MARGIN,poly.boundary.distance(point)*.25)

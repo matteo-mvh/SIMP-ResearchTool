@@ -1,0 +1,23 @@
+{
+  "method": "Adaptive ODE integration and shooting",
+  "algorithm": "SIMP Poincare return-first search",
+  "locations": 17,
+  "analytical_exclusions": 17,
+  "stable_periodic_locations": 0,
+  "coexistence_locations": 0,
+  "classifications": {
+    "stable_equilibrium_cycle_not_confirmed": 17
+  },
+  "attempt_types": {
+    "analytical_exclusion": 17
+  },
+  "refinement_rounds": 0,
+  "attempts": 17,
+  "timing": {
+    "guess_seconds": 0.0,
+    "correction_seconds": 0.0,
+    "verification_seconds": 0.0
+  },
+  "seconds": 1.616203600075096,
+  "limitations": "Analytical exclusions apply to strictly positive MSP periodic orbits. Missing MSP seeds and unsuccessful searches are inconclusive. Coarse sampling can miss narrow disconnected periodic-attractor regions. Unstable cycles and exact periodic folds are not traced."
+}

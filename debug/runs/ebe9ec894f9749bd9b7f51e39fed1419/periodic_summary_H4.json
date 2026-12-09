@@ -1,0 +1,245 @@
+{
+  "status": "completed",
+  "settings": {
+    "scan_points": 17,
+    "coarse_points": 17,
+    "scan_resolution": 100,
+    "analytical_screening": true,
+    "analytical_shooting_jacobian": false,
+    "return_first": true,
+    "poincare_shooting": true,
+    "hopf_normal_form_initialization": true,
+    "adaptive_sampling": true,
+    "generic_seeds": 2,
+    "msp_seed_policy": "Require a detected positive MSP equilibrium; retain interior perturbations.",
+    "initial_cycles": 6,
+    "max_initial_days": 20000.0,
+    "rtol": 1e-07,
+    "atol": 1e-09,
+    "verification_rtol": 1e-09,
+    "verification_atol": 1e-11,
+    "floquet_tolerance": 0.0001
+  },
+  "algorithm": "SIMP Poincare return-first search",
+  "timing": {
+    "guess_seconds": 0.0,
+    "correction_seconds": 0.0,
+    "verification_seconds": 0.0
+  },
+  "active_attempt": null,
+  "slowest_searches": [
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.0
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.0625
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.125
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.1875
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.25
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    }
+  ],
+  "coverage": {
+    "scheduled_locations": 17,
+    "checked_locations": 17,
+    "completed_locations": 17,
+    "native_attempts": 0,
+    "search_attempts": 0,
+    "msp_skipped_locations": 0,
+    "shooting_attempts": 0,
+    "direct_return_cycles": 0,
+    "analytical_exclusions": 17,
+    "refinement_rounds": 0,
+    "elapsed_seconds": 1.1563176999334246,
+    "verified_periodic_locations": 0,
+    "pending_branches": [],
+    "incomplete_arms": [],
+    "limit_reached": false,
+    "unvisited_locations_count": 0,
+    "unvisited_locations_examples": [],
+    "incomplete_locations_count": 0,
+    "incomplete_locations_examples": []
+  },
+  "attempts": 17,
+  "attempt_types": {
+    "analytical_exclusion": 17
+  },
+  "attempt_outcomes": {
+    "M has a strictly negative upper growth bound.": 17
+  },
+  "total_worker_seconds": 0.0,
+  "median_attempt_seconds": 0.0,
+  "location_statuses": {
+    "analytically_excluded": 17
+  },
+  "branches": [],
+  "hopf": [],
+  "recent_attempts": [
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.0
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.0625
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.125
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.1875
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.25
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.3125
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.375
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.4375
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.5
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.5625
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.625
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.6875
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.75
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.8125
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.875
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        0.9375
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    },
+    {
+      "kind": "analytical_exclusion",
+      "uv": [
+        1.0
+      ],
+      "seconds": 0.0,
+      "reason": "M has a strictly negative upper growth bound."
+    }
+  ]
+}
