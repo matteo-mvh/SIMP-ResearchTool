@@ -1,0 +1,18 @@
+{
+  "id": "6d63510a02d545259736aa575d4e4776",
+  "name": "new test",
+  "analysis_id": "pelagic_control",
+  "status": "completed",
+  "progress": 100.0,
+  "phase": "Completed",
+  "error": "",
+  "exit_code": 0,
+  "created_at": "2026-12-09T17:30:16+00:00",
+  "started_at": "2026-12-09T17:30:16+00:00",
+  "ended_at": "2026-12-09T17:33:49+00:00",
+  "exported_at": 1796837630.083527,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": []
+}
