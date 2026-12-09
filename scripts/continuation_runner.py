@@ -1578,7 +1578,7 @@ def _run_depth(p, axes, options, dimensions, folder, report):
         write_json(folder/'config.json', dict(analysis_id='continuation_1d', parameters=local_options))
         parent_report = report
         def report(progress, message):
-            parent_report(progress, f'{panel}={value:g} · {message}')
+            parent_report(progress, f'{panel}={value:g} - {message}')
     started = time.monotonic()
     local_progress = 0.
     current_start = ''

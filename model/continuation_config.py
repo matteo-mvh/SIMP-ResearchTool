@@ -159,7 +159,7 @@ def parse_job(values, dimensions):
     v.update(standard_periodic_options())
     depths = tuple(float(x.strip()) for x in str(v['depths']).split(',') if x.strip())
     if (int(v['depth_count']) not in (1, 2, 4) or len(depths) != int(v['depth_count'])):
-        raise ValueError('Enter exactly 1, 2, or 4 depths ' 'to match the selected layout')
+        raise ValueError('Enter one value per panel for the selected 1, 2, or 4 panel layout')
 
     panel = v.get('panel_parameter', 'H') if dimensions == 1 else 'H'
     if panel not in parameter_schema() or panel == v['x_parameter']:

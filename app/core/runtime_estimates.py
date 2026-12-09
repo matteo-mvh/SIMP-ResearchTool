@@ -75,6 +75,8 @@ def depth_values(parameters):
         values = values.split(',')
 
     depths = [number(value, -1.) for value in values]
+    if parameters.get('panel_parameter', 'H') != 'H':
+        return [value for value in depths if value >= 0]
     return [depth for depth in depths if depth > 0] or [4.]
 
 
@@ -375,9 +377,12 @@ def continuation_snapshot(folder, parameters, analysis, tracker, compute_elapsed
     starts = tracker.setdefault('starts', {})
     records = []
     for depth in depth_values(parameters):
-        suffix = f'H{depth:g}'
-        performance = cached_json(folder/f'performance_{suffix}.json', cache)
-        periodic = cached_json(folder/f'periodic_{suffix}.json', cache)
+        panel = parameters.get('panel_parameter', 'H')
+        panel_folder = folder if panel == 'H' else folder/f'{panel}_{depth!r}'
+        physical_depth = depth if panel == 'H' else float(parameters['H'])
+        suffix = f'H{physical_depth:g}'
+        performance = cached_json(panel_folder/f'performance_{suffix}.json', cache)
+        periodic = cached_json(panel_folder/f'periodic_{suffix}.json', cache)
         record = dict(depth=depth, state='waiting',)
         if periodic:
             metrics = periodic_metrics(periodic)

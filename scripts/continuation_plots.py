@@ -650,7 +650,7 @@ def plot_1d(datasets, axis, folder):
                 ax.set_ylim(bottom=0)
             for ax in axes[-1]:
                 ax.set_xlabel(axis_label(axis))
-            fig.suptitle(f'SIMP equilibria and periodic orbits · H = {data["H"]:g} m')
+            fig.suptitle(f'SIMP equilibria and periodic orbits · {panel_label(data)}')
             handles = [Line2D([],[],color='black',ls=STYLES[s],label=s.title()) for s in STYLES]
             handles += periodic_handles([data])+event_handles([data])
             fig.legend(handles=handles,loc='outside lower center',ncol=3,frameon=False,fontsize=8)

@@ -800,17 +800,21 @@ class Application(tk.Tk):
             button(phasebar,'Open 3D phase space',lambda:self.open_phase_space(job)).pack(side='left')
             button(phasebar,'Rebuild',lambda:self.open_phase_space(job,True)).pack(side='left',padx=8)
         figs=sorted((folder/'figures').glob('*.png')) if (folder/'figures').is_dir() else []
-        if figs:
+        figure_names = {p.name: p for p in figs}
+        if job['analysis_id'] == 'continuation_1d':
+            for p in sorted(folder.glob('*/figures/*.png')):
+                figure_names[f'{p.parent.parent.name} / {p.name}'] = p
+        if figure_names:
             label(outer,'FIGURES',9,True,muted=True).pack(anchor='w',pady=(4,5))
-            names=[p.name for p in figs]
-            first = next((p for p in figs if fnmatchcase(p.name,self.first_plot)), figs[0])
-            self.plot_select=tk.StringVar(value=first.name)
+            names=list(figure_names)
+            first = next((name for name in names if fnmatchcase(name,self.first_plot)), names[0])
+            self.plot_select=tk.StringVar(value=first)
             c=ttk.Combobox(outer,values=names,textvariable=self.plot_select,state='readonly',width=40)
             c.pack(anchor='w',fill='x',pady=(0,8))
-            c.bind('<<ComboboxSelected>>',lambda e:self.render_plot(folder/'figures'/self.plot_select.get()))
+            c.bind('<<ComboboxSelected>>',lambda e:self.render_plot(figure_names[self.plot_select.get()]))
             self.plot_box=tk.Label(outer,bg=C['card'],text='Loading image...',fg=C['muted'])
             self.plot_box.pack(fill='both',expand=True)
-            self.render_plot(first)
+            self.render_plot(figure_names[first])
         else:
             label(outer,'No figures yet. Completed jobs save PNG plots here.',
                   10,muted=True,wraplength=410,justify='left').pack(anchor='w',pady=(20,10))

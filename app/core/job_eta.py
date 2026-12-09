@@ -313,6 +313,8 @@ def workload_text(parameters, analysis):
     if analysis in CONTINUATION or analysis == 'timeseries':
         count = len(depth_values(parameters))
         label = f'{count} depth' if count == 1 else f'{count} depths'
+        if parameters.get('panel_parameter', 'H') != 'H':
+            label = f'{count} panels'
         if analysis == 'continuation_2d':
             label += f' / {worker_count(parameters, analysis)} workers'
 
