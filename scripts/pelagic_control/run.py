@@ -92,58 +92,71 @@ def stable_segments(rows):
 
 
 def plot(paths, base, axis, folder):
-    fig, axs = plt.subplots(4, 1, figsize=(7.1, 6.8), sharex=True)
     colors = dict(M=VARIABLE_COLORS['M'], P_area=VARIABLE_COLORS['P_area'],
                   invasion_S=VARIABLE_COLORS['S'],
                   phyto_effect=VARIABLE_COLORS['P_area'],
                   macro_effect=VARIABLE_COLORS['M'], total_effect='#333333')
-    for path in paths:
-        for rows in stable_segments(path):
-            x = [r['g_P'] for r in rows]
-            def draw(ax, key, color, ls='-'):
-                ax.plot(x, [r[key] for r in rows], color=color, lw=2.1, ls=ls,
-                        marker='.' if len(rows)==1 else None, markersize=4)
-            for key in ('M', 'P_area'):
-                draw(axs[0], key, colors[key])
-            draw(axs[1], 'invasion_S', colors['invasion_S'])
-            for key in ('phyto_effect', 'macro_effect', 'total_effect'):
-                draw(axs[2], key, colors[key], '--' if key=='total_effect' else '-')
-            draw(axs[3], 'Psi', STATE_COLORS.get(rows[0]['community'], '#777777'))
-    for i, ax in enumerate(axs):
-        ax.grid(alpha=.13)
-        ax.set_xlim(axis.low, axis.high)
-        ax.text(.015, .96, f'({chr(97+i)})', transform=ax.transAxes,
-                va='top', ha='left', fontsize=10)
-    axs[0].set_ylabel(r'Biomass ($\mathrm{mmol\,N\,m^{-2}}$)')
-    axs[1].set_ylabel(r'Invasion rate ($\mathrm{d^{-1}}$)')
-    axs[2].set_ylabel(r'$\mathrm{d}\mathcal{I}_S/\mathrm{d}g_P$ (-)')
-    axs[3].set_ylabel(r'$\Psi$ (-)')
-    axs[3].set_xlabel(axis_label(axis))
-    for ax in axs[1:3]:
-        ax.axhline(0, color='.4', lw=.9, ls=':')
-    axs[3].axhline(1, color='.4', lw=.9, ls=':')
-    def legend(ax, entries):
-        handles = [Line2D([], [], color=col, lw=2.1, ls=ls, label=label)
-                   for col, ls, label in entries]
-        ax.legend(handles=handles, loc='center left', bbox_to_anchor=(1.01,.5),
-                  frameon=False, fontsize=9)
-    legend(axs[0], [(colors['M'], '-', 'Macroalgae'),
-                    (colors['P_area'], '-', 'Phytoplankton')])
-    legend(axs[1], [(colors['invasion_S'], '-', 'Seagrass invasion')])
-    legend(axs[2], [(colors['phyto_effect'], '-', 'Phytoplankton pathway'),
-                    (colors['macro_effect'], '-', 'Macroalgal pathway'),
-                    (colors['total_effect'], '--', 'Net effect')])
-    faces = sorted({r['community'] for path in paths for r in path
-                    if r['resident_stability']=='stable' and np.isfinite(r['Psi'])})
-    if faces:
-        legend(axs[3], [(STATE_COLORS.get(f,'#777777'), '-', f) for f in faces])
-    else:
-        axs[3].text(.5,.5,'No defined opposing-pathway ratio',
-                    transform=axs[3].transAxes, ha='center', va='center', fontsize=9)
-    # Keep the one-line scenario annotation, not a large figure title.
-    axs[0].set_title(rf'$H={base.H:g}\,\mathrm{{m}},\quad N_{{\mathrm{{wc}}}}={base.N_wc:g}\,\mathrm{{mmol\,N\,m^{{-2}}}}$', fontsize=10)
+    def draw_panels(axs, combined):
+        for path in paths:
+            for rows in stable_segments(path):
+                x = [r['g_P'] for r in rows]
+                def draw(ax, key, color, ls='-'):
+                    ax.plot(x, [r[key] for r in rows], color=color, lw=2.1, ls=ls,
+                            marker='.' if len(rows)==1 else None, markersize=4)
+                for key in ('M', 'P_area'):
+                    draw(axs[0], key, colors[key])
+                draw(axs[1], 'invasion_S', colors['invasion_S'])
+                for key in ('phyto_effect', 'macro_effect', 'total_effect'):
+                    draw(axs[2], key, colors[key], '--' if key=='total_effect' else '-')
+                draw(axs[3], 'Psi', STATE_COLORS.get(rows[0]['community'], '#777777'))
+        for i, ax in enumerate(axs):
+            ax.grid(alpha=.13)
+            ax.set_xlim(axis.low, axis.high)
+            if combined:
+                ax.text(.015, .96, f'({chr(97+i)})', transform=ax.transAxes,
+                    va='top', ha='left', fontsize=10)
+        axs[0].set_ylabel(r'Biomass ($\mathrm{mmol\,N\,m^{-2}}$)')
+        axs[1].set_ylabel(r'Invasion rate ($\mathrm{d^{-1}}$)')
+        axs[2].set_ylabel(r'$\mathrm{d}\mathcal{I}_S/\mathrm{d}g_P$ (-)')
+        axs[3].set_ylabel(r'$\Psi$ (-)')
+        for ax in (axs[-1:] if combined else axs):
+            ax.set_xlabel(axis_label(axis))
+        for ax in axs[1:3]:
+            ax.axhline(0, color='.4', lw=.9, ls=':')
+        axs[3].axhline(1, color='.4', lw=.9, ls=':')
+        def legend(ax, entries):
+            handles = [Line2D([], [], color=col, lw=2.1, ls=ls, label=label)
+                       for col, ls, label in entries]
+            ax.legend(handles=handles, loc='center left', bbox_to_anchor=(1.01,.5),
+                      frameon=False, fontsize=9)
+        legend(axs[0], [(colors['M'], '-', 'Macroalgae'),
+                        (colors['P_area'], '-', 'Phytoplankton')])
+        legend(axs[1], [(colors['invasion_S'], '-', 'Seagrass invasion')])
+        legend(axs[2], [(colors['phyto_effect'], '-', 'Phytoplankton pathway'),
+                        (colors['macro_effect'], '-', 'Macroalgal pathway'),
+                        (colors['total_effect'], '--', 'Net effect')])
+        faces = sorted({r['community'] for path in paths for r in path
+                        if r['resident_stability']=='stable' and np.isfinite(r['Psi'])})
+        if faces:
+            legend(axs[3], [(STATE_COLORS.get(f,'#777777'), '-', f) for f in faces])
+        else:
+            axs[3].text(.5,.5,'No defined opposing-pathway ratio',
+                        transform=axs[3].transAxes, ha='center', va='center', fontsize=9)
+        for ax in (axs[:1] if combined else axs):
+            ax.set_title(rf'$H={base.H:g}\,\mathrm{{m}},\quad N_{{\mathrm{{wc}}}}={base.N_wc:g}\,\mathrm{{mmol\,N\,m^{{-2}}}}$', fontsize=10)
+
+    stem = f'pelagic_control_g_P_H{base.H:g}'
+    fig, axs = plt.subplots(4, 1, figsize=(7.1, 6.8), sharex=True)
+    draw_panels(axs, combined=True)
     fig.subplots_adjust(left=.16, right=.72, bottom=.08, top=.95, hspace=.23)
-    save(fig, folder, f'pelagic_control_g_P_H{base.H:g}')
+    save(fig, folder, stem)
+
+    names = ('biomass', 'invasion_rate', 'pathway_effects', 'pathway_ratio')
+    panels = [plt.subplots(figsize=(7.1, 2.8)) for _ in names]
+    draw_panels([ax for _, ax in panels], combined=False)
+    for name, (fig, ax) in zip(names, panels):
+        fig.subplots_adjust(left=.16, right=.72, bottom=.20, top=.88)
+        save(fig, folder, f'{stem}_{name}')
 
 
 def main():
