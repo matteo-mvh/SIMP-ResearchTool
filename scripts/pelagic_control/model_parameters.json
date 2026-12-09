@@ -238,8 +238,48 @@
       "default": 1200,
       "min": 20,
       "max": 20000,
-      "description": "Maximum continuation steps per direction",
+      "description": "Base step budget per direction (long arms can use up to four times this value)",
       "category": "Pelagic control"
+    },
+    "comparison_parameter": {
+      "type": "choice",
+      "default": "None",
+      "options": [
+        "None",
+        "mu_M",
+        "mu_S",
+        "mu_P",
+        "K_I_M",
+        "K_I_S",
+        "K_I_P",
+        "K_N_M",
+        "K_N_P",
+        "k_P",
+        "k_M",
+        "k_S",
+        "m_M",
+        "m_S",
+        "m_P",
+        "g_M",
+        "K_G_S",
+        "gamma",
+        "beta",
+        "m_SM",
+        "N_wc",
+        "H",
+        "I_0",
+        "kw",
+        "P_ref",
+        "k_D"
+      ],
+      "category": "Parameter comparison",
+      "description": "Repeat the grazing continuation at each value of this parameter."
+    },
+    "comparison_values": {
+      "type": "string",
+      "default": "",
+      "category": "Parameter comparison",
+      "description": "Comma-separated values, for example 0, 0.0001, 0.00033 for m_SM."
     }
   }
 }

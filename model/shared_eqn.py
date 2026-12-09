@@ -1553,7 +1553,7 @@ def locate_events_1d(base,axes,samples,solved_axis,checkpoint=lambda _:None,*,br
     return events,notes
 
 
-def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _:None,branch_workers=1):
+def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _:None,branch_workers=1,*,resident_faces_only=False):
     """Reduced, mixed-only continuation, compatible with the existing 1D runner.
 
     A finite global discovery pass seeds stable AND unstable branches. Subsequent
@@ -1575,6 +1575,8 @@ def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _
         checkpoint(f'Equilibrium overview {i+1}/{len(us)}')
         p=replace(base,**{axis.name:float(axis.physical(u))})
         for e in solve_equilibria(p,grid_points=257,refinement_levels=1):
+            if resident_faces_only and e.community == 'MSP':
+                continue
             scan.append(_arc_record(p,axis,u,e.community,e.biomass))
     discovery_seconds=time.perf_counter()-begin
     paths=[[r for r in scan if r['community']=='0']]
@@ -1588,6 +1590,10 @@ def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _
         face=seed['community']; p=replace(base,**{axis.name:axis.physical(seed['u'])})
         explicit=all(_eliminate_macro(get_model(q),face) for q in (left,p,right))
         if axis.name in ('tau_D','k_D','k_M','g_M'):explicit=False if not all(_eliminate_macro(get_model(q),face) for q in (left,p,right)) else explicit
+        # Keeping M as a coordinate resolves the MP arm near M=0 without
+        # cancellation in the inverted phytoplankton balance.
+        if resident_faces_only and face == 'MP':
+            explicit = False
         for chart_mode in dict.fromkeys((explicit,False)):
             coords=get_branch_coordinates(p,face,_arc_state(seed),explicit_macro=chart_mode)
             key=(face,chart_mode)
@@ -1595,6 +1601,8 @@ def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _
                 other=[get_branch_coordinates(replace(base,**{axis.name:axis.physical(r['u'])}),face,_arc_state(r),explicit_macro=chart_mode) for r in seeds if r['community']==face]
                 scales[key]=np.maximum(1.,np.median(np.abs(other),axis=0))
             scale=np.maximum(scales[key],abs(coords))
+            if resident_faces_only and face == 'MP':
+                scale = np.maximum(scale, [base.N_wc, base.N_wc/base.H])
             chart=_MixedArcChart(base,axis,face,chart_mode,scale)
             try:
                 path,notes=_arc_trace(chart,seed,max_steps,checkpoint);diagnostics.extend(notes)

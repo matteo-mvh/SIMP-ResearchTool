@@ -1,0 +1,20 @@
+{
+  "run_id": "a11b6ce54496494e9c0ea057453bccca",
+  "analysis_id": "pelagic_control",
+  "created_at": "2026-12-09T17:36:18+00:00",
+  "started_at": "2026-12-09T17:36:19+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\pelagic_control\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261209_183618_hupsi_again_a11b6ce5\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261209_183618_hupsi_again_a11b6ce5"
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-09T17:43:31+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
+}
