@@ -1,307 +1,468 @@
-"""Pelagic control analysis: stable S-free equilibria and seagrass invasion.
-
-Uses SIMP's mixed, instantaneous-recycling model and reduced continuation.
-The original seagrass parameters are retained for invasion diagnostics.
-"""
+"""Pelagic-control continuation and invasion diagnostics (mixed, tau_D=0)."""
 from pathlib import Path
 import sys
 import csv
 import json
-from dataclasses import replace, asdict
+from dataclasses import replace, asdict, fields
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-
 import numpy as np
-from app.core.control import load_args, StopRequested
-from model.shared_eqn import (
-    Parameters, continue_1d, locate_events_1d, jacobian, growth_derivative, per_capita, resources,
-)
-from model.continuation_config import Axis
-from scripts.continuation_plots import axis_label, parameter_symbol, save, VARIABLE_COLORS, STATE_COLORS
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from scripts.bifurcation_classification import classify_event, MARKERS, LABELS
+from app.core.control import load_args, StopRequested
+from model.shared_eqn import (Parameters, continue_1d, locate_events_1d,
+    get_invasion_face_eigenvalues, growth_derivative, per_capita, resources, jacobian)
+from model.continuation_config import Axis
+from scripts.continuation_plots import axis_label, save, VARIABLE_COLORS, STATE_COLORS, event_marker, parameter_symbol
+from scripts.bifurcation_classification import classify_event
+
+SPECIES = 'MSP'
+NAMES = dict(M='Macroalgae', S='Seagrass', P='Phytoplankton')
+RATE_LABEL = r'Invasion rate ($\mathrm{d^{-1}}$)'
+BIOMASS_LABEL = r'Biomass ($\mathrm{mmol\,N\,m^{-2}}$)'
+STYLES = {'stable': '-', 'unstable': '--', 'nonhyperbolic': ':'}
+
+
+def comparison_cases(base, values):
+    name = str(values.get('comparison_parameter', 'none')).strip()
+    if name.lower() in ('', 'none'):
+        return name, [(None, base)]
+    allowed = {f.name for f in fields(base)} - {'g_P', 'tau_D'}
+    if name not in allowed:
+        raise ValueError('Choose a model parameter other than the grazing axis or fixed tau_D.')
+    raw = values.get('comparison_values', '')
+    if isinstance(raw, (tuple, list)):
+        chosen = [float(v) for v in raw]
+    else:
+        chosen = [float(v.strip()) for v in str(raw).replace(';', ',').split(',') if v.strip()]
+    if not chosen or not np.isfinite(chosen).all() or len(set(chosen)) != len(chosen):
+        raise ValueError('Enter distinct finite comparison values separated by commas.')
+    if name in ('gamma', 'beta') and any(v != int(v) for v in chosen):
+        raise ValueError('Grazing switches require integer values.')
+    cases = [(v, replace(base, **{name: int(v) if name in ('gamma', 'beta') else v})) for v in chosen]
+    return name, cases
+
+
+def label_stability(e):
+    a = float(np.max(np.real(e)))
+    return ('stable' if a < -1e-8 else 'unstable' if a > 1e-8 else 'nonhyperbolic'), a
 
 
 def diagnose(row, base):
-    """Differentiate resident per-capita balances at fixed inventory.
-
-    D_R F_R dy_R/dg_P = -partial_g_P F_R; quadratic grazing gives
-    partial_g_P F_P = -P/P_ref. Absent biomasses stay fixed at zero.
-    """
+    """Use actual equilibrium state and the original biological parameters."""
     p = replace(base, g_P=float(row['x']))
-    y = np.array([row['M'], 0., row['P']], dtype=float)
-    M, _, P = y
+    y = np.array([row[c] for c in SPECIES], dtype=float)
+    M, S, P = y
+    J = jacobian(y, p)
     light, N = resources(y, p)
+    rates = per_capita(y, p)
+    out = dict(row, g_P=p.g_P, P_area=p.H*P, N=float(N), I_S=float(light[1]))
+    for i, c in enumerate(SPECIES):
+        if c in row['community']:
+            out['invasion_'+c] = np.nan
+            out['face_stability_'+c] = 'present'
+            out['face_max_real_'+c] = np.nan
+        else:
+            out['invasion_'+c] = float(rates[i])
+            stability, a = label_stability(get_invasion_face_eigenvalues(p, y, invader=c, matrix=J))
+            out['face_stability_'+c] = stability
+            out['face_max_real_'+c] = a
+    # The original pathway decomposition applies only to seagrass-free equilibria.
+    metrics = ('dM_dgP', 'dP_dgP', 'phyto_effect', 'macro_shading_effect',
+               'macro_interference_effect', 'macro_effect', 'total_effect', 'Psi', 'condition_number')
+    out.update({k: np.nan for k in metrics})
+    out['derivative_status'] = 'S_present'
+    out['resident_stability'] = out['face_stability_S']
+    out['resident_max_real'] = out['face_max_real_S']
+    out['invasion_possible'] = bool('S' not in row['community'] and rates[1] > 1e-8)
+    if 'S' in row['community']:
+        return out
     I = float(light[1])
-    B = p.mu_S * p.K_I_S * I / (p.K_I_S + I)**2
-    invasion = float(per_capita(y, p)[1])
-    resident = [i for i in (0, 2) if 'MSP'[i] in row['community']]
+    B = p.mu_S*p.K_I_S*I/(p.K_I_S+I)**2
+    resident = [i for i in (0, 2) if SPECIES[i] in row['community']]
     dy = np.zeros(3)
     status, condition = 'ok', 1.
     if resident:
         A = growth_derivative(*y, p, np.exp)[np.ix_(resident, resident)]
         b = np.array([0., 0., P/p.P_ref])[resident]
-        # Scale coordinates by their natural inventory units before testing
-        # conditioning, so areal M and volumetric P are treated consistently.
         scales = np.array([p.H, 1., 1.])[resident]
-        A_scaled = A * scales[None, :]
+        A_scaled = A*scales[None, :]
         try:
             s = np.linalg.svd(A_scaled, compute_uv=False)
             condition = float(s[0]/s[-1]) if s[-1] > 0 else np.inf
             if s[-1] <= 1e-10 or condition > 1e9:
                 raise np.linalg.LinAlgError('Near singular resident balance')
-            dy[resident] = scales * np.linalg.solve(A_scaled, b)
+            dy[resident] = scales*np.linalg.solve(A_scaled, b)
         except np.linalg.LinAlgError:
             dy[:] = np.nan
             status = 'near_singular'
+    if out['face_stability_S'] == 'nonhyperbolic' and row.get('kind') == 'fold':
+        dy[:] = np.nan
+        status = 'nonhyperbolic_fold'
     direct = -B*p.H*p.k_P*dy[2]
     macro_shade = -B*p.k_M*dy[0]
     interference = -p.m_SM*dy[0]
     macro = macro_shade + interference
-    # The ratio is defined only for opposing pathways with positive P benefit.
-    # Pure P branches legitimately have Psi=0; zero benefit gives NaN.
     psi = -macro/direct if direct > 1e-10 and macro <= 0 else np.nan
-    return dict(g_P=p.g_P, community=row['community'],
-                resident_stability=row['stability'],
-                resident_max_real=row.get('max_real', np.nan),
-                M=M, P=P, P_area=p.H*P, N=float(N), I_S=I,
-                invasion_S=invasion, invasion_possible=invasion > 1e-8,
-                dM_dgP=dy[0], dP_dgP=dy[2], phyto_effect=direct,
-                macro_shading_effect=macro_shade,
-                macro_interference_effect=interference, macro_effect=macro,
-                total_effect=direct+macro, Psi=psi, condition_number=condition,
-                derivative_status=status)
+    out.update(dM_dgP=dy[0], dP_dgP=dy[2], phyto_effect=direct,
+               macro_shading_effect=macro_shade, macro_interference_effect=interference,
+               macro_effect=macro, total_effect=direct+macro, Psi=psi,
+               condition_number=condition, derivative_status=status)
+    return out
 
 
-def stable_segments(rows):
-    """Keep the original arclength order; do not bridge unstable portions."""
-    segment = []
-    for row in rows:
-        if row['resident_stability'] != 'unstable':
-            segment.append(row)
-        else:
-            if any(r['resident_stability']=='stable' for r in segment):
-                yield segment
-            segment = []
-    if any(r['resident_stability']=='stable' for r in segment):
-        yield segment
+def geometry(row):
+    return np.r_[float(row['u']), np.log1p(np.maximum(0., [row[c] for c in SPECIES]))/5.]
 
 
-def boundary_rows(path, base, axis, checkpoint, diagnostics):
-    """Correct transitions on the traced branch before selecting stable portions."""
-    for left, right in zip(path, path[1:]):
-        yield left
-        events, notes = locate_events_1d(base,[axis],[[left],[right]],0,checkpoint)
-        diagnostics.extend(notes)
-        for event in sorted(events,key=lambda e: abs(e['u']-left['u'])):
-            yield classify_event(event,base,[axis])
-    yield path[-1]
+def insert_events(path, events):
+    """Place corrected events in arclength order, not sorted by the control."""
+    if len(path) < 2 or not events:
+        return path
+    g = np.array([geometry(r) for r in path])
+    d = np.diff(g, axis=0)
+    inserts = {}
+    for e in events:
+        z = geometry(e)
+        t = np.clip(np.sum((z-g[:-1])*d, axis=1)/np.maximum(np.sum(d*d, axis=1), 1e-30), 0, 1)
+        distance = np.linalg.norm(g[:-1]+t[:,None]*d-z, axis=1)
+        i = int(np.argmin(distance))
+        inserts.setdefault(i, []).append((float(t[i]), e))
+    result = []
+    for i, r in enumerate(path):
+        result.append(r)
+        for _, e in sorted(inserts.get(i, []), key=lambda x:x[0]):
+            result.append(e)
+    return result
 
 
-def mark_events(ax, rows, key, color):
-    existing = set(ax.get_legend_handles_labels()[1])
-    for row in rows:
-        kind = row.get('bifurcation')
-        if not kind or not np.isfinite(row[key]):
+def trace_case(base, axis, discovery, max_steps, checkpoint):
+    # Retry a truncated trace with a larger arclength budget. Retain the solver's
+    # diagnostics; never replace missing equilibria with interpolated data.
+    budget = min(20000, max(max_steps, 8*axis.resolution))
+    attempts = []
+    while True:
+        checkpoint(f'Tracing all producer communities (budget {budget})')
+        data = continue_1d(base, axis, discovery_points=discovery, max_steps=budget,
+                           checkpoint=checkpoint)
+        notes = data['diagnostics']
+        limits = [n for n in notes if n.get('reason') == 'step_limit']
+        attempts.append(dict(max_steps=budget, step_limits=len(limits)))
+        if not limits or budget >= 20000:
+            break
+        budget = min(20000, 2*budget)
+    paths, events, failures = [], [], []
+    for i, path in enumerate(data['paths']):
+        if not path:
             continue
-        label = LABELS[kind]
-        ax.plot(row['g_P'], row[key], ls='none', marker=MARKERS[kind], ms=5,
-                markerfacecolor='white', markeredgecolor=color, zorder=5,
-                label=label if label not in existing else '_nolegend_')
-        existing.add(label)
+        checkpoint(f'Correcting bifurcations on branch {i+1}/{len(data["paths"])}')
+        corrected, notes = locate_events_1d(base, [axis], [[r] for r in path], 0,
+                                            checkpoint=checkpoint)
+        classified = []
+        for e in corrected:
+            ce = classify_event(e, base, [axis])
+            classified.append(ce)
+            events.append(dict(branch_id=i, **diagnose(ce, base)))
+        failures.extend(dict(branch_id=i, **n) for n in notes)
+        paths.append([dict(branch_id=i, point_id=j, **diagnose(r, base))
+                      for j, r in enumerate(insert_events(path, classified))])
+    return dict(paths=paths, events=events, failures=failures, diagnostics=data['diagnostics'],
+                engine=data['engine'], attempts=attempts, budget=budget)
 
 
-def plot(paths, base, axis, folder, tag=""):
+def write_csv(path, rows):
+    rows = list(rows)
+    keys = list(dict.fromkeys(k for row in rows for k in row)) or ['classification', 'classification_status']
+    with path.open('w', newline='', encoding='utf-8') as f:
+        writer = csv.DictWriter(f, fieldnames=keys)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def segments(rows, key, stability):
+    """Split at missing values and use corrected neutral endpoints on both sides."""
+    current, style = [], None
+    for i, a in enumerate(rows):
+        if not np.isfinite(a[key]):
+            if current:
+                yield current, style or current[0][stability]
+            current, style = [], None
+            continue
+        if not current:
+            current = [a]
+            continue
+        previous = current[-1]
+        sa, sb = previous[stability], a[stability]
+        candidate = sb if sa == 'nonhyperbolic' else sa if sb == 'nonhyperbolic' else sa if sa == sb else 'nonhyperbolic'
+        if style is not None and candidate != style:
+            yield current, style
+            current = [previous]
+        current.append(a)
+        style = candidate
+    if current:
+        yield current, style or current[0][stability]
+
+
+def draw_curve(ax, path, key, color, stability, alpha=1., width=1.65):
+    for rr, style in segments(path, key, stability):
+        ax.plot([r['g_P'] for r in rr], [r[key] for r in rr], color=color,
+                ls=STYLES.get(style, ':'), lw=width, alpha=alpha,
+                marker='.' if len(rr) == 1 else None, markersize=4)
+
+
+def mark_event(ax, e, key, handles):
+    if not np.isfinite(e.get(key, np.nan)):
+        return
+    marker, color, label, verified = event_marker(e)
+    kwargs = dict(color=color) if marker == 'x' else dict(facecolors=color if verified else 'white', edgecolors=color)
+    ax.scatter(e['g_P'], e[key], s=30, marker=marker, linewidths=1., zorder=10, clip_on=False, **kwargs)
+    handles.setdefault(label, Line2D([], [], marker=marker, ls='', color=color,
+                       markerfacecolor=color if verified else 'none', label=label, markersize=5))
+
+
+def stability_handles():
+    return [Line2D([], [], color='.35', ls=STYLES[s], lw=1.5, label=label)
+            for s, label in [('stable', 'Stable without invader'), ('unstable', 'Unstable without invader'),
+                             ('nonhyperbolic', 'Neutral / unresolved transition')]]
+
+
+def finish_axis(ax, axis, ylabel, xlabel=True, zero=None):
+    ax.set_xlim(axis.low, axis.high)
+    ax.set_ylabel(ylabel)
+    ax.grid(alpha=.13)
+    if xlabel:
+        ax.set_xlabel(axis_label(axis))
+    if zero is not None:
+        ax.axhline(zero, color='.55', lw=.8, ls=':', zorder=0)
+
+
+def legend(ax, handles):
+    if handles:
+        ax.legend(handles=handles, loc='center left', bbox_to_anchor=(1.01,.5), frameon=False, fontsize=8)
+
+
+def invasion_panel(ax, datasets, c, axis, shared=False, xlabel=True):
+    key, stability = 'invasion_'+c, 'face_stability_'+c
+    handles, event_handles = {}, {}
+    palette = plt.get_cmap('tab20' if len(datasets) > 10 else 'tab10')
+    for i, (label, data) in enumerate(datasets):
+        for path in data['paths']:
+            face = path[0]['community']
+            if c in face:
+                continue
+            color = palette(i % palette.N) if shared else STATE_COLORS.get(face, '.45')
+            draw_curve(ax, path, key, color, stability)
+            name = label if shared else ('Bare sediment' if face == '0' else face)
+            handles.setdefault(name, Line2D([], [], color=color, lw=1.8, label=name))
+        for event in data['events']:
+            if c not in event['community']:
+                mark_event(ax, event, key, event_handles)
+    finish_axis(ax, axis, NAMES[c]+'\n'+RATE_LABEL,
+                xlabel=xlabel, zero=0)
+    legend(ax, list(handles.values())+stability_handles()+list(event_handles.values()))
+
+
+def draw_original(axs, data, axis, combined):
+    paths = [p for p in data['paths'] if 'S' not in p[0]['community']]
+    events = [e for e in data['events'] if 'S' not in e['community']]
     colors = dict(M=VARIABLE_COLORS['M'], P_area=VARIABLE_COLORS['P_area'],
-                  invasion_S=VARIABLE_COLORS['S'],
-                  phyto_effect=VARIABLE_COLORS['P_area'],
-                  macro_effect=VARIABLE_COLORS['M'], total_effect='#333333')
-    def draw_panels(axs, combined):
+                  phyto_effect=VARIABLE_COLORS['P_area'], macro_effect=VARIABLE_COLORS['M'], total_effect='#333333')
+    groups = [('M', 'P_area'), ('phyto_effect', 'macro_effect', 'total_effect'), ('Psi',)]
+    for j, (ax, keys) in enumerate(zip((axs[0], axs[2], axs[3]), groups)):
+        eh = {}
         for path in paths:
-            for rows in stable_segments(path):
-                x = [r['g_P'] for r in rows]
-                def draw(ax, key, color, ls='-'):
-                    ax.plot(x, [r[key] for r in rows], color=color, lw=2.1, ls=ls,
-                            marker='.' if len(rows)==1 else None, markersize=4)
-                    mark_events(ax, rows, key, color)
-                for key in ('M', 'P_area'):
-                    draw(axs[0], key, colors[key])
-                draw(axs[1], 'invasion_S', colors['invasion_S'])
-                for key in ('phyto_effect', 'macro_effect', 'total_effect'):
-                    draw(axs[2], key, colors[key], '--' if key=='total_effect' else '-')
-                draw(axs[3], 'Psi', STATE_COLORS.get(rows[0]['community'], '#777777'))
-        for i, ax in enumerate(axs):
-            ax.grid(alpha=.13)
-            ax.set_xlim(axis.low, axis.high)
-            if combined:
-                ax.text(.015, .96, f'({chr(97+i)})', transform=ax.transAxes,
-                    va='top', ha='left', fontsize=10)
-        axs[0].set_ylabel(r'Biomass ($\mathrm{mmol\,N\,m^{-2}}$)')
-        axs[1].set_ylabel(r'Invasion rate ($\mathrm{d^{-1}}$)')
-        axs[2].set_ylabel(r'$\mathrm{d}\mathcal{I}_S/\mathrm{d}g_P$ (-)')
-        axs[3].set_ylabel(r'$\Psi$ (-)')
-        for ax in (axs[-1:] if combined else axs):
-            ax.set_xlabel(axis_label(axis))
-        for ax in axs[1:3]:
-            ax.axhline(0, color='.4', lw=.9, ls=':')
-        axs[3].axhline(1, color='.4', lw=.9, ls=':')
-        def legend(ax, entries):
-            handles = [Line2D([], [], color=col, lw=2.1, ls=ls, label=label)
-                       for col, ls, label in entries]
-            ax.legend(handles=handles+ax.get_legend_handles_labels()[0], loc='center left', bbox_to_anchor=(1.01,.5),
-                      frameon=False, fontsize=9)
-        legend(axs[0], [(colors['M'], '-', 'Macroalgae'),
-                        (colors['P_area'], '-', 'Phytoplankton')])
-        legend(axs[1], [(colors['invasion_S'], '-', 'Seagrass invasion')])
-        legend(axs[2], [(colors['phyto_effect'], '-', 'Phytoplankton pathway'),
-                        (colors['macro_effect'], '-', 'Macroalgal pathway'),
-                        (colors['total_effect'], '--', 'Net effect')])
-        faces = sorted({r['community'] for path in paths for r in path
-                        if r['resident_stability']=='stable' and np.isfinite(r['Psi'])})
-        if faces:
-            legend(axs[3], [(STATE_COLORS.get(f,'#777777'), '-', f) for f in faces])
+            for k in keys:
+                color = STATE_COLORS.get(path[0]['community'], '.45') if k == 'Psi' else colors[k]
+                draw_curve(ax, path, k, color, 'face_stability_S', width=1.8)
+        for e in events:
+            for k in keys:
+                mark_event(ax, e, k, eh)
+        if j == 0:
+            hh = [Line2D([], [], color=colors[k], lw=1.8, label=n) for k,n in [('M','Macroalgae'),('P_area','Phytoplankton')]]
+        elif j == 1:
+            hh = [Line2D([], [], color=colors[k], lw=1.8, label=n) for k,n in [('phyto_effect','Phytoplankton pathway'),('macro_effect','Macroalgal pathway'),('total_effect','Net effect')]]
         else:
-            axs[3].text(.5,.5,'No defined opposing-pathway ratio',
-                        transform=axs[3].transAxes, ha='center', va='center', fontsize=9)
-    stem = f'pelagic_control_g_P_H{base.H:g}' + tag
-    fig, axs = plt.subplots(4, 1, figsize=(7.1, 6.8), sharex=True)
-    draw_panels(axs, combined=True)
-    fig.subplots_adjust(left=.16, right=.72, bottom=.08, top=.95, hspace=.23)
-    save(fig, folder, stem)
+            faces = sorted({r['community'] for p in paths for r in p if np.isfinite(r['Psi'])})
+            hh = [Line2D([], [], color=STATE_COLORS.get(f,'.45'), lw=1.8, label=f) for f in faces]
+            if not faces:
+                ax.text(.5,.5,'No defined opposing-pathway ratio', transform=ax.transAxes, ha='center', va='center', fontsize=9)
+        legend(ax, hh+stability_handles()+list(eh.values()))
+    finish_axis(axs[0], axis, BIOMASS_LABEL, xlabel=not combined)
+    invasion_panel(axs[1], [('',data)], 'S', axis, xlabel=not combined)
+    finish_axis(axs[2], axis, r'$\mathrm{d}\mathcal{I}_S/\mathrm{d}g_P$ (-)', xlabel=not combined, zero=0)
+    finish_axis(axs[3], axis, r'$\Psi$ (-)', zero=1)
+    if combined:
+        for i, ax in enumerate(axs):
+            ax.text(.015,.96,f'({chr(97+i)})',transform=ax.transAxes,va='top',ha='left',fontsize=10)
 
-    names = ('biomass', 'invasion_rate', 'pathway_effects', 'pathway_ratio')
-    panels = [plt.subplots(figsize=(7.1, 2.8)) for _ in names]
-    draw_panels([ax for _, ax in panels], combined=False)
-    for name, (fig, ax) in zip(names, panels):
-        fig.subplots_adjust(left=.16, right=.72, bottom=.20, top=.88)
-        save(fig, folder, f'{stem}_{name}')
+
+def plot_case(data, axis, folder, stem):
+    fig, axs = plt.subplots(4,1,figsize=(8.4,8.0),sharex=True)
+    draw_original(axs, data, axis, True)
+    fig.subplots_adjust(left=.16,right=.68,bottom=.07,top=.98,hspace=.28)
+    save(fig, folder, stem)
+    names = ('biomass','invasion_rate','pathway_effects','pathway_ratio')
+    panels = [plt.subplots(figsize=(8.4,3.0)) for _ in names]
+    draw_original([ax for _,ax in panels], data, axis, False)
+    for name,(fig,ax) in zip(names,panels):
+        fig.subplots_adjust(left=.16,right=.68,bottom=.19,top=.97)
+        save(fig,folder,f'{stem}_{name}')
+    for c in ('M','P'):
+        fig, ax = plt.subplots(figsize=(8.4,3.0))
+        invasion_panel(ax,[('',data)],c,axis)
+        fig.subplots_adjust(left=.16,right=.68,bottom=.19,top=.97)
+        save(fig,folder,f'{stem}_invasion_{c}')
+
+
+def slug(v):
+    return format(float(v), '.12g').replace('+','')
+
+
+def _pelagic_case(index, scenario, key, axis, discovery, max_steps, folder, status_dir, checkpoint=None):
+    output_folder = Path(folder)
+    if checkpoint is None:
+        checkpoint = _pelagic_checkpoint(output_folder, status_dir, index)
+    checkpoint('Starting continuation')
+    data = trace_case(scenario, axis, discovery, max_steps, checkpoint)
+    if not data['paths']:
+        raise RuntimeError('No equilibrium branches traced.')
+    value = None if key == 'None' else getattr(scenario,key)
+    tag = '' if value is None else f'_{key}_{slug(value)}'
+    stem = f'pelagic_control_g_P_H{slug(scenario.H)}_Nwc{slug(scenario.N_wc)}{tag}'
+    case_folder = output_folder/'comparison_cases'/f'{index+1:04d}'
+    case_folder.mkdir(parents=True,exist_ok=True)
+    write_csv(case_folder/'pelagic_control.csv', (r for path in data['paths'] for r in path))
+    write_csv(case_folder/'pelagic_control_bifurcations.csv', data['events'])
+    (case_folder/'pelagic_control_settings.json').write_text(json.dumps(dict(parameters=asdict(scenario), axis=asdict(axis), attempts=data['attempts'], diagnostics=data['diagnostics'], event_correction_failures=data['failures']),indent=2,default=str),encoding='utf-8')
+    checkpoint('Plotting case')
+    plot_case(data,axis,output_folder/'figures',stem)
+    checkpoint('Case finished')
+    return data
+
+
+def _pelagic_checkpoint(folder, status_dir, index):
+    from time import monotonic, sleep
+    from os import replace as atomic_replace
+    folder, status_dir = Path(folder), Path(status_dir)
+    last, calls = 0., 0
+    target = status_dir / f'{index}.json'
+    def checkpoint(message):
+        nonlocal last, calls
+        if (folder/'stop.request').exists() or (status_dir/'abort').exists():
+            raise StopRequested()
+        while (folder/'pause.request').exists():
+            if (folder/'stop.request').exists() or (status_dir/'abort').exists():
+                raise StopRequested()
+            sleep(.2)
+        calls += 1
+        now = monotonic()
+        if now-last >= .3:
+            temp = target.with_suffix('.tmp')
+            temp.write_text(json.dumps({'message':str(message), 'fraction':.9*calls/(calls+100.)}), encoding='utf-8')
+            try:
+                atomic_replace(temp, target)
+            except OSError:
+                pass  # Telemetry must not interrupt continuation (e.g. Windows file sharing).
+            last = now
+    return checkpoint
+
+
+def _pelagic_run_cases(scenarios, key, axis, discovery, max_steps, requested, ctx):
+    from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
+    from multiprocessing import get_context
+    from tempfile import TemporaryDirectory
+    from app.core.worker_tuning import effective_workers
+    count = len(scenarios)
+    workers = effective_workers(requested, count)
+    print(f'Pelagic Control: {count} comparison case(s), {workers} independent worker(s)', flush=True)
+    results = [None] * count
+    with TemporaryDirectory(prefix='.pelagic_workers_', dir=ctx.folder) as temp:
+        status = Path(temp)
+        args = [(i, p, key, axis, discovery, max_steps, str(ctx.folder), str(status)) for i,p in enumerate(scenarios)]
+        if workers == 1:
+            for i, arg in enumerate(args):
+                calls = 0
+                def checkpoint(message):
+                    nonlocal calls
+                    calls += 1
+                    ctx.checkpoint(95*(i+.9*calls/(calls+100.))/count, f'Case {i+1}/{count}: {message}')
+                results[i] = _pelagic_case(*arg, checkpoint=checkpoint)
+                ctx.checkpoint(95*(i+1)/count, f'Completed case {i+1}/{count}')
+            return results
+        # Explicit spawn is compatible with Windows and isolates numerical libraries.
+        pool = ProcessPoolExecutor(max_workers=workers, mp_context=get_context('spawn'))
+        pending = {}
+        try:
+            for i, arg in enumerate(args):
+                pending[pool.submit(_pelagic_case, *arg)] = i
+            completed = 0
+            while pending:
+                done, _ = wait(tuple(pending), timeout=.35, return_when=FIRST_COMPLETED)
+                for future in done:
+                    i = pending.pop(future)
+                    results[i] = future.result()
+                    completed += 1
+                fraction, messages = 0., []
+                for i in pending.values():
+                    try:
+                        record = json.loads((status/f'{i}.json').read_text(encoding='utf-8'))
+                        fraction += record['fraction']
+                        messages.append(f'{i+1}: {record["message"]}')
+                    except (OSError, ValueError, KeyError):
+                        pass
+                ctx.checkpoint(95*(completed+fraction)/count,
+                               f'{completed}/{count} cases complete · ' + (' | '.join(messages[:3]) or 'Starting workers'))
+        except BaseException:
+            (status/'abort').touch()
+            for future in pending:
+                future.cancel()
+            raise
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
+    return results
 
 
 def main():
+    from model.pelagic_control_config import parse_job
     values, ctx, job = load_args()
-    base = Parameters.from_mapping(values, allow_extra=True)
-    if base.tau_D != 0 or int(values.get('n_layers', 1)) != 1:
-        raise ValueError('This analysis requires a mixed water column and tau_D = 0.')
-    axis = Axis('g_P', float(values.get('g_P_min', 0)),
-                float(values.get('g_P_max', .6)), int(values.get('resolution', 200)))
-    discovery = int(values.get('discovery_points', 31))
-    max_steps = int(values.get('max_steps', 1200))
-    if not np.isfinite([axis.low,axis.high]).all() or not 0 <= axis.low < axis.high:
-        raise ValueError('Require 0 <= g_P_min < g_P_max.')
-    key = values.get('comparison_parameter', 'None')
-    if key == 'None':
-        scenarios = [base]
-    else:
-        if key not in asdict(base) or key in ('g_P', 'tau_D'):
-            raise ValueError('Choose a comparison parameter other than the grazing axis or DON turnover.')
-        numbers = [float(item.strip()) for item in str(values.get('comparison_values','')).split(',')]
-        if len(set(numbers)) != len(numbers):
-            raise ValueError('Comparison values must be distinct.')
-        scenarios = [replace(base, **{key: number}) for number in numbers]
-
-    comparisons = []
-    figures = ctx.folder/'figures'
-    for index, scenario in enumerate(scenarios):
-        def checkpoint(message):
-            ctx.checkpoint(95*index/len(scenarios), str(message))
-        # Use the original equations so each missing species can invade its
-        # own resident face. Every path retains its predictor/corrector order.
-        # An arm can travel much farther in state space than along the grazing axis.
-        # Allow extra corrector steps on long arms in the same trace.
-        budget = 4*max_steps
-        data = continue_1d(scenario, axis, discovery_points=discovery, max_steps=budget,
-                           checkpoint=checkpoint, resident_faces_only=True)
-
-        paths, invasion_paths = [], {species: [] for species in 'MSP'}
-        for i, path in enumerate(data['paths']):
-            if not path:
-                continue
-            absent = [j for j, species in enumerate('MSP') if species not in path[0]['community']]
-            tracks = {j: [] for j in absent}
-            pelagic = []
-            for point, row in enumerate(boundary_rows(path, scenario, axis, checkpoint, data["diagnostics"])):
-                model = replace(scenario, g_P=row['x'])
-                y = [row[c] for c in 'MSP']
-                matrix = jacobian(y, model)
-                rates = per_capita(y, model)
-                event = dict(bifurcation=row.get('classification',''),event_invader=row.get('invader',''))
-                for j in absent:
-                    residents = [k for k in range(3) if k != j]
-                    largest = float(np.max(np.linalg.eigvals(matrix[np.ix_(residents,residents)]).real))
-                    stability = 'stable' if largest < -1e-8 else 'unstable' if largest > 1e-8 else 'nonhyperbolic'
-                    tracks[j].append(dict(branch_id=i, point_id=point, **event, community=row['community'],
-                                          g_P=row['x'], invasion_rate=rates[j], resident_stability=stability))
-                    if j == 1:
-                        pelagic.append(dict(branch_id=i, point_id=point, **event,
-                                            **diagnose(dict(row,stability=stability,max_real=largest),scenario)))
-            for j, track in tracks.items():
-                invasion_paths['MSP'[j]].append(track)
-            if pelagic:
-                paths.append(pelagic)
-        value = getattr(scenario,key) if key != 'None' else None
-        tag = f'_{key}_{value!r}' if value is not None else ''
-        folder = ctx.folder/tag[1:] if tag else ctx.folder
-        folder.mkdir(exist_ok=True)
-        write_scenario(folder, scenario, axis, discovery, budget, data, paths)
-        with (folder/'producer_invasion_rates.csv').open('w',newline='',encoding='utf8') as stream:
-            writer = None
-            for species, tracks in invasion_paths.items():
-                for track in tracks:
-                    for row in track:
-                        record = dict(producer=species, **row)
-                        if writer is None:
-                            writer = csv.DictWriter(stream, fieldnames=list(record))
-                            writer.writeheader()
-                        writer.writerow(record)
-        plot(paths, scenario, axis, figures, tag)
-        comparisons.append((value,invasion_paths))
-    plot_comparisons(comparisons, key, axis, figures)
-    ctx.checkpoint(100, 'Completed pelagic control analysis', force=True)
+    base, axis, discovery, max_steps, key, scenarios, workers = parse_job(values)
+    if hasattr(base,'alpha_G'):
+        raise RuntimeError('Install the quadratic-only shared equation update first.')
+    name = 'none' if key == 'None' else key
+    cases = [(None if key == 'None' else getattr(p,key),p) for p in scenarios]
+    results = _pelagic_run_cases(scenarios,key,axis,discovery,max_steps,workers,ctx)
+    datasets, rows, events, settings = [], [], [], []
+    for i, ((value, p), data) in enumerate(zip(cases,results)):
+        label = 'Baseline' if value is None else rf'${parameter_symbol(name)}={value:g}$'
+        if not data['paths']:
+            raise RuntimeError('No equilibrium branches traced.')
+        tag = '' if value is None else f'_{name}_{slug(value)}'
+        stem = f'pelagic_control_g_P_H{slug(p.H)}_Nwc{slug(p.N_wc)}{tag}'
+        datasets.append((label,data))
+        rows.extend(dict(comparison_parameter=name,comparison_value=value,**r) for path in data['paths'] for r in path)
+        events.extend(dict(comparison_parameter=name,comparison_value=value,**r) for r in data['events'])
+        settings.append(dict(parameters=asdict(p),comparison_value=value,engine=data['engine'],
+             attempts=data['attempts'],diagnostics=data['diagnostics'],event_correction_failures=data['failures'],
+             events=len(data['events']),figure_stem=stem))
+        if data['diagnostics'] or data['failures']:
+            print(f'{label}: see settings JSON for trace termination and event-correction diagnostics.')
+        ctx.checkpoint(95+4*(i+1)/len(cases), f'{label} · merging outputs')
+        # Save after each completed comparison so interrupted jobs retain prior cases.
+        write_csv(ctx.folder/'pelagic_control.csv',rows)
+        write_csv(ctx.folder/'pelagic_control_bifurcations.csv',events)
+        (ctx.folder/'pelagic_control_settings.json').write_text(json.dumps(dict(axis=asdict(axis),
+              comparison_parameter=name,discovery_points=discovery,cases=settings,
+              interpretation='Invasion is evaluated only when the producer is absent. Stability excludes only its invasion direction. Undefined pathway ratios and unresolved traces are not filled.'),indent=2,default=str),encoding='utf-8')
+    ctx.checkpoint(99,'Plotting shared invasion rates')
+    for c in SPECIES:
+        fig,ax = plt.subplots(figsize=(8.4,3.4))
+        invasion_panel(ax,datasets,c,axis,shared=True)
+        fig.subplots_adjust(left=.16,right=.68,bottom=.19,top=.97)
+        save(fig,ctx.folder/'figures',f'pelagic_control_shared_{name}_invasion_{c}')
+    ctx.checkpoint(100,'Completed pelagic control analysis',force=True)
     return 0
-
-
-def plot_comparisons(comparisons, key, axis, folder):
-    names = {'M':'Macroalgae', 'S':'Seagrass', 'P':'Phytoplankton'}
-    colors = plt.get_cmap('viridis')(np.linspace(.12,.85,len(comparisons)))
-    for species, name in names.items():
-        fig, ax = plt.subplots(figsize=(7.1, 3.2), layout='constrained')
-        for index, ((value, tracks), color) in enumerate(zip(comparisons, colors)):
-            label = None if value is None else rf'${parameter_symbol(key)}={value:g}$'
-            for path in tracks[species]:
-                for rows in stable_segments(path):
-                    marker = ('o', 's', '^', 'D', 'v')[index % 5] if len(comparisons)>1 else None
-                    ax.plot([r['g_P'] for r in rows], [r['invasion_rate'] for r in rows],
-                            color=color, label=label, marker='.' if len(rows)==1 else marker,
-                            markersize=3, markevery=(index*.035, .20) if len(rows)>1 else None)
-                    mark_events(ax, rows, 'invasion_rate', color)
-                    label = None
-        ax.axhline(0,color='.45',lw=.8,ls=':')
-        ax.set(xlim=(axis.low,axis.high), xlabel=axis_label(axis),
-               ylabel=name+r' invasion rate ($\mathrm{d}^{-1}$)')
-        if ax.get_legend_handles_labels()[0]:
-            ax.legend(loc='center left',bbox_to_anchor=(1,.5),frameon=False)
-        save(fig,folder,f'pelagic_control_invasion_{species}_by_{key}')
-
-
-def write_scenario(folder, base, axis, discovery, max_steps, data, paths):
-    rows = [r for path in paths for r in path]
-    if not rows:
-        raise RuntimeError('No seagrass-free resident branches traced.')
-    with (folder/'pelagic_control.csv').open('w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    with (folder/'pelagic_control_settings.json').open('w', encoding='utf-8') as f:
-        json.dump(dict(parameters=asdict(base), axis=asdict(axis),
-                       discovery_points=discovery, max_steps=max_steps,
-                       diagnostics=data['diagnostics'],
-                       engine=data['engine'],
-                       stable_points=sum(r['resident_stability']=='stable' for r in rows),
-                       interpretation='Stability excludes S invasion; all other producer directions retained.'),
-                  f, indent=2, default=str)
-    if data['diagnostics']:
-        print('Continuation diagnostics saved; inspect settings JSON for coverage limitations.')
 
 
 if __name__ == '__main__':

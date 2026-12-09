@@ -367,7 +367,7 @@ class Application(tk.Tk):
             from app.sensitivity_form import SensitivityForm
             SensitivityForm(self.body,self,spec,seed_id).pack(fill='both',expand=True)
             return
-        if spec.form in ('continuation_1d', 'continuation_2d', 'timeseries', 'basin_scan', 'equilibrium_grid', 'loop_analysis'):
+        if spec.form in ('continuation_1d', 'continuation_2d', 'timeseries', 'basin_scan', 'equilibrium_grid', 'loop_analysis', 'pelagic_control'):
             from app.continuation_form import ContinuationForm
             ContinuationForm(self.body, self, spec, seed_id).pack(fill='both', expand=True)
             return

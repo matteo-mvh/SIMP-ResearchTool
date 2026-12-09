@@ -52,11 +52,12 @@ class ContinuationForm(tk.Frame):
         from app.ui import C, label, button, px
         super().__init__(parent, bg=C['bg'])
         self.app, self.spec = app, spec
+        self.is_pelagic_control = spec.form == 'pelagic_control'
         self.is_timeseries = spec.form == 'timeseries'
         self.is_basin_scan = spec.form == 'basin_scan'
         self.is_equilibrium_grid = spec.form == 'equilibrium_grid'
         self.is_loop_analysis = spec.form == 'loop_analysis'
-        self.dimensions = 0 if self.is_timeseries else 1 if spec.form in ('continuation_1d','basin_scan','loop_analysis') else 2
+        self.dimensions = 0 if (self.is_timeseries or self.is_pelagic_control) else 1 if spec.form in ('continuation_1d','basin_scan','loop_analysis') else 2
         self.controls, self.widgets = {}, {}
         self.seed = tk.StringVar(value='')
         self.name = tk.StringVar()
@@ -70,6 +71,7 @@ class ContinuationForm(tk.Frame):
         button(top, 'Browse seed library', self.browse).pack(side='left')
         self.note = tk.StringVar(value='Choose a seed or edit the model. Continuation axes and depth are set on the right.')
         if 'panel_parameter' in spec.parameters:self.note.set('Choose continuation axes and comparison values on the right.')
+        if self.is_pelagic_control:self.note.set('Mixed model only, instantaneous recycling. Set grazing range and independent comparison workers on the right.')
         if self.is_timeseries:self.note.set('Choose a seed or edit the model. Time, initial biomasses, plots and depths are set on the right.')
         if self.is_equilibrium_grid:self.note.set('Choose a seed or edit model parameters. Set independent grid axes, depths and solver workers on the right.')
         if self.is_loop_analysis:self.note.set('Mixed three-state model only (tau_D = 0). Edit parameters or load a seed; choose nitrogen range on the right.')
@@ -102,7 +104,11 @@ class ContinuationForm(tk.Frame):
         tasks=self.scroll_panel(right)
         # Display task controls in logical groups, using the registered schema
         # as the single source of defaults, choices and supported settings.
-        if self.is_loop_analysis:
+        if self.is_pelagic_control:
+            groups = [('Parameter comparison and workers', ('comparison_parameter','comparison_values','depth_workers')),
+                      ('Phytoplankton grazing continuation', ('g_P_min','g_P_max','resolution')),
+                      ('Equilibrium discovery and continuation', ('discovery_points','max_steps'))]
+        elif self.is_loop_analysis:
             groups = [('Depth and solver', ('depth_count','depths','workers','accuracy')),
                       ('Nitrogen inventory', ('x_parameter','x_min','x_max','x_resolution')),
                       ('Plots', ('community',))]
@@ -155,6 +161,8 @@ class ContinuationForm(tk.Frame):
                 row=tk.Frame(tasks,bg='white');row.pack(fill='x',padx=px(12),pady=px(6))
                 caption = (meta.get('description', key) if self.is_timeseries else
                            CONTINUATION_LABELS.get(key, key.replace('_', ' ').capitalize()))
+                if self.is_pelagic_control:
+                    caption = {'comparison_parameter':'Comparison parameter', 'comparison_values':'Comparison values (comma-separated)', 'depth_workers':'Workers (independent comparisons)', 'g_P_min':'Minimum phytoplankton grazing (1/day)', 'g_P_max':'Maximum phytoplankton grazing (1/day)', 'resolution':'Resolution (step limit)'}.get(key, caption)
                 if self.is_basin_scan and key=='x_resolution':caption='Control range intervals (intervals + 1 points)'
                 if self.is_equilibrium_grid and key in ('x_resolution','y_resolution'):caption=key[0].upper()+' grid points (including endpoints)'
                 if self.is_loop_analysis and key=='x_resolution':caption='Nitrogen samples (including endpoints)'
@@ -225,6 +233,8 @@ class ContinuationForm(tk.Frame):
             help_text = ('Independent reduced equilibrium solves, analytical six-loop LEEA. No continuation or cycles. '
                          'All equilibria and complex mode influences in CSV; leading real influence in the combined figure. '
                          'One three-panel figure per community and stability, plus a biomass overview per depth. PNG and PDF. Mixed only: tau_D must be zero.')
+        if self.is_pelagic_control:
+            help_text = ('Select None for one baseline run, or enter any number of distinct comparison values. Each case uses the same grazing range. Workers run independent cases; one case uses one worker. Output: individual and shared invasion figures, PNG/PDF and CSV.')
         if self.dimensions == 2 and 'depth_workers' in self.controls:
             help_text += ('\nWorkers share depth panels, event curves and cycle starts. '
                           'Step factor 1: original step limit.')
@@ -236,7 +246,12 @@ class ContinuationForm(tk.Frame):
             if key in self.controls:self.controls[key].trace_add('write',self.update_disabled)
         if 'panel_parameter' in self.controls:
             self.controls['panel_parameter'].trace_add('write',self.panel_changed)
-        self.controls['depth_count'].trace_add('write',self.depth_layout)
+        if self.is_pelagic_control:
+            self.controls['comparison_parameter'].trace_add('write',self.pelagic_comparison_changed)
+            self.controls['tau_D'].set('0')
+            self.update_disabled()
+        else:
+            self.controls['depth_count'].trace_add('write',self.depth_layout)
         self.update_disabled()
         from app.core.worker_tuning import bind_defaults
         bind_defaults(spec.form,self.controls,spec.parameters)
@@ -269,7 +284,21 @@ class ContinuationForm(tk.Frame):
         self.widgets[key]=widget
         return widget
 
+    def pelagic_comparison_changed(self,*_):
+        key=self.controls['comparison_parameter'].get()
+        if key in self.controls and key not in ('g_P','tau_D'):
+            self.controls['comparison_values'].set(self.controls[key].get())
+        else:
+            self.controls['comparison_values'].set('')
+        self.update_disabled()
+
     def update_disabled(self,*_):
+        if self.is_pelagic_control:
+            key=self.controls['comparison_parameter'].get()
+            for name in asdict(Parameters()):
+                self.widgets[name].configure(state='disabled' if name in ('g_P','tau_D',key) else 'readonly' if name in ('gamma','beta') else 'normal')
+            self.widgets['comparison_values'].configure(state='disabled' if key.lower() in ('','none') else 'normal')
+            return
         selected={self.controls[k].get() for k in ('x_parameter','y_parameter') if k in self.controls}
         for key in asdict(Parameters()):
             self.widgets[key].configure(state='disabled' if key in selected or key==(self.controls['panel_parameter'].get() if 'panel_parameter' in self.controls else 'H') else
@@ -292,6 +321,7 @@ class ContinuationForm(tk.Frame):
     def reset(self):
         from model.user_defaults import default_values
         for key,value in default_values().items():self.controls[key].set(str(value))
+        if self.is_pelagic_control:self.controls['tau_D'].set('0')
         self.seed.set('');self.note.set('Model defaults restored; task settings retained.')
 
     def load_seed(self):
@@ -310,6 +340,17 @@ class ContinuationForm(tk.Frame):
         for key,value in values.items():
             if key in ('gamma','beta') and isinstance(value,(int,float)) and value in (0,1,2):value=int(value)
             self.controls[key].set(str(value))
+        if self.is_pelagic_control:
+            self.controls['tau_D'].set('0')
+            settings=self.app.repo.seed_run_settings(record,self.spec.id)
+            for key in ('comparison_parameter','comparison_values','g_P_min','g_P_max','resolution','discovery_points','max_steps','depth_workers'):
+                if key in settings:
+                    value=settings[key]
+                    if key=='comparison_parameter' and str(value).lower()=='none':value='None'
+                    self.controls[key].set(self.app._string_value(value))
+            self.update_disabled()
+            self.note.set('Loaded seed. Pelagic Control uses instantaneous recycling (tau_D = 0).')
+            return True
         # A saved depth is a useful starting scenario; the user can then add panels.
         if 'panel_parameter' in self.controls:self.controls['panel_parameter'].set('H')
         self.controls['depth_count'].set('1')
@@ -343,9 +384,15 @@ class ContinuationForm(tk.Frame):
             # Disabled entries are placeholders, never independent inputs.
             for prefix in ('x','y')[:self.dimensions]:
                 values[values[prefix+'_parameter']]=(float(values[prefix+'_min'])+float(values[prefix+'_max']))/2
-            values[values.get('panel_parameter','H')]=float(values['depths'].split(',')[0])
+            if self.is_pelagic_control:
+                values['g_P']=(float(values['g_P_min'])+float(values['g_P_max']))/2
+            else:
+                values[values.get('panel_parameter','H')]=float(values['depths'].split(',')[0])
             values=validate(self.spec,values)
-            if self.is_timeseries:
+            if self.is_pelagic_control:
+                from model.pelagic_control_config import parse_job as parse_pelagic
+                parse_pelagic(values)
+            elif self.is_timeseries:
                 from model.timeseries_config import parse_job as parse_timeseries
                 parse_timeseries(values)
             elif self.is_basin_scan:

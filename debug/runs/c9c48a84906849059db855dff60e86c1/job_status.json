@@ -1,0 +1,18 @@
+{
+  "id": "c9c48a84906849059db855dff60e86c1",
+  "name": "PelagicControl - with varying",
+  "analysis_id": "pelagic_control",
+  "status": "stopped",
+  "progress": 24.735433843737727,
+  "phase": "Stopped",
+  "error": "",
+  "exit_code": 1,
+  "created_at": "2026-12-09T17:56:11+00:00",
+  "started_at": "2026-12-09T17:56:11+00:00",
+  "ended_at": "2026-12-09T18:05:36+00:00",
+  "exported_at": 1796839536.3187487,
+  "final_snapshot": true,
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "worker_exception": null,
+  "skipped_files": []
+}

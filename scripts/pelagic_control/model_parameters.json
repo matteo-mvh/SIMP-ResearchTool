@@ -235,10 +235,10 @@
     },
     "max_steps": {
       "type": "integer",
-      "default": 1200,
+      "default": 4000,
       "min": 20,
       "max": 20000,
-      "description": "Base step budget per direction (long arms can use up to four times this value)",
+      "description": "Initial continuation budget per direction (increases automatically if truncated)",
       "category": "Pelagic control"
     },
     "comparison_parameter": {
@@ -272,14 +272,38 @@
         "P_ref",
         "k_D"
       ],
-      "category": "Parameter comparison",
-      "description": "Repeat the grazing continuation at each value of this parameter."
+      "description": "Parameter to vary between continuation runs",
+      "category": "Pelagic control"
     },
     "comparison_values": {
       "type": "string",
       "default": "",
+      "description": "Comparison values, separated by commas; ignored when none is selected",
+      "category": "Pelagic control"
+    },
+    "depth_workers": {
+      "type": "choice",
+      "default": "2",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
       "category": "Parameter comparison",
-      "description": "Comma-separated values, for example 0, 0.0001, 0.00033 for m_SM."
+      "description": "Maximum independent comparison worker processes; capped to case count and CPU capacity."
     }
   }
 }

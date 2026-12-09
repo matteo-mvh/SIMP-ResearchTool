@@ -328,6 +328,12 @@ def workload_text(parameters, analysis):
 
 def continuation_values(form):
     values = {key: variable.get() for key, variable in form.controls.items()}
+    if getattr(form, 'is_pelagic_control', False):
+        from model.pelagic_control_config import parse_job as parse_pelagic
+        values['g_P']=(float(values['g_P_min'])+float(values['g_P_max']))/2
+        values=validate(form.spec,values)
+        parse_pelagic(values)
+        return values
     for prefix in ('x', 'y')[:form.dimensions]:
         parameter = values[prefix+'_parameter']
         values[parameter] = (float(values[prefix+'_min']) + float(values[prefix+'_max']))/2

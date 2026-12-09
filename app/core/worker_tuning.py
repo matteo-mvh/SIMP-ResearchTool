@@ -71,6 +71,10 @@ def recommend(profile, analysis, v, allowed):
                   if grid else integer('sample_count'))
         tasks = math.ceil(points / (32 if grid else 16))
         seconds = points * (2 if v['accuracy'] in ('Thorough', 'High') else 1) / rate
+    elif analysis == 'pelagic_control':
+        key=str(v.get('comparison_parameter','None')).lower()
+        tasks=1 if key in ('','none') else max(1,len([x for x in str(v.get('comparison_values','')).replace(';',',').split(',') if x.strip()]))
+        seconds=tasks*max(8,integer('resolution',200))/rate
     elif analysis == 'loop_analysis':
         tasks = integer('x_resolution') * integer('depth_count')
         seconds = tasks * (2 if v['accuracy']=='Thorough' else 1) / rate
