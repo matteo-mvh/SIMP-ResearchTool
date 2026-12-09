@@ -41,7 +41,6 @@ class Parameters:
     H: float = 4.0
     I_0: float = 384.0
     kw: float = 0.30
-    alpha_G: float = 0.0  # fraction of grazing that is quadratic
     P_ref: float = 5.0   # mmol N/m³; provisional comparison biomass
 
     tau_D: float = 0.0  # organic N remineralisation time (days); zero is instantaneous recycling
@@ -57,8 +56,6 @@ class Parameters:
         for name in ('H', 'K_I_M', 'K_I_S', 'K_I_P', 'K_N_M', 'K_N_P', 'K_G_S', 'P_ref'):
             if getattr(self, name) <= 0:
                 raise ValueError(f'{name} must be positive')
-        if self.alpha_G > 1:
-            raise ValueError('alpha_G must be between 0 and 1')
         if (self.gamma, self.beta) not in ((0, 1), (1, 1), (1, 2)):
             raise ValueError('Grazing (gamma, beta) must be (0,1), (1,1), or (1,2)')
 
@@ -66,7 +63,8 @@ class Parameters:
     def from_mapping(cls, values: Mapping, *, allow_extra=False):
         """Read a script's effective parameters; extras require explicit opt-in."""
         names = {f.name for f in fields(cls)}
-        unknown = set(values) - names
+        # Older saved seeds may contain the retired grazing switch.
+        unknown = set(values) - names - {"alpha_G"}
         if unknown and not allow_extra:
             raise ValueError(f'Unknown model parameters: {sorted(unknown)}')
         return cls(**{k: v for k, v in values.items() if k in names})
@@ -109,17 +107,16 @@ def detritus_resource_expressions(M, S, P, D, p, exp):
 
 
 def grazing_P(P, p):
-    """Per-capita P grazing, with constant and density-dependent components.
+    """Per-capita P grazing, proportional to phytoplankton concentration.
 
-    No branching on alpha_G: compatible with symbolic continuation parameters.
     Multiplication by P gives the grazing flux; losses recycle directly at tau_D=0, otherwise through D.
     """
-    return p.g_P * (1 - p.alpha_G + p.alpha_G * P / p.P_ref)
+    return p.g_P * P / p.P_ref
 
 
 def grazing_P_derivative(p):
     """Return the constant slope of per-capita P grazing against P concentration."""
-    return p.g_P * p.alpha_G / p.P_ref
+    return p.g_P / p.P_ref
 
 
 def nutrient_inventory(M, P, p):
@@ -470,8 +467,8 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
     for v in (growth_tol, ode_tol, biomass_tol, eigenvalue_tol):
         if not math.isfinite(v) or v <= 0:
             raise ValueError('Solver tolerances must be finite and positive')
-    if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or phyto_loss(0, p) <= 0:
-        raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P+g_P*(1-alpha_G) > 0')
+    if p.k_S <= 0 or p.m_S <= 0 or p.m_M <= 0 or p.m_P <= 0:
+        raise ValueError('Reduced solver requires k_S, m_S, m_M and m_P > 0')
     if search_mode is not None:search_mode=equilibrium_search_mode(search_mode)
     if p.tau_D and p.k_D:
         return _mixed_shaded_equilibria(p,grid_points,refinement_levels,growth_tol,
@@ -708,7 +705,7 @@ def _mixed_seagrass_nitrogen_events(b, upper, grid_points):
     if upper<=0 or p.I_0<=0 or not 0<p.m_S<p.mu_S:
         return []
     a = p.k_M+p.k_D*p.tau_D*p.m_M
-    c = p.k_P+p.k_D*p.tau_D*phyto_loss(0.,p)
+    c = p.k_P+p.k_D*p.tau_D*p.m_P
     q = p.k_D*p.tau_D*grazing_P_derivative(p)
     if c==0 and q==0:
         return None

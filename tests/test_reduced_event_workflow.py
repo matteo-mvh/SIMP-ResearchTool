@@ -20,7 +20,7 @@ class ReducedEventWorkflowTests(unittest.TestCase):
     def test_event_discovery_and_plane_cross_section(self):
         for kind, inventory, low, high, width, reference in self.cases:
             with self.subTest(kind=kind):
-                p = Parameters(H=2., N_wc=inventory, alpha_G=0., m_SM=0.)
+                p = Parameters(H=2., N_wc=inventory, g_P=0.,m_P=.45, m_SM=0.)
                 axis = Axis('g_M', low, high, 32)
                 data = continue_1d(p, axis, discovery_points=7, max_steps=400)
                 found = []
@@ -42,7 +42,7 @@ class ReducedEventWorkflowTests(unittest.TestCase):
                 self.assertLess(max(row['residual'] for row in curves[0]), 1e-7)
 
     def test_cold_orbit_search_matches_independent_trajectory(self):
-        p = Parameters(H=2., N_wc=80., alpha_G=0., m_SM=0., g_M=.049428859834320604)
+        p = Parameters(H=2., N_wc=80., g_P=0.,m_P=.45, m_SM=0., g_M=.049428859834320604)
         result = search_location(p, .5, solve_equilibria(p), None, lambda _: None, lambda _: None)
         self.assertIsNotNone(result)
         row = result['row']

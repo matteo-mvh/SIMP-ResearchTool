@@ -16,7 +16,7 @@ class ResourceInspectionTests(unittest.TestCase):
         self.assertIsNone(break_even(0, 0, 1)[0])
 
     def test_intrinsic_nstar_independent_of_state(self):
-        p = Parameters(N_wc=100, alpha_G=.5, gamma=1, beta=2)
+        p = Parameters(N_wc=100, gamma=1, beta=2)
         first = nutrient_diagnostics((0., 0., 0.), p)[1]
         for y in ((9., 40., 3.), (2., 10., 8.), (0., 50., 0.2)):
             rows = nutrient_diagnostics(y, p)[1]
@@ -61,7 +61,7 @@ class ResourceInspectionTests(unittest.TestCase):
             self.assertAlmostEqual(r.nstar,r.half_saturation*r.loss/(r.capacity-r.loss))
 
     def test_resident_equilibria(self):
-        for p in (Parameters(), Parameters(N_wc=100), Parameters(N_wc=100, alpha_G=1)):
+        for p in (Parameters(), Parameters(N_wc=100), Parameters(N_wc=100, g_P=0)):
             for eq in solve_equilibria(p):
                 nutrient_diagnostics(eq.biomass, p)
                 light_diagnostics(eq.biomass, p)

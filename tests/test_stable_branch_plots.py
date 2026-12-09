@@ -15,7 +15,7 @@ class StableNutrientPlots(unittest.TestCase):
         return data
 
     def test_bistable_equilibria_remain_distinct(self):
-        p=Parameters(H=2.,g_M=.042703,alpha_G=0.,m_SM=0.)
+        p=Parameters(H=2.,g_M=.042703,g_P=0.,m_P=.45,m_SM=0.)
         axis=Axis('N_wc',24.99,25.01,16)
         data=self.dataset(p,axis)
         tracks=stable_tracks(data['paths'],data['events'])

@@ -20,7 +20,6 @@ AXES = {
     'g_M': r'Macroalgal grazing $g_M$ (d$^{-1}$)',
     'm_SM': r'Macroalgal interference $m_{SM}$ (m$^2$ mmol N$^{-1}$ d$^{-1}$)',
     'g_P': r'Phytoplankton grazing $g_P$ (d$^{-1}$)',
-    'alpha_G': r'Quadratic grazing fraction $\alpha_G$',
     'K_G_S': r'Reference seagrass biomass (mmol N m$^{-2}$)',
     'k_M': r'Macroalgal shading $k_M$ (m$^2$ mmol N$^{-1}$)',
     'k_P': r'Phytoplankton shading $k_P$ (m$^2$ mmol N$^{-1}$)',

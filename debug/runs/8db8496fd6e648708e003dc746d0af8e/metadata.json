@@ -13,5 +13,8 @@
     "--output",
     "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261209_165803_BenthicPelagicCompetition_8db8496f"
   ],
-  "status": "running"
+  "status": "stopped",
+  "ended_at": "2026-12-09T16:50:53+00:00",
+  "exit_code": 1,
+  "registered_seeds": 0
 }

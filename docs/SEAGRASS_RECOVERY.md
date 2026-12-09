@@ -8,7 +8,7 @@ Invasion is assessed at equilibria lacking S, attracting in the invariant S=0 fa
 
 ## Ensemble design
 
-Include/exclude background ranges using the sensitivity controls. Selected focal values, conditioning values and selected grazing formulations override the corresponding sampled values for the particular experiment. All experiments use the same LHS sample rows. `H` may be a focal parameter; when also the conditioning axis it is swept once, unconditioned. Logarithmic K_z is available for multilayer runs only. The six grazing combinations use the existing switches, matched at P_ref and K_G_S. The default I_0, tau_D and k_D sweep ranges are exploratory, not literature-derived. Fast and Thorough work with the earlier and surface-reduced backends; Certified requires the surface-solver update. Certified does not certify local eigenvalues, only reported root coverage.
+Include/exclude background ranges using the sensitivity controls. Selected focal values, conditioning values and selected grazing formulations override the corresponding sampled values for the particular experiment. All experiments use the same LHS sample rows. `H` may be a focal parameter; when also the conditioning axis it is swept once, unconditioned. Logarithmic K_z is available for multilayer runs only. The three macroalgal grazing responses match at K_G_S. Each uses quadratic phytoplankton grazing. The default I_0, tau_D and k_D sweep ranges are exploratory, not literature-derived. Fast and Thorough work with the earlier and surface-reduced backends; Certified requires the surface-solver update. Certified does not certify local eigenvalues, only reported root coverage.
 
 ## Outputs
 

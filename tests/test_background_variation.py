@@ -29,7 +29,6 @@ class BackgroundVariationTests(unittest.TestCase):
             with self.assertRaises(ValueError):relative_range(key, 1, 150)
         for key in ('k_S', 'm_S', 'm_M', 'K_I_M', 'K_I_S', 'K_I_P', 'K_N_M', 'K_N_P', 'K_G_S', 'P_ref'):
             with self.assertRaisesRegex(ValueError, 'positive'):relative_range(key, .1, 150)
-        with self.assertRaises(ValueError):relative_range('alpha_G', .5, 150)
         with self.assertRaises(ValueError):relative_range('mu_S', 0, 150)
         with self.assertRaises(ValueError):relative_range('mu_S', 1e308, 1000)
 

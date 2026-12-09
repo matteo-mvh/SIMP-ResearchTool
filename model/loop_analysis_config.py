@@ -1,7 +1,7 @@
 """Run settings for independent nitrogen-grid structural loop analysis."""
 from dataclasses import asdict
 import math
-from model.shared_eqn import Parameters, phyto_loss
+from model.shared_eqn import Parameters
 from model.parameter_metadata import parameter_schema
 from model.user_defaults import apply_schema
 
@@ -37,6 +37,6 @@ def parse(values):
     model={k:float(v[k]) for k in asdict(Parameters())}
     model.update(H=depths[0],N_wc=(lo+hi)/2)
     p=Parameters(**model)
-    if min(p.k_S,p.m_S,p.m_M,phyto_loss(0,p))<=0:
+    if min(p.k_S,p.m_S,p.m_M,p.m_P)<=0:
         raise ValueError('Shared reduced solver requires positive k_S and background losses')
     return p,depths,lo,hi,n,v

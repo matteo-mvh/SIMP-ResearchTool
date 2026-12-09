@@ -56,6 +56,18 @@ class RefinementTests(unittest.TestCase):
         self.assertLessEqual(locate.call_count,6)
         self.assertEqual(data['refinement']['stop_reason'],'stalled')
 
+    def test_subpixel_conflict_keeps_unresolved_label_without_another_pass(self):
+        from shapely.geometry import box
+        area = 1.0790586186790552e-8  # Initial unresolved fraction in the slow panel.
+        data = {'curves': [], 'regions': [{'label': '?', 'polygon': box(0, 0, 1, area)}]}
+        with patch('model.continuation_refinement.analyze_regions') as classify:
+            refine_regions(data, Parameters(), [], 7, 100)
+        classify.assert_called_once()
+        self.assertEqual(data['regions'][0]['label'], '?')
+        self.assertEqual(data['refinement']['stop_reason'], 'below_map_resolution')
+        self.assertAlmostEqual(data['refinement']['unresolved_area'], area)
+        self.assertEqual(data['refinement']['rounds'], [])
+
     def test_local_bracket_refinement_has_budget(self):
         calls=[]
         def lookup(uv):calls.append(uv);return self.roots(None,None,uv)

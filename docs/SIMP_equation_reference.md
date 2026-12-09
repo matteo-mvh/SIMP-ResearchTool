@@ -127,7 +127,7 @@ Return light with separate detrital optical depth and DIN after organic storage.
 
 ### `grazing_P(P, p)`
 
-Per-capita P grazing, with constant and density-dependent components.  No branching on alpha_G: compatible with symbolic continuation parameters. Multiplication by P gives the grazing flux; losses recycle directly at tau_D=0, otherwise through D.
+Per-capita P grazing, equal to g_P P / P_ref. Multiplication by P gives the grazing flux; losses recycle directly at tau_D=0, otherwise through D.
 
 ### `grazing_P_derivative(p)`
 
@@ -331,7 +331,7 @@ Solve S + c G_M(S) = u for nonnegative S, scalar or broadcast arrays.  Inputs ar
 
 ### `Parameters`
 
-Fields: mu_M, mu_S, mu_P, K_I_M, K_I_S, K_I_P, K_N_M, K_N_P, k_P, k_M, k_S, m_M, m_S, m_P, g_P, g_M, K_G_S, gamma, beta, m_SM, N_wc, H, I_0, kw, alpha_G, P_ref, tau_D, k_D.
+Fields: mu_M, mu_S, mu_P, K_I_M, K_I_S, K_I_P, K_N_M, K_N_P, k_P, k_M, k_S, m_M, m_S, m_P, g_P, g_M, K_G_S, gamma, beta, m_SM, N_wc, H, I_0, kw, P_ref, tau_D, k_D.
 
 ### `Parameters.__post_init__(self)`
 

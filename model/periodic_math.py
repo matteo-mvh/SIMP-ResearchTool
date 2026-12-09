@@ -33,8 +33,8 @@ def absence_certificate(p, intervals=1024):
     Floating bounds are padded; near-degenerate cases return inconclusive.
     """
     if p.tau_D: return None
-    if min(p.k_S,p.m_S,p.m_M,phyto_loss(0,p))<=0:return None
-    loss=phyto_loss(0,p)
+    if min(p.k_S,p.m_S,p.m_M,p.m_P)<=0:return None
+    loss=p.m_P
     margin=1e-10
     if phyto_capacity(0.,p,np.exp)-loss < -margin:
         return 'Maximum possible phytoplankton growth is below its loss rate'

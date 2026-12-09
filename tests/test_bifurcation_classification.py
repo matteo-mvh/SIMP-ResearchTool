@@ -976,6 +976,7 @@ class SIMPBifurcationTests(unittest.TestCase):
 
         base = Parameters(
             H=H,
+            g_P=0., m_P=.45,
             N_wc=M+H*(P+N),
             k_P=.13355321071117252,
             k_M=.00030418793060679576,
@@ -1006,7 +1007,7 @@ class SIMPBifurcationTests(unittest.TestCase):
             )
 
             mu_P = (
-                (p.m_P+p.g_P)
+                (p.m_P+p.g_P*P/p.P_ref)
                 / (
                     IP/(p.K_I_P+IP)
                     * nitrogen/(p.K_N_P+nitrogen)

@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -12,7 +13,8 @@ from scripts.sensitivity_runner import lhs_file
 
 
 class ThesisRangesTests(unittest.TestCase):
-    def test_default_configuration_is_valid(self):
+    @patch("model.user_defaults.load_settings", return_value={"values": {}, "ranges": {}})
+    def test_default_configuration_is_valid(self, _settings):
         base, ranges, _ = parse_job({'workers': 1})
         self.assertEqual(base, Parameters())
         self.assertEqual(ranges, default_ranges())
@@ -20,7 +22,7 @@ class ThesisRangesTests(unittest.TestCase):
         self.assertEqual(ranges['mu_M'], [0.17, 0.55])
         self.assertEqual(ranges['K_I_P'], [30, 120])
         self.assertEqual(suggested_range('H'), (0.5, 10.0))
-        for fixed in ('H', 'I_0', 'alpha_G', 'P_ref'):
+        for fixed in ('H', 'I_0', 'P_ref'):
             self.assertNotIn(fixed, ranges)
 
     def test_joint_sampling_is_valid_balanced_and_reproducible(self):
@@ -41,7 +43,7 @@ class ThesisRangesTests(unittest.TestCase):
             from dataclasses import asdict
             for row in a:
                 Parameters(**{**asdict(Parameters()), **dict(zip(keys, row))})
-            del a, b
+            del row, a, b
 
     def test_invalid_single_switch_range_is_rejected(self):
         with self.assertRaises(ValueError):

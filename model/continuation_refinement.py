@@ -5,6 +5,15 @@ from model import reduced_continuation_2d as native
 from model.continuation_regions import analyze_regions, JOIN_TOL, SAMPLE_MARGIN
 
 
+# One pixel of area on a 1000 x 1000 parameter map, slightly finer than
+# the largest axes in the standard 270 dpi continuation figures.
+MAP_PIXEL_AREA = 1.0 / 1000**2
+
+
+def unresolved_area(dataset):
+    return sum(r['polygon'].area for r in dataset['regions'] if r['label'] == '?')
+
+
 def fingerprint(roots):
     return tuple(sorted((r['community'],r['stability']) for r in roots))
 
@@ -137,13 +146,17 @@ def refine_regions(dataset,base,axes,samples,max_steps,checkpoint=lambda _:None,
         return changed
     classify();stalled=0;stop_reason='round_limit' if max_rounds else 'refinement_disabled'
     for iteration in range(1,max_rounds+1):
-        before=sum(r['polygon'].area for r in dataset['regions'] if r['label']=='?')
-        if before<=1e-9:break
+        before=unresolved_area(dataset)
+        if before <= MAP_PIXEL_AREA:
+            stop_reason = 'below_map_resolution'
+            break
         searches=0;added=0;insertions=0;checked_before=len(cache)
         if audit_conflicts():
             classify()
-            if not any(r['label']=='?' for r in dataset['regions']):
-                history.append(dict(round=iteration,local_searches=0,endpoint_retries=0,new_curves=0,new_checks=len(cache)-checked_before,unresolved_area_before=before,unresolved_area_after=0.))
+            audited_area = unresolved_area(dataset)
+            if audited_area <= MAP_PIXEL_AREA:
+                stop_reason = 'below_map_resolution'
+                history.append(dict(round=iteration,local_searches=0,endpoint_retries=0,new_curves=0,new_checks=len(cache)-checked_before,unresolved_area_before=before,unresolved_area_after=audited_area))
                 if on_round is not None:on_round(dataset,list(history))
                 break
         for start,end,axis in conflict_segments(dataset['regions']):
@@ -206,10 +219,13 @@ def refine_regions(dataset,base,axes,samples,max_steps,checkpoint=lambda _:None,
                 if uv not in old and region['polygon'].contains(Point(*uv)) and region['polygon'].boundary.distance(Point(*uv))>SAMPLE_MARGIN:
                     region['samples'].append(dict(u=uv[0],v=uv[1]))
         classify()
-        after=sum(r['polygon'].area for r in dataset['regions'] if r['label']=='?')
+        after=unresolved_area(dataset)
         history.append(dict(round=iteration,local_searches=searches,endpoint_retries=retries,new_curves=added,new_curve_points=insertions,
                             new_checks=len(cache)-checked_before,unresolved_area_before=before,unresolved_area_after=after))
         if on_round is not None:on_round(dataset,list(history))
+        if after <= MAP_PIXEL_AREA:
+            stop_reason = 'below_map_resolution'
+            break
         stalled=stalled+1 if not added and not insertions and after>=before-1e-8 else 0
         if not searches and not retries:
             stop_reason='no_new_candidates';break
@@ -218,7 +234,7 @@ def refine_regions(dataset,base,axes,samples,max_steps,checkpoint=lambda _:None,
     dataset['refinement']=dict(rounds=history,equilibrium_checks=len(cache),
         stop_reason='resolved' if not any(r['label']=='?' for r in dataset['regions']) else stop_reason,
         unresolved_regions=sum(r['label']=='?' for r in dataset['regions']),
-        unresolved_area=sum(r['polygon'].area for r in dataset['regions'] if r['label']=='?'),
+        unresolved_area=unresolved_area(dataset), map_pixel_area=MAP_PIXEL_AREA,
         geometry_actions=len(dataset.get('geometry_diagnostics',[])))
     dataset['scan']=[r for roots in cache.values() for r in roots]
     return dataset

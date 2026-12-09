@@ -6,8 +6,7 @@ from the shared SIMP model.
 
 Factorial plots:
     Rows    = macroalgal mesograzer response
-    Columns = phytoplankton grazing alpha_G
-
+    
 Mechanism ablations are displayed separately.
 """
 
@@ -214,7 +213,7 @@ MESO_COLORS = {
 SHAPE_PARAMETERS = {
     'gamma',
     'beta',
-    'alpha_G',
+
 }
 
 def meso_pair(p):
@@ -244,10 +243,7 @@ def variant_label(k, variants):
     pair = meso_pair(p)
     meso = MESO.get(pair, str(pair))
 
-    label = (
-        f'{meso}, '
-        rf'$\alpha_G={p.alpha_G:g}$'
-    )
+    label = meso
 
     if k == 0:
         label += ' (baseline)'
@@ -295,28 +291,9 @@ def factorial_layout(variants):
         if pair in present_pairs
     ]
 
-    alphas = sorted({
-        float(variants[k][1].alpha_G)
-        for k in regular
-    })
-
-    lookup = {
-        (
-            meso_pair(variants[k][1]),
-            float(variants[k][1].alpha_G),
-        ): k
-        for k in regular
-    }
-
-    matrix = [
-        [
-            lookup.get((pair, alpha))
-            for alpha in alphas
-        ]
-        for pair in pairs
-    ]
-
-    return matrix, pairs, alphas, ablations
+    lookup = {meso_pair(variants[k][1]): k for k in regular}
+    matrix = [[lookup[pair]] for pair in pairs]
+    return matrix, pairs, ablations
 
 def panel_groups(variants):
     """Return equation and optional ablation panel layouts.
@@ -324,7 +301,7 @@ def panel_groups(variants):
     Ablations are never inserted into the factorial equation matrix.
     """
 
-    matrix, pairs, alphas, ablations = factorial_layout(variants)
+    matrix, pairs, ablations = factorial_layout(variants)
 
     groups = [
         dict(
@@ -335,10 +312,7 @@ def panel_groups(variants):
                 + rf'  $(\gamma={pair[0]},\ \beta={pair[1]})$'
                 for pair in pairs
             ],
-            columns=[
-                rf'$\alpha_G={alpha:g}$'
-                for alpha in alphas
-            ],
+            columns=['Quadratic phytoplankton grazing'],
             factorial=True,
         )
     ]
@@ -455,8 +429,7 @@ def baseline_description(variants):
     return (
         f"Baseline: {MESO.get(pair, str(pair))}, "
         rf"$\gamma={pair[0]}$, "
-        rf"$\beta={pair[1]}$, "
-        rf"$\alpha_G={p.alpha_G:g}$"
+        rf"$\beta={pair[1]}$"
     )
 
 # ==============================================================
@@ -468,7 +441,7 @@ def plot_branches(folder, variants, depths, v, rows, states):
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    matrix, pairs, alphas, ablations = factorial_layout(variants)
+    matrix, pairs, ablations = factorial_layout(variants)
 
     # Sort the overlay legend and hysteresis strip by equation type.
     order = [
@@ -482,19 +455,12 @@ def plot_branches(folder, variants, depths, v, rows, states):
 
     markers = ['o', 's', '^', 'D', 'v', 'P', 'X', '<', '>']
 
-    alpha_markers = {
-        alpha: markers[i % len(markers)]
-        for i, alpha in enumerate(alphas)
-    }
-
     def marker_for(k):
 
         if k in ablations:
             return markers[ablations.index(k) % len(markers)]
 
-        return alpha_markers[
-            float(variants[k][1].alpha_G)
-        ]
+        return markers[MESO_ORDER.index(meso_pair(variants[k][1]))]
 
     for d, h in enumerate(depths):
 

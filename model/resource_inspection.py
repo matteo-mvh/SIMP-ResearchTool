@@ -48,7 +48,7 @@ def nutrient_diagnostics(y, p):
     rows = []
     for species, mu, kn, loss in (
         ('M', float(p.mu_M), float(p.K_N_M), float(p.m_M)),
-        ('P', float(p.mu_P), float(p.K_N_P), float(p.m_P + grazing_P(0.0, p))),
+        ('P', float(p.mu_P), float(p.K_N_P), float(p.m_P)),
     ):
         threshold, status = break_even(mu, loss, kn)
         rows.append(NutrientRequirement(

@@ -13,7 +13,7 @@ class DetritusTests(unittest.TestCase):
     def test_instant_recycling_archived_cycle_and_equilibria(self):
         # Archived 1D nitrogen scan, pre-change three-state RHS. Frozen samples
         # at half and one period prevent a shared regression in both code paths.
-        p=Parameters(N_wc=70.767707888,tau_D=0.)
+        p=Parameters(N_wc=70.767707888,tau_D=0.,g_P=0.,m_P=.45)
         state=np.exp([3.904698865827917,4.419605090050801,1.5476656355432141])
         period=457.2363557822668
         sol=solve_ivp(rhs,(0,period),state,args=(p,),t_eval=[period/2,period],
@@ -31,48 +31,46 @@ class DetritusTests(unittest.TestCase):
     def test_budget_nonshading_and_jacobian(self):
         y=np.array([21.,45.,1.5,2.])
         for gamma,beta in [(0,1),(1,1),(1,2)]:
-            for alpha in (0.,.5,1.):
-                p=Parameters(tau_D=7,N_wc=120,gamma=gamma,beta=beta,alpha_G=alpha)
-                M,S,P,D=y
-                source=(p.m_M+grazing(S,p))*M/p.H+phyto_loss(P,p)*P
-                self.assertAlmostEqual(rhs(0,y,p)[3],source-D/p.tau_D)
-                old=replace(p,tau_D=0.)
-                ref=resources([M,S,P],old)
-                light,N=resources(y,p)
-                np.testing.assert_allclose(light,ref[0])
-                self.assertAlmostEqual(N,ref[1]-D)
-                self.assertEqual(jacobian(y,p)[1,3],0.)
-                self.assertAlmostEqual(M+p.H*(P+D+N),p.N_wc)
-                h=1e-5
-                numeric=np.column_stack([(rhs(0,y+h*v,p)-rhs(0,y-h*v,p))/(2*h) for v in np.eye(4)])
-                np.testing.assert_allclose(numeric,jacobian(y,p),atol=2e-9,rtol=1e-6)
+            p=Parameters(tau_D=7,N_wc=120,gamma=gamma,beta=beta)
+            M,S,P,D=y
+            source=(p.m_M+grazing(S,p))*M/p.H+phyto_loss(P,p)*P
+            self.assertAlmostEqual(rhs(0,y,p)[3],source-D/p.tau_D)
+            old=replace(p,tau_D=0.)
+            ref=resources([M,S,P],old)
+            light,N=resources(y,p)
+            np.testing.assert_allclose(light,ref[0])
+            self.assertAlmostEqual(N,ref[1]-D)
+            self.assertEqual(jacobian(y,p)[1,3],0.)
+            self.assertAlmostEqual(M+p.H*(P+D+N),p.N_wc)
+            h=1e-5
+            numeric=np.column_stack([(rhs(0,y+h*v,p)-rhs(0,y-h*v,p))/(2*h) for v in np.eye(4)])
+            np.testing.assert_allclose(numeric,jacobian(y,p),atol=2e-9,rtol=1e-6)
 
     def test_scalar_reconstruction_and_full_equations(self):
-        for alpha in (0.,.5,1.):
-            for k_M in (.002,.02):
-                p=Parameters(N_wc=200,tau_D=5,alpha_G=alpha,k_M=k_M)
-                roots=solve_equilibria(p)
-                M0=next(e.biomass[0] for e in roots if e.community=='M')
-                P0=_phyto_only(p)
-                trial=np.linspace(0,P0,29)
-                split=p.k_M*M0/2>1.
-                for branch in range(3 if split else 1):
-                    vector=reconstruct_msp(trial,P0,M0,p,branch,split)
-                    scalar=np.array([reconstruct_msp(x,P0,M0,p,branch,split) for x in trial]).T
-                    np.testing.assert_allclose(vector,scalar,atol=1e-9,rtol=1e-10)
-                for e in roots:
-                    M,S,P,D=e.biomass
-                    self.assertAlmostEqual(D,p.tau_D*detritus_source(M,S,P,p))
-                    np.testing.assert_allclose(rhs(0,e.biomass,p),0,atol=2e-8)
-                    self.assertEqual(len(e.stability.eigenvalues),4)
-        p=Parameters(N_wc=100,tau_D=1,alpha_G=1.)
+        for k_M in (.002,.02):
+            p=Parameters(N_wc=200,tau_D=5,k_M=k_M)
+            roots=solve_equilibria(p)
+            M0=next(e.biomass[0] for e in roots if e.community=='M')
+            P0=_phyto_only(p)
+            trial=np.linspace(0,P0,29)
+            split=p.k_M*M0/2>1.
+            for branch in range(3 if split else 1):
+                vector=reconstruct_msp(trial,P0,M0,p,branch,split)
+                scalar=np.array([reconstruct_msp(x,P0,M0,p,branch,split) for x in trial]).T
+                np.testing.assert_allclose(vector,scalar,atol=1e-9,rtol=1e-10)
+            for e in roots:
+                M,S,P,D=e.biomass
+                self.assertAlmostEqual(D,p.tau_D*detritus_source(M,S,P,p))
+                np.testing.assert_allclose(rhs(0,e.biomass,p),0,atol=2e-8)
+                self.assertEqual(len(e.stability.eigenvalues),4)
+        p=Parameters(N_wc=100,tau_D=1)
         self.assertIn('MSP',{e.community for e in solve_equilibria(p)})
 
     def test_nonshading_p_only_benchmark_and_diagnostics(self):
         from model.resource_inspection import light_diagnostics
         from scripts.continuation_fluxes import evaluate_fluxes
         from model.shared_eqn import per_capita
-        p=Parameters(N_wc=500.5,H=4.,tau_D=10.,alpha_G=1.)
+        p=Parameters(N_wc=500.5,H=4.,tau_D=10.)
         e=next(e for e in solve_equilibria(p) if e.community=='P')
         M,S,P,D=e.biomass
         np.testing.assert_allclose([P,D,e.nitrogen],[9.1456231929258,71.4867504660487,44.4926263410255],rtol=1e-9)
@@ -87,7 +85,7 @@ class DetritusTests(unittest.TestCase):
         np.testing.assert_allclose(flux['atten_detritus'],0.)
 
     def test_small_positive_tau_converges_to_baseline(self):
-        p=Parameters(N_wc=100.,alpha_G=1.)
+        p=Parameters(N_wc=100.)
         old=next(e for e in solve_equilibria(p) if e.community=='MSP')
         new=next(e for e in solve_equilibria(replace(p,tau_D=1e-5)) if e.community=='MSP')
         np.testing.assert_allclose(new.biomass[:3],old.biomass,atol=2e-3,rtol=3e-4)
@@ -107,7 +105,7 @@ class DetritusTests(unittest.TestCase):
         # The old 454.193-day benchmark included shading by D. Use a
         # small positive turnover with the new optical equations and verify
         # the existence, approximate period and transverse stability instead.
-        p=Parameters(tau_D=.01,N_wc=80.)
+        p=Parameters(tau_D=.01,N_wc=80.,g_P=0.,m_P=.45)
         cycles=find_cycles(p,solve_equilibria(p))
         self.assertEqual(len(cycles),1)
         self.assertAlmostEqual(cycles[0]['period'],455.5,delta=5.)

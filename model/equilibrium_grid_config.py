@@ -2,7 +2,7 @@
 from dataclasses import asdict, replace
 from itertools import product
 import math
-from model.shared_eqn import Parameters, phyto_loss
+from model.shared_eqn import Parameters
 from model.continuation_config import Axis, job_schema as continuation_schema
 from model.parameter_metadata import parameter_schema, CONTINUATION_PARAMETERS
 
@@ -51,7 +51,7 @@ def parse_grid(values):
     base=Parameters(**model)
     for xy in product(*[(a.low,a.high) for a in axes]):
         trial=replace(base,**dict(zip([a.name for a in axes],xy)))
-        if min(trial.k_S,trial.m_S,trial.m_M,phyto_loss(0,trial))<=0:
+        if min(trial.k_S,trial.m_S,trial.m_M,trial.m_P)<=0:
             raise ValueError('Grid includes a degenerate reduced-solver endpoint; choose positive losses and k_S')
     if str(v['workers']) not in schema['workers']['options'] or v['accuracy'] not in schema['accuracy']['options']:
         raise ValueError('Invalid workers or accuracy')

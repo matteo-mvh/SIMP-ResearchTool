@@ -20,7 +20,6 @@ def reference_range(key):
     from model.sensitivity_config import THESIS_RANGES
     if key in THESIS_RANGES:
         return tuple(THESIS_RANGES[key])
-    if key == 'alpha_G': return (0, 1)
     if key == 'P_ref': return (2, 10)
     value = reference_values()[key]
     return (value, value)
@@ -32,7 +31,6 @@ def number(key, value):
     except (ValueError, TypeError): raise ValueError(f'{key}: expected a number') from None
     if not math.isfinite(n) or n < 0: raise ValueError(f'{key}: use a finite nonnegative number')
     if key in POSITIVE and n <= 0: raise ValueError(f'{key}: must be positive')
-    if key == 'alpha_G' and n > 1: raise ValueError('alpha_G: use 0–1')
     if key in DISCRETE:
         if n not in DISCRETE[key]: raise ValueError(f'{key}: use {DISCRETE[key]}')
         return int(n)
@@ -46,6 +44,8 @@ def validate_settings(data):
     values, ranges = data.get('values', {}), data.get('ranges', {})
     if not isinstance(values, dict) or not isinstance(ranges, dict):
         raise ValueError('Parameter values and ranges must be dictionaries')
+    values = {k: v for k, v in values.items() if k != "alpha_G"}
+    ranges = {k: v for k, v in ranges.items() if k != "alpha_G"}
     unknown = (set(values) | set(ranges)) - refs.keys()
     if unknown: raise ValueError(f'Unknown parameters: {sorted(unknown)}')
     values = {k: number(k, v) for k, v in values.items()}

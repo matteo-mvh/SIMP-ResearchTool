@@ -6,9 +6,8 @@ from model.sensitivity_config import job_schema as sensitivity_schema, parse_job
 
 IDS=('seagrass_environment','seagrass_interactions','seagrass_grazing')
 ENV=('N_wc','kw','H','I_0','tau_D')
-INTER=('g_M','m_SM','k_M','k_P','g_P','k_S','K_G_S','alpha_G','k_D')
-FORMULATIONS={f'{p} P / {m} M':dict(alpha_G=a,gamma=g,beta=b)
-              for p,a in [('Linear',0),('Quadratic',1)]
+INTER=('g_M','m_SM','k_M','k_P','g_P','k_S','K_G_S','k_D')
+FORMULATIONS={f'Quadratic P / {m} M':dict(gamma=g,beta=b)
               for m,g,b in [('Linear',0,1),('Saturating',1,1),('Sigmoidal',1,2)]}
 BOUNDS={'I_0':(50.,650.),'tau_D':(0.,30.),'k_D':(0.,.03)}
 DIRECTION={'N_wc':-1,'kw':-1,'H':-1,'I_0':1}
@@ -58,13 +57,12 @@ def relative_range(key,baseline,percent):
     if not baseline:raise ValueError(f'{key}: a zero baseline cannot have relative variation; set a positive baseline or 0%')
     lo,hi=max(0.0,baseline*(1-percent/100)),baseline*(1+percent/100)
     if not math.isfinite(hi) or lo>=hi:raise ValueError(f'{key}: variation must produce finite, distinct bounds')
-    if key=='alpha_G' and hi>1:raise ValueError('alpha_G: choose a baseline and percentage with upper bound <= 1')
     if key in ('k_S','m_S','m_M','K_I_M','K_I_S','K_I_P','K_N_M','K_N_P','K_G_S','P_ref') and lo<=0:raise ValueError(f'{key}: lower bound must be positive')
     return [lo,hi]
 
 
 def default_background_percent(key,baseline,kind):
-    if key in (*FIXED_BACKGROUND,'alpha_G') or float(baseline)<=0:return 0.0
+    if key in FIXED_BACKGROUND or float(baseline)<=0:return 0.0
     return BACKGROUND_PERCENT
 
 
@@ -145,10 +143,12 @@ def parse(kind,values):
     forbidden=sorted(set(r)&set(ENV))
     if forbidden:raise ValueError('Environmental variables cannot be background sampled: '+', '.join(forbidden)+'. Use fixed values, threshold sweeps or comparisons instead.')
     forms=json.loads(v['formulations']) if kind=='seagrass_grazing' else ['Current formulation']
+    if kind=='seagrass_grazing' and isinstance(forms,list) and all(isinstance(f,str) for f in forms):
+        forms=list(dict.fromkeys(f.replace('Linear P / ', 'Quadratic P / ') for f in forms))
     if not isinstance(forms,list) or not forms or len(forms)!=len(set(forms)) or (kind=='seagrass_grazing' and any(f not in FORMULATIONS for f in forms)):raise ValueError('Select valid grazing formulations')
     # Build one matched LHS for all selected runs. Focal/conditioning values
     # override that column only in the particular experiment where controlled.
-    if kind=='seagrass_grazing':r={k:a for k,a in r.items() if k not in ('gamma','beta','alpha_G')}
+    if kind=='seagrass_grazing':r={k:a for k,a in r.items() if k not in ('gamma','beta')}
     validation={**v,'ranges':json.dumps(r)}
     p,r,validated=parse_sensitivity(validation)
     v.update(n_layers=validated['n_layers'],K_z=validated['K_z'])

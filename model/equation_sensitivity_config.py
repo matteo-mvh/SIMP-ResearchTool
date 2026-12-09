@@ -2,11 +2,11 @@
 from dataclasses import asdict, replace
 import math
 import os
-from model.shared_eqn import Parameters, phyto_loss
+from model.shared_eqn import Parameters
 from model.parameter_metadata import parameter_schema
 
 MESO = {(0,1): 'M linear', (1,1): 'M saturating', (1,2): 'M sigmoidal'}
-AXES = tuple(k for k in asdict(Parameters()) if k not in ('gamma','beta','alpha_G','P_ref'))
+AXES = tuple(k for k in asdict(Parameters()) if k not in ('gamma','beta','P_ref'))
 
 
 def job_schema():
@@ -17,8 +17,6 @@ def job_schema():
         return dict(type='integer' if integer else 'float', default=default, min=low,
                     description=desc, **({'max':high} if high is not None else {}))
     schema.update({
-        'comparison': choice('One at a time', ['One at a time','Mesograzers only','Phytoplankton only','Full factorial'], 'Change equation shapes independently or in combination'),
-        'alpha_values': dict(type='string',default='0, 0.5, 1',description='Comma-separated phytoplankton quadratic fractions; baseline always included'),
         'include_ablations': dict(type='boolean',default=False,description='Also compare removal of individual grazing, shading and interference mechanisms; baseline only'),
         'x_parameter': choice('N_wc',AXES,'Horizontal control parameter'),
         'x_min': number(0.,0.,desc='Horizontal minimum'),
@@ -37,7 +35,7 @@ def job_schema():
         'S_difference_tol': number(1e-3,1e-12,desc='Minimum distinct stable eelgrass biomass difference (mmol N/m²)'),
     })
     for k in schema:
-        if k not in asdict(Parameters()): schema[k].update(section='run',category='Equation comparison' if k in ('comparison','alpha_values','include_ablations') else 'Scan settings')
+        if k not in asdict(Parameters()): schema[k].update(section='run',category='Equation comparison' if k in ('include_ablations',) else 'Scan settings')
     from model.user_defaults import apply_schema
     return apply_schema(schema)
 
@@ -49,26 +47,16 @@ def boolean(v):
     raise ValueError('Expected boolean')
 
 
-def make_variants(base, mode, alphas, ablations=False):
+def make_variants(base, ablations=False):
     """No ecology duplicated: variants are parameter replacements only."""
-    m0=(base.gamma,base.beta); a0=base.alpha_G
     variants=[]; seen=set()
     def add(label, **overrides):
         p=replace(base,**overrides); key=tuple(asdict(p).values())
         if key not in seen:
             seen.add(key); variants.append((label,p))
     add('Baseline')
-    def add_pair(pair,a):
-        add(f'{MESO[pair]}, alpha={a:g}',gamma=pair[0],beta=pair[1],alpha_G=a)
-    if mode in ('One at a time','Mesograzers only'):
-        for pair in MESO: add_pair(pair,a0)
-    if mode in ('One at a time','Phytoplankton only'):
-        for a in alphas: add_pair(m0,a)
-    if mode=='Full factorial':
-        for pair in MESO:
-            for a in sorted(set(alphas)|{a0}):add_pair(pair,a)
-    if mode not in ('One at a time','Mesograzers only','Phytoplankton only','Full factorial'):
-        raise ValueError('Unknown comparison mode')
+    for pair, label in MESO.items():
+        add(label, gamma=pair[0], beta=pair[1])
     if ablations:
         for k,label in [('g_M','No mesograzer grazing'),('g_P','No P grazing'),('m_SM','No macroalgal interference'),('k_M','No macroalgal shading'),('k_P','No phytoplankton shading')]:
             add(label,**{k:0.})
@@ -76,7 +64,7 @@ def make_variants(base, mode, alphas, ablations=False):
 
 
 def parse_job(values):
-    schema=job_schema(); v={k:s['default'] for k,s in schema.items()};v.update(values)
+    schema=job_schema(); v={k:s['default'] for k,s in schema.items()};v.update({k:q for k,q in values.items() if k in schema})
     for k,s in schema.items():
         t=s['type']; q=v[k]
         if t=='boolean':v[k]=boolean(q)
@@ -87,9 +75,7 @@ def parse_job(values):
             v[k]=int(n) if t=='integer' else n
         elif t=='choice' and q not in s['options']:raise ValueError(f'{k}: invalid choice')
     base=Parameters.from_mapping(v,allow_extra=True)
-    alphas=sorted(set(float(a.strip()) for a in str(v['alpha_values']).split(',') if a.strip()))
-    if not alphas or len(alphas)>12 or any(not math.isfinite(a) or not 0<=a<=1 for a in alphas):raise ValueError('Provide 1–12 alpha values in [0,1]')
-    variants=make_variants(base,v['comparison'],alphas,v['include_ablations'])
+    variants=make_variants(base,v['include_ablations'])
     x,y=v['x_parameter'],v['y_parameter']
     if v['map_enabled'] and x==y:raise ValueError('Choose different x and y axes')
     # Exclude axis/ablation collisions: otherwise the scan silently overrides the ablation.
@@ -100,7 +86,7 @@ def parse_job(values):
     if x=='H':depths=[base.H]
     if not 1<=len(depths)<=8 or len(set(depths))!=len(depths) or any(not math.isfinite(h) or h<=0 for h in depths):raise ValueError('Choose 1–8 distinct positive depths')
     def check(p):
-        if min(p.k_S,p.m_S,p.m_M,phyto_loss(0,p))<=0:raise ValueError('Scan reaches a degenerate shared equilibrium reduction; require positive k_S, m_S, m_M and P loss at zero')
+        if min(p.k_S,p.m_S,p.m_M,p.m_P)<=0:raise ValueError('Scan reaches a degenerate shared equilibrium reduction; require positive k_S, m_S, m_M and P loss at zero')
     if not v['x_min']<v['x_max'] or (v['map_enabled'] and not v['y_min']<v['y_max']):raise ValueError('Axis minimum must be below maximum')
     for _,p in variants:
         for h in depths:

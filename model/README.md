@@ -19,11 +19,11 @@ Five scalar residuals reconstruct all eight classes: 0, M, S, P, MS, MP, SP, MSP
 
 The full analytical Jacobian retains invasion eigenvalues for absent species. Classification is `stable`, `unstable`, or `nonhyperbolic` using `eigenvalue_tol` (default 1e-8 per day). `near_zero` also flags eigenvalues close to the imaginary axis when another eigenvalue already proves instability. `classify_stability` assumes an equilibrium; `solve_equilibria` checks stationarity first.
 
-Grazing choices `(gamma, beta)` are `(0,1)` linear, `(1,1)` saturating, and `(1,2)` sigmoidal. Other combinations raise `ValueError`.
+Phytoplankton grazing removes `g_P * P**2 / P_ref` per day. Macroalgal grazing choices `(gamma, beta)` are `(0,1)` linear, `(1,1)` saturating, and `(1,2)` sigmoidal. Other combinations raise `ValueError`.
 
 Root search uses nested grids, Brent brackets and local minimization of absolute residuals to find tangencies. Increase `grid_points` and `refinement_levels` to check resolution. Finite scans cannot guarantee completeness, especially near folds; check selected configurations by multistart or continuation. Numerical tolerances are implementation choices, not values prescribed by the appendix. Roots within `biomass_tol` of a class boundary are excluded from that positive class.
 
-The reduced solver requires positive `k_S`, `m_S`, `m_M`, and `m_P+g_P`. Zero values can invalidate eliminations or create non-isolated equilibria and raise an explicit error. The ODE supports nonnegative coefficients, including zero interaction strengths.
+The reduced solver requires positive `k_S`, `m_S`, `m_M`, and `m_P`. Zero values can invalidate eliminations or create non-isolated equilibria and raise an explicit error. The ODE supports nonnegative coefficients, including zero interaction strengths.
 
 ## Time series using the same equations
 

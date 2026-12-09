@@ -77,7 +77,7 @@ class SeagrassForm(SensitivityForm):
             label(tasks,'Include / exclude grazing formulations',10,True).pack(anchor='w',padx=px(10),pady=px(8))
             for name in FORMULATIONS:
                 var=tk.BooleanVar(value=True);self.forms[name]=var;ttk.Checkbutton(tasks,text=name,variable=var).pack(anchor='w',padx=px(10),pady=2)
-            label(tasks,'Formulation switches override sampled alpha_G, gamma and beta. Grazing rates match at their reference biomass.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
+            label(tasks,'Formulation switches override sampled gamma and beta. Grazing rates match at their reference biomass.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10))
         self.estimate=tk.StringVar(value='');estimate_label=label(tasks,'',9,muted=True,wraplength=px(300),justify='left');estimate_label.configure(textvariable=self.estimate);estimate_label.pack(anchor='w',padx=px(10),pady=px(10))
         button(tasks,'Check run size',self.check_size).pack(anchor='w',padx=px(10),pady=px(5))
         label(tasks,'Figures: one three-panel map per comparison value, a combined bistability map, and grazing curves at maximum m_SM. Event guided uses sparse pilots and validated events; Full scan checks every grid point. Equilibria only.' if interaction else 'All figures pair invasion and persistence. Thresholds show conditional median and 10–90% range; unresolved and censored cases are exported separately. Event guided reconstructs unsolved plot points from sparse threshold profiles; narrow or disconnected branches may be missed. Full scan is available for comparison. Equilibria only, no periodic attractor or restoration-basin search.',9,muted=True,wraplength=px(300),justify='left').pack(anchor='w',padx=px(10),pady=px(8))
@@ -89,7 +89,7 @@ class SeagrassForm(SensitivityForm):
             self.load_context(data.get('context_values',spec.parameters['context_values']['default']))
             for k,(enabled,fixed,low,high,_,_) in self.rows.items():
                 if k in data:fixed.set(data[k])
-                eligible=k not in FIXED_BACKGROUND and not (self.spec.id=='seagrass_grazing' and k=='alpha_G')
+                eligible=k not in FIXED_BACKGROUND
                 enabled.set(k in rr and eligible);low.set('0')
                 if enabled.get():
                     lo,hi=map(float,rr[k]);mid=(lo+hi)/2
@@ -116,7 +116,7 @@ class SeagrassForm(SensitivityForm):
         from app.grazing_choice import grazing_choice
         enabled,base,pct,_,frame,toggle=self.rows[key]
         for w in frame.winfo_children():w.destroy()
-        fixed=key in FIXED_BACKGROUND or (self.spec.id=='seagrass_grazing' and key=='alpha_G')
+        fixed=key in FIXED_BACKGROUND
         if fixed:enabled.set(False);pct.set('0')
         frame.columnconfigure(0,weight=1);frame.columnconfigure(1,weight=1)
         label(frame,'Baseline',8,muted=True).grid(row=0,column=0,sticky='w')

@@ -32,7 +32,7 @@ def _bracket(f, lo, hi):
 def _phyto_only(p):
     """Upper feasible phytoplankton biomass for every P-resident equilibrium."""
     top = p.N_wc/p.H
-    linear = 1+p.tau_D*phyto_loss(0.,p)
+    linear = 1+p.tau_D*p.m_P
     quadratic = p.tau_D*grazing_P_derivative(p)
     limit = 2*top/(linear+np.sqrt(linear**2+4*quadratic*top))
     def growth(P):

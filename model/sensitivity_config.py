@@ -3,7 +3,7 @@ import json
 import math
 import os
 from dataclasses import asdict
-from model.shared_eqn import Parameters, phyto_loss
+from model.shared_eqn import Parameters
 from model.parameter_metadata import parameter_schema
 
 
@@ -53,8 +53,6 @@ def suggested_range(key):
     if override is not None: return override
     if key in THESIS_RANGES:
         return THESIS_RANGES[key]
-    if key == 'alpha_G':
-        return (0, 1)  # mathematical domain, not a thesis uncertainty range
     if key == 'P_ref':
         return (2, 10)  # existing exploratory suggestion; not a thesis range
     value = getattr(Parameters(), key)
@@ -116,6 +114,7 @@ def parse_job(values):
     ranges = json.loads(v['ranges'])
     if not isinstance(ranges, dict):
         raise ValueError('Ranges must be a parameter mapping')
+    ranges.pop("alpha_G", None)
     from model.backend import LayerSettings
     layer = LayerSettings(float(v['n_layers']),float(v['K_z']))
     v.update(n_layers=layer.n_layers,K_z=layer.K_z)
@@ -141,10 +140,8 @@ def parse_job(values):
     # Use an admissible structural pair in the combined lower-bound check.
     lower = {**base, **{k: b[0] for k, b in ranges.items() if k != 'K_z'},
              'gamma': pairs[0][0], 'beta': pairs[0][1]}
-    worst_loss = Parameters(**{**lower,
-        'alpha_G': ranges.get('alpha_G', [p.alpha_G, p.alpha_G])[1]})
-    if min(lower['k_S'], lower['m_S'], lower['m_M'], phyto_loss(0, worst_loss)) <= 0:
-        raise ValueError('Reduced solver requires positive k_S, m_S, m_M and m_P + g_P*(1-alpha_G)')
+    if min(lower['k_S'], lower['m_S'], lower['m_M'], lower['m_P']) <= 0:
+        raise ValueError('Reduced solver requires positive k_S, m_S, m_M and m_P')
     if not 2 <= int(v['sample_count']) <= 10000000:
         raise ValueError('Choose 2–10,000,000 samples')
     if not 1 <= int(v['workers']) <= (os.cpu_count() or 1):

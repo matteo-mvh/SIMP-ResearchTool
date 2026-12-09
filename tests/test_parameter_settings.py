@@ -26,7 +26,7 @@ class ParameterSettingsTests(unittest.TestCase):
         self.assertNotEqual(Parameters().H, 6)
         self.assertNotIn('H', default_ranges())
     def test_invalid_is_not_saved(self):
-        for data in ({'values': {'H': 0}}, {'values': {'alpha_G': 2}}, {'values': {'gamma': 0, 'beta': 2}}, {'ranges': {'N_wc': [8, 2]}}, {'ranges': {'P_ref': [0, 1]}}, {'values': {'mu_M': float('nan')}}):
+        for data in ({'values': {'H': 0}}, {'values': {'gamma': 0, 'beta': 2}}, {'ranges': {'N_wc': [8, 2]}}, {'ranges': {'P_ref': [0, 1]}}, {'values': {'mu_M': float('nan')}}):
             with self.assertRaises(ValueError): u.save_settings(data)
         self.assertFalse(u.PATH.exists())
     def test_reset(self):

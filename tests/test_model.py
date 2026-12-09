@@ -50,7 +50,12 @@ class ModelTests(unittest.TestCase):
         found = {e.community: e for e in solve_equilibria(p)}
         I, _ = resources([0, 0, 0], p)
         nm = p.K_N_M*p.m_M/(p.mu_M*I[0]/(p.K_I_M+I[0])-p.m_M)
-        np_ = p.K_N_P*(p.m_P+p.g_P)/(p.mu_P*I[2]/(p.K_I_P+I[2])-p.m_P-p.g_P)
+        inventory = p.N_wc / p.H
+        capacity = p.mu_P * I[2] / (p.K_I_P + I[2])
+        slope = p.g_P / p.P_ref
+        # Substitute P = inventory - N in the monoculture growth balance.
+        loss = p.m_P + slope * inventory
+        np_ = max(np.roots([slope, capacity - loss + slope*p.K_N_P, -loss*p.K_N_P]))
         self.assertAlmostEqual(found['M'].biomass[0], p.N_wc-p.H*nm, places=7)
         self.assertAlmostEqual(found['P'].biomass[2], p.N_wc/p.H-np_, places=7)
         expected_s = (np.log(p.I_0*(p.mu_S-p.m_S)/(p.K_I_S*p.m_S))-p.H*p.kw)/p.k_S
@@ -98,7 +103,7 @@ class ModelTests(unittest.TestCase):
         # Solve resident per-capita equations directly, without analytical eliminations.
         rng = np.random.default_rng(42)
         seen = set()
-        for inventory, gamma, beta in ((200, 0, 1), (200, 1, 1), (200, 1, 2), (20, 1, 2)):
+        for inventory, gamma, beta in ((200, 0, 1), (200, 1, 1), (200, 1, 2), (20, 1, 2), (50, 1, 2)):
             p = Parameters(N_wc=inventory, g_M=.08, gamma=gamma, beta=beta)
             reduced = solve_equilibria(p)
             for label in ('M', 'S', 'P', 'MS', 'MP', 'SP', 'MSP'):

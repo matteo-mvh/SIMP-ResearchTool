@@ -3,7 +3,7 @@
 from dataclasses import asdict, dataclass, replace
 import math
 
-from model.shared_eqn import Parameters, phyto_loss
+from model.shared_eqn import Parameters
 from model.parameter_metadata import (CONTINUATION_PARAMETERS, parameter_schema,)
 from model.periodic_config import standard_periodic_options
 
@@ -209,7 +209,7 @@ def parse_job(values, dimensions):
     for axis in axes:
         for endpoint, value in ((e, v) for e in (axis.low, axis.high) for v in depths):
             trial = replace(p, **{axis.name: endpoint, panel: value})
-            if min(trial.k_S, trial.m_S, trial.m_M, phyto_loss(0, trial),) <= 0:
+            if min(trial.k_S, trial.m_S, trial.m_M, trial.m_P,) <= 0:
                 raise ValueError(
                     f'{axis.name}: this range includes a '
                     'degenerate reduced-solver endpoint; '
