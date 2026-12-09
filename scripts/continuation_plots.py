@@ -577,6 +577,13 @@ def depth_axes(count):
     return fig,axes
 
 
+def panel_label(data):
+    parameter = data.get('panel_parameter', 'H')
+    if parameter == 'H':
+        return f'H = {data["H"]:g} m'
+    return f'{parameter} = {data["panel_value"]:g}'
+
+
 def plot_seagrass(datasets, axis, folder, with_attractors=False):
     """Keep the original absent-seagrass community strip in both versions."""
     count = len(datasets)
@@ -596,8 +603,8 @@ def plot_seagrass(datasets, axis, folder, with_attractors=False):
         draw_branches(upper, data, 'S', True, periodic=with_attractors or axis.name!='N_wc')
         draw_branches(lower, data, 'S', True, True)
         if axis.name != 'N_wc':
-            upper.set_title(f'H = {data["H"]:g} m')
-        upper.set_ylabel((f'H = {data["H"]:g} m\n' if count>1 else '')+'Seagrass S [mmol N m$^{-2}$]')
+            upper.set_title(panel_label(data))
+        upper.set_ylabel((panel_label(data)+'\n' if count>1 or data.get('panel_parameter','H')!='H' else '')+'Seagrass S [mmol N m$^{-2}$]')
         upper.tick_params(axis='x', labelbottom=False)
         upper.set_ylim(bottom=0)
         lower.set_yticks([0,1,2,3], ['0','M','P','MP'])
@@ -649,7 +656,8 @@ def plot_1d(datasets, axis, folder):
             fig.legend(handles=handles,loc='outside lower center',ncol=3,frameon=False,fontsize=8)
             if is_sampled_analysis(data) and data.get('oscillations'):
                 fig.supxlabel('Shaded periodic ranges interpolate between compatible verified samples.',fontsize=8)
-            save(fig,folder,f'equilibrium_biomass_{axis.name}_H{data["H"]:g}')
+            tag = f'H{data["H"]:g}' if data.get('panel_parameter','H') == 'H' else f'{data["panel_parameter"]}{data["panel_value"]!r}'
+            save(fig,folder,f'equilibrium_biomass_{axis.name}_{tag}')
         plot_seagrass(datasets,axis,folder)
         if any(is_sampled_analysis(d) and d.get('periodic_analysis',{}).get('locations') for d in datasets):
             plot_seagrass(datasets,axis,folder,with_attractors=True)

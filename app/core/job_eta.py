@@ -330,8 +330,12 @@ def continuation_values(form):
         parameter = values[prefix+'_parameter']
         values[parameter] = (float(values[prefix+'_min']) + float(values[prefix+'_max']))/2
 
-    values['H'] = float(values['depths'].split(',')[0])
+    values[values.get('panel_parameter', 'H')] = float(values['depths'].split(',')[0])
     values = validate(form.spec, values)
+    if 'panel_parameter' in values:
+        from model.continuation_config import parse_job
+        parse_job(values, 1)
+        return values
     count = int(values['depth_count'])
     depths = [float(value.strip()) for value in values['depths'].split(',')]
     if len(depths) != count or any(not math.isfinite(d) or d <= 0 for d in depths):

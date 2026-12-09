@@ -1568,6 +1568,17 @@ def _run_depth(p, axes, options, dimensions, folder, report):
         return nullcontext(None)
 
     depth = p.H
+    panel = options.get('panel_parameter', 'H')
+    value = getattr(p, panel)
+    if panel != 'H':
+        folder = folder / f'{panel}_{value!r}'
+        folder.mkdir(parents=True, exist_ok=True)
+        local_options = dict(options, panel_parameter='H', depths=str(depth), depth_count='1')
+        local_options[panel] = value
+        write_json(folder/'config.json', dict(analysis_id='continuation_1d', parameters=local_options))
+        parent_report = report
+        def report(progress, message):
+            parent_report(progress, f'{panel}={value:g} · {message}')
     started = time.monotonic()
     local_progress = 0.
     current_start = ''
@@ -1942,6 +1953,8 @@ def _run_depth(p, axes, options, dimensions, folder, report):
     if dimensions == 2:
         stats.update(discovery_seconds=discovery_seconds, refinement_seconds=refinement_seconds,)
 
+    data['panel_parameter'] = panel
+    data['panel_value'] = value
     data['performance'] = stats
     write_json(folder/f'performance_H{depth:g}.json', stats,)
     report(1., f'H={depth:g} m Â· complete',)
@@ -2028,7 +2041,7 @@ def _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,):
                         i = next_index
                         next_index += 1
                         progress_queue = mpctx.Queue(maxsize=8)
-                        process = mpctx.Process(target=_child, args=(replace(base, H=depths[i]), axes,
+                        process = mpctx.Process(target=_child, args=(replace(base, **{options.get('panel_parameter', 'H'): depths[i]}), axes,
                             options, dimensions, ctx.folder, work, i, progress_queue, stop_event))
                         keys = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS',
                                 'BLIS_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'PYTHONFAULTHANDLER')
@@ -2074,7 +2087,7 @@ def _parallel_depths(base, depths, axes, options, dimensions, ctx, workers,):
                                 _record_depth_failure(ctx.folder, failures, depths[i], detail)
                             else:
                                 data = pickle.loads(result.read_bytes())
-                                if float(data['H']) != float(depths[i]):
+                                if float(data.get('panel_value', data['H'])) != float(depths[i]):
                                     raise ValueError('Worker result has unexpected depth')
                                 results[i] = data
                         except Exception:
@@ -2129,6 +2142,7 @@ def run(values, ctx, dimensions):
     started = time.monotonic()
     from app.core.worker_tuning import continuation_allocation
     budget = int(options.get('depth_workers', 1))
+    panel = options.get('panel_parameter', 'H')
     workers, per_depth = continuation_allocation(budget, len(depths))
     options['_seed_workers'] = per_depth
     options['_branch_workers'] = per_depth
@@ -2141,7 +2155,7 @@ def run(values, ctx, dimensions):
             def report(fraction, phase):
                 ctx.checkpoint(5+80*(index+fraction)/len(depths), phase)
             try:
-                datasets.append(_run_depth(replace(base, H=depth), axes, options,
+                datasets.append(_run_depth(replace(base, **{panel: depth}), axes, options,
                                            dimensions, ctx.folder, report))
             except StopRequested:
                 raise
@@ -2150,8 +2164,8 @@ def run(values, ctx, dimensions):
 
     # Persist the outcome before plotting or independent bifurcation classification.
     # A failed depth is never presented as a completed numerical result.
-    depth_status = dict(requested_depths=depths,
-                        completed_depths=[float(d['H']) for d in datasets],
+    depth_status = dict(panel_parameter=panel, requested_depths=depths,
+                        completed_depths=[float(d.get('panel_value', d['H'])) for d in datasets],
                         failed_depths=failures,
                         status='partial_failure' if failures and datasets else ('failed' if failures else 'completed'))
     write_json(ctx.folder/'depth_execution.json', depth_status)
@@ -2166,7 +2180,7 @@ def run(values, ctx, dimensions):
         # Existing combined layouts accept only 1, 2 or 4 panels. Render
         # completed depths individually, including a 3-of-4 success case.
         for d in datasets:
-            folder = ctx.folder/'figures'/f'partial_H{d["H"]:g}'
+            folder = ctx.folder/'figures'/f'partial_{panel}{d.get("panel_value", d["H"])!r}'
             try:
                 if dimensions == 1:
                     plot_1d([d], axes[0], folder)
@@ -2188,24 +2202,27 @@ def run(values, ctx, dimensions):
         from scripts.continuation_fluxes import write_diagnostics
         from scripts.loop_analysis_runner import continuation_diagnostics
         for i,d in enumerate(datasets):
+            value = d.get('panel_value', d['H'])
+            panel_base = replace(base, **{panel: value})
+            panel_folder = ctx.folder if panel == 'H' else ctx.folder/f'{panel}_{value!r}'
             nutrient = axes[0].name == 'N_wc'
             start_flux=time.monotonic()
             try:
-                result=write_diagnostics(d,base,axes[0],ctx.folder,render=not nutrient,
+                result=write_diagnostics(d,panel_base,axes[0],panel_folder,render=not nutrient,
                     checkpoint=lambda msg:ctx.checkpoint(94+5*i/len(datasets),msg,force=True))
-                flux_summary[str(d['H'])]=dict(result,seconds=time.monotonic()-start_flux)
+                flux_summary[str(d.get('panel_value', d['H']))]=dict(result,seconds=time.monotonic()-start_flux)
             except StopRequested:
                 raise
             except Exception as exc:
                 traceback.print_exc()
-                (ctx.folder/f'flux_diagnostics_error_H{d["H"]:g}.txt').write_text(traceback.format_exc(),encoding='utf-8')
-                flux_summary[str(d['H'])]=dict(error=str(exc),seconds=time.monotonic()-start_flux)
-            loop_summary[str(d['H'])] = continuation_diagnostics(
-                d, base, axes[0], ctx.folder,
+                (panel_folder/f'flux_diagnostics_error_H{d["H"]:g}.txt').write_text(traceback.format_exc(),encoding='utf-8')
+                flux_summary[str(d.get('panel_value', d['H']))]=dict(error=str(exc),seconds=time.monotonic()-start_flux)
+            loop_summary[str(d.get('panel_value', d['H']))] = continuation_diagnostics(
+                d, panel_base, axes[0], panel_folder,
                 lambda message: ctx.checkpoint(94+5*i/len(datasets), message),render=not nutrient)
             if nutrient:
                 from scripts.stable_branch_plots import render
-                stable_summary[str(d['H'])] = render(d,base,axes[0],ctx.folder/'figures',
+                stable_summary[str(d.get('panel_value', d['H']))] = render(d,panel_base,axes[0],panel_folder/'figures',
                     lambda message: ctx.checkpoint(94+5*i/len(datasets),message))
 
     summary = dict(
@@ -2242,12 +2259,12 @@ def run(values, ctx, dimensions):
         seed_workers=options["_seed_workers"],
         branch_workers=(1 if dimensions==1 else options["_branch_workers"]),
         performance={
-            str(d['H']): d['performance']
+            str(d.get('panel_value', d['H'])): d['performance']
             for d in datasets
         },
     )
     summary['periodic'] = {
-        str(d['H']): dict(
+        str(d.get('panel_value', d['H'])): dict(
             verified_points=len(
                 d.get('stable_orbits', [])
                 if dimensions == 1
@@ -2269,9 +2286,9 @@ def run(values, ctx, dimensions):
         for d in datasets
     }
     if dimensions == 2:
-        summary['refinement'] = {str(d['H']): d['refinement'] for d in datasets}
+        summary['refinement'] = {str(d.get('panel_value', d['H'])): d['refinement'] for d in datasets}
         summary['unresolved_area'] = {
-            str(d['H']): sum(
+            str(d.get('panel_value', d['H'])): sum(
                 r['polygon'].area
                 for r in d['regions']
                 if r['label'] == '?'

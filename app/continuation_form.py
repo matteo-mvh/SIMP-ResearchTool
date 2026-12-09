@@ -69,6 +69,7 @@ class ContinuationForm(tk.Frame):
         button(top, 'Load', self.load_seed).pack(side='left', padx=px(6))
         button(top, 'Browse seed library', self.browse).pack(side='left')
         self.note = tk.StringVar(value='Choose a seed or edit the model. Continuation axes and depth are set on the right.')
+        if spec.form == 'continuation_1d':self.note.set('Choose the continuation axis and comparison values on the right.')
         if self.is_timeseries:self.note.set('Choose a seed or edit the model. Time, initial biomasses, plots and depths are set on the right.')
         if self.is_equilibrium_grid:self.note.set('Choose a seed or edit model parameters. Set independent grid axes, depths and solver workers on the right.')
         if self.is_loop_analysis:self.note.set('Mixed three-state model only (tau_D = 0). Edit parameters or load a seed; choose nitrogen range on the right.')
@@ -124,7 +125,7 @@ class ContinuationForm(tk.Frame):
                       ('Water column', ('n_layers','K_z'))]
         else:
             groups = [
-                ('Depth and workers', ('depth_count','depths','depth_workers')),
+                (('Comparison panels and workers' if spec.form == 'continuation_1d' else 'Depth and workers'), ('panel_parameter','depth_count','depths','depth_workers')),
                 ('Continuation axes', ('x_parameter','x_min','x_max','x_resolution',
                                        'y_parameter','y_min','y_max','y_resolution')),
                 ('Equilibrium discovery', ('discovery_points','transects','discovery_refinement')),
@@ -157,6 +158,8 @@ class ContinuationForm(tk.Frame):
                 if self.is_basin_scan and key=='x_resolution':caption='Control range intervals (intervals + 1 points)'
                 if self.is_equilibrium_grid and key in ('x_resolution','y_resolution'):caption=key[0].upper()+' grid points (including endpoints)'
                 if self.is_loop_analysis and key=='x_resolution':caption='Nitrogen samples (including endpoints)'
+                if spec.form == 'continuation_1d':
+                    caption = {'depth_count':'Number of panels', 'depths':'Comparison values (comma-separated)', 'depth_workers':'Workers'}.get(key, caption)
                 caption_label=label(row,caption,9,wraplength=px(250),justify='left',anchor='w')
                 caption_label.pack(fill='x')
                 wrap_labels(row,caption_label)
@@ -208,6 +211,8 @@ class ContinuationForm(tk.Frame):
                    '1 depth → one panel · 2 → side by side · 4 → 2×2\n'
               'γ and β are discrete; not continuation axes.\n'
               'Output: PNG and PDF.')
+        if spec.form == 'continuation_1d':
+            help_text = 'Choose a comparison parameter and enter one value per panel. Each panel follows the same continuation axis.'
         if self.is_basin_scan:
             help_text = ('1 / 2 / 4 depths use one / two / 2×2 panels. Each control value is independently evaluated. '
                          'Hybrid tries the stable manifold before adaptive fallback. '
@@ -229,6 +234,8 @@ class ContinuationForm(tk.Frame):
         wrap_labels(help_row,help_label)
         for key in ('x_parameter','y_parameter'):
             if key in self.controls:self.controls[key].trace_add('write',self.update_disabled)
+        if 'panel_parameter' in self.controls:
+            self.controls['panel_parameter'].trace_add('write',self.panel_changed)
         self.controls['depth_count'].trace_add('write',self.depth_layout)
         self.update_disabled()
         from app.core.worker_tuning import bind_defaults
@@ -265,13 +272,21 @@ class ContinuationForm(tk.Frame):
     def update_disabled(self,*_):
         selected={self.controls[k].get() for k in ('x_parameter','y_parameter') if k in self.controls}
         for key in asdict(Parameters()):
-            self.widgets[key].configure(state='disabled' if key in selected or key=='H' else
+            self.widgets[key].configure(state='disabled' if key in selected or key==(self.controls['panel_parameter'].get() if 'panel_parameter' in self.controls else 'H') else
                                         'readonly' if key in ('gamma','beta') else 'normal')
+
+    def panel_changed(self,*_):
+        panel = self.controls['panel_parameter'].get()
+        self.controls['depths'].set(self.controls[panel].get())
+        self.depth_layout()
+        self.update_disabled()
 
     def depth_layout(self,*_):
         count=int(self.controls['depth_count'].get())
         old=[x.strip() for x in self.controls['depths'].get().split(',') if x.strip()]
         candidates=old+ [str(n) for n in (2,4,6,8,10,12) if str(n) not in old]
+        if 'panel_parameter' in self.controls and self.controls['panel_parameter'].get() != 'H':
+            candidates = old + [''] * count
         self.controls['depths'].set(', '.join(candidates[:count]))
 
     def reset(self):
@@ -296,6 +311,7 @@ class ContinuationForm(tk.Frame):
             if key in ('gamma','beta') and isinstance(value,(int,float)) and value in (0,1,2):value=int(value)
             self.controls[key].set(str(value))
         # A saved depth is a useful starting scenario; the user can then add panels.
+        if 'panel_parameter' in self.controls:self.controls['panel_parameter'].set('H')
         self.controls['depth_count'].set('1')
         self.controls['depths'].set(str(values['H']))
         settings=self.app.repo.seed_run_settings(record,self.spec.id)
@@ -327,7 +343,7 @@ class ContinuationForm(tk.Frame):
             # Disabled entries are placeholders, never independent inputs.
             for prefix in ('x','y')[:self.dimensions]:
                 values[values[prefix+'_parameter']]=(float(values[prefix+'_min'])+float(values[prefix+'_max']))/2
-            values['H']=float(values['depths'].split(',')[0])
+            values[values.get('panel_parameter','H')]=float(values['depths'].split(',')[0])
             values=validate(self.spec,values)
             if self.is_timeseries:
                 from model.timeseries_config import parse_job as parse_timeseries

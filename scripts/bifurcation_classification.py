@@ -988,6 +988,12 @@ def classify_output(folder, dimensions=None, report=print, reuse_preflight=False
         if status.get('status') in ('partial_failure', 'failed'):
             completed = {float(v) for v in status['completed_depths']}
             depths = [d for d in depths if float(d) in completed]
+    panel = options.get('panel_parameter', 'H')
+    if panel != 'H':
+        summaries = {str(value): classify_output(folder/f'{panel}_{value!r}', dimensions,
+                                                 report, reuse_preflight) for value in depths}
+        (folder/'bifurcation_summary.json').write_text(json.dumps(summaries, indent=2), encoding='utf-8')
+        return summaries
     summaries = {}
     for depth in depths:
         p = replace(base, H=depth)

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\continuation_2d\run.py", line 11, in <module>
+    raise SystemExit(classified_main(2))
+                     ~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Mmm\OneDrive\Master Studies\Master Thesis\code\SIMP_Control_Center\scripts\bifurcation_classification.py", line 1148, in classified_main
+    from scripts.continuation_runner import run
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb7 in position 1: invalid start byte

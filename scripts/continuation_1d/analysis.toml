@@ -1,6 +1,6 @@
 id = "continuation_1d"
 name = "1D continuation"
 group = "Continuation"
-description = "Explore how equilibria and their stability change as one parameter varies, and compare different depths."
+description = "Explore how equilibria and their stability change as one parameter varies, and compare fixed values of a second model parameter."
 entrypoint = "run.py"
 form = "continuation_1d"

@@ -47,6 +47,10 @@ def job_schema(dimensions):
         ),
     })
 
+    if dimensions == 1:
+        schema['panel_parameter'] = dict(type='choice', default='H',
+            options=list(parameter_schema()), description='Comparison parameter')
+
     schema['depth_workers'] = dict(type='choice', default='2' if dimensions == 2 else '1',
         options=['1', '2', '4', '6', '8', '12', '16'],
         description='Worker budget for depth panels or independent cycle starting states')
@@ -157,7 +161,19 @@ def parse_job(values, dimensions):
     if (int(v['depth_count']) not in (1, 2, 4) or len(depths) != int(v['depth_count'])):
         raise ValueError('Enter exactly 1, 2, or 4 depths ' 'to match the selected layout')
 
-    if (any(not math.isfinite(x) or x <= 0 for x in depths) or len(set(depths)) != len(depths)):
+    panel = v.get('panel_parameter', 'H') if dimensions == 1 else 'H'
+    if panel not in parameter_schema() or panel == v['x_parameter']:
+        raise ValueError('Choose a comparison parameter different from the continuation axis')
+    if panel != 'H':
+        spec = parameter_schema()[panel]
+        if any(not math.isfinite(x) or x < 0 or x > spec.get('max', math.inf)
+               for x in depths) or len(set(depths)) != len(depths):
+            raise ValueError(f'Enter distinct valid values for {panel}')
+        if panel in ('gamma', 'beta'):
+            allowed = (0, 1) if panel == 'gamma' else (1, 2)
+            if any(x not in allowed for x in depths):
+                raise ValueError(f'{panel} values must be in {allowed}')
+    elif (any(not math.isfinite(x) or x <= 0 for x in depths) or len(set(depths)) != len(depths)):
         raise ValueError('Depths must be distinct, finite, positive numbers')
 
     axes = []
@@ -183,15 +199,17 @@ def parse_job(values, dimensions):
     # Disabled model inputs are replaced by continuation midpoints.
     model = {key: float(v[key]) for key in asdict(Parameters())}
     model.update({axis.name: axis.physical(.5) for axis in axes})
-    model['H'] = depths[0]
+    model[panel] = depths[0]
+    if model['H'] <= 0:
+        raise ValueError('Water depth must be positive')
     p = Parameters(**model)
 
     if any(axis.name=='tau_D' and axis.low==0 for axis in axes):
         raise ValueError('Continuation in tau_D needs a positive lower bound. Run the exact zero case separately or include zero in an equilibrium grid.')
     # Reject degenerate reduced-solver endpoints.
     for axis in axes:
-        for endpoint in (axis.low, axis.high):
-            trial = replace(p, **{axis.name: endpoint})
+        for endpoint, value in ((e, v) for e in (axis.low, axis.high) for v in depths):
+            trial = replace(p, **{axis.name: endpoint, panel: value})
             if min(trial.k_S, trial.m_S, trial.m_M, phyto_loss(0, trial),) <= 0:
                 raise ValueError(
                     f'{axis.name}: this range includes a '
