@@ -51,7 +51,7 @@ def human_date(iso):
     except (ValueError,TypeError): return str(iso)[:16]
 
 
-TESTED_ANALYSES = frozenset(('timeseries','sensitivity','equilibrium_grid','loop_analysis','continuation_1d','continuation_2d')) | frozenset(('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'))
+TESTED_ANALYSES = frozenset(('pelagic_control','timeseries','sensitivity','equilibrium_grid','loop_analysis','continuation_1d','continuation_2d')) | frozenset(('seagrass_environment', 'seagrass_interactions', 'seagrass_grazing'))
 
 
 def button(parent,text,cmd,primary=False,**kwargs):

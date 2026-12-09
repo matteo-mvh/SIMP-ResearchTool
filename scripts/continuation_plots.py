@@ -705,20 +705,69 @@ def polygon_patch(poly,axes,**kwargs):
     return PathPatch(MplPath(vertices,codes),**kwargs)
 
 
+CURVE_STYLES = {
+    'saddle_node': ('-', 2., '#151515', 'Saddle-node (fold)'),
+    'transcritical_forward': (':', 1.8, '#111111', 'Forward transcritical'),
+    'transcritical_backward': ('-.', 1.8, '#111111', 'Backward transcritical'),
+    'hopf_supercritical': ('--', 1.9, '#bc244e', 'Supercritical Hopf'),
+    'hopf_subcritical': ('-.', 1.9, '#bc244e', 'Subcritical Hopf'),
+    'unresolved': (':', 1.5, '#666666', 'Unclassified boundary'),
+}
+
+
+def curve_sections(curve):
+    """Split at classification changes and leave ambiguous intervals unresolved."""
+    start = 0
+    previous = None
+    for i, (left, right) in enumerate(zip(curve, curve[1:])):
+        key = left.get('classification')
+        verified = all(r.get('classification_status') == 'verified' for r in (left, right))
+        if not verified or key != right.get('classification') or key not in CURVE_STYLES:
+            key = 'unresolved'
+        if previous is not None and key != previous:
+            yield previous, curve[start:i+1]
+            start = i
+        previous = key
+    if previous is not None:
+        yield previous, curve[start:]
+
+
 def draw_curves(ax,data):
     for curve in data['curves']:
         if len(curve)<2:continue
-        style,width,color,_=EVENT_STYLES[curve[0]['kind']]
-        ax.plot([r['x'] for r in curve],[r['y'] for r in curve],ls=style,lw=width,color=color,zorder=6)
+        for key, section in curve_sections(curve):
+            style,width,color,_=CURVE_STYLES[key]
+            ax.plot([r['x'] for r in section],[r['y'] for r in section],ls=style,lw=width,color=color,zorder=6)
         for endpoint in (curve[0],curve[-1]):
             if min(endpoint['u'],endpoint['v'],1-endpoint['u'],1-endpoint['v'])>1e-5:
-                ax.plot(endpoint['x'],endpoint['y'],'x',color=color,ms=4,zorder=7)
+                ax.plot(endpoint['x'],endpoint['y'],'x',color='#333333',ms=4,zorder=7)
+
+
+def space_map_ticks(ax):
+    """Choose round intervals using the panel size and formatted tick lengths."""
+    from matplotlib.ticker import MaxNLocator
+    for axis, span in ((ax.xaxis, ax.bbox.width), (ax.yaxis, ax.bbox.height)):
+        lo, hi = axis.get_view_interval()
+        formatter = axis.get_major_formatter()
+        for bins in range(7, 1, -1):
+            locator = MaxNLocator(nbins=bins, steps=[1, 2, 2.5, 5, 10])
+            ticks = [v for v in locator.tick_values(lo, hi) if lo <= v <= hi]
+            if len(ticks) < 2:
+                continue
+            labels = formatter.format_ticks(ticks)
+            length = max(map(len, labels))
+            fontsize = axis.get_ticklabels()[0].get_fontsize() if axis.get_ticklabels() else 9
+            needed = (1.5 + .85 * length) * fontsize * ax.figure.dpi / 72
+            if span * (ticks[1] - ticks[0]) / (hi - lo) >= needed or bins == 2:
+                axis.set_major_locator(locator)
+                break
 
 
 def finish_axes(axes,data,controls):
     for ax,d in zip(axes.flat,data):
         ax.set_title(panel_label(d))
         ax.set_xlim(controls[0].low,controls[0].high);ax.set_ylim(controls[1].low,controls[1].high)
+        space_map_ticks(ax)
     for ax in axes[-1]:ax.set_xlabel(axis_label(controls[0]))
     for ax in axes[:,0]:ax.set_ylabel(axis_label(controls[1]))
 
@@ -743,9 +792,9 @@ def visible_region_labels(datasets,axes):
 def plot_2d(datasets,controls,folder):
     labels=sorted({r['label'] for d in datasets for r in d['regions']})
     palette={label:BASE_COLORS.get(label,OTHER_COLORS[i%len(OTHER_COLORS)]) for i,label in enumerate(labels)}
-    kinds={c[0]['kind'] for d in datasets for c in d['curves'] if len(c)>1}
-    events=[Line2D([],[],ls=EVENT_STYLES[k][0],lw=EVENT_STYLES[k][1],color=EVENT_STYLES[k][2],
-                   label=EVENT_STYLES[k][3]) for k in EVENT_STYLES if k in kinds]
+    kinds={key for d in datasets for curve in d['curves'] for key, _ in curve_sections(curve)}
+    events=[Line2D([],[],ls=style,lw=width,color=color,label=label)
+            for key,(style,width,color,label) in CURVE_STYLES.items() if key in kinds]
     with plt.rc_context({'font.size':9,'pdf.fonttype':42,'ps.fonttype':42}):
         for bw in (False,True):
             fig,axes=depth_axes(len(datasets))
@@ -775,7 +824,6 @@ def plot_2d(datasets,controls,folder):
             if any(r['stability']!='stable' for d in datasets for r in d.get('oscillations',[])):
                 handles.append(Line2D([],[],ls='',marker='^',markerfacecolor='none',color=STATE_COLORS['MSP'],label='Unstable / unresolved orbit'))
             if handles:fig.legend(handles=handles,loc='center left',bbox_to_anchor=(.77,.52),frameon=False,fontsize=8)
-            fig.text(.79,.12,'+ : alternative stable states\n○(MSP): stable periodic orbit\nMarkers: verified locations\n? / grey: equilibrium unresolved\n× : interior curve endpoint',fontsize=7,va='top')
             save(fig,folder,'stable_states_2D_BW_labels' if bw else 'stable_states_2D_color')
         for component in ('M','S','P_area','N_area'):
             fig,axes=depth_axes(len(datasets))

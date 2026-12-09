@@ -1,0 +1,6 @@
+id = "pelagic_control"
+name = "Pelagic control analysis"
+group = "Continuation"
+description = "Trace stable seagrass-free resident equilibria over phytoplankton grazing and evaluate seagrass invasion, competing marginal effects and their ratio. Mixed water column; instantaneous nutrient recycling."
+entrypoint = "run.py"
+parameter_file = "model_parameters.json"

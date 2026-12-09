@@ -1,0 +1,245 @@
+{
+  "parameters": {
+    "N_wc": {
+      "type": "float",
+      "default": 20.0,
+      "min": 0,
+      "category": "Environment",
+      "unit": "mmol N/m²",
+      "description": "Water-column nitrogen"
+    },
+    "H": {
+      "type": "float",
+      "default": 4.0,
+      "min": 0,
+      "category": "Environment",
+      "unit": "m",
+      "description": "Water depth"
+    },
+    "I_0": {
+      "type": "float",
+      "default": 384.0,
+      "min": 0,
+      "category": "Environment",
+      "unit": "µmol photons/m²/s",
+      "description": "Surface irradiance"
+    },
+    "kw": {
+      "type": "float",
+      "default": 0.3,
+      "min": 0,
+      "category": "Environment",
+      "unit": "1/m",
+      "description": "Background attenuation"
+    },
+    "mu_M": {
+      "type": "float",
+      "default": 0.174,
+      "min": 0,
+      "category": "Maximum growth",
+      "unit": "1/day",
+      "description": "Macroalgae"
+    },
+    "mu_S": {
+      "type": "float",
+      "default": 0.06,
+      "min": 0,
+      "category": "Maximum growth",
+      "unit": "1/day",
+      "description": "Seagrass"
+    },
+    "mu_P": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0,
+      "category": "Maximum growth",
+      "unit": "1/day",
+      "description": "Phytoplankton"
+    },
+    "K_I_M": {
+      "type": "float",
+      "default": 41.0,
+      "min": 0,
+      "category": "Light half-saturation",
+      "unit": "µmol photons/m²/s",
+      "description": "Macroalgae"
+    },
+    "K_I_S": {
+      "type": "float",
+      "default": 37.0,
+      "min": 0,
+      "category": "Light half-saturation",
+      "unit": "µmol photons/m²/s",
+      "description": "Seagrass"
+    },
+    "K_I_P": {
+      "type": "float",
+      "default": 30.0,
+      "min": 0,
+      "category": "Light half-saturation",
+      "unit": "µmol photons/m²/s",
+      "description": "Phytoplankton"
+    },
+    "K_N_M": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0,
+      "category": "Nitrogen half-saturation",
+      "unit": "mmol N/m³",
+      "description": "Macroalgae"
+    },
+    "K_N_P": {
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "category": "Nitrogen half-saturation",
+      "unit": "mmol N/m³",
+      "description": "Phytoplankton"
+    },
+    "k_M": {
+      "type": "float",
+      "default": 0.002,
+      "min": 0,
+      "category": "Biomass shading",
+      "unit": "m²/mmol N",
+      "description": "Macroalgae"
+    },
+    "k_S": {
+      "type": "float",
+      "default": 0.012,
+      "min": 0,
+      "category": "Biomass shading",
+      "unit": "m²/mmol N",
+      "description": "Seagrass"
+    },
+    "k_P": {
+      "type": "float",
+      "default": 0.034,
+      "min": 0,
+      "category": "Biomass shading",
+      "unit": "m²/mmol N",
+      "description": "Phytoplankton"
+    },
+    "tau_D": {
+      "type": "float",
+      "default": 0.0,
+      "min": 0,
+      "max": 0,
+      "unit": "days",
+      "category": "Environment",
+      "description": "Organic N turnover (fixed at zero for this analysis)"
+    },
+    "m_M": {
+      "type": "float",
+      "default": 0.01,
+      "min": 0,
+      "category": "Background losses",
+      "unit": "1/day",
+      "description": "Macroalgae"
+    },
+    "m_S": {
+      "type": "float",
+      "default": 0.02,
+      "min": 0,
+      "category": "Background losses",
+      "unit": "1/day",
+      "description": "Seagrass"
+    },
+    "m_P": {
+      "type": "float",
+      "default": 0.05,
+      "min": 0,
+      "category": "Background losses",
+      "unit": "1/day",
+      "description": "Phytoplankton"
+    },
+    "P_ref": {
+      "type": "float",
+      "default": 5.0,
+      "min": 0,
+      "category": "Grazing and interference",
+      "unit": "mmol N/m³",
+      "description": "Reference phytoplankton biomass"
+    },
+    "g_M": {
+      "type": "float",
+      "default": 0.05,
+      "min": 0,
+      "category": "Grazing and interference",
+      "unit": "1/day",
+      "description": "Macroalgal grazing"
+    },
+    "K_G_S": {
+      "type": "float",
+      "default": 75.0,
+      "min": 0,
+      "category": "Grazing and interference",
+      "unit": "mmol N/m²",
+      "description": "Reference seagrass biomass"
+    },
+    "gamma": {
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "category": "Grazing and interference",
+      "unit": "0 or 1",
+      "description": "Grazing saturation γ"
+    },
+    "beta": {
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "category": "Grazing and interference",
+      "unit": "1 or 2",
+      "description": "Grazing shape β"
+    },
+    "m_SM": {
+      "type": "float",
+      "default": 3e-05,
+      "min": 0,
+      "category": "Grazing and interference",
+      "unit": "m²/mmol N/day",
+      "description": "Macroalgal interference"
+    },
+    "g_P_min": {
+      "type": "float",
+      "default": 0.0,
+      "min": 0,
+      "unit": "1/day",
+      "description": "Minimum phytoplankton grazing",
+      "category": "Pelagic control"
+    },
+    "g_P_max": {
+      "type": "float",
+      "default": 0.6,
+      "min": 0,
+      "unit": "1/day",
+      "description": "Maximum phytoplankton grazing",
+      "category": "Pelagic control"
+    },
+    "resolution": {
+      "type": "integer",
+      "default": 200,
+      "min": 8,
+      "max": 2000,
+      "description": "Maximum continuation step (1/resolution)",
+      "category": "Pelagic control"
+    },
+    "discovery_points": {
+      "type": "integer",
+      "default": 31,
+      "min": 3,
+      "max": 200,
+      "description": "Equilibrium discovery samples",
+      "category": "Pelagic control"
+    },
+    "max_steps": {
+      "type": "integer",
+      "default": 1200,
+      "min": 20,
+      "max": 20000,
+      "description": "Maximum continuation steps per direction",
+      "category": "Pelagic control"
+    }
+  }
+}

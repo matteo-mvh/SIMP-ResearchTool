@@ -855,7 +855,7 @@ def write_csv(path, rows):
 
 def plot_classification(events, curves, branches, axes, depth, folder, panel=None):
     """Create separate figures without altering the original plots."""
-    from scripts.continuation_plots import axis_label, panel_label
+    from scripts.continuation_plots import axis_label, panel_label, space_map_ticks
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -956,6 +956,7 @@ def plot_classification(events, curves, branches, axes, depth, folder, panel=Non
         ax.set_ylabel(axis_label(axes[1]))
         ax.set_xlim(axes[0].low, axes[0].high)
         ax.set_ylim(axes[1].low, axes[1].high)
+        space_map_ticks(ax)
         ax.grid(alpha=.12)
         handles, labels = ax.get_legend_handles_labels()
         if handles:
