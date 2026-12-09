@@ -1575,7 +1575,7 @@ def _run_depth(p, axes, options, dimensions, folder, report):
         folder.mkdir(parents=True, exist_ok=True)
         local_options = dict(options, panel_parameter='H', depths=str(depth), depth_count='1')
         local_options[panel] = value
-        write_json(folder/'config.json', dict(analysis_id='continuation_1d', parameters=local_options))
+        write_json(folder/'config.json', dict(analysis_id=f'continuation_{dimensions}d', parameters=local_options))
         parent_report = report
         def report(progress, message):
             parent_report(progress, f'{panel}={value:g} - {message}')
@@ -1813,6 +1813,7 @@ def _run_depth(p, axes, options, dimensions, folder, report):
     # ----------------------------------------------------------
     # Classify bifurcations before the periodic search
     # ----------------------------------------------------------
+    data.update(panel_parameter=panel, panel_value=value)
     report(.74, f'H={depth:g} m · Preparing equilibrium previews',)
     try:
         from scripts.continuation_preflight import (prepare_equilibrium_results,)
@@ -1953,8 +1954,6 @@ def _run_depth(p, axes, options, dimensions, folder, report):
     if dimensions == 2:
         stats.update(discovery_seconds=discovery_seconds, refinement_seconds=refinement_seconds,)
 
-    data['panel_parameter'] = panel
-    data['panel_value'] = value
     data['performance'] = stats
     write_json(folder/f'performance_H{depth:g}.json', stats,)
     report(1., f'H={depth:g} m · complete',)

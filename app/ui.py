@@ -801,7 +801,7 @@ class Application(tk.Tk):
             button(phasebar,'Rebuild',lambda:self.open_phase_space(job,True)).pack(side='left',padx=8)
         figs=sorted((folder/'figures').glob('*.png')) if (folder/'figures').is_dir() else []
         figure_names = {p.name: p for p in figs}
-        if job['analysis_id'] == 'continuation_1d':
+        if job['analysis_id'] in ('continuation_1d', 'continuation_2d'):
             for p in sorted(folder.glob('*/figures/*.png')):
                 figure_names[f'{p.parent.parent.name} / {p.name}'] = p
         if figure_names:

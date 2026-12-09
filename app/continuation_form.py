@@ -69,7 +69,7 @@ class ContinuationForm(tk.Frame):
         button(top, 'Load', self.load_seed).pack(side='left', padx=px(6))
         button(top, 'Browse seed library', self.browse).pack(side='left')
         self.note = tk.StringVar(value='Choose a seed or edit the model. Continuation axes and depth are set on the right.')
-        if spec.form == 'continuation_1d':self.note.set('Choose the continuation axis and comparison values on the right.')
+        if 'panel_parameter' in spec.parameters:self.note.set('Choose continuation axes and comparison values on the right.')
         if self.is_timeseries:self.note.set('Choose a seed or edit the model. Time, initial biomasses, plots and depths are set on the right.')
         if self.is_equilibrium_grid:self.note.set('Choose a seed or edit model parameters. Set independent grid axes, depths and solver workers on the right.')
         if self.is_loop_analysis:self.note.set('Mixed three-state model only (tau_D = 0). Edit parameters or load a seed; choose nitrogen range on the right.')
@@ -125,7 +125,7 @@ class ContinuationForm(tk.Frame):
                       ('Water column', ('n_layers','K_z'))]
         else:
             groups = [
-                (('Comparison panels and workers' if spec.form == 'continuation_1d' else 'Depth and workers'), ('panel_parameter','depth_count','depths','depth_workers')),
+                (('Comparison panels and workers' if 'panel_parameter' in spec.parameters else 'Depth and workers'), ('panel_parameter','depth_count','depths','depth_workers')),
                 ('Continuation axes', ('x_parameter','x_min','x_max','x_resolution',
                                        'y_parameter','y_min','y_max','y_resolution')),
                 ('Equilibrium discovery', ('discovery_points','transects','discovery_refinement')),
@@ -158,8 +158,8 @@ class ContinuationForm(tk.Frame):
                 if self.is_basin_scan and key=='x_resolution':caption='Control range intervals (intervals + 1 points)'
                 if self.is_equilibrium_grid and key in ('x_resolution','y_resolution'):caption=key[0].upper()+' grid points (including endpoints)'
                 if self.is_loop_analysis and key=='x_resolution':caption='Nitrogen samples (including endpoints)'
-                if spec.form == 'continuation_1d':
-                    caption = {'depth_count':'Number of panels', 'depths':'Comparison values (comma-separated)', 'depth_workers':'Workers'}.get(key, caption)
+                if 'panel_parameter' in spec.parameters:
+                    caption = {'panel_parameter':'Comparison parameter', 'depth_count':'Number of panels', 'depths':'Comparison values (comma-separated)', 'depth_workers':'Workers'}.get(key, caption)
                 caption_label=label(row,caption,9,wraplength=px(250),justify='left',anchor='w')
                 caption_label.pack(fill='x')
                 wrap_labels(row,caption_label)
@@ -211,8 +211,8 @@ class ContinuationForm(tk.Frame):
                    '1 depth → one panel · 2 → side by side · 4 → 2×2\n'
               'γ and β are discrete; not continuation axes.\n'
               'Output: PNG and PDF.')
-        if spec.form == 'continuation_1d':
-            help_text = 'Choose a comparison parameter and enter one value per panel. Each panel follows the same continuation axis.'
+        if 'panel_parameter' in spec.parameters:
+            help_text = 'Choose a comparison parameter and enter one value per panel. All panels use the same axis ranges.'
         if self.is_basin_scan:
             help_text = ('1 / 2 / 4 depths use one / two / 2×2 panels. Each control value is independently evaluated. '
                          'Hybrid tries the stable manifold before adaptive fallback. '

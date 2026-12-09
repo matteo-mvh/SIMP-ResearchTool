@@ -685,7 +685,7 @@ def draw_curves(ax,data):
 
 def finish_axes(axes,data,controls):
     for ax,d in zip(axes.flat,data):
-        ax.set_title(f'H = {d["H"]:g} m')
+        ax.set_title(panel_label(d))
         ax.set_xlim(controls[0].low,controls[0].high);ax.set_ylim(controls[1].low,controls[1].high)
     for ax in axes[-1]:ax.set_xlabel(axis_label(controls[0]))
     for ax in axes[:,0]:ax.set_ylabel(axis_label(controls[1]))

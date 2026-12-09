@@ -47,8 +47,7 @@ def job_schema(dimensions):
         ),
     })
 
-    if dimensions == 1:
-        schema['panel_parameter'] = dict(type='choice', default='H',
+    schema['panel_parameter'] = dict(type='choice', default='H',
             options=list(parameter_schema()), description='Comparison parameter')
 
     schema['depth_workers'] = dict(type='choice', default='2' if dimensions == 2 else '1',
@@ -161,8 +160,8 @@ def parse_job(values, dimensions):
     if (int(v['depth_count']) not in (1, 2, 4) or len(depths) != int(v['depth_count'])):
         raise ValueError('Enter one value per panel for the selected 1, 2, or 4 panel layout')
 
-    panel = v.get('panel_parameter', 'H') if dimensions == 1 else 'H'
-    if panel not in parameter_schema() or panel == v['x_parameter']:
+    panel = v.get('panel_parameter', 'H')
+    if panel not in parameter_schema() or panel in [v[prefix + '_parameter'] for prefix in ('x', 'y')[:dimensions]]:
         raise ValueError('Choose a comparison parameter different from the continuation axis')
     if panel != 'H':
         spec = parameter_schema()[panel]

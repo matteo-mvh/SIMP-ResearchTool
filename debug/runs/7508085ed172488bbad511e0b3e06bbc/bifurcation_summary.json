@@ -1,0 +1,32 @@
+{
+  "0.0": {
+    "H4": {
+      "native_event_candidates": 3,
+      "independent_candidates": 0,
+      "classified_curve_points": 220,
+      "event_classifications": {
+        "transcritical_backward": 3
+      },
+      "curve_classifications": {
+        "transcritical_backward": 220
+      },
+      "audit_correction_failures": 0,
+      "verified_events": 3
+    }
+  },
+  "1.0": {
+    "H4": {
+      "native_event_candidates": 3,
+      "independent_candidates": 0,
+      "classified_curve_points": 453,
+      "event_classifications": {
+        "transcritical_forward": 3
+      },
+      "curve_classifications": {
+        "transcritical_forward": 453
+      },
+      "audit_correction_failures": 0,
+      "verified_events": 3
+    }
+  }
+}

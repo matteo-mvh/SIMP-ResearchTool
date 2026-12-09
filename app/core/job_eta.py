@@ -336,7 +336,7 @@ def continuation_values(form):
     values = validate(form.spec, values)
     if 'panel_parameter' in values:
         from model.continuation_config import parse_job
-        parse_job(values, 1)
+        parse_job(values, form.dimensions)
         return values
     count = int(values['depth_count'])
     depths = [float(value.strip()) for value in values['depths'].split(',')]
