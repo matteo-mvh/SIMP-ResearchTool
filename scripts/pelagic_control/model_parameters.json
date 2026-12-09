@@ -227,18 +227,18 @@
     },
     "discovery_points": {
       "type": "integer",
-      "default": 31,
+      "default": 17,
       "min": 3,
       "max": 200,
-      "description": "Equilibrium discovery samples",
+      "description": "Discovery samples (linear and cosine-spaced union); 17 is the recommended starting setting.",
       "category": "Pelagic control"
     },
     "max_steps": {
       "type": "integer",
-      "default": 4000,
+      "default": 1200,
       "min": 20,
       "max": 20000,
-      "description": "Initial continuation budget per direction (increases automatically if truncated)",
+      "description": "Base corrector-step budget per branch direction. An advancing arm may extend once by up to 50%; no full-run retries.",
       "category": "Pelagic control"
     },
     "comparison_parameter": {

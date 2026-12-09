@@ -13,5 +13,8 @@
     "--output",
     "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261209_190526_PelagicControl_-_varying_mSM_637ea8c8"
   ],
-  "status": "running"
+  "status": "stopped",
+  "ended_at": "2026-12-09T18:36:03+00:00",
+  "exit_code": 1,
+  "registered_seeds": 0
 }

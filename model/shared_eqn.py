@@ -457,7 +457,7 @@ class Equilibrium:
 
 def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
                      refinement_levels=2, growth_tol=1e-8, ode_tol=1e-8,
-                     biomass_tol=1e-8, eigenvalue_tol=1e-8, search_mode=None):
+                     biomass_tol=1e-8, eigenvalue_tol=1e-8, search_mode=None, resident_faces_only=False):
     """Find and validate all eight classes using the five A.34 residuals.
 
     Zero mortality/self-shading degeneracies can generate continua instead of
@@ -567,13 +567,14 @@ def solve_equilibria(p: Parameters | None = None, *, grid_points=257,
                 raise ArithmeticError('Ill-conditioned phytoplankton elimination')
             return max(0.,M),0.,P
         search('MP',0.,P0,reconstruct)
-        if p.g_M:
-            search('MSP',0.,P0,reconstruct)
-        else:
-            for e in tuple(equilibria):
-                if e.community=='MP':
-                    M,_,P=e.biomass
-                    accept('MSP',(M,seagrass_biomass(M,P,p),P))
+        if not resident_faces_only:
+            if p.g_M:
+                search('MSP',0.,P0,reconstruct)
+            else:
+                for e in tuple(equilibria):
+                    if e.community=='MP':
+                        M,_,P=e.biomass
+                        accept('MSP',(M,seagrass_biomass(M,P,p),P))
     return equilibria
 
 
@@ -1379,12 +1380,18 @@ def _arc_state(row):return np.array([row[c] for c in ('MSPD' if 'D' in row else 
 def _arc_geometry(row):return np.r_[row['u'],np.log1p(np.maximum(0.,_arc_state(row)))/5]
 
 
-def _arc_covered(row,paths,tol=0.0015):
+def _arc_covered(row,paths,tol=0.0015,*,cache=None):
     """Polyline distance in parameter/log-biomass space, not parameter alone."""
     z=_arc_geometry(row)
     for path in paths:
         if not path or path[0]['community']!=row['community']:continue
-        a=np.array([_arc_geometry(r) for r in path]); d=np.diff(a,axis=0)
+        # Completed paths are immutable throughout the discovery pass.
+        ident=id(path)
+        if cache is not None and ident in cache:
+            a,d=cache[ident]
+        else:
+            a=np.array([_arc_geometry(r) for r in path]); d=np.diff(a,axis=0)
+            if cache is not None:cache[ident]=(a,d)
         if np.min(np.linalg.norm(a-z,axis=1))<tol:return True
         if len(d):
             t=np.clip(np.sum((z-a[:-1])*d,axis=1)/np.maximum(np.sum(d*d,axis=1),1e-30),0,1)
@@ -1392,12 +1399,12 @@ def _arc_covered(row,paths,tol=0.0015):
     return False
 
 
-def _arc_trace(chart,seed,max_steps,checkpoint):
+def _arc_trace(chart,seed,max_steps,checkpoint,*,bounded_extension=False):
     z0=chart.coordinate(seed['u'],_arc_state(seed)); f0=chart.fun(z0)
     if _arc_norm(f0)>1e-8:raise ValueError('Seed not on selected reduced chart')
     cap = min(.05, 1 / max(8, int(chart.axis.resolution)))
     path, notes = _trace_arc(chart.fun, chart.record, z0, seed, 1, cap, max_steps,
-                             checkpoint, f'Reduced {chart.face} branch')
+                             checkpoint, f'Reduced {chart.face} branch', bounded_extension=bounded_extension)
     for note in notes:
         note.update(community=chart.face, reduced_dimension=len(chart.scale),
                     explicit_macro=chart.explicit)
@@ -1416,7 +1423,7 @@ def _first_arc_boundary(z, trial, n_controls):
 
 
 def _trace_arc(fun, record, z0, seed, n_controls, cap, max_steps, checkpoint, label,
-               step_cap=None):
+               step_cap=None, *, bounded_extension=False):
     """Trace both arms with the same Newton corrector in one or two controls."""
     tangent = _arc_tangent(fun, z0)
     floor = 1e-9
@@ -1424,9 +1431,32 @@ def _trace_arc(fun, record, z0, seed, n_controls, cap, max_steps, checkpoint, la
     for sign in (-1, 1):
         z, t = z0.copy(), sign*tangent
         ds, path, reason = cap/2, [seed], 'step_limit'
-        for step in range(max_steps):
+        # Pelagic Control bounded continuation v1
+        # Never restart completed branches. Only an advancing arm may use one
+        # extra half-budget, retaining its current corrector state and tangent.
+        hard_limit = min(20000, max_steps + max(1, max_steps//2)) if bounded_extension else max_steps
+        window = min(128, max(8, max_steps//4))
+        anchor_z = z.copy()
+        recent_motion = 0.
+        slow_windows = 0
+        extended = False
+        for step in range(hard_limit):
+            if bounded_extension and step and step % window == 0:
+                recent_motion = float(np.linalg.norm(z-anchor_z))
+                anchor_z = z.copy()
+                slow_windows = slow_windows+1 if recent_motion < max(1e-8, cap*.01) else 0
+                if slow_windows >= 2:
+                    reason = 'stagnation'
+                    break
+            if bounded_extension and step == max_steps:
+                motion = max(recent_motion, float(np.linalg.norm(z-anchor_z)))
+                if motion < max(1e-7, cap*.1):
+                    reason = 'step_limit'
+                    break
+                extended = True
+                checkpoint(f'{label} - extending unfinished arm to {hard_limit} steps')
             if step % 16 == 0:
-                checkpoint(f'{label} - step {step+1}')
+                checkpoint(f'{label} - step {step+1}/{hard_limit}' if bounded_extension else f'{label} - step {step+1}')
             prediction = z + ds*t
             try:
                 trial = prediction
@@ -1475,7 +1505,11 @@ def _trace_arc(fun, record, z0, seed, n_controls, cap, max_steps, checkpoint, la
             ds = min(limit, ds*(1.4 if iterations <= 3 and alignment > .98
                                 else .8 if iterations >= 7 or alignment < .85 else 1.))
         arms.append(path)
-        notes.append(dict(direction=sign, reason=reason, points=len(path)))
+        note = dict(direction=sign, reason=reason, points=len(path))
+        if bounded_extension:
+            note.update(attempted_steps=step+1, base_step_budget=max_steps,
+                        hard_step_budget=hard_limit, extended=extended)
+        notes.append(note)
         if reason == 'closed_loop':
             return path, notes
     return list(reversed(arms[0])) + arms[1][1:], notes
@@ -1553,7 +1587,7 @@ def locate_events_1d(base,axes,samples,solved_axis,checkpoint=lambda _:None,*,br
     return events,notes
 
 
-def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _:None,branch_workers=1,*,resident_faces_only=False):
+def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _:None,branch_workers=1,*,resident_faces_only=False,bounded_extension=False):
     """Reduced, mixed-only continuation, compatible with the existing 1D runner.
 
     A finite global discovery pass seeds stable AND unstable branches. Subsequent
@@ -1574,7 +1608,7 @@ def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _
     for i,u in enumerate(us):
         checkpoint(f'Equilibrium overview {i+1}/{len(us)}')
         p=replace(base,**{axis.name:float(axis.physical(u))})
-        for e in solve_equilibria(p,grid_points=257,refinement_levels=1):
+        for e in solve_equilibria(p,grid_points=257,refinement_levels=1,resident_faces_only=resident_faces_only):
             if resident_faces_only and e.community == 'MSP':
                 continue
             scan.append(_arc_record(p,axis,u,e.community,e.biomass))
@@ -1584,9 +1618,10 @@ def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _
     # Use one chart throughout a trace. If a scanned parameter can switch the
     # explicit macro elimination, retain M as a coordinate over the whole run.
     scales={}
+    coverage_cache={} if bounded_extension else None
     for i,seed in enumerate(seeds):
         checkpoint(f'Checking start {i+1}/{len(seeds)}')
-        if _arc_covered(seed,paths):continue
+        if _arc_covered(seed,paths,cache=coverage_cache):continue
         face=seed['community']; p=replace(base,**{axis.name:axis.physical(seed['u'])})
         explicit=all(_eliminate_macro(get_model(q),face) for q in (left,p,right))
         if axis.name in ('tau_D','k_D','k_M','g_M'):explicit=False if not all(_eliminate_macro(get_model(q),face) for q in (left,p,right)) else explicit
@@ -1605,13 +1640,13 @@ def continue_1d(base,axis,discovery_points=17,max_steps=1200,checkpoint=lambda _
                 scale = np.maximum(scale, [base.N_wc, base.N_wc/base.H])
             chart=_MixedArcChart(base,axis,face,chart_mode,scale)
             try:
-                path,notes=_arc_trace(chart,seed,max_steps,checkpoint);diagnostics.extend(notes)
+                path,notes=_arc_trace(chart,seed,max_steps,checkpoint,bounded_extension=bounded_extension);diagnostics.extend(notes)
                 if len(path)>1:paths.append(path);break
             except (ValueError,ArithmeticError,RuntimeError,np.linalg.LinAlgError) as exc:
                 diagnostics.append(dict(community=face,x=seed['x'],reason=str(exc)[:180]))
         else:diagnostics.append(dict(community=face,x=seed['x'],reason='untraced_discovery_root'))
     for row in seeds:
-        if not _arc_covered(row,paths):diagnostics.append(dict(community=row['community'],x=row['x'],reason='uncovered_discovery_root'))
+        if not _arc_covered(row,paths,cache=coverage_cache):diagnostics.append(dict(community=row['community'],x=row['x'],reason='uncovered_discovery_root'))
     return dict(H=base.H,paths=paths,scan=scan,diagnostics=diagnostics,
                 engine='reduced_pseudo_arclength_v1',discovery_seconds=discovery_seconds,
                 tracing_seconds=time.perf_counter()-begin-discovery_seconds)

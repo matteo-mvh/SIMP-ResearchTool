@@ -1,1 +1,1 @@
-{"progress": 82.00019795207218, "phase": "0/3 cases complete \u00b7 1: Reduced MP branch - step 5905 | 2: Reduced SP branch - step 385 | 3: Checking start 224/559", "stage": "compute", "active_stage": "compute", "stage_progress": 0.9647082112008493, "stage_seconds": {"compute": 1280.2328063999303, "plot": 0.0}, "updated": 1796840831.1608837}
+{"progress": 82.40726479691408, "phase": "Paused", "stage": "paused", "active_stage": "compute", "stage_progress": 0.9694972329048716, "stage_seconds": {"compute": 1421.6641241998877, "plot": 0.0}, "updated": 1796840972.5922246}

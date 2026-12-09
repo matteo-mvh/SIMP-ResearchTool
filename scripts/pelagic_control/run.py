@@ -139,20 +139,22 @@ def insert_events(path, events):
 
 
 def trace_case(base, axis, discovery, max_steps, checkpoint):
-    # Retry a truncated trace with a larger arclength budget. Retain the solver's
-    # diagnostics; never replace missing equilibria with interpolated data.
-    budget = min(20000, max(max_steps, 8*axis.resolution))
-    attempts = []
-    while True:
-        checkpoint(f'Tracing all producer communities (budget {budget})')
-        data = continue_1d(base, axis, discovery_points=discovery, max_steps=budget,
-                           checkpoint=checkpoint)
-        notes = data['diagnostics']
-        limits = [n for n in notes if n.get('reason') == 'step_limit']
-        attempts.append(dict(max_steps=budget, step_limits=len(limits)))
-        if not limits or budget >= 20000:
-            break
-        budget = min(20000, 2*budget)
+    # Single discovery/continuation pass. Extensions occur inside an advancing
+    # branch arm, not by restarting this pass or discarding completed paths.
+    budget = int(max_steps)
+    checkpoint(f'Tracing producer-absent communities (base budget {budget})')
+    data = continue_1d(base, axis, discovery_points=discovery, max_steps=budget,
+                       checkpoint=checkpoint, resident_faces_only=True,
+                       bounded_extension=True)
+    notes = data['diagnostics']
+    limits = [n for n in notes if n.get('reason') in ('step_limit','stagnation')]
+    attempts = [dict(max_steps=budget, hard_step_budget=min(20000,budget+max(1,budget//2)),
+                     step_limits=sum(n.get('reason')=='step_limit' for n in notes),
+                     stagnated_arms=sum(n.get('reason')=='stagnation' for n in notes),
+                     extended_arms=sum(bool(n.get('extended')) for n in notes),
+                     full_continuation_retries=0)]
+    if limits:
+        print(f'{len(limits)} arm(s) reached a limit or stagnated; see diagnostics for incomplete coverage.', flush=True)
     paths, events, failures = [], [], []
     for i, path in enumerate(data['paths']):
         if not path:
@@ -342,25 +344,49 @@ def _pelagic_case(index, scenario, key, axis, discovery, max_steps, folder, stat
     return data
 
 
+def _pelagic_fraction(message, previous=0.):
+    """Approximate phase progress using completed items, never callback counts."""
+    import re
+    message = str(message)
+    value = previous
+    match = re.match(r'Equilibrium overview (\d+)/(\d+)', message)
+    if match:
+        i,n = map(int, match.groups())
+        value = .20*max(0,i-1)/max(1,n)
+    match = re.match(r'Checking start (\d+)/(\d+)', message)
+    if match:
+        i,n = map(int, match.groups())
+        value = .20+.55*max(0,i-1)/max(1,n)
+    match = re.match(r'Correcting bifurcations on branch (\d+)/(\d+)', message)
+    if match:
+        i,n = map(int, match.groups())
+        value = .75+.15*max(0,i-1)/max(1,n)
+    if message == 'Plotting case':
+        value = .93
+    if message == 'Case finished':
+        value = 1.
+    return min(1., max(previous, value))
+
+
 def _pelagic_checkpoint(folder, status_dir, index):
     from time import monotonic, sleep
     from os import replace as atomic_replace
     folder, status_dir = Path(folder), Path(status_dir)
-    last, calls = 0., 0
+    last, fraction = 0., 0.
     target = status_dir / f'{index}.json'
     def checkpoint(message):
-        nonlocal last, calls
+        nonlocal last, fraction
         if (folder/'stop.request').exists() or (status_dir/'abort').exists():
             raise StopRequested()
         while (folder/'pause.request').exists():
             if (folder/'stop.request').exists() or (status_dir/'abort').exists():
                 raise StopRequested()
             sleep(.2)
-        calls += 1
+        fraction = _pelagic_fraction(message, fraction)
         now = monotonic()
-        if now-last >= .3:
+        if now-last >= .3 or str(message) in ('Plotting case','Case finished'):
             temp = target.with_suffix('.tmp')
-            temp.write_text(json.dumps({'message':str(message), 'fraction':.9*calls/(calls+100.)}), encoding='utf-8')
+            temp.write_text(json.dumps({'message':str(message), 'fraction':fraction}), encoding='utf-8')
             try:
                 atomic_replace(temp, target)
             except OSError:
@@ -383,11 +409,11 @@ def _pelagic_run_cases(scenarios, key, axis, discovery, max_steps, requested, ct
         args = [(i, p, key, axis, discovery, max_steps, str(ctx.folder), str(status)) for i,p in enumerate(scenarios)]
         if workers == 1:
             for i, arg in enumerate(args):
-                calls = 0
+                fraction = 0.
                 def checkpoint(message):
-                    nonlocal calls
-                    calls += 1
-                    ctx.checkpoint(95*(i+.9*calls/(calls+100.))/count, f'Case {i+1}/{count}: {message}')
+                    nonlocal fraction
+                    fraction = _pelagic_fraction(message, fraction)
+                    ctx.checkpoint(95*(i+fraction)/count, f'{i}/{count} cases complete · Case {i+1}: {message}')
                 results[i] = _pelagic_case(*arg, checkpoint=checkpoint)
                 ctx.checkpoint(95*(i+1)/count, f'Completed case {i+1}/{count}')
             return results

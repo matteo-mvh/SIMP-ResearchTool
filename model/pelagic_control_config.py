@@ -18,7 +18,7 @@ def parse_job(values):
         raise ValueError('Pelagic Control requires a mixed water column and tau_D = 0.')
     axis = Axis('g_P', float(values.get('g_P_min', 0)),
                 float(values.get('g_P_max', .6)), int(values.get('resolution', 200)))
-    discovery = int(values.get('discovery_points', 31))
+    discovery = int(values.get('discovery_points', 17))
     max_steps = int(values.get('max_steps', 1200))
     if not (math.isfinite(axis.low) and math.isfinite(axis.high) and 0 <= axis.low < axis.high):
         raise ValueError('Require 0 <= minimum phytoplankton grazing < maximum.')
