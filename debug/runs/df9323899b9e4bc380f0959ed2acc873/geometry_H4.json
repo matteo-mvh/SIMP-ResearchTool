@@ -1,0 +1,99 @@
+[
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.11085274037893872,
+    "v": 0.09657319234155819,
+    "correction_distance": 5.551115123125783e-17,
+    "chord_distance": 1.450213932196821e-07,
+    "resident_distance": 3.777411954959995e-07,
+    "solved_axis": 0
+  },
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.04981488182189469,
+    "v": 0.000543214131698804,
+    "correction_distance": 7.664702206255924e-14,
+    "chord_distance": 1.2374520315905613e-06,
+    "resident_distance": 1.2419285601829131e-06,
+    "solved_axis": 0
+  },
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.04981488182291682,
+    "v": 0.000543214133549756,
+    "correction_distance": 3.434752482434078e-15,
+    "chord_distance": 4.220100575231573e-15,
+    "resident_distance": 4.230456817718902e-15,
+    "solved_axis": 0
+  },
+  {
+    "action": "validated_presence_junction",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ],
+    "target_family": [
+      "P",
+      "invasion",
+      "M"
+    ],
+    "u": 0.11085274036450424,
+    "v": 0.09657319231712785,
+    "correction_distance": 1.6653345369377348e-16,
+    "chord_distance": 5.4600681363782247e-14,
+    "resident_distance": 1.422824157045207e-13,
+    "solved_axis": 0
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 462,
+    "area": 2.1471085771937926e-08
+  }
+]

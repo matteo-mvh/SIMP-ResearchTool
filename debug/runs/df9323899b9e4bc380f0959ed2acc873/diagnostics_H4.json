@@ -1,0 +1,114 @@
+[
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 222,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 44,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 148,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 41,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 527,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 42,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 307,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 999,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 100,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 407,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "MP",
+    "kind": "fold",
+    "invader": ""
+  }
+]
