@@ -125,7 +125,7 @@ def diagnostic_figure(paths,cycle_rows,community,H,axis,folder):
             if i==0:ax.set_title(titles[j])
             if j==0:ax.set_ylabel(NAMES[i]+'\n'+units[j])
             else:ax.set_ylabel(units[j])
-            if i==2:ax.set_xlabel(axis_label(axis))
+            if i==2:ax.set_xlabel(axis_label(axis, multiline=True))
             ax.set_xlim(axis.low,axis.high);ax.grid(alpha=.14)
             if j<=1:ax.axhline(0,color='.6',lw=.6,zorder=0)
             if j==2:ax.set_ylim(-.03,1.03)

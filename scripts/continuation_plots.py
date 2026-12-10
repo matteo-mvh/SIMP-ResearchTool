@@ -44,11 +44,12 @@ for species, adjective in [('M', 'Macroalgal'), ('S', 'Seagrass'), ('P', 'Phytop
         SHORT_NAMES[f'{prefix}_{species}'] = f'{adjective} {process}'
 
 
-def axis_label(axis):
+def axis_label(axis, *, multiline=False):
     meta = parameter_schema()[axis.name]
     name = SHORT_NAMES.get(axis.name, meta['description'])
     unit = UNITS[meta['unit']]
-    return name + ' ($' + unit + '$)' if unit else name
+    separator = '\n' if multiline else ' '
+    return name + separator + '($' + unit + '$)' if unit else name
 
 
 def parameter_symbol(key):
@@ -626,7 +627,7 @@ def plot_seagrass(datasets, axis, folder, with_attractors=False):
         height *= .76
     fig = plt.figure(figsize=(12, height))
     outer = fig.add_gridspec(nrow, ncol, left=.08, right=.73, top=.94,
-                             bottom=.13 if with_attractors else .10, hspace=.40, wspace=.30)
+                             bottom=.17 if with_attractors else .14, hspace=.52, wspace=.30)
     for i, data in enumerate(datasets):
         cell = outer[i//ncol, i%ncol]
         ratios = [7,.8,.55] if with_attractors else [7,.8]
@@ -646,9 +647,9 @@ def plot_seagrass(datasets, axis, folder, with_attractors=False):
             lower.tick_params(axis='x', labelbottom=False)
             strip = fig.add_subplot(sub[2], sharex=upper)
             draw_attractor_strip(strip, data, axis)
-            strip.set_xlabel(axis_label(axis))
+            strip.set_xlabel(axis_label(axis, multiline=True))
         else:
-            lower.set_xlabel(axis_label(axis))
+            lower.set_xlabel(axis_label(axis, multiline=True))
     used = {path[0]['community'] for data in datasets for path in data['paths'] if path}
     handles = [Line2D([],[],color=STATE_COLORS[c],lw=2,label=c) for c in STATE_COLORS if c in used]
     handles += [Line2D([],[],color='black',ls=STYLES[s],label=s.title()) for s in STYLES]
@@ -681,7 +682,7 @@ def plot_1d(datasets, axis, folder):
                 ax.set_xlim(axis.low,axis.high)
                 ax.set_ylim(bottom=0)
             for ax in axes[-1]:
-                ax.set_xlabel(axis_label(axis))
+                ax.set_xlabel(axis_label(axis, multiline=True))
             fig.suptitle(f'SIMP equilibria and periodic orbits · {panel_label(data)}')
             handles = [Line2D([],[],color='black',ls=STYLES[s],label=s.title()) for s in STYLES]
             handles += periodic_handles([data])+event_handles([data])

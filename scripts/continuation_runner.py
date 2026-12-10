@@ -1461,7 +1461,7 @@ def plot_stable_attractors(data, axis, folder):
     states.set_yticks([])
     states.set_ylim(-.4, .4)
     states.set_ylabel('Attractors')
-    states.set_xlabel(axis_label(axis))
+    states.set_xlabel(axis_label(axis, multiline=True))
     used = {row['attractor_class'] for row in results}
     states.legend(
         handles=[

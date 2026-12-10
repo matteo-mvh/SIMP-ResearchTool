@@ -13,7 +13,7 @@
       "resolution": 100
     }
   ],
-  "seconds": 18.696555399999852,
+  "seconds": 16.602056199999424,
   "equation_source": "model/shared_eqn.py",
   "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D stable mode verifies pointwise attracting cycles only; native Hopf mode searches branches connected to sampled Hopf seeds; full native mode additionally searches disconnected branches. None of these finite searches proves global absence of periodic orbits.",
   "diagnostics": 14,
@@ -23,11 +23,11 @@
   "performance": {
     "4.0": {
       "engine": "reduced_pseudo_arclength",
-      "discovery_seconds": 0.19760889999997744,
-      "tracing_seconds": 1.9973563000003196,
-      "equilibrium_seconds": 3.795933100000184,
-      "oscillation_seconds": 2.7055266999996093,
-      "elapsed_seconds": 6.501463800001147
+      "discovery_seconds": 0.182240099999035,
+      "tracing_seconds": 2.1453361000003497,
+      "equilibrium_seconds": 3.6820654999992257,
+      "oscillation_seconds": 2.7462744000004022,
+      "elapsed_seconds": 6.428345599999375
     }
   },
   "periodic": {
@@ -46,7 +46,7 @@
         "direct_return_cycles": 0,
         "analytical_exclusions": 0,
         "refinement_rounds": 3,
-        "elapsed_seconds": 2.4768619000005856,
+        "elapsed_seconds": 2.605018399999608,
         "verified_periodic_locations": 0,
         "unvisited_locations": [],
         "incomplete_locations": [
@@ -134,7 +134,7 @@
       "figures": [],
       "flux_basis": "areal, signed losses; P multiplied by H",
       "cycle_summary": "trapezoidal mean and sampled extrema; no additional integration",
-      "seconds": 0.3288120999986859
+      "seconds": 0.40149819999896863
     }
   },
   "loop_analysis": {

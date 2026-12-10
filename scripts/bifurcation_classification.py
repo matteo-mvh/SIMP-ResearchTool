@@ -909,7 +909,7 @@ def plot_classification(events, curves, branches, axes, depth, folder, panel=Non
             ax.grid(alpha=.15)
             ax.set_xlim(axes[0].low, axes[0].high)
 
-        panels[-1].set_xlabel(axis_label(axes[0]))
+        panels[-1].set_xlabel(axis_label(axes[0], multiline=True))
         handles, labels = panels[0].get_legend_handles_labels()
         if handles:
             fig.legend(handles, labels, loc='upper center', ncol=3, frameon=False)

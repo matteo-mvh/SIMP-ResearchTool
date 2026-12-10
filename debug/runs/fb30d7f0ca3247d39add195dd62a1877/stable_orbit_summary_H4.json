@@ -15,10 +15,10 @@
   "refinement_rounds": 3,
   "attempts": 53,
   "timing": {
-    "guess_seconds": 2.5535845999929734,
+    "guess_seconds": 2.692127399996025,
     "correction_seconds": 0.0,
     "verification_seconds": 0.0
   },
-  "seconds": 2.48045060000004,
+  "seconds": 2.609435200000007,
   "limitations": "Analytical exclusions apply to strictly positive MSP periodic orbits. Missing MSP seeds and unsuccessful searches are inconclusive. Coarse sampling can miss narrow disconnected periodic-attractor regions. Unstable cycles and exact periodic folds are not traced."
 }

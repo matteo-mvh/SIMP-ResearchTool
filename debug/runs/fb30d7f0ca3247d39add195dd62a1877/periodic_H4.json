@@ -41,7 +41,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.004404400000566966
+      "seconds": 0.004319400000895257
     },
     {
       "H": 4.0,
@@ -61,7 +61,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 1.4242266999990534
+      "seconds": 1.5050381000000925
     },
     {
       "H": 4.0,
@@ -81,7 +81,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 0.07835240000167687
+      "seconds": 0.07505680000031134
     },
     {
       "H": 4.0,
@@ -101,7 +101,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 0.0883678999998665
+      "seconds": 0.08484409999982745
     },
     {
       "H": 4.0,
@@ -121,7 +121,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 0.08261990000028163
+      "seconds": 0.08113140000023122
     },
     {
       "H": 4.0,
@@ -141,7 +141,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 0.08551339999939955
+      "seconds": 0.08708349999869824
     },
     {
       "H": 4.0,
@@ -161,7 +161,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 0.07947849999982282
+      "seconds": 0.0977335999996285
     },
     {
       "H": 4.0,
@@ -181,7 +181,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 0.09022050000021409
+      "seconds": 0.09196220000012545
     },
     {
       "H": 4.0,
@@ -201,7 +201,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "cycle_not_confirmed",
-      "seconds": 0.10388810000040394
+      "seconds": 0.09300679999978456
     },
     {
       "H": 4.0,
@@ -221,7 +221,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.0044850000012957025
+      "seconds": 0.004549400000541937
     },
     {
       "H": 4.0,
@@ -241,7 +241,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.004287899999326328
+      "seconds": 0.004155499998887535
     },
     {
       "H": 4.0,
@@ -261,7 +261,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.005398899998908746
+      "seconds": 0.004171499998847139
     },
     {
       "H": 4.0,
@@ -281,7 +281,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.00996110000050976
+      "seconds": 0.0042567000000417465
     },
     {
       "H": 4.0,
@@ -301,7 +301,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.006993400000283145
+      "seconds": 0.011559299999134964
     },
     {
       "H": 4.0,
@@ -321,7 +321,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.008433400000285474
+      "seconds": 0.007321099999899161
     },
     {
       "H": 4.0,
@@ -341,7 +341,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.009693799998785835
+      "seconds": 0.006402099999831989
     },
     {
       "H": 4.0,
@@ -361,7 +361,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "coarse",
       "status": "not_searched_no_msp",
-      "seconds": 0.009728400000312831
+      "seconds": 0.008495199999742908
     },
     {
       "H": 4.0,
@@ -381,7 +381,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "refinement",
       "status": "cycle_not_confirmed",
-      "seconds": 0.10933279999881051
+      "seconds": 0.13439830000061193
     },
     {
       "H": 4.0,
@@ -401,7 +401,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "refinement",
       "status": "not_searched_no_msp",
-      "seconds": 0.00446150000061607
+      "seconds": 0.0048397999998996966
     },
     {
       "H": 4.0,
@@ -421,7 +421,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "refinement",
       "status": "not_searched_no_msp",
-      "seconds": 0.004250699999829521
+      "seconds": 0.0059571000001596985
     },
     {
       "H": 4.0,
@@ -441,7 +441,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "refinement",
       "status": "cycle_not_confirmed",
-      "seconds": 0.1077941000003193
+      "seconds": 0.10139060000074096
     },
     {
       "H": 4.0,
@@ -461,7 +461,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "refinement",
       "status": "not_searched_no_msp",
-      "seconds": 0.0046053999994910555
+      "seconds": 0.003969399998823064
     },
     {
       "H": 4.0,
@@ -481,7 +481,7 @@
       "attractor_class": "stable_equilibrium_cycle_not_confirmed",
       "sampling_stage": "refinement",
       "status": "not_searched_no_msp",
-      "seconds": 0.0045344000009208685
+      "seconds": 0.004416699999637785
     }
   ],
   "sampling_coordinates": [
@@ -523,14 +523,14 @@
       "uv": [
         0.0625
       ],
-      "guess_seconds": 0.06827960000009625,
+      "guess_seconds": 0.07689770000069984,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.06813289999990957,
+          "seconds": 0.07674919999954,
           "rhs_calls": 1365,
-          "rhs_seconds": 0.024483799967129016,
+          "rhs_seconds": 0.0251396000458044,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -544,9 +544,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.06813289999990957,
+        "seconds": 0.07674919999954,
         "rhs_calls": 1365,
-        "rhs_seconds": 0.024483799967129016
+        "rhs_seconds": 0.0251396000458044
       },
       "slowest_ivps": [
         {
@@ -555,13 +555,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.06813289999990957,
+          "seconds": 0.07674919999954,
           "rhs_calls": 1365,
-          "rhs_seconds": 0.024483799967129016
+          "rhs_seconds": 0.0251396000458044
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.06847930000003544,
+      "seconds": 0.0771896000005654,
       "shooting_evaluations": 0
     },
     {
@@ -569,14 +569,14 @@
       "uv": [
         0.0625
       ],
-      "guess_seconds": 0.0820092999983899,
+      "guess_seconds": 0.05795869999928982,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.08187010000074224,
+          "seconds": 0.057795000000623986,
           "rhs_calls": 1304,
-          "rhs_seconds": 0.031627499982278096,
+          "rhs_seconds": 0.021057000021755812,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -590,9 +590,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.08187010000074224,
+        "seconds": 0.057795000000623986,
         "rhs_calls": 1304,
-        "rhs_seconds": 0.031627499982278096
+        "rhs_seconds": 0.021057000021755812
       },
       "slowest_ivps": [
         {
@@ -601,13 +601,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.08187010000074224,
+          "seconds": 0.057795000000623986,
           "rhs_calls": 1304,
-          "rhs_seconds": 0.031627499982278096
+          "rhs_seconds": 0.021057000021755812
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.08207059999767807,
+      "seconds": 0.0580681999999797,
       "shooting_evaluations": 0
     },
     {
@@ -615,14 +615,14 @@
       "uv": [
         0.0625
       ],
-      "guess_seconds": 0.05265589999908116,
+      "guess_seconds": 0.08294890000070154,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.05251719999978377,
+          "seconds": 0.08280349999949976,
           "rhs_calls": 1141,
-          "rhs_seconds": 0.019324300021253293,
+          "rhs_seconds": 0.03225119999660819,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -636,9 +636,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.05251719999978377,
+        "seconds": 0.08280349999949976,
         "rhs_calls": 1141,
-        "rhs_seconds": 0.019324300021253293
+        "rhs_seconds": 0.03225119999660819
       },
       "slowest_ivps": [
         {
@@ -647,13 +647,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.05251719999978377,
+          "seconds": 0.08280349999949976,
           "rhs_calls": 1141,
-          "rhs_seconds": 0.019324300021253293
+          "rhs_seconds": 0.03225119999660819
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.05270579999887559,
+      "seconds": 0.08303809999961231,
       "shooting_evaluations": 0
     },
     {
@@ -661,14 +661,14 @@
       "uv": [
         0.0625
       ],
-      "guess_seconds": 0.07798409999850264,
+      "guess_seconds": 0.06720379999933357,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07779809999919962,
+          "seconds": 0.0670205000005808,
           "rhs_calls": 1435,
-          "rhs_seconds": 0.03135979995749949,
+          "rhs_seconds": 0.026772099980007624,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -682,9 +682,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.07779809999919962,
+        "seconds": 0.0670205000005808,
         "rhs_calls": 1435,
-        "rhs_seconds": 0.03135979995749949
+        "rhs_seconds": 0.026772099980007624
       },
       "slowest_ivps": [
         {
@@ -693,13 +693,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.07779809999919962,
+          "seconds": 0.0670205000005808,
           "rhs_calls": 1435,
-          "rhs_seconds": 0.03135979995749949
+          "rhs_seconds": 0.026772099980007624
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.07802869999795803,
+      "seconds": 0.06725220000043919,
       "shooting_evaluations": 0
     },
     {
@@ -707,14 +707,14 @@
       "uv": [
         0.125
       ],
-      "guess_seconds": 0.032112500000948785,
+      "guess_seconds": 0.030498199999783537,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.032013399999414105,
+          "seconds": 0.030412399999477202,
           "rhs_calls": 717,
-          "rhs_seconds": 0.011491199968077126,
+          "rhs_seconds": 0.011279600006673718,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -728,9 +728,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.032013399999414105,
+        "seconds": 0.030412399999477202,
         "rhs_calls": 717,
-        "rhs_seconds": 0.011491199968077126
+        "rhs_seconds": 0.011279600006673718
       },
       "slowest_ivps": [
         {
@@ -739,13 +739,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.032013399999414105,
+          "seconds": 0.030412399999477202,
           "rhs_calls": 717,
-          "rhs_seconds": 0.011491199968077126
+          "rhs_seconds": 0.011279600006673718
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.03239480000047479,
+      "seconds": 0.03075439999884111,
       "shooting_evaluations": 0
     },
     {
@@ -753,14 +753,14 @@
       "uv": [
         0.125
       ],
-      "guess_seconds": 0.038223800000196206,
+      "guess_seconds": 0.03180459999930463,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.03812910000124248,
+          "seconds": 0.031710500001281616,
           "rhs_calls": 688,
-          "rhs_seconds": 0.012548199969387497,
+          "rhs_seconds": 0.010665600006177556,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -774,9 +774,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.03812910000124248,
+        "seconds": 0.031710500001281616,
         "rhs_calls": 688,
-        "rhs_seconds": 0.012548199969387497
+        "rhs_seconds": 0.010665600006177556
       },
       "slowest_ivps": [
         {
@@ -785,13 +785,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.03812910000124248,
+          "seconds": 0.031710500001281616,
           "rhs_calls": 688,
-          "rhs_seconds": 0.012548199969387497
+          "rhs_seconds": 0.010665600006177556
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.038293999999950756,
+      "seconds": 0.031972399998267065,
       "shooting_evaluations": 0
     },
     {
@@ -799,14 +799,14 @@
       "uv": [
         0.125
       ],
-      "guess_seconds": 0.047427600000446546,
+      "guess_seconds": 0.05047709999962535,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.04731079999874055,
+          "seconds": 0.05035739999948419,
           "rhs_calls": 768,
-          "rhs_seconds": 0.017768300011084648,
+          "rhs_seconds": 0.018986899971423554,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -820,9 +820,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.04731079999874055,
+        "seconds": 0.05035739999948419,
         "rhs_calls": 768,
-        "rhs_seconds": 0.017768300011084648
+        "rhs_seconds": 0.018986899971423554
       },
       "slowest_ivps": [
         {
@@ -831,13 +831,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.04731079999874055,
+          "seconds": 0.05035739999948419,
           "rhs_calls": 768,
-          "rhs_seconds": 0.017768300011084648
+          "rhs_seconds": 0.018986899971423554
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.047474200000579,
+      "seconds": 0.05071399999906134,
       "shooting_evaluations": 0
     },
     {
@@ -845,14 +845,14 @@
       "uv": [
         0.125
       ],
-      "guess_seconds": 0.07053590000032273,
+      "guess_seconds": 0.06573919999937061,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07041889999891282,
+          "seconds": 0.06562709999889194,
           "rhs_calls": 885,
-          "rhs_seconds": 0.023406300051647122,
+          "rhs_seconds": 0.021665400057827355,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -866,9 +866,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.07041889999891282,
+        "seconds": 0.06562709999889194,
         "rhs_calls": 885,
-        "rhs_seconds": 0.023406300051647122
+        "rhs_seconds": 0.021665400057827355
       },
       "slowest_ivps": [
         {
@@ -877,13 +877,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.07041889999891282,
+          "seconds": 0.06562709999889194,
           "rhs_calls": 885,
-          "rhs_seconds": 0.023406300051647122
+          "rhs_seconds": 0.021665400057827355
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.07057890000032785,
+      "seconds": 0.06580070000018168,
       "shooting_evaluations": 0
     },
     {
@@ -891,14 +891,14 @@
       "uv": [
         0.1875
       ],
-      "guess_seconds": 0.05280940000011469,
+      "guess_seconds": 0.05912809999972524,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.052692899998874054,
+          "seconds": 0.05901079999966896,
           "rhs_calls": 696,
-          "rhs_seconds": 0.018902500003605383,
+          "rhs_seconds": 0.020500599974184297,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -912,9 +912,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.052692899998874054,
+        "seconds": 0.05901079999966896,
         "rhs_calls": 696,
-        "rhs_seconds": 0.018902500003605383
+        "rhs_seconds": 0.020500599974184297
       },
       "slowest_ivps": [
         {
@@ -923,13 +923,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.052692899998874054,
+          "seconds": 0.05901079999966896,
           "rhs_calls": 696,
-          "rhs_seconds": 0.018902500003605383
+          "rhs_seconds": 0.020500599974184297
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.05299600000034843,
+      "seconds": 0.06081909999920754,
       "shooting_evaluations": 0
     },
     {
@@ -937,14 +937,14 @@
       "uv": [
         0.1875
       ],
-      "guess_seconds": 0.05735140000069805,
+      "guess_seconds": 0.03617639999902167,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.05724060000102327,
+          "seconds": 0.0360276999999769,
           "rhs_calls": 602,
-          "rhs_seconds": 0.019867599998178775,
+          "rhs_seconds": 0.011607200038270094,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -958,9 +958,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.05724060000102327,
+        "seconds": 0.0360276999999769,
         "rhs_calls": 602,
-        "rhs_seconds": 0.019867599998178775
+        "rhs_seconds": 0.011607200038270094
       },
       "slowest_ivps": [
         {
@@ -969,13 +969,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.05724060000102327,
+          "seconds": 0.0360276999999769,
           "rhs_calls": 602,
-          "rhs_seconds": 0.019867599998178775
+          "rhs_seconds": 0.011607200038270094
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.05746760000147333,
+      "seconds": 0.03628809999827354,
       "shooting_evaluations": 0
     },
     {
@@ -983,14 +983,14 @@
       "uv": [
         0.1875
       ],
-      "guess_seconds": 0.0752978999989864,
+      "guess_seconds": 0.06582669999988866,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07510000000002037,
+          "seconds": 0.06573479999860865,
           "rhs_calls": 984,
-          "rhs_seconds": 0.029639900007168762,
+          "rhs_seconds": 0.024885500026357477,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1004,9 +1004,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.07510000000002037,
+        "seconds": 0.06573479999860865,
         "rhs_calls": 984,
-        "rhs_seconds": 0.029639900007168762
+        "rhs_seconds": 0.024885500026357477
       },
       "slowest_ivps": [
         {
@@ -1015,13 +1015,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.07510000000002037,
+          "seconds": 0.06573479999860865,
           "rhs_calls": 984,
-          "rhs_seconds": 0.029639900007168762
+          "rhs_seconds": 0.024885500026357477
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.0753508999987389,
+      "seconds": 0.06588160000137577,
       "shooting_evaluations": 0
     },
     {
@@ -1029,14 +1029,14 @@
       "uv": [
         0.1875
       ],
-      "guess_seconds": 0.05877359999976761,
+      "guess_seconds": 0.07470029999967664,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.05864840000140248,
+          "seconds": 0.07456780000029539,
           "rhs_calls": 816,
-          "rhs_seconds": 0.019881600006556255,
+          "rhs_seconds": 0.02513379999254539,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1050,9 +1050,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.05864840000140248,
+        "seconds": 0.07456780000029539,
         "rhs_calls": 816,
-        "rhs_seconds": 0.019881600006556255
+        "rhs_seconds": 0.02513379999254539
       },
       "slowest_ivps": [
         {
@@ -1061,13 +1061,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.05864840000140248,
+          "seconds": 0.07456780000029539,
           "rhs_calls": 816,
-          "rhs_seconds": 0.019881600006556255
+          "rhs_seconds": 0.02513379999254539
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.05881959999896935,
+      "seconds": 0.07474720000027446,
       "shooting_evaluations": 0
     },
     {
@@ -1075,14 +1075,14 @@
       "uv": [
         0.25
       ],
-      "guess_seconds": 0.031318999999712105,
+      "guess_seconds": 0.03163459999996121,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.03124539999953413,
+          "seconds": 0.03154299999914656,
           "rhs_calls": 711,
-          "rhs_seconds": 0.01101500001095701,
+          "rhs_seconds": 0.01114520001829078,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1096,9 +1096,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.03124539999953413,
+        "seconds": 0.03154299999914656,
         "rhs_calls": 711,
-        "rhs_seconds": 0.01101500001095701
+        "rhs_seconds": 0.01114520001829078
       },
       "slowest_ivps": [
         {
@@ -1107,13 +1107,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.03124539999953413,
+          "seconds": 0.03154299999914656,
           "rhs_calls": 711,
-          "rhs_seconds": 0.01101500001095701
+          "rhs_seconds": 0.01114520001829078
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.03284269999858225,
+      "seconds": 0.03191289999995206,
       "shooting_evaluations": 0
     },
     {
@@ -1121,14 +1121,14 @@
       "uv": [
         0.25
       ],
-      "guess_seconds": 0.05437510000047041,
+      "guess_seconds": 0.057500400000208174,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.05428589999974065,
+          "seconds": 0.057374399999389425,
           "rhs_calls": 722,
-          "rhs_seconds": 0.016655599993100623,
+          "rhs_seconds": 0.018243999998958316,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1142,9 +1142,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.05428589999974065,
+        "seconds": 0.057374399999389425,
         "rhs_calls": 722,
-        "rhs_seconds": 0.016655599993100623
+        "rhs_seconds": 0.018243999998958316
       },
       "slowest_ivps": [
         {
@@ -1153,13 +1153,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.05428589999974065,
+          "seconds": 0.057374399999389425,
           "rhs_calls": 722,
-          "rhs_seconds": 0.016655599993100623
+          "rhs_seconds": 0.018243999998958316
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.05449079999925743,
+      "seconds": 0.057580099999540835,
       "shooting_evaluations": 0
     },
     {
@@ -1167,14 +1167,14 @@
       "uv": [
         0.25
       ],
-      "guess_seconds": 0.07488039999952889,
+      "guess_seconds": 0.07450269999935699,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07103819999974803,
+          "seconds": 0.06815300000016578,
           "rhs_calls": 1052,
-          "rhs_seconds": 0.02317720001519774,
+          "rhs_seconds": 0.021064900007331744,
           "nfev": 1052,
           "njev": 45,
           "nlu": 45,
@@ -1187,9 +1187,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.07103819999974803,
+        "seconds": 0.06815300000016578,
         "rhs_calls": 1052,
-        "rhs_seconds": 0.02317720001519774,
+        "rhs_seconds": 0.021064900007331744,
         "nfev": 1052,
         "njev": 45,
         "nlu": 45,
@@ -1206,9 +1206,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.07103819999974803,
+          "seconds": 0.06815300000016578,
           "rhs_calls": 1052,
-          "rhs_seconds": 0.02317720001519774,
+          "rhs_seconds": 0.021064900007331744,
           "nfev": 1052,
           "njev": 45,
           "nlu": 45,
@@ -1231,7 +1231,7 @@
       "candidate_amplitude": 1.0883223287222265e-14,
       "trajectory_reason": "inconsistent_return_period",
       "reason": "inconsistent_return_period",
-      "seconds": 0.0749350999994931,
+      "seconds": 0.07459149999885994,
       "shooting_evaluations": 0
     },
     {
@@ -1239,14 +1239,14 @@
       "uv": [
         0.25
       ],
-      "guess_seconds": 0.06331210000098508,
+      "guess_seconds": 0.06288479999966512,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.06321919999936654,
+          "seconds": 0.06278369999927236,
           "rhs_calls": 867,
-          "rhs_seconds": 0.02354339994781185,
+          "rhs_seconds": 0.022830900001281407,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1260,9 +1260,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.06321919999936654,
+        "seconds": 0.06278369999927236,
         "rhs_calls": 867,
-        "rhs_seconds": 0.02354339994781185
+        "rhs_seconds": 0.022830900001281407
       },
       "slowest_ivps": [
         {
@@ -1271,13 +1271,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.06321919999936654,
+          "seconds": 0.06278369999927236,
           "rhs_calls": 867,
-          "rhs_seconds": 0.02354339994781185
+          "rhs_seconds": 0.022830900001281407
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.06335899999976391,
+      "seconds": 0.06297409999933734,
       "shooting_evaluations": 0
     },
     {
@@ -1285,14 +1285,14 @@
       "uv": [
         0.3125
       ],
-      "guess_seconds": 0.04823410000062722,
+      "guess_seconds": 0.03501150000010966,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.048144399999728194,
+          "seconds": 0.03492450000157987,
           "rhs_calls": 779,
-          "rhs_seconds": 0.01705479996962822,
+          "rhs_seconds": 0.012286199991649482,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1306,9 +1306,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.048144399999728194,
+        "seconds": 0.03492450000157987,
         "rhs_calls": 779,
-        "rhs_seconds": 0.01705479996962822
+        "rhs_seconds": 0.012286199991649482
       },
       "slowest_ivps": [
         {
@@ -1317,13 +1317,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.048144399999728194,
+          "seconds": 0.03492450000157987,
           "rhs_calls": 779,
-          "rhs_seconds": 0.01705479996962822
+          "rhs_seconds": 0.012286199991649482
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.04847930000141787,
+      "seconds": 0.03527129999929457,
       "shooting_evaluations": 0
     },
     {
@@ -1331,14 +1331,14 @@
       "uv": [
         0.3125
       ],
-      "guess_seconds": 0.044326199998977245,
+      "guess_seconds": 0.04568520000066201,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.04424470000049041,
+          "seconds": 0.045596099998874706,
           "rhs_calls": 804,
-          "rhs_seconds": 0.015915800016955473,
+          "rhs_seconds": 0.015391000019008061,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1352,9 +1352,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.04424470000049041,
+        "seconds": 0.045596099998874706,
         "rhs_calls": 804,
-        "rhs_seconds": 0.015915800016955473
+        "rhs_seconds": 0.015391000019008061
       },
       "slowest_ivps": [
         {
@@ -1363,13 +1363,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.04424470000049041,
+          "seconds": 0.045596099998874706,
           "rhs_calls": 804,
-          "rhs_seconds": 0.015915800016955473
+          "rhs_seconds": 0.015391000019008061
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.044446999998399406,
+      "seconds": 0.045785199999954784,
       "shooting_evaluations": 0
     },
     {
@@ -1377,14 +1377,14 @@
       "uv": [
         0.3125
       ],
-      "guess_seconds": 0.0644720000000234,
+      "guess_seconds": 0.06040290000055393,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.0643623000014486,
+          "seconds": 0.06027829999948153,
           "rhs_calls": 1092,
-          "rhs_seconds": 0.024509600048986613,
+          "rhs_seconds": 0.022413100003177533,
           "nfev": 0,
           "njev": 0,
           "nlu": 0,
@@ -1398,9 +1398,9 @@
         "dimension": 3,
         "method": "LSODA",
         "error": "f(a) and f(b) must have different signs",
-        "seconds": 0.0643623000014486,
+        "seconds": 0.06027829999948153,
         "rhs_calls": 1092,
-        "rhs_seconds": 0.024509600048986613
+        "rhs_seconds": 0.022413100003177533
       },
       "slowest_ivps": [
         {
@@ -1409,13 +1409,13 @@
           "dimension": 3,
           "method": "LSODA",
           "error": "f(a) and f(b) must have different signs",
-          "seconds": 0.0643623000014486,
+          "seconds": 0.06027829999948153,
           "rhs_calls": 1092,
-          "rhs_seconds": 0.024509600048986613
+          "rhs_seconds": 0.022413100003177533
         }
       ],
       "reason": "f(a) and f(b) must have different signs",
-      "seconds": 0.06453189999956521,
+      "seconds": 0.060459000000264496,
       "shooting_evaluations": 0
     },
     {
@@ -1423,14 +1423,14 @@
       "uv": [
         0.3125
       ],
-      "guess_seconds": 0.07796419999976933,
+      "guess_seconds": 0.07911400000011781,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07738909999898169,
+          "seconds": 0.07849559999885969,
           "rhs_calls": 1041,
-          "rhs_seconds": 0.027261800023552496,
+          "rhs_seconds": 0.027597400030572317,
           "nfev": 1041,
           "njev": 57,
           "nlu": 57,
@@ -1443,9 +1443,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.07738909999898169,
+        "seconds": 0.07849559999885969,
         "rhs_calls": 1041,
-        "rhs_seconds": 0.027261800023552496,
+        "rhs_seconds": 0.027597400030572317,
         "nfev": 1041,
         "njev": 57,
         "nlu": 57,
@@ -1462,9 +1462,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.07738909999898169,
+          "seconds": 0.07849559999885969,
           "rhs_calls": 1041,
-          "rhs_seconds": 0.027261800023552496,
+          "rhs_seconds": 0.027597400030572317,
           "nfev": 1041,
           "njev": 57,
           "nlu": 57,
@@ -1487,7 +1487,7 @@
       "candidate_amplitude": 1.0093639218755472e-13,
       "trajectory_reason": "inconsistent_return_period",
       "reason": "inconsistent_return_period",
-      "seconds": 0.07800929999939399,
+      "seconds": 0.07916019999902346,
       "shooting_evaluations": 0
     },
     {
@@ -1495,14 +1495,14 @@
       "uv": [
         0.375
       ],
-      "guess_seconds": 0.05394699999851582,
+      "guess_seconds": 0.06964180000068154,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.05173119999926712,
+          "seconds": 0.0676140999985364,
           "rhs_calls": 869,
-          "rhs_seconds": 0.01794909995624039,
+          "rhs_seconds": 0.02429010001469578,
           "nfev": 869,
           "njev": 50,
           "nlu": 50,
@@ -1515,9 +1515,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.05173119999926712,
+        "seconds": 0.0676140999985364,
         "rhs_calls": 869,
-        "rhs_seconds": 0.01794909995624039,
+        "rhs_seconds": 0.02429010001469578,
         "nfev": 869,
         "njev": 50,
         "nlu": 50,
@@ -1534,9 +1534,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.05173119999926712,
+          "seconds": 0.0676140999985364,
           "rhs_calls": 869,
-          "rhs_seconds": 0.01794909995624039,
+          "rhs_seconds": 0.02429010001469578,
           "nfev": 869,
           "njev": 50,
           "nlu": 50,
@@ -1551,7 +1551,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.05413399999815738,
+      "seconds": 0.06984290000036708,
       "shooting_evaluations": 0
     },
     {
@@ -1559,14 +1559,14 @@
       "uv": [
         0.375
       ],
-      "guess_seconds": 0.07290760000068985,
+      "guess_seconds": 0.052978499999881024,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07132999999885214,
+          "seconds": 0.05054830000153743,
           "rhs_calls": 914,
-          "rhs_seconds": 0.026021599987871014,
+          "rhs_seconds": 0.018004500030656345,
           "nfev": 914,
           "njev": 40,
           "nlu": 40,
@@ -1579,9 +1579,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.07132999999885214,
+        "seconds": 0.05054830000153743,
         "rhs_calls": 914,
-        "rhs_seconds": 0.026021599987871014,
+        "rhs_seconds": 0.018004500030656345,
         "nfev": 914,
         "njev": 40,
         "nlu": 40,
@@ -1598,9 +1598,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.07132999999885214,
+          "seconds": 0.05054830000153743,
           "rhs_calls": 914,
-          "rhs_seconds": 0.026021599987871014,
+          "rhs_seconds": 0.018004500030656345,
           "nfev": 914,
           "njev": 40,
           "nlu": 40,
@@ -1615,7 +1615,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.07302170000002661,
+      "seconds": 0.053053100000397535,
       "shooting_evaluations": 0
     },
     {
@@ -1623,14 +1623,14 @@
       "uv": [
         0.375
       ],
-      "guess_seconds": 0.06700889999956416,
+      "guess_seconds": 0.08929750000061176,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.06473280000136583,
+          "seconds": 0.08684180000091146,
           "rhs_calls": 1118,
-          "rhs_seconds": 0.025517000023683067,
+          "rhs_seconds": 0.03302810000241152,
           "nfev": 1118,
           "njev": 43,
           "nlu": 43,
@@ -1643,9 +1643,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.06473280000136583,
+        "seconds": 0.08684180000091146,
         "rhs_calls": 1118,
-        "rhs_seconds": 0.025517000023683067,
+        "rhs_seconds": 0.03302810000241152,
         "nfev": 1118,
         "njev": 43,
         "nlu": 43,
@@ -1662,9 +1662,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.06473280000136583,
+          "seconds": 0.08684180000091146,
           "rhs_calls": 1118,
-          "rhs_seconds": 0.025517000023683067,
+          "rhs_seconds": 0.03302810000241152,
           "nfev": 1118,
           "njev": 43,
           "nlu": 43,
@@ -1679,7 +1679,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.06707000000096741,
+      "seconds": 0.08941699999923003,
       "shooting_evaluations": 0
     },
     {
@@ -1687,14 +1687,14 @@
       "uv": [
         0.375
       ],
-      "guess_seconds": 0.07077840000056312,
+      "guess_seconds": 0.06254199999966659,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07046599999921455,
+          "seconds": 0.0622360999986995,
           "rhs_calls": 1092,
-          "rhs_seconds": 0.024172699997507152,
+          "rhs_seconds": 0.02207259999886446,
           "nfev": 1092,
           "njev": 65,
           "nlu": 65,
@@ -1707,9 +1707,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.07046599999921455,
+        "seconds": 0.0622360999986995,
         "rhs_calls": 1092,
-        "rhs_seconds": 0.024172699997507152,
+        "rhs_seconds": 0.02207259999886446,
         "nfev": 1092,
         "njev": 65,
         "nlu": 65,
@@ -1726,9 +1726,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.07046599999921455,
+          "seconds": 0.0622360999986995,
           "rhs_calls": 1092,
-          "rhs_seconds": 0.024172699997507152,
+          "rhs_seconds": 0.02207259999886446,
           "nfev": 1092,
           "njev": 65,
           "nlu": 65,
@@ -1743,7 +1743,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.07092550000015763,
+      "seconds": 0.0626709000007395,
       "shooting_evaluations": 0
     },
     {
@@ -1751,14 +1751,14 @@
       "uv": [
         0.4375
       ],
-      "guess_seconds": 0.036320399998658104,
+      "guess_seconds": 0.072736399999485,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.035896999999749823,
+          "seconds": 0.07232420000036655,
           "rhs_calls": 709,
-          "rhs_seconds": 0.010940100002699182,
+          "rhs_seconds": 0.022392900036720675,
           "nfev": 709,
           "njev": 46,
           "nlu": 46,
@@ -1771,9 +1771,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.035896999999749823,
+        "seconds": 0.07232420000036655,
         "rhs_calls": 709,
-        "rhs_seconds": 0.010940100002699182,
+        "rhs_seconds": 0.022392900036720675,
         "nfev": 709,
         "njev": 46,
         "nlu": 46,
@@ -1790,9 +1790,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.035896999999749823,
+          "seconds": 0.07232420000036655,
           "rhs_calls": 709,
-          "rhs_seconds": 0.010940100002699182,
+          "rhs_seconds": 0.022392900036720675,
           "nfev": 709,
           "njev": 46,
           "nlu": 46,
@@ -1807,7 +1807,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.03657839999868884,
+      "seconds": 0.07442269999955897,
       "shooting_evaluations": 0
     },
     {
@@ -1815,14 +1815,14 @@
       "uv": [
         0.4375
       ],
-      "guess_seconds": 0.05727840000145079,
+      "guess_seconds": 0.07616020000023127,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.05696440000065195,
+          "seconds": 0.07586489999994228,
           "rhs_calls": 869,
-          "rhs_seconds": 0.018788799994581495,
+          "rhs_seconds": 0.024690100000952953,
           "nfev": 869,
           "njev": 50,
           "nlu": 50,
@@ -1835,9 +1835,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.05696440000065195,
+        "seconds": 0.07586489999994228,
         "rhs_calls": 869,
-        "rhs_seconds": 0.018788799994581495,
+        "rhs_seconds": 0.024690100000952953,
         "nfev": 869,
         "njev": 50,
         "nlu": 50,
@@ -1854,9 +1854,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.05696440000065195,
+          "seconds": 0.07586489999994228,
           "rhs_calls": 869,
-          "rhs_seconds": 0.018788799994581495,
+          "rhs_seconds": 0.024690100000952953,
           "nfev": 869,
           "njev": 50,
           "nlu": 50,
@@ -1871,7 +1871,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.057444000001851236,
+      "seconds": 0.0762708999991446,
       "shooting_evaluations": 0
     },
     {
@@ -1879,14 +1879,14 @@
       "uv": [
         0.4375
       ],
-      "guess_seconds": 0.07704670000020997,
+      "guess_seconds": 0.08334549999926821,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07670140000118408,
+          "seconds": 0.08281619999979739,
           "rhs_calls": 1341,
-          "rhs_seconds": 0.027999100000670296,
+          "rhs_seconds": 0.03071289999570581,
           "nfev": 1341,
           "njev": 68,
           "nlu": 68,
@@ -1899,9 +1899,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.07670140000118408,
+        "seconds": 0.08281619999979739,
         "rhs_calls": 1341,
-        "rhs_seconds": 0.027999100000670296,
+        "rhs_seconds": 0.03071289999570581,
         "nfev": 1341,
         "njev": 68,
         "nlu": 68,
@@ -1918,9 +1918,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.07670140000118408,
+          "seconds": 0.08281619999979739,
           "rhs_calls": 1341,
-          "rhs_seconds": 0.027999100000670296,
+          "rhs_seconds": 0.03071289999570581,
           "nfev": 1341,
           "njev": 68,
           "nlu": 68,
@@ -1935,7 +1935,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.07714909999958763,
+      "seconds": 0.08339839999825926,
       "shooting_evaluations": 0
     },
     {
@@ -1943,14 +1943,14 @@
       "uv": [
         0.4375
       ],
-      "guess_seconds": 0.08287800000107381,
+      "guess_seconds": 0.06855580000046757,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.08253220000005967,
+          "seconds": 0.0682197999994969,
           "rhs_calls": 1127,
-          "rhs_seconds": 0.030269599952589488,
+          "rhs_seconds": 0.024826800030496088,
           "nfev": 1127,
           "njev": 63,
           "nlu": 63,
@@ -1963,9 +1963,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.08253220000005967,
+        "seconds": 0.0682197999994969,
         "rhs_calls": 1127,
-        "rhs_seconds": 0.030269599952589488,
+        "rhs_seconds": 0.024826800030496088,
         "nfev": 1127,
         "njev": 63,
         "nlu": 63,
@@ -1982,9 +1982,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.08253220000005967,
+          "seconds": 0.0682197999994969,
           "rhs_calls": 1127,
-          "rhs_seconds": 0.030269599952589488,
+          "rhs_seconds": 0.024826800030496088,
           "nfev": 1127,
           "njev": 63,
           "nlu": 63,
@@ -1999,7 +1999,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.08293150000099558,
+      "seconds": 0.0686003000009805,
       "shooting_evaluations": 0
     },
     {
@@ -2007,14 +2007,14 @@
       "uv": [
         0.5
       ],
-      "guess_seconds": 0.04315339999993739,
+      "guess_seconds": 0.056646300001375494,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.04286630000024161,
+          "seconds": 0.056237400000100024,
           "rhs_calls": 954,
-          "rhs_seconds": 0.015615599973898497,
+          "rhs_seconds": 0.019538900027328054,
           "nfev": 954,
           "njev": 28,
           "nlu": 28,
@@ -2027,9 +2027,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.04286630000024161,
+        "seconds": 0.056237400000100024,
         "rhs_calls": 954,
-        "rhs_seconds": 0.015615599973898497,
+        "rhs_seconds": 0.019538900027328054,
         "nfev": 954,
         "njev": 28,
         "nlu": 28,
@@ -2046,9 +2046,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.04286630000024161,
+          "seconds": 0.056237400000100024,
           "rhs_calls": 954,
-          "rhs_seconds": 0.015615599973898497,
+          "rhs_seconds": 0.019538900027328054,
           "nfev": 954,
           "njev": 28,
           "nlu": 28,
@@ -2063,7 +2063,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.0446152999993501,
+      "seconds": 0.056965100002344116,
       "shooting_evaluations": 0
     },
     {
@@ -2071,14 +2071,14 @@
       "uv": [
         0.5
       ],
-      "guess_seconds": 0.05673859999842534,
+      "guess_seconds": 0.065863800000443,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.056462500000634464,
+          "seconds": 0.06558049999875948,
           "rhs_calls": 843,
-          "rhs_seconds": 0.01894650000576803,
+          "rhs_seconds": 0.021625200017297175,
           "nfev": 843,
           "njev": 47,
           "nlu": 47,
@@ -2091,9 +2091,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.056462500000634464,
+        "seconds": 0.06558049999875948,
         "rhs_calls": 843,
-        "rhs_seconds": 0.01894650000576803,
+        "rhs_seconds": 0.021625200017297175,
         "nfev": 843,
         "njev": 47,
         "nlu": 47,
@@ -2110,9 +2110,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.056462500000634464,
+          "seconds": 0.06558049999875948,
           "rhs_calls": 843,
-          "rhs_seconds": 0.01894650000576803,
+          "rhs_seconds": 0.021625200017297175,
           "nfev": 843,
           "njev": 47,
           "nlu": 47,
@@ -2127,7 +2127,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.05684289999771863,
+      "seconds": 0.06594940000104543,
       "shooting_evaluations": 0
     },
     {
@@ -2135,14 +2135,14 @@
       "uv": [
         0.5
       ],
-      "guess_seconds": 0.09535169999981008,
+      "guess_seconds": 0.0855664999999135,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.09502930000053311,
+          "seconds": 0.08521199999995588,
           "rhs_calls": 1433,
-          "rhs_seconds": 0.036250299997846014,
+          "rhs_seconds": 0.03030620000208728,
           "nfev": 1433,
           "njev": 73,
           "nlu": 73,
@@ -2155,9 +2155,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.09502930000053311,
+        "seconds": 0.08521199999995588,
         "rhs_calls": 1433,
-        "rhs_seconds": 0.036250299997846014,
+        "rhs_seconds": 0.03030620000208728,
         "nfev": 1433,
         "njev": 73,
         "nlu": 73,
@@ -2174,9 +2174,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.09502930000053311,
+          "seconds": 0.08521199999995588,
           "rhs_calls": 1433,
-          "rhs_seconds": 0.036250299997846014,
+          "rhs_seconds": 0.03030620000208728,
           "nfev": 1433,
           "njev": 73,
           "nlu": 73,
@@ -2191,7 +2191,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.09540240000023914,
+      "seconds": 0.0856166999983543,
       "shooting_evaluations": 0
     },
     {
@@ -2199,14 +2199,14 @@
       "uv": [
         0.5
       ],
-      "guess_seconds": 0.06073659999856318,
+      "guess_seconds": 0.08043790000010631,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.06044769999971322,
+          "seconds": 0.0801049999990937,
           "rhs_calls": 1183,
-          "rhs_seconds": 0.021415999992314028,
+          "rhs_seconds": 0.0297026000207552,
           "nfev": 1183,
           "njev": 63,
           "nlu": 63,
@@ -2219,9 +2219,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.06044769999971322,
+        "seconds": 0.0801049999990937,
         "rhs_calls": 1183,
-        "rhs_seconds": 0.021415999992314028,
+        "rhs_seconds": 0.0297026000207552,
         "nfev": 1183,
         "njev": 63,
         "nlu": 63,
@@ -2238,9 +2238,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.06044769999971322,
+          "seconds": 0.0801049999990937,
           "rhs_calls": 1183,
-          "rhs_seconds": 0.021415999992314028,
+          "rhs_seconds": 0.0297026000207552,
           "nfev": 1183,
           "njev": 63,
           "nlu": 63,
@@ -2255,7 +2255,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.060785799998484435,
+      "seconds": 0.08048170000074606,
       "shooting_evaluations": 0
     },
     {
@@ -2327,14 +2327,14 @@
       "uv": [
         0.03125
       ],
-      "guess_seconds": 0.07664149999982328,
+      "guess_seconds": 0.08916289999979199,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.07624699999905715,
+          "seconds": 0.08861719999913475,
           "rhs_calls": 1637,
-          "rhs_seconds": 0.03132180003012763,
+          "rhs_seconds": 0.03579990002253908,
           "nfev": 1637,
           "njev": 30,
           "nlu": 30,
@@ -2347,9 +2347,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.07624699999905715,
+        "seconds": 0.08861719999913475,
         "rhs_calls": 1637,
-        "rhs_seconds": 0.03132180003012763,
+        "rhs_seconds": 0.03579990002253908,
         "nfev": 1637,
         "njev": 30,
         "nlu": 30,
@@ -2366,9 +2366,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.07624699999905715,
+          "seconds": 0.08861719999913475,
           "rhs_calls": 1637,
-          "rhs_seconds": 0.03132180003012763,
+          "rhs_seconds": 0.03579990002253908,
           "nfev": 1637,
           "njev": 30,
           "nlu": 30,
@@ -2383,7 +2383,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.0768539000000601,
+      "seconds": 0.09077909999905387,
       "shooting_evaluations": 0
     },
     {
@@ -2391,14 +2391,14 @@
       "uv": [
         0.03125
       ],
-      "guess_seconds": 0.05756490000021586,
+      "guess_seconds": 0.0701030999989598,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.057311700000354904,
+          "seconds": 0.06960040000012668,
           "rhs_calls": 753,
-          "rhs_seconds": 0.019745600011447095,
+          "rhs_seconds": 0.022591100008867215,
           "nfev": 753,
           "njev": 31,
           "nlu": 31,
@@ -2411,9 +2411,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.057311700000354904,
+        "seconds": 0.06960040000012668,
         "rhs_calls": 753,
-        "rhs_seconds": 0.019745600011447095,
+        "rhs_seconds": 0.022591100008867215,
         "nfev": 753,
         "njev": 31,
         "nlu": 31,
@@ -2430,9 +2430,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.057311700000354904,
+          "seconds": 0.06960040000012668,
           "rhs_calls": 753,
-          "rhs_seconds": 0.019745600011447095,
+          "rhs_seconds": 0.022591100008867215,
           "nfev": 753,
           "njev": 31,
           "nlu": 31,
@@ -2447,7 +2447,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.057662400000481284,
+      "seconds": 0.07021789999998873,
       "shooting_evaluations": 0
     },
     {
@@ -2455,14 +2455,14 @@
       "uv": [
         0.03125
       ],
-      "guess_seconds": 0.08433680000052846,
+      "guess_seconds": 0.09203960000013467,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.0839933999995992,
+          "seconds": 0.09144990000095277,
           "rhs_calls": 1208,
-          "rhs_seconds": 0.033396300013919245,
+          "rhs_seconds": 0.03377419999014819,
           "nfev": 1208,
           "njev": 27,
           "nlu": 27,
@@ -2475,9 +2475,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.0839933999995992,
+        "seconds": 0.09144990000095277,
         "rhs_calls": 1208,
-        "rhs_seconds": 0.033396300013919245,
+        "rhs_seconds": 0.03377419999014819,
         "nfev": 1208,
         "njev": 27,
         "nlu": 27,
@@ -2494,9 +2494,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.0839933999995992,
+          "seconds": 0.09144990000095277,
           "rhs_calls": 1208,
-          "rhs_seconds": 0.033396300013919245,
+          "rhs_seconds": 0.03377419999014819,
           "nfev": 1208,
           "njev": 27,
           "nlu": 27,
@@ -2511,7 +2511,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.08444409999901836,
+      "seconds": 0.092091900000014,
       "shooting_evaluations": 0
     },
     {
@@ -2519,14 +2519,14 @@
       "uv": [
         0.03125
       ],
-      "guess_seconds": 0.09684999999990396,
+      "guess_seconds": 0.12398639999992156,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.09650129999863566,
+          "seconds": 0.12350340000011784,
           "rhs_calls": 1925,
-          "rhs_seconds": 0.04021240003021376,
+          "rhs_seconds": 0.051139399967723875,
           "nfev": 1925,
           "njev": 18,
           "nlu": 18,
@@ -2539,9 +2539,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.09650129999863566,
+        "seconds": 0.12350340000011784,
         "rhs_calls": 1925,
-        "rhs_seconds": 0.04021240003021376,
+        "rhs_seconds": 0.051139399967723875,
         "nfev": 1925,
         "njev": 18,
         "nlu": 18,
@@ -2558,9 +2558,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.09650129999863566,
+          "seconds": 0.12350340000011784,
           "rhs_calls": 1925,
-          "rhs_seconds": 0.04021240003021376,
+          "rhs_seconds": 0.051139399967723875,
           "nfev": 1925,
           "njev": 18,
           "nlu": 18,
@@ -2575,7 +2575,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.09689590000016324,
+      "seconds": 0.1240310999983194,
       "shooting_evaluations": 0
     },
     {
@@ -2599,14 +2599,14 @@
       "uv": [
         0.515625
       ],
-      "guess_seconds": 0.04960439999922528,
+      "guess_seconds": 0.06982699999934994,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.049191799998880015,
+          "seconds": 0.0695664000013494,
           "rhs_calls": 785,
-          "rhs_seconds": 0.015342499998951098,
+          "rhs_seconds": 0.02313269999649492,
           "nfev": 785,
           "njev": 46,
           "nlu": 46,
@@ -2619,9 +2619,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.049191799998880015,
+        "seconds": 0.0695664000013494,
         "rhs_calls": 785,
-        "rhs_seconds": 0.015342499998951098,
+        "rhs_seconds": 0.02313269999649492,
         "nfev": 785,
         "njev": 46,
         "nlu": 46,
@@ -2638,9 +2638,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.049191799998880015,
+          "seconds": 0.0695664000013494,
           "rhs_calls": 785,
-          "rhs_seconds": 0.015342499998951098,
+          "rhs_seconds": 0.02313269999649492,
           "nfev": 785,
           "njev": 46,
           "nlu": 46,
@@ -2655,7 +2655,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.051342799997655675,
+      "seconds": 0.07005170000047656,
       "shooting_evaluations": 0
     },
     {
@@ -2663,14 +2663,14 @@
       "uv": [
         0.515625
       ],
-      "guess_seconds": 0.05534289999923203,
+      "guess_seconds": 0.07880349999868486,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.05501619999995455,
+          "seconds": 0.07851570000093488,
           "rhs_calls": 967,
-          "rhs_seconds": 0.01848729997072951,
+          "rhs_seconds": 0.027647799977785326,
           "nfev": 967,
           "njev": 37,
           "nlu": 37,
@@ -2683,9 +2683,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.05501619999995455,
+        "seconds": 0.07851570000093488,
         "rhs_calls": 967,
-        "rhs_seconds": 0.01848729997072951,
+        "rhs_seconds": 0.027647799977785326,
         "nfev": 967,
         "njev": 37,
         "nlu": 37,
@@ -2702,9 +2702,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.05501619999995455,
+          "seconds": 0.07851570000093488,
           "rhs_calls": 967,
-          "rhs_seconds": 0.01848729997072951,
+          "rhs_seconds": 0.027647799977785326,
           "nfev": 967,
           "njev": 37,
           "nlu": 37,
@@ -2719,7 +2719,7 @@
       "peak_count": 1,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.05545659999916097,
+      "seconds": 0.07889189999877999,
       "shooting_evaluations": 0
     },
     {
@@ -2727,14 +2727,14 @@
       "uv": [
         0.515625
       ],
-      "guess_seconds": 0.09906529999898339,
+      "guess_seconds": 0.0938014999992447,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.0986849999990227,
+          "seconds": 0.09342900000046939,
           "rhs_calls": 1347,
-          "rhs_seconds": 0.036891299992930726,
+          "rhs_seconds": 0.034536899998784065,
           "nfev": 1347,
           "njev": 74,
           "nlu": 74,
@@ -2747,9 +2747,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.0986849999990227,
+        "seconds": 0.09342900000046939,
         "rhs_calls": 1347,
-        "rhs_seconds": 0.036891299992930726,
+        "rhs_seconds": 0.034536899998784065,
         "nfev": 1347,
         "njev": 74,
         "nlu": 74,
@@ -2766,9 +2766,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.0986849999990227,
+          "seconds": 0.09342900000046939,
           "rhs_calls": 1347,
-          "rhs_seconds": 0.036891299992930726,
+          "rhs_seconds": 0.034536899998784065,
           "nfev": 1347,
           "njev": 74,
           "nlu": 74,
@@ -2783,7 +2783,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.0991344999983994,
+      "seconds": 0.09394059999976889,
       "shooting_evaluations": 0
     },
     {
@@ -2791,14 +2791,14 @@
       "uv": [
         0.515625
       ],
-      "guess_seconds": 0.08768899999995483,
+      "guess_seconds": 0.06453540000075009,
       "correction_seconds": 0.0,
       "verification_seconds": 0.0,
       "ivp_totals": {
         "trajectory": {
-          "seconds": 0.08734799999911047,
+          "seconds": 0.06405389999963518,
           "rhs_calls": 1211,
-          "rhs_seconds": 0.03180870002324809,
+          "rhs_seconds": 0.02206419998401543,
           "nfev": 1211,
           "njev": 72,
           "nlu": 72,
@@ -2811,9 +2811,9 @@
         "requested_days": 2400.0,
         "dimension": 3,
         "method": "LSODA",
-        "seconds": 0.08734799999911047,
+        "seconds": 0.06405389999963518,
         "rhs_calls": 1211,
-        "rhs_seconds": 0.03180870002324809,
+        "rhs_seconds": 0.02206419998401543,
         "nfev": 1211,
         "njev": 72,
         "nlu": 72,
@@ -2830,9 +2830,9 @@
           "requested_days": 2400.0,
           "dimension": 3,
           "method": "LSODA",
-          "seconds": 0.08734799999911047,
+          "seconds": 0.06405389999963518,
           "rhs_calls": 1211,
-          "rhs_seconds": 0.03180870002324809,
+          "rhs_seconds": 0.02206419998401543,
           "nfev": 1211,
           "njev": 72,
           "nlu": 72,
@@ -2847,7 +2847,7 @@
       "peak_count": 0,
       "trajectory_reason": "insufficient_returns",
       "reason": "insufficient_returns",
-      "seconds": 0.08774779999839666,
+      "seconds": 0.06459500000164553,
       "shooting_evaluations": 0
     },
     {
@@ -2880,7 +2880,7 @@
     "direct_return_cycles": 0,
     "analytical_exclusions": 0,
     "refinement_rounds": 3,
-    "elapsed_seconds": 2.4768619000005856,
+    "elapsed_seconds": 2.605018399999608,
     "verified_periodic_locations": 0,
     "unvisited_locations": [],
     "incomplete_locations": [
@@ -2959,7 +2959,7 @@
     "limit_reached": false
   },
   "timing": {
-    "guess_seconds": 2.5535845999929734,
+    "guess_seconds": 2.692127399996025,
     "correction_seconds": 0.0,
     "verification_seconds": 0.0
   }

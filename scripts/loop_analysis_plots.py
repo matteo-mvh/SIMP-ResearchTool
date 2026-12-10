@@ -109,10 +109,10 @@ def plot_state(folder, segments, H, lo, hi, state, stability, axis=None):
     active_mu = active_loops(mus)
     singleton_count = sum(len(p)==1 for p in segments)
     exchanges = len(influence_paths)-len(segments)
-    xlabel = r'Total nitrogen inventory $N_{wc}$ (mmol N m$^{-2}$)'
+    xlabel = r'Total nitrogen inventory $N_{wc}$' + '\n' + r'(mmol N m$^{-2}$)'
     if axis is not None:
         from scripts.continuation_plots import axis_label
-        xlabel = axis_label(axis)
+        xlabel = axis_label(axis, multiline=True)
     subtitle = f'H = {H:g} m | {state} | {stability.upper()}'
     note = f'{sum(map(len,segments))} sampled equilibria | {len(segments)} sampled segment(s)'
     if exchanges:
@@ -143,7 +143,7 @@ def plot_state(folder, segments, H, lo, hi, state, stability, axis=None):
                     line(ax,path,z[:,j],color=loop_colors[j],ls=styles.get(id(path),'-'))
             signed_log = scale_if_needed(ax, [z[:,active_gain] for z in gains] if active_gain else [])
             ax.set_title('a) Normalised loop gains' + (' (signed log scale)' if signed_log else ''),loc='left',fontsize=11)
-            ax.set_ylabel(r'$\mathrm{sign}(L_j)|L_j|^{1/n_j}$ (d$^{-1}$)')
+            ax.set_ylabel(r'$\mathrm{sign}(L_j)|L_j|^{1/n_j}$' + '\n' + r'(d$^{-1}$)')
             handles = loop_handles(active_gain)
         elif kind == 1:
             colors = ('#202020','#7774ac','#b8813b')
@@ -170,7 +170,7 @@ def plot_state(folder, segments, H, lo, hi, state, stability, axis=None):
             handles = loop_handles(active_mu)
             signed_log = scale_if_needed(ax,[z[:,active_mu] for z in mus] if active_mu else [])
             ax.set_title('c) Loop influence on the leading eigenvalue' + (' (signed log scale)' if signed_log else ''),loc='left',fontsize=11)
-            ax.set_ylabel(r'Re($L_j\,\partial\lambda/\partial L_j$) (d$^{-1}$)')
+            ax.set_ylabel(r'Re($L_j\,\partial\lambda/\partial L_j$)' + '\n' + r'(d$^{-1}$)')
         ax.axhline(0,color='.55',lw=.7,zorder=0)
         ax.grid(axis='y',alpha=.15); ax.set_xlim(lo,hi)
         if handles:
@@ -211,7 +211,7 @@ def plot(folder, paths, H, lo, hi, community='All', individual=False):
     for (state,stability),segments in sorted(groups.items()):
         plot_state(folder,segments,H,lo,hi,state,stability)
     # Single biomass overview, not one duplicate biomass figure per state.
-    xlabel=r'Total nitrogen inventory $N_{wc}$ (mmol N m$^{-2}$)'
+    xlabel=r'Total nitrogen inventory $N_{wc}$' + '\n' + r'(mmol N m$^{-2}$)'
     with plt.rc_context({'font.size':10,'pdf.fonttype':42,'ps.fonttype':42}):
         fig,axes=plt.subplots(3,1,figsize=(10,7),sharex=True,layout='constrained')
         for i,ax in enumerate(axes):

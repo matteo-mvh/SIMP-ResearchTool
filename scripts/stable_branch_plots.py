@@ -194,7 +194,7 @@ def render(data, base, axis, folder, checkpoint=lambda _:None):
                           frameon=False,fontsize=8,ncol=2 if len(unique)>10 else 1)
         for ax in axes[:-1]:
             ax.tick_params(labelbottom=False)
-        axes[-1].set_xlabel(axis_label(axis))
+        axes[-1].set_xlabel(axis_label(axis, multiline=True))
         header.set_title(panel_label(data))
         handles = ([Line2D([],[],color='.25',ls=styles[i%len(styles)],label=f'Branch {i+1}')
                     for i in selected] if len(tracks)>1 else [])
@@ -220,9 +220,11 @@ def render(data, base, axis, folder, checkpoint=lambda _:None):
         fig,axes=canvas(1 if family=='experienced_light' else 3,len(tracks))
         for j,ax in enumerate(axes):
             if family=='leea':
-                ax.set_ylabel(('Ecological feedback strength','Equilibrium stability','Feedback influence on stability')[j]+'\n(d$^{-1}$)')
+                ax.set_ylabel(('Ecological feedback\nstrength (d$^{-1}$)',
+                               'Equilibrium stability\n(d$^{-1}$)',
+                               'Feedback influence\non stability (d$^{-1}$)')[j])
             elif family=='experienced_light':
-                ax.set_ylabel('Experienced light\n($\\mu$mol photons m$^{-2}$ s$^{-1}$)')
+                ax.set_ylabel('Experienced light\n($\\mu$mol photons\nm$^{-2}$ s$^{-1}$)')
             else:
                 unit={'biomass':'mmol N m$^{-2}$','area_fluxes':'mmol N m$^{-2}$ d$^{-1}$',
                       'per_capita_rates':'d$^{-1}$','resource_limitations':'factor'}[family]
