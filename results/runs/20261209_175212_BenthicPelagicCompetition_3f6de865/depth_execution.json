@@ -1,0 +1,13 @@
+{
+  "panel_parameter": "N_wc",
+  "requested_depths": [
+    20.0,
+    200.0
+  ],
+  "completed_depths": [
+    20.0,
+    200.0
+  ],
+  "failed_depths": {},
+  "status": "completed"
+}

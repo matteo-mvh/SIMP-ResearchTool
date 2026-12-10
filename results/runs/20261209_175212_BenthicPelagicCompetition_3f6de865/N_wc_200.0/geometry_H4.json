@@ -1,0 +1,34 @@
+[
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "MP",
+      "fold",
+      ""
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  }
+]

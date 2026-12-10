@@ -1,0 +1,2915 @@
+{
+  "method": "Adaptive ODE integration and shooting",
+  "algorithm": "2D prioritized rolling MSP Poincare search",
+  "analysis_mode": "stable",
+  "status": "completed_with_unresolved_searches",
+  "settings": {
+    "grid": 5,
+    "location_budget": 60,
+    "refinement_rounds": 2,
+    "location_workers": 4,
+    "priority": "MSP Re(lambda)/Im(lambda), then nearby verified cycles",
+    "msp_seed_policy": "Require a detected positive MSP equilibrium; missing roots unresolved."
+  },
+  "locations": [
+    {
+      "H": 4.0,
+      "u": 0.6432904159,
+      "v": 0.4584152034,
+      "uv": [
+        0.6432904159,
+        0.4584152034
+      ],
+      "x": 0.096493562385,
+      "y": 0.280464970006,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006965699838474393,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006965699838474393,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.7743669454,
+      "v": 0.6266160331,
+      "uv": [
+        0.7743669454,
+        0.6266160331
+      ],
+      "x": 0.11615504180999998,
+      "y": 0.37970345952900003,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01169429998844862,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01169429998844862,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9832915624,
+      "v": 0.8149262483,
+      "uv": [
+        0.9832915624,
+        0.8149262483
+      ],
+      "x": 0.14749373436,
+      "y": 0.490806486497,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.010081500047817826,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.010081500047817826,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.336182297,
+      "v": 0.5011292262,
+      "uv": [
+        0.336182297,
+        0.5011292262
+      ],
+      "x": 0.05042734455,
+      "y": 0.305666243458,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.012584199896082282,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.012584199896082282,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.8076533251,
+      "v": 0.4132210175,
+      "uv": [
+        0.8076533251,
+        0.4132210175
+      ],
+      "x": 0.12114799876499999,
+      "y": 0.253800400325,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.019794100197032094,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.019794100197032094,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9796954713,
+      "v": 0.812173805,
+      "uv": [
+        0.9796954713,
+        0.812173805
+      ],
+      "x": 0.146954320695,
+      "y": 0.48918254495,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01612440007738769,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01612440007738769,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.6709967764,
+      "v": 0.4991918169,
+      "uv": [
+        0.6709967764,
+        0.4991918169
+      ],
+      "x": 0.10064951645999999,
+      "y": 0.304523171971,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.014057999942451715,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.014057999942451715,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9654095946,
+      "v": 0.8011457295,
+      "uv": [
+        0.9654095946,
+        0.8011457295
+      ],
+      "x": 0.14481143919,
+      "y": 0.482675980405,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.014395499834790826,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.014395499834790826,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9552348689,
+      "v": 0.7931525705,
+      "uv": [
+        0.9552348689,
+        0.7931525705
+      ],
+      "x": 0.14328523033499999,
+      "y": 0.477960016595,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01053079986013472,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01053079986013472,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9421607755,
+      "v": 0.7827123483,
+      "uv": [
+        0.9421607755,
+        0.7827123483
+      ],
+      "x": 0.141324116325,
+      "y": 0.471800285497,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01764119998551905,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01764119998551905,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.6772357392,
+      "v": 0.5079098479,
+      "uv": [
+        0.6772357392,
+        0.5079098479
+      ],
+      "x": 0.10158536088,
+      "y": 0.309666810261,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.007967900019139051,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.007967900019139051,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4618836421,
+      "v": 0.0176776457,
+      "uv": [
+        0.4618836421,
+        0.0176776457
+      ],
+      "x": 0.069282546315,
+      "y": 0.020429810963,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.010323199909180403,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.010323199909180403,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9293171531,
+      "v": 0.772258327,
+      "uv": [
+        0.9293171531,
+        0.772258327
+      ],
+      "x": 0.139397572965,
+      "y": 0.46563241292999996,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.00796380010433495,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.00796380010433495,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9167007114,
+      "v": 0.7617896434,
+      "uv": [
+        0.9167007114,
+        0.7617896434
+      ],
+      "x": 0.13750510671,
+      "y": 0.459455889606,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.015763800125569105,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.015763800125569105,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9502264697,
+      "v": 0.7891831622,
+      "uv": [
+        0.9502264697,
+        0.7891831622
+      ],
+      "x": 0.142533970455,
+      "y": 0.47561806569799997,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.019644099986180663,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.019644099986180663,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9371228425,
+      "v": 0.7786419917,
+      "uv": [
+        0.9371228425,
+        0.7786419917
+      ],
+      "x": 0.140568426375,
+      "y": 0.469398775103,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.02762129995971918,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.02762129995971918,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.904304377,
+      "v": 0.7513021363,
+      "uv": [
+        0.904304377,
+        0.7513021363
+      ],
+      "x": 0.13564565655,
+      "y": 0.45326826041699997,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.02440090011805296,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.02440090011805296,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9242527881,
+      "v": 0.7680865249,
+      "uv": [
+        0.9242527881,
+        0.7680865249
+      ],
+      "x": 0.138637918215,
+      "y": 0.463171049691,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.028153799939900637,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.028153799939900637,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.8921223959,
+      "v": 0.7407925056,
+      "uv": [
+        0.8921223959,
+        0.7407925056
+      ],
+      "x": 0.133818359385,
+      "y": 0.44706757830399996,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.015928399981930852,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.015928399981930852,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.9116172924,
+      "v": 0.7575195785,
+      "uv": [
+        0.9116172924,
+        0.7575195785
+      ],
+      "x": 0.13674259385999998,
+      "y": 0.45693655131499994,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.011425799923017621,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.011425799923017621,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4618900806,
+      "v": 0.0176776457,
+      "uv": [
+        0.4618900806,
+        0.0176776457
+      ],
+      "x": 0.06928351209,
+      "y": 0.020429810963,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.016764899948611856,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.016764899948611856,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.899211837,
+      "v": 0.7469394534,
+      "uv": [
+        0.899211837,
+        0.7469394534
+      ],
+      "x": 0.13488177555,
+      "y": 0.450694277506,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01467949990183115,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01467949990183115,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.8801478212,
+      "v": 0.7302561507,
+      "uv": [
+        0.8801478212,
+        0.7302561507
+      ],
+      "x": 0.13202217318,
+      "y": 0.440851128913,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.013351300032809377,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.013351300032809377,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.0,
+      "uv": [
+        0.0,
+        0.0
+      ],
+      "x": 0.0,
+      "y": 0.01,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.009581399848684669,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.009581399848684669,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.25,
+      "uv": [
+        0.0,
+        0.25
+      ],
+      "x": 0.0,
+      "y": 0.1575,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.00930460006929934,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.00930460006929934,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.5,
+      "uv": [
+        0.0,
+        0.5
+      ],
+      "x": 0.0,
+      "y": 0.305,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.009547099936753511,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.009547099936753511,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.75,
+      "uv": [
+        0.0,
+        0.75
+      ],
+      "x": 0.0,
+      "y": 0.4525,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0082566998898983,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0082566998898983,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 1.0,
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "x": 0.0,
+      "y": 0.6,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.009920600103214383,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.009920600103214383,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.0,
+      "uv": [
+        0.25,
+        0.0
+      ],
+      "x": 0.0375,
+      "y": 0.01,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.010779600124806166,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.010779600124806166,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.25,
+      "uv": [
+        0.25,
+        0.25
+      ],
+      "x": 0.0375,
+      "y": 0.1575,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.012069199932739139,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.012069199932739139,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.5,
+      "uv": [
+        0.25,
+        0.5
+      ],
+      "x": 0.0375,
+      "y": 0.305,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.010159499943256378,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.010159499943256378,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.75,
+      "uv": [
+        0.25,
+        0.75
+      ],
+      "x": 0.0375,
+      "y": 0.4525,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.008524600183591247,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.008524600183591247,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 1.0,
+      "uv": [
+        0.25,
+        1.0
+      ],
+      "x": 0.0375,
+      "y": 0.6,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.009537900099530816,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.009537900099530816,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.0,
+      "uv": [
+        0.5,
+        0.0
+      ],
+      "x": 0.075,
+      "y": 0.01,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.013230999931693077,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.013230999931693077,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.25,
+      "uv": [
+        0.5,
+        0.25
+      ],
+      "x": 0.075,
+      "y": 0.1575,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.010454899864271283,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.010454899864271283,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.5,
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "x": 0.075,
+      "y": 0.305,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01521470001898706,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01521470001898706,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.75,
+      "uv": [
+        0.5,
+        0.75
+      ],
+      "x": 0.075,
+      "y": 0.4525,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.027988200075924397,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.027988200075924397,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 1.0,
+      "uv": [
+        0.5,
+        1.0
+      ],
+      "x": 0.075,
+      "y": 0.6,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.029650300042703748,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.029650300042703748,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.0,
+      "uv": [
+        0.75,
+        0.0
+      ],
+      "x": 0.11249999999999999,
+      "y": 0.01,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.02620079996995628,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.02620079996995628,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.25,
+      "uv": [
+        0.75,
+        0.25
+      ],
+      "x": 0.11249999999999999,
+      "y": 0.1575,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0170223000459373,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0170223000459373,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.5,
+      "uv": [
+        0.75,
+        0.5
+      ],
+      "x": 0.11249999999999999,
+      "y": 0.305,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.02090099989436567,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.02090099989436567,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.75,
+      "uv": [
+        0.75,
+        0.75
+      ],
+      "x": 0.11249999999999999,
+      "y": 0.4525,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01255769981071353,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01255769981071353,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 1.0,
+      "uv": [
+        0.75,
+        1.0
+      ],
+      "x": 0.11249999999999999,
+      "y": 0.6,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.017003900138661265,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.017003900138661265,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.0,
+      "uv": [
+        1.0,
+        0.0
+      ],
+      "x": 0.15,
+      "y": 0.01,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0436256998218596,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0436256998218596,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.25,
+      "uv": [
+        1.0,
+        0.25
+      ],
+      "x": 0.15,
+      "y": 0.1575,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.054242199985310435,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.054242199985310435,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.5,
+      "uv": [
+        1.0,
+        0.5
+      ],
+      "x": 0.15,
+      "y": 0.305,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.050262399949133396,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.050262399949133396,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.75,
+      "uv": [
+        1.0,
+        0.75
+      ],
+      "x": 0.15,
+      "y": 0.4525,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.02456930000334978,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.02456930000334978,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 1.0,
+      "uv": [
+        1.0,
+        1.0
+      ],
+      "x": 0.15,
+      "y": 0.6,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.013498400105163455,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.013498400105163455,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4583619057,
+      "v": 0.002240452,
+      "uv": [
+        0.4583619057,
+        0.002240452
+      ],
+      "x": 0.068754285855,
+      "y": 0.01132186668,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.06407069996930659,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.06407069996930659,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4583890961,
+      "v": 0.0023544182,
+      "uv": [
+        0.4583890961,
+        0.0023544182
+      ],
+      "x": 0.068758364415,
+      "y": 0.011389106738000001,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.10623600007966161,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.10623600007966161,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4591960232,
+      "v": 0.0059542594,
+      "uv": [
+        0.4591960232,
+        0.0059542594
+      ],
+      "x": 0.06887940348,
+      "y": 0.013513013046,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.12480339989997447,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.12480339989997447,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4599374303,
+      "v": 0.0092340991,
+      "uv": [
+        0.4599374303,
+        0.0092340991
+      ],
+      "x": 0.068990614545,
+      "y": 0.015448118469,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.04593529994599521,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.04593529994599521,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4599917567,
+      "v": 0.0094624929,
+      "uv": [
+        0.4599917567,
+        0.0094624929
+      ],
+      "x": 0.06899876350499999,
+      "y": 0.015582870810999998,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.025969400070607662,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.025969400070607662,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4604428236,
+      "v": 0.0114511583,
+      "uv": [
+        0.4604428236,
+        0.0114511583
+      ],
+      "x": 0.06906642353999999,
+      "y": 0.016756183397,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.11775739979930222,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.11775739979930222,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4611746594,
+      "v": 0.0146346917,
+      "uv": [
+        0.4611746594,
+        0.0146346917
+      ],
+      "x": 0.06917619891,
+      "y": 0.018634468103,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.21926339995115995,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.21926339995115995,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4628956861,
+      "v": 0.0219853548,
+      "uv": [
+        0.4628956861,
+        0.0219853548
+      ],
+      "x": 0.069434352915,
+      "y": 0.022971359332,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.08210080000571907,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.08210080000571907,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4636028284,
+      "v": 0.0250264878,
+      "uv": [
+        0.4636028284,
+        0.0250264878
+      ],
+      "x": 0.06954042426,
+      "y": 0.024765627802,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.1050033001229167,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.1050033001229167,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4641475359,
+      "v": 0.0273058407,
+      "uv": [
+        0.4641475359,
+        0.0273058407
+      ],
+      "x": 0.069622130385,
+      "y": 0.026110446013,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.03419829998165369,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.03419829998165369,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.465022183,
+      "v": 0.030985365,
+      "uv": [
+        0.465022183,
+        0.030985365
+      ],
+      "x": 0.06975332745,
+      "y": 0.028281365349999997,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.033801899990066886,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.033801899990066886,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.4657538991,
+      "v": 0.0339837039,
+      "uv": [
+        0.4657538991,
+        0.0339837039
+      ],
+      "x": 0.069863084865,
+      "y": 0.030050385301,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.033847699873149395,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.033847699873149395,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    }
+  ],
+  "attempts": [],
+  "branches": [],
+  "hopf": [],
+  "coverage": {
+    "scheduled_locations": 60,
+    "checked_locations": 60,
+    "completed_locations": 60,
+    "verified_periodic_locations": 0,
+    "analytical_exclusions": 60,
+    "msp_skipped_locations": 0,
+    "search_attempts": 0,
+    "native_attempts": 0,
+    "shooting_attempts": 0,
+    "elapsed_seconds": 2.0430662999860942,
+    "unvisited_locations": [],
+    "deferred_candidate_locations": [
+      [
+        0.4660641287,
+        0.0352917074
+      ],
+      [
+        0.4664991074,
+        0.037049521
+      ],
+      [
+        0.4674279153,
+        0.0408706741
+      ],
+      [
+        0.4676718593,
+        0.0418325496
+      ],
+      [
+        0.4687799815,
+        0.0463351909
+      ],
+      [
+        0.4697500584,
+        0.0501712271
+      ],
+      [
+        0.4700674336,
+        0.0514600077
+      ],
+      [
+        0.4704674569,
+        0.0530080814
+      ],
+      [
+        0.4714268624,
+        0.0568019189
+      ],
+      [
+        0.4716772694,
+        0.0577503331
+      ],
+      [
+        0.4728142939,
+        0.0621844797
+      ],
+      [
+        0.4738031463,
+        0.065945954
+      ],
+      [
+        0.4741773051,
+        0.0674031336
+      ],
+      [
+        0.4745388928,
+        0.0687446443
+      ],
+      [
+        0.4755285313,
+        0.0725091086
+      ],
+      [
+        0.4767038936,
+        0.0768673949
+      ],
+      [
+        0.4769502007,
+        0.0778077745
+      ],
+      [
+        0.4779573033,
+        0.0814956605
+      ],
+      [
+        0.4783907341,
+        0.0831127604
+      ],
+      [
+        0.4787113347,
+        0.0842568307
+      ],
+      [
+        0.4797302373,
+        0.0879879268
+      ],
+      [
+        0.4809354325,
+        0.0922854356
+      ],
+      [
+        0.481188331,
+        0.0932132975
+      ],
+      [
+        0.4822122336,
+        0.0968253403
+      ],
+      [
+        0.4827050794,
+        0.0985902819
+      ],
+      [
+        0.4829841888,
+        0.0995485832
+      ],
+      [
+        0.4840315375,
+        0.1032433377
+      ],
+      [
+        0.4852718377,
+        0.1075003362
+      ],
+      [
+        0.4855314625,
+        0.1084161229
+      ],
+      [
+        0.4861458726,
+        0.1104992014
+      ],
+      [
+        0.4871211484,
+        0.1138454301
+      ],
+      [
+        0.4873585393,
+        0.1146296951
+      ],
+      [
+        0.488703272,
+        0.1191860294
+      ],
+      [
+        0.4897160135,
+        0.1225261349
+      ],
+      [
+        0.4899825203,
+        0.1234303423
+      ],
+      [
+        0.4906635063,
+        0.1256591745
+      ],
+      [
+        0.4916397912,
+        0.1288874195
+      ],
+      [
+        0.4918353896,
+        0.1295089919
+      ],
+      [
+        0.4929387466,
+        0.1331273376
+      ],
+      [
+        0.4942728913,
+        0.1373819751
+      ],
+      [
+        0.4945464478,
+        0.1382750879
+      ],
+      [
+        0.4952943226,
+        0.1406393578
+      ],
+      [
+        0.4962618746,
+        0.1437249173
+      ],
+      [
+        0.4964157675,
+        0.1441947874
+      ],
+      [
+        0.4975469466,
+        0.147774735
+      ],
+      [
+        0.4989524636,
+        0.1521004694
+      ],
+      [
+        0.4992332568,
+        0.1529829194
+      ],
+      [
+        0.5009883591,
+        0.1583663086
+      ],
+      [
+        0.5011007748,
+        0.1586950636
+      ],
+      [
+        0.502259683,
+        0.1622370382
+      ],
+      [
+        0.5037810122,
+        0.166758652
+      ],
+      [
+        0.5040693292,
+        0.1676308666
+      ],
+      [
+        0.5058201906,
+        0.1728193896
+      ],
+      [
+        0.5058914929,
+        0.1730172135
+      ],
+      [
+        0.5070781842,
+        0.1765220536
+      ],
+      [
+        0.5086750995,
+        0.1811084265
+      ],
+      [
+        0.5089707215,
+        0.1819707713
+      ],
+      [
+        0.5109536874,
+        0.1876525767
+      ],
+      [
+        0.5109852834,
+        0.1877292065
+      ],
+      [
+        0.5120036697,
+        0.1906370361
+      ],
+      [
+        0.5135913704,
+        0.1950459643
+      ],
+      [
+        0.5138939863,
+        0.1958988015
+      ],
+      [
+        0.5158536152,
+        0.2013280517
+      ],
+      [
+        0.5158708123,
+        0.2013643014
+      ],
+      [
+        0.5188403337,
+        0.2094325007
+      ],
+      [
+        0.5189270416,
+        0.2096769531
+      ],
+      [
+        0.5209775694,
+        0.2151742352
+      ],
+      [
+        0.5210349729,
+        0.2153163327
+      ],
+      [
+        0.522239369,
+        0.2185367579
+      ],
+      [
+        0.5232150585,
+        0.221074037
+      ],
+      [
+        0.5234806709,
+        0.2217806953
+      ],
+      [
+        0.5244692292,
+        0.2243355061
+      ],
+      [
+        0.5262137149,
+        0.2288720384
+      ],
+      [
+        0.526310357,
+        0.2291107008
+      ],
+      [
+        0.527532184,
+        0.2322741934
+      ],
+      [
+        0.5286622297,
+        0.2351202852
+      ],
+      [
+        0.5288947815,
+        0.2357198695
+      ],
+      [
+        0.5299045375,
+        0.238249116
+      ],
+      [
+        0.5315638375,
+        0.242428168
+      ],
+      [
+        0.5316986848,
+        0.2427546597
+      ],
+      [
+        0.5329364357,
+        0.2458593715
+      ],
+      [
+        0.5341557404,
+        0.248835029
+      ],
+      [
+        0.5343562654,
+        0.2493370231
+      ],
+      [
+        0.5353877329,
+        0.2518416504
+      ],
+      [
+        0.5370299437,
+        0.2558493907
+      ],
+      [
+        0.5372017786,
+        0.2562551982
+      ],
+      [
+        0.5384533653,
+        0.2592981155
+      ],
+      [
+        0.5397377555,
+        0.2623368918
+      ],
+      [
+        0.5399075497,
+        0.2627502956
+      ],
+      [
+        0.5415658364,
+        0.2666591146
+      ],
+      [
+        0.5426145567,
+        0.2691432001
+      ],
+      [
+        0.5428220892,
+        0.269620282
+      ],
+      [
+        0.5440846478,
+        0.2725963132
+      ],
+      [
+        0.5454221734,
+        0.2756662007
+      ],
+      [
+        0.5455626827,
+        0.2759995614
+      ],
+      [
+        0.5472497742,
+        0.279856867
+      ],
+      [
+        0.5483210669,
+        0.2823184787
+      ],
+      [
+        0.5485628882,
+        0.2828591238
+      ],
+      [
+        0.5498313885,
+        0.2857593776
+      ],
+      [
+        0.5512156912,
+        0.2888429714
+      ],
+      [
+        0.5513285292,
+        0.2891045221
+      ],
+      [
+        0.5530599607,
+        0.2929460776
+      ],
+      [
+        0.5541541041,
+        0.2953860961
+      ],
+      [
+        0.554428687,
+        0.2959828932
+      ],
+      [
+        0.5556951123,
+        0.298792732
+      ],
+      [
+        0.5571225639,
+        0.3018799912
+      ],
+      [
+        0.5572094096,
+        0.3020774647
+      ],
+      [
+        0.5590040228,
+        0.3059430824
+      ],
+      [
+        0.5601212974,
+        0.30836238
+      ],
+      [
+        0.560426985,
+        0.3090081596
+      ],
+      [
+        0.5616773165,
+        0.3117013882
+      ],
+      [
+        0.5631456583,
+        0.3147859895
+      ],
+      [
+        0.56320833,
+        0.3149268246
+      ],
+      [
+        0.5650985944,
+        0.3188814007
+      ],
+      [
+        0.5662392377,
+        0.3212808113
+      ],
+      [
+        0.5665743435,
+        0.3219687795
+      ],
+      [
+        0.5677796217,
+        0.3244903128
+      ],
+      [
+        0.5692874398,
+        0.327568179
+      ],
+      [
+        0.5693278932,
+        0.3276595338
+      ],
+      [
+        0.5713873045,
+        0.3318520452
+      ],
+      [
+        0.5713903787,
+        0.3318520452
+      ],
+      [
+        0.5729172807,
+        0.334955851
+      ],
+      [
+        0.5740036698,
+        0.3371642053
+      ],
+      [
+        0.5755501986,
+        0.3402328822
+      ],
+      [
+        0.5755704876,
+        0.3402815729
+      ],
+      [
+        0.5780084204,
+        0.3451070934
+      ],
+      [
+        0.5781190615,
+        0.345317241
+      ],
+      [
+        0.5819359647,
+        0.3527854665
+      ],
+      [
+        0.5819382579,
+        0.3527980224
+      ],
+      [
+        0.5844019124,
+        0.3575398518
+      ],
+      [
+        0.5847987375,
+        0.3582939351
+      ],
+      [
+        0.58819634,
+        0.3647610925
+      ],
+      [
+        0.5909264964,
+        0.3698814219
+      ],
+      [
+        0.5913314789,
+        0.3706301208
+      ],
+      [
+        0.5934042532,
+        0.3745040633
+      ],
+      [
+        0.5950767822,
+        0.3775590319
+      ],
+      [
+        0.5950946908,
+        0.3775996806
+      ],
+      [
+        0.5977148734,
+        0.3823738116
+      ],
+      [
+        0.5981285827,
+        0.383117343
+      ],
+      [
+        0.6001223431,
+        0.3867433447
+      ],
+      [
+        0.6018292331,
+        0.3897782783
+      ],
+      [
+        0.6018576082,
+        0.3898367175
+      ],
+      [
+        0.60466493,
+        0.394816306
+      ],
+      [
+        0.6050875814,
+        0.3955548803
+      ],
+      [
+        0.6069739508,
+        0.3988944025
+      ],
+      [
+        0.6087159267,
+        0.4019103942
+      ],
+      [
+        0.6087521513,
+        0.4019810973
+      ],
+      [
+        0.6116915897,
+        0.4070583202
+      ],
+      [
+        0.6121231036,
+        0.407792174
+      ],
+      [
+        0.6139612698,
+        0.4109609299
+      ],
+      [
+        0.6157383041,
+        0.4139577458
+      ],
+      [
+        0.6157796462,
+        0.4140353926
+      ],
+      [
+        0.6188212692,
+        0.4191528775
+      ],
+      [
+        0.6192614415,
+        0.4198818655
+      ],
+      [
+        0.6210844484,
+        0.4229429761
+      ],
+      [
+        0.6228967719,
+        0.4259208498
+      ],
+      [
+        0.6229410408,
+        0.4260014229
+      ],
+      [
+        0.6260834781,
+        0.431152989
+      ],
+      [
+        0.6265324259,
+        0.4318773516
+      ],
+      [
+        0.6283455284,
+        0.4348438008
+      ],
+      [
+        0.6301937638,
+        0.4378035877
+      ],
+      [
+        0.6302387079,
+        0.4378832731
+      ],
+      [
+        0.6334871439,
+        0.4430736328
+      ],
+      [
+        0.6339449576,
+        0.4437935193
+      ],
+      [
+        0.635746793,
+        0.4466668528
+      ],
+      [
+        0.6376316394,
+        0.449609474
+      ],
+      [
+        0.6376748349,
+        0.4496844723
+      ],
+      [
+        0.6410436348,
+        0.4549322509
+      ],
+      [
+        0.6415104629,
+        0.455647851
+      ],
+      [
+        0.645213061,
+        0.4613422656
+      ],
+      [
+        0.645251949,
+        0.4614088559
+      ],
+      [
+        0.648775188,
+        0.4667612215
+      ],
+      [
+        0.6492507538,
+        0.4674719942
+      ],
+      [
+        0.6509772015,
+        0.4700896992
+      ],
+      [
+        0.6528411195,
+        0.4728579857
+      ],
+      [
+        0.6528719347,
+        0.4729113984
+      ],
+      [
+        0.6559302966,
+        0.4774425651
+      ],
+      [
+        0.6563635859,
+        0.4780766499
+      ],
+      [
+        0.6587241359,
+        0.4815686464
+      ],
+      [
+        0.66113143,
+        0.4850578768
+      ],
+      [
+        0.663521503,
+        0.4885295933
+      ],
+      [
+        0.6637497381,
+        0.4888481847
+      ],
+      [
+        0.6655103916,
+        0.4914026439
+      ],
+      [
+        0.6660116384,
+        0.4921158283
+      ],
+      [
+        0.667050915,
+        0.4936041835
+      ],
+      [
+        0.6690752029,
+        0.4964612221
+      ],
+      [
+        0.6718070617,
+        0.5003210431
+      ],
+      [
+        0.6740291162,
+        0.503458952
+      ],
+      [
+        0.6756562364,
+        0.5057278314
+      ],
+      [
+        0.6772748355,
+        0.5079503933
+      ],
+      [
+        0.6796514141,
+        0.5112285427
+      ],
+      [
+        0.6811904362,
+        0.5133572588
+      ],
+      [
+        0.6831813724,
+        0.516078246
+      ],
+      [
+        0.6854595397,
+        0.5191495778
+      ],
+      [
+        0.6856652294,
+        0.5194349328
+      ],
+      [
+        0.6880911562,
+        0.5226910976
+      ],
+      [
+        0.6894604377,
+        0.5245386087
+      ],
+      [
+        0.6899217898,
+        0.5251482389
+      ],
+      [
+        0.6916683905,
+        0.5274925883
+      ],
+      [
+        0.6938924067,
+        0.5304201225
+      ],
+      [
+        0.6940214402,
+        0.530597067
+      ],
+      [
+        0.6976377401,
+        0.5353476171
+      ],
+      [
+        0.6980766497,
+        0.5359152065
+      ],
+      [
+        0.7002263619,
+        0.5387344121
+      ],
+      [
+        0.7024971553,
+        0.5416543924
+      ],
+      [
+        0.7026293224,
+        0.5418311404
+      ],
+      [
+        0.7063397913,
+        0.5465935195
+      ],
+      [
+        0.7067528703,
+        0.5471154294
+      ],
+      [
+        0.7089266639,
+        0.549901126
+      ],
+      [
+        0.7112566667,
+        0.5528287289
+      ],
+      [
+        0.7113922331,
+        0.5530055031
+      ],
+      [
+        0.7151941884,
+        0.5577744431
+      ],
+      [
+        0.7155770841,
+        0.5582472109
+      ],
+      [
+        0.7177830536,
+        0.5610102835
+      ],
+      [
+        0.720177673,
+        0.5639509323
+      ],
+      [
+        0.7203160013,
+        0.5641268347
+      ],
+      [
+        0.7242064654,
+        0.5688970335
+      ],
+      [
+        0.7245546421,
+        0.5693172256
+      ],
+      [
+        0.7267987536,
+        0.5720652329
+      ],
+      [
+        0.7292660844,
+        0.5750272038
+      ],
+      [
+        0.7294072202,
+        0.5752022181
+      ],
+      [
+        0.7333843641,
+        0.5799700872
+      ],
+      [
+        0.7336931578,
+        0.5803343706
+      ],
+      [
+        0.7359765794,
+        0.5830686307
+      ],
+      [
+        0.7385294889,
+        0.5860652361
+      ],
+      [
+        0.7386735088,
+        0.586239374
+      ],
+      [
+        0.7427311755,
+        0.590996478
+      ],
+      [
+        0.7429957336,
+        0.5913015598
+      ],
+      [
+        0.7453193215,
+        0.5940229439
+      ],
+      [
+        0.7479798963,
+        0.5970771813
+      ],
+      [
+        0.7481269199,
+        0.5972504904
+      ],
+      [
+        0.7522502185,
+        0.6019789253
+      ],
+      [
+        0.7524655641,
+        0.6022216277
+      ],
+      [
+        0.7548299553,
+        0.6049307028
+      ],
+      [
+        0.7576107231,
+        0.6080533029
+      ],
+      [
+        0.7577608394,
+        0.6082258239
+      ],
+      [
+        0.7619755934,
+        0.6129545377
+      ],
+      [
+        0.7621366189,
+        0.6131317341
+      ],
+      [
+        0.7645114553,
+        0.6157942847
+      ],
+      [
+        0.7672811099,
+        0.6188372092
+      ],
+      [
+        0.7674342405,
+        0.6190090026
+      ],
+      [
+        0.7721194155,
+        0.6241528566
+      ],
+      [
+        0.7722210246,
+        0.6242614215
+      ],
+      [
+        0.7771205452,
+        0.6295765989
+      ],
+      [
+        0.7772768089,
+        0.629747672
+      ],
+      [
+        0.7828844705,
+        0.6357737524
+      ],
+      [
+        0.7829214256,
+        0.6358106759
+      ],
+      [
+        0.7871319289,
+        0.6402737264
+      ],
+      [
+        0.787291514,
+        0.6404441442
+      ],
+      [
+        0.7926173587,
+        0.6460463857
+      ],
+      [
+        0.7926561956,
+        0.6460851507
+      ],
+      [
+        0.7959343686,
+        0.6495050916
+      ],
+      [
+        0.7984751209,
+        0.6521240712
+      ],
+      [
+        0.7984764961,
+        0.6521240712
+      ],
+      [
+        0.8035294746,
+        0.6573298083
+      ],
+      [
+        0.8036472391,
+        0.6574485723
+      ],
+      [
+        0.8070946241,
+        0.6609569241
+      ],
+      [
+        0.8071443581,
+        0.6610091871
+      ],
+      [
+        0.8127666939,
+        0.6666793685
+      ],
+      [
+        0.8129352453,
+        0.66684687
+      ],
+      [
+        0.8171064893,
+        0.6710251829
+      ],
+      [
+        0.8171349577,
+        0.6710560503
+      ],
+      [
+        0.8191663617,
+        0.6730615125
+      ],
+      [
+        0.8234030537,
+        0.6772471746
+      ],
+      [
+        0.8235752757,
+        0.6774141228
+      ],
+      [
+        0.8265440424,
+        0.6803449771
+      ],
+      [
+        0.8288333974,
+        0.682561567
+      ],
+      [
+        0.8289493722,
+        0.682676688
+      ],
+      [
+        0.8342255756,
+        0.6877822576
+      ],
+      [
+        0.8344014894,
+        0.6879487284
+      ],
+      [
+        0.837517131,
+        0.6909614082
+      ],
+      [
+        0.8402014907,
+        0.693508335
+      ],
+      [
+        0.8404109524,
+        0.6937103287
+      ],
+      [
+        0.8452380254,
+        0.6982870111
+      ],
+      [
+        0.8454175371,
+        0.6984529821
+      ],
+      [
+        0.848688392,
+        0.7015511865
+      ],
+      [
+        0.8514964388,
+        0.7041625321
+      ],
+      [
+        0.8518053985,
+        0.7044538331
+      ],
+      [
+        0.8565957159,
+        0.7089046094
+      ],
+      [
+        0.8567790924,
+        0.7090701366
+      ],
+      [
+        0.8600615704,
+        0.7121162908
+      ],
+      [
+        0.8629181758,
+        0.7147204355
+      ],
+      [
+        0.8633330389,
+        0.7151034773
+      ],
+      [
+        0.8681841869,
+        0.7195210478
+      ],
+      [
+        0.8683715535,
+        0.7196861727
+      ],
+      [
+        0.8716405688,
+        0.7226586805
+      ],
+      [
+        0.8745464734,
+        0.7252559679
+      ],
+      [
+        0.8750738583,
+        0.725733062
+      ],
+      [
+        0.8799564763,
+        0.7300914095
+      ],
+      [
+        0.8834293844,
+        0.7331802762
+      ],
+      [
+        0.8863855051,
+        0.7357711829
+      ],
+      [
+        0.8870321117,
+        0.7363445152
+      ],
+      [
+        0.8919270724,
+        0.7406281173
+      ],
+      [
+        0.8954321233,
+        0.7436829688
+      ],
+      [
+        0.8984392008,
+        0.7462677933
+      ],
+      [
+        0.9011237614,
+        0.7485753886
+      ],
+      [
+        0.9041050884,
+        0.7511380785
+      ],
+      [
+        0.907653038,
+        0.7541686578
+      ],
+      [
+        0.9107117835,
+        0.7567476551
+      ],
+      [
+        0.9134553124,
+        0.7590608759
+      ],
+      [
+        0.916497462,
+        0.7616258804
+      ],
+      [
+        0.9200965642,
+        0.7646392722
+      ],
+      [
+        0.9232075965,
+        0.7672126058
+      ],
+      [
+        0.9260078978,
+        0.7695289139
+      ],
+      [
+        0.9291099736,
+        0.772094839
+      ],
+      [
+        0.9327672379,
+        0.7750966991
+      ],
+      [
+        0.9359312831,
+        0.7776646088
+      ],
+      [
+        0.938787772,
+        0.7799829086
+      ],
+      [
+        0.9419497202,
+        0.7825491164
+      ],
+      [
+        0.9456657728,
+        0.7855396589
+      ],
+      [
+        0.9488835054,
+        0.7881023291
+      ],
+      [
+        0.9517973906,
+        0.7904230088
+      ],
+      [
+        0.9550199894,
+        0.7929895545
+      ],
+      [
+        0.9587880485,
+        0.7959632064
+      ],
+      [
+        0.9620606389,
+        0.798521198
+      ],
+      [
+        0.9653649704,
+        0.8011039998
+      ],
+      [
+        0.96875333,
+        0.8037524814
+      ],
+      [
+        0.9689690725,
+        0.8039152884
+      ],
+      [
+        0.9711692131,
+        0.8056256723
+      ],
+      [
+        0.9745662297,
+        0.808231991
+      ],
+      [
+        0.979865246,
+        0.8122975951
+      ],
+      [
+        0.9849561524,
+        0.8161860426
+      ],
+      [
+        0.9851094062,
+        0.8163034405
+      ],
+      [
+        0.9889603426,
+        0.8192164921
+      ],
+      [
+        0.9891618527,
+        0.8193673989
+      ],
+      [
+        0.9925143394,
+        0.8218944468
+      ],
+      [
+        0.9942933292,
+        0.823224592
+      ],
+      [
+        0.9957519545,
+        0.8243192929
+      ],
+      [
+        0.9970478487,
+        0.8252849508
+      ]
+    ],
+    "incomplete_locations": [],
+    "pending_branches": [],
+    "incomplete_arms": [],
+    "limit_reached": true
+  },
+  "limitations": "Pointwise verified attracting MSP cycles only. No global absence claim, no unstable periodic branches, no certified periodic-region boundaries. Search order and warm starts can vary with worker completion order."
+}
