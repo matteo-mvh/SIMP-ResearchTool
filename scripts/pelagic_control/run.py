@@ -183,35 +183,32 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def segments(rows, key, stability):
-    """Split at missing values and use corrected neutral endpoints on both sides."""
-    current, style = [], None
-    for i, a in enumerate(rows):
-        if not np.isfinite(a[key]):
-            if current:
-                yield current, style or current[0][stability]
-            current, style = [], None
-            continue
-        if not current:
-            current = [a]
-            continue
-        previous = current[-1]
-        sa, sb = previous[stability], a[stability]
-        candidate = sb if sa == 'nonhyperbolic' else sa if sb == 'nonhyperbolic' else sa if sa == sb else 'nonhyperbolic'
-        if style is not None and candidate != style:
-            yield current, style
-            current = [previous]
-        current.append(a)
-        style = candidate
-    if current:
-        yield current, style or current[0][stability]
+def stable_segments(path, key, stability):
+    segment = []
+    for i, row in enumerate(path):
+        status = row[stability]
+        endpoint = (status == 'nonhyperbolic' and row.get('kind') and
+                    any(path[j][stability] == 'stable' for j in (i-1, i+1)
+                        if 0 <= j < len(path)))
+        if np.isfinite(row[key]) and (status == 'stable' or endpoint):
+            segment.append(row)
+        elif segment:
+            yield segment
+            segment = []
+    if segment:
+        yield segment
 
 
-def draw_curve(ax, path, key, color, stability, alpha=1., width=1.65):
-    for rr, style in segments(path, key, stability):
-        ax.plot([r['g_P'] for r in rr], [r[key] for r in rr], color=color,
-                ls=STYLES.get(style, ':'), lw=width, alpha=alpha,
-                marker='.' if len(rr) == 1 else None, markersize=4)
+def draw_curve(ax, path, key, color, stability, event_handles, width=1.65):
+    visible = False
+    for segment in stable_segments(path, key, stability):
+        visible = True
+        ax.plot([r['g_P'] for r in segment], [r[key] for r in segment],
+                color=color, lw=width, marker='.' if len(segment) == 1 else None)
+        for row in segment:
+            if row.get('kind'):
+                mark_event(ax, row, key, event_handles)
+    return visible
 
 
 def mark_event(ax, e, key, handles):
@@ -219,18 +216,28 @@ def mark_event(ax, e, key, handles):
         return
     marker, color, label, verified = event_marker(e)
     kwargs = dict(color=color) if marker == 'x' else dict(facecolors=color if verified else 'white', edgecolors=color)
-    ax.scatter(e['g_P'], e[key], s=30, marker=marker, linewidths=1., zorder=10, clip_on=False, **kwargs)
+    ax.scatter(e['g_P'], e[key], s=30, marker=marker, linewidths=1., zorder=10, clip_on=True, **kwargs)
     handles.setdefault(label, Line2D([], [], marker=marker, ls='', color=color,
                        markerfacecolor=color if verified else 'none', label=label, markersize=5))
 
 
 def stability_handles():
-    return [Line2D([], [], color='.35', ls=STYLES[s], lw=1.5, label=label)
-            for s, label in [('stable', 'Stable without invader'), ('unstable', 'Unstable without invader'),
-                             ('nonhyperbolic', 'Neutral / unresolved transition')]]
+    return [Line2D([], [], color='.35', lw=1.5, label='Stable without invader')]
 
 
 def finish_axis(ax, axis, ylabel, xlabel=True, zero=None):
+    curves = [line.get_ydata() for line in ax.lines]
+    if curves:
+        values = np.concatenate(curves)
+        low, high = np.percentile(values, [3, 97])
+        if zero is not None:
+            low, high = min(low, zero), max(high, zero)
+        span = high - low
+        if span > 0 and (values.min() < low - span or values.max() > high + span):
+            bottom = low if values.min() < low - span else min(low, values.min())
+            top = high if values.max() > high + span else max(high, values.max())
+            pad = .07 * (top - bottom)
+            ax.set_ylim(bottom - pad, top + pad)
     ax.set_xlim(axis.low, axis.high)
     ax.set_ylabel(ylabel)
     ax.grid(alpha=.13)
@@ -255,12 +262,10 @@ def invasion_panel(ax, datasets, c, axis, shared=False, xlabel=True):
             if c in face:
                 continue
             color = palette(i % palette.N) if shared else STATE_COLORS.get(face, '.45')
-            draw_curve(ax, path, key, color, stability)
+            if not draw_curve(ax, path, key, color, stability, event_handles):
+                continue
             name = label if shared else ('Bare sediment' if face == '0' else face)
             handles.setdefault(name, Line2D([], [], color=color, lw=1.8, label=name))
-        for event in data['events']:
-            if c not in event['community']:
-                mark_event(ax, event, key, event_handles)
     finish_axis(ax, axis, NAMES[c]+'\n'+RATE_LABEL,
                 xlabel=xlabel, zero=0)
     legend(ax, list(handles.values())+stability_handles()+list(event_handles.values()))
@@ -268,26 +273,23 @@ def invasion_panel(ax, datasets, c, axis, shared=False, xlabel=True):
 
 def draw_original(axs, data, axis, combined):
     paths = [p for p in data['paths'] if 'S' not in p[0]['community']]
-    events = [e for e in data['events'] if 'S' not in e['community']]
     colors = dict(M=VARIABLE_COLORS['M'], P_area=VARIABLE_COLORS['P_area'],
                   phyto_effect=VARIABLE_COLORS['P_area'], macro_effect=VARIABLE_COLORS['M'], total_effect='#333333')
     groups = [('M', 'P_area'), ('phyto_effect', 'macro_effect', 'total_effect'), ('Psi',)]
     for j, (ax, keys) in enumerate(zip((axs[0], axs[2], axs[3]), groups)):
         eh = {}
+        faces = set()
         for path in paths:
             for k in keys:
                 color = STATE_COLORS.get(path[0]['community'], '.45') if k == 'Psi' else colors[k]
-                draw_curve(ax, path, k, color, 'face_stability_S', width=1.8)
-        for e in events:
-            for k in keys:
-                mark_event(ax, e, k, eh)
+                if draw_curve(ax, path, k, color, 'face_stability_S', eh, width=1.8):
+                    faces.add(path[0]['community'])
         if j == 0:
             hh = [Line2D([], [], color=colors[k], lw=1.8, label=n) for k,n in [('M','Macroalgae'),('P_area','Phytoplankton')]]
         elif j == 1:
             hh = [Line2D([], [], color=colors[k], lw=1.8, label=n) for k,n in [('phyto_effect','Phytoplankton pathway'),('macro_effect','Macroalgal pathway'),('total_effect','Net effect')]]
         else:
-            faces = sorted({r['community'] for p in paths for r in p if np.isfinite(r['Psi'])})
-            hh = [Line2D([], [], color=STATE_COLORS.get(f,'.45'), lw=1.8, label=f) for f in faces]
+            hh = [Line2D([], [], color=STATE_COLORS.get(f,'.45'), lw=1.8, label=f) for f in sorted(faces)]
             if not faces:
                 ax.text(.5,.5,'No defined opposing-pathway ratio', transform=ax.transAxes, ha='center', va='center', fontsize=9)
         legend(ax, hh+stability_handles()+list(eh.values()))
