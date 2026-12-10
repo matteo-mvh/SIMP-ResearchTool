@@ -1,0 +1,41 @@
+{
+  "20.0": {
+    "H4": {
+      "native_event_candidates": 8,
+      "independent_candidates": 0,
+      "classified_curve_points": 674,
+      "event_classifications": {
+        "transcritical_forward": 5,
+        "saddle_node": 2,
+        "transcritical_backward": 1
+      },
+      "curve_classifications": {
+        "transcritical_forward": 260,
+        "transcritical_backward": 70,
+        "unresolved": 14,
+        "saddle_node": 330
+      },
+      "audit_correction_failures": 0,
+      "verified_events": 8
+    }
+  },
+  "200.0": {
+    "H4": {
+      "native_event_candidates": 16,
+      "independent_candidates": 0,
+      "classified_curve_points": 939,
+      "event_classifications": {
+        "transcritical_backward": 6,
+        "transcritical_forward": 2,
+        "saddle_node": 4
+      },
+      "curve_classifications": {
+        "transcritical_backward": 330,
+        "transcritical_forward": 330,
+        "saddle_node": 279
+      },
+      "audit_correction_failures": 0,
+      "verified_events": 12
+    }
+  }
+}

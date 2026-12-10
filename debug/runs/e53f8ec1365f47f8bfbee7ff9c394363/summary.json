@@ -1,0 +1,357 @@
+{
+  "engine": "reduced pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting_2d",
+  "dimensions": 2,
+  "depths": [
+    20.0,
+    200.0
+  ],
+  "axes": [
+    {
+      "name": "m_SM",
+      "low": 0.0,
+      "high": 0.001,
+      "resolution": 100
+    },
+    {
+      "name": "g_M",
+      "low": 0.0,
+      "high": 0.5,
+      "resolution": 100
+    }
+  ],
+  "seconds": 59.10821769999893,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D stable mode verifies pointwise attracting cycles only; native Hopf mode searches branches connected to sampled Hopf seeds; full native mode additionally searches disconnected branches. None of these finite searches proves global absence of periodic orbits.",
+  "diagnostics": 48,
+  "depth_workers": 2,
+  "seed_workers": 4,
+  "branch_workers": 4,
+  "performance": {
+    "20.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 29.93865360000018,
+      "oscillation_seconds": 3.008303100001285,
+      "elapsed_seconds": 32.946961499999816,
+      "discovery_seconds": 14.026586699999825,
+      "refinement_seconds": 0.6159741000010399
+    },
+    "200.0": {
+      "engine": "reduced_pseudo_arclength",
+      "equilibrium_seconds": 37.7323980000001,
+      "oscillation_seconds": 6.058528999999908,
+      "elapsed_seconds": 43.79093670000111,
+      "discovery_seconds": 17.147786699999415,
+      "refinement_seconds": 2.2387235000005603
+    }
+  },
+  "periodic": {
+    "20.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 29,
+        "checked_locations": 29,
+        "completed_locations": 29,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 5,
+        "msp_skipped_locations": 23,
+        "search_attempts": 4,
+        "native_attempts": 0,
+        "shooting_attempts": 0,
+        "elapsed_seconds": 2.9012704999986454,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [],
+        "incomplete_locations": [
+          [
+            0.5,
+            0.643847424
+          ],
+          [
+            0.5,
+            0.1578643495
+          ],
+          [
+            0.9637033935,
+            0.264393273
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.5,
+            0.037412793
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    },
+    "200.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 37,
+        "checked_locations": 37,
+        "completed_locations": 37,
+        "verified_periodic_locations": 0,
+        "analytical_exclusions": 5,
+        "msp_skipped_locations": 10,
+        "search_attempts": 96,
+        "native_attempts": 0,
+        "shooting_attempts": 0,
+        "elapsed_seconds": 5.896662099999958,
+        "unvisited_locations": [],
+        "deferred_candidate_locations": [],
+        "incomplete_locations": [
+          [
+            0.551656601,
+            0.135272
+          ],
+          [
+            0.551656601,
+            0.355272
+          ],
+          [
+            0.099656208,
+            0.135272
+          ],
+          [
+            0.099656208,
+            0.355272
+          ],
+          [
+            0.0016800173,
+            0.8781214225
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            1.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.25
+          ],
+          [
+            0.0214677265,
+            0.361672648
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.75
+          ],
+          [
+            0.047999607,
+            0.135272
+          ],
+          [
+            0.0374421037,
+            0.712053385
+          ],
+          [
+            0.0694673335,
+            0.361672648
+          ],
+          [
+            0.0855439198,
+            0.7178226435
+          ],
+          [
+            0.099656208,
+            0.724728
+          ],
+          [
+            0.25,
+            0.5
+          ],
+          [
+            0.25,
+            0.75
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.75
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.551656601,
+            0.724728
+          ],
+          [
+            0.75,
+            0.5
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            1.0
+          ],
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.0,
+            0.75
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  },
+  "refinement": {
+    "20.0": {
+      "rounds": [],
+      "equilibrium_checks": 498,
+      "stop_reason": "resolved",
+      "unresolved_regions": 0,
+      "unresolved_area": 0,
+      "map_pixel_area": 1e-06,
+      "geometry_actions": 7
+    },
+    "200.0": {
+      "rounds": [],
+      "equilibrium_checks": 687,
+      "stop_reason": "resolved",
+      "unresolved_regions": 0,
+      "unresolved_area": 0,
+      "map_pixel_area": 1e-06,
+      "geometry_actions": 10
+    }
+  },
+  "unresolved_area": {
+    "20.0": 0,
+    "200.0": 0
+  },
+  "panel_parameter": "N_wc",
+  "requested_depths": [
+    20.0,
+    200.0
+  ],
+  "completed_depths": [
+    20.0,
+    200.0
+  ],
+  "failed_depths": {},
+  "status": "completed"
+}
