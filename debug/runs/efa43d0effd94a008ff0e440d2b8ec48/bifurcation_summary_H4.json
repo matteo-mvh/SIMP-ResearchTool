@@ -1,0 +1,14 @@
+{
+  "native_event_candidates": 19,
+  "independent_candidates": 0,
+  "classified_curve_points": 5401,
+  "event_classifications": {
+    "transcritical_forward": 19
+  },
+  "curve_classifications": {
+    "transcritical_forward": 5365,
+    "invasion_threshold": 36
+  },
+  "audit_correction_failures": 0,
+  "verified_events": 19
+}

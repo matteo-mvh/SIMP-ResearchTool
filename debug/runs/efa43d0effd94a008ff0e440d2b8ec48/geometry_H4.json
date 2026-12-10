@@ -1,0 +1,133 @@
+[
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "P",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "P",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "0",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "0",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "SP",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "duplicate_curve_geometry",
+    "family": [
+      "0",
+      "invasion",
+      "M"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 2.950145702170291e-12,
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 1.558361689401784e-12,
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 1.715938745886395e-10,
+    "family": [
+      "SP",
+      "invasion",
+      "M"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 4.327089911635153e-09,
+    "family": [
+      "MP",
+      "invasion",
+      "S"
+    ],
+    "target_family": [
+      "MP",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "endpoint_join",
+    "distance": 5.353007830606114e-10,
+    "family": [
+      "M",
+      "invasion",
+      "S"
+    ],
+    "target_family": [
+      "M",
+      "invasion",
+      "S"
+    ]
+  },
+  {
+    "action": "subresolution_polygons",
+    "count": 995,
+    "area": 6.591062879083541e-08
+  }
+]

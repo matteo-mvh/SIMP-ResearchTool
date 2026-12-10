@@ -1,0 +1,2075 @@
+{
+  "method": "Adaptive ODE integration and shooting",
+  "algorithm": "2D prioritized rolling MSP Poincare search",
+  "analysis_mode": "stable",
+  "status": "completed_with_unresolved_searches",
+  "settings": {
+    "grid": 5,
+    "location_budget": 60,
+    "refinement_rounds": 2,
+    "location_workers": 2,
+    "priority": "MSP Re(lambda)/Im(lambda), then nearby verified cycles",
+    "msp_seed_policy": "Require a detected positive MSP equilibrium; missing roots unresolved."
+  },
+  "locations": [
+    {
+      "H": 4.0,
+      "u": 0.4249618938,
+      "v": 0.4218580799,
+      "uv": [
+        0.4249618938,
+        0.4218580799
+      ],
+      "x": 340.5445531462,
+      "y": 0.366393559925,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0074385999996593455,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0074385999996593455,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1621991925,
+      "v": 0.7002042307,
+      "uv": [
+        0.1621991925,
+        0.7002042307
+      ],
+      "x": 130.5971548075,
+      "y": 0.5751531730250001,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0068019999998796266,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0068019999998796266,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0924245183,
+      "v": 0.573681118,
+      "uv": [
+        0.0924245183,
+        0.573681118
+      ],
+      "x": 74.8471901217,
+      "y": 0.48026083849999995,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006301000001258217,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006301000001258217,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0852470189,
+      "v": 0.576378788,
+      "uv": [
+        0.0852470189,
+        0.576378788
+      ],
+      "x": 69.1123681011,
+      "y": 0.48228409099999997,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.008017699999982142,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.008017699999982142,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1000566961,
+      "v": 0.5714433695,
+      "uv": [
+        0.1000566961,
+        0.5714433695
+      ],
+      "x": 80.9453001839,
+      "y": 0.478582527125,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006679800000711111,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006679800000711111,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0787406982,
+      "v": 0.5795351495,
+      "uv": [
+        0.0787406982,
+        0.5795351495
+      ],
+      "x": 63.9138178618,
+      "y": 0.484651362125,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.008851200000208337,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.008851200000208337,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1789704501,
+      "v": 0.562168849,
+      "uv": [
+        0.1789704501,
+        0.562168849
+      ],
+      "x": 143.9973896299,
+      "y": 0.47162663675,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.009673700000348617,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.009673700000348617,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1076886268,
+      "v": 0.569665291,
+      "uv": [
+        0.1076886268,
+        0.569665291
+      ],
+      "x": 87.0432128132,
+      "y": 0.47724896824999996,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006344000001263339,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006344000001263339,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1963729473,
+      "v": 0.5613518065,
+      "uv": [
+        0.1963729473,
+        0.5613518065
+      ],
+      "x": 157.9019848927,
+      "y": 0.471013854875,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006877600000734674,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006877600000734674,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0742788835,
+      "v": 0.5822448645,
+      "uv": [
+        0.0742788835,
+        0.5822448645
+      ],
+      "x": 60.3488279165,
+      "y": 0.486683648375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006618700001126854,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006618700001126854,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1598486235,
+      "v": 0.5633328505,
+      "uv": [
+        0.1598486235,
+        0.5633328505
+      ],
+      "x": 128.7190501765,
+      "y": 0.472499637875,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.005837300001076073,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005837300001076073,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.117207802,
+      "v": 0.567906134,
+      "uv": [
+        0.117207802,
+        0.567906134
+      ],
+      "x": 94.649033798,
+      "y": 0.4759296005,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006059400000594906,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006059400000594906,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0694550565,
+      "v": 0.585861229,
+      "uv": [
+        0.0694550565,
+        0.585861229
+      ],
+      "x": 56.4945901435,
+      "y": 0.48939592175,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006032400000549387,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006032400000549387,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1450215454,
+      "v": 0.564514879,
+      "uv": [
+        0.1450215454,
+        0.564514879
+      ],
+      "x": 116.87221477460001,
+      "y": 0.47338615925,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.005672400000548805,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005672400000548805,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1259991612,
+      "v": 0.566607473,
+      "uv": [
+        0.1259991612,
+        0.566607473
+      ],
+      "x": 101.67332979879998,
+      "y": 0.47495560475000004,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.005907099999603815,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005907099999603815,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0659969142,
+      "v": 0.5890274485,
+      "uv": [
+        0.0659969142,
+        0.5890274485
+      ],
+      "x": 53.73153444580001,
+      "y": 0.491770586375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006908800000019255,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006908800000019255,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.2189855929,
+      "v": 0.5605196445,
+      "uv": [
+        0.2189855929,
+        0.5605196445
+      ],
+      "x": 175.96948872709999,
+      "y": 0.470389733375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006789900000512716,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006789900000512716,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.1366490252,
+      "v": 0.5653376745,
+      "uv": [
+        0.1366490252,
+        0.5653376745
+      ],
+      "x": 110.1825711348,
+      "y": 0.47400325587500003,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006733000000167522,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006733000000167522,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0626800508,
+      "v": 0.5926472875,
+      "uv": [
+        0.0626800508,
+        0.5926472875
+      ],
+      "x": 51.081360589199996,
+      "y": 0.49448546562499995,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.005664199999955599,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005664199999955599,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0601991174,
+      "v": 0.5958153795,
+      "uv": [
+        0.0601991174,
+        0.5958153795
+      ],
+      "x": 49.0990948026,
+      "y": 0.496861534625,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0073945000003732275,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0073945000003732275,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.2331357895,
+      "v": 0.5600977793,
+      "uv": [
+        0.2331357895,
+        0.5600977793
+      ],
+      "x": 187.2754958105,
+      "y": 0.47007333447500005,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.010378000000855536,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.010378000000855536,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0577342981,
+      "v": 0.599436609,
+      "uv": [
+        0.0577342981,
+        0.599436609
+      ],
+      "x": 47.129704181899996,
+      "y": 0.4995774567499999,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.007822499999747379,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.007822499999747379,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0555788981,
+      "v": 0.603058242,
+      "uv": [
+        0.0555788981,
+        0.603058242
+      ],
+      "x": 45.407539581900004,
+      "y": 0.5022936815000001,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006042900000466034,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006042900000466034,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.0,
+      "uv": [
+        0.0,
+        0.0
+      ],
+      "x": 1.0,
+      "y": 0.05,
+      "stable_equilibria": "SP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.009008499999254127,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.009008499999254127,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.25,
+      "uv": [
+        0.0,
+        0.25
+      ],
+      "x": 1.0,
+      "y": 0.2375,
+      "stable_equilibria": "SP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.009671300000263727,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.009671300000263727,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.5,
+      "uv": [
+        0.0,
+        0.5
+      ],
+      "x": 1.0,
+      "y": 0.425,
+      "stable_equilibria": "SP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.00822130000051402,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.00822130000051402,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 0.75,
+      "uv": [
+        0.0,
+        0.75
+      ],
+      "x": 1.0,
+      "y": 0.6125,
+      "stable_equilibria": "SP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.008245900000474649,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.008245900000474649,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0,
+      "v": 1.0,
+      "uv": [
+        0.0,
+        1.0
+      ],
+      "x": 1.0,
+      "y": 0.8,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "M has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0025390999999217456,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0025390999999217456,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.0,
+      "uv": [
+        0.25,
+        0.0
+      ],
+      "x": 200.75,
+      "y": 0.05,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.013663999998243526,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.013663999998243526,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.25,
+      "uv": [
+        0.25,
+        0.25
+      ],
+      "x": 200.75,
+      "y": 0.2375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.011420799999541487,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.011420799999541487,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.5,
+      "uv": [
+        0.25,
+        0.5
+      ],
+      "x": 200.75,
+      "y": 0.425,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.01088049999998475,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.01088049999998475,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 0.75,
+      "uv": [
+        0.25,
+        0.75
+      ],
+      "x": 200.75,
+      "y": 0.6125,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.00941670000065642,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.00941670000065642,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.25,
+      "v": 1.0,
+      "uv": [
+        0.25,
+        1.0
+      ],
+      "x": 200.75,
+      "y": 0.8,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0073402000016358215,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0073402000016358215,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.0,
+      "uv": [
+        0.5,
+        0.0
+      ],
+      "x": 400.5,
+      "y": 0.05,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.010190599999987171,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.010190599999987171,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.25,
+      "uv": [
+        0.5,
+        0.25
+      ],
+      "x": 400.5,
+      "y": 0.2375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0075021000011474825,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0075021000011474825,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.5,
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "x": 400.5,
+      "y": 0.425,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.008266500000900123,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.008266500000900123,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 0.75,
+      "uv": [
+        0.5,
+        0.75
+      ],
+      "x": 400.5,
+      "y": 0.6125,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.005109300000185613,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005109300000185613,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.5,
+      "v": 1.0,
+      "uv": [
+        0.5,
+        1.0
+      ],
+      "x": 400.5,
+      "y": 0.8,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.005133700000442332,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005133700000442332,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.0,
+      "uv": [
+        0.75,
+        0.0
+      ],
+      "x": 600.25,
+      "y": 0.05,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.007769299998471979,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.007769299998471979,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.25,
+      "uv": [
+        0.75,
+        0.25
+      ],
+      "x": 600.25,
+      "y": 0.2375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.007552099999884376,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.007552099999884376,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.5,
+      "uv": [
+        0.75,
+        0.5
+      ],
+      "x": 600.25,
+      "y": 0.425,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006589799999346724,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006589799999346724,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 0.75,
+      "uv": [
+        0.75,
+        0.75
+      ],
+      "x": 600.25,
+      "y": 0.6125,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.004949600001054932,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.004949600001054932,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.75,
+      "v": 1.0,
+      "uv": [
+        0.75,
+        1.0
+      ],
+      "x": 600.25,
+      "y": 0.8,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.004706199999418459,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.004706199999418459,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.0,
+      "uv": [
+        1.0,
+        0.0
+      ],
+      "x": 800.0,
+      "y": 0.05,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006664399999863235,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006664399999863235,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.25,
+      "uv": [
+        1.0,
+        0.25
+      ],
+      "x": 800.0,
+      "y": 0.2375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.006623399998716195,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006623399998716195,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.5,
+      "uv": [
+        1.0,
+        0.5
+      ],
+      "x": 800.0,
+      "y": 0.425,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.005736099999921862,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005736099999921862,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 0.75,
+      "uv": [
+        1.0,
+        0.75
+      ],
+      "x": 800.0,
+      "y": 0.6125,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.004859299999225186,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.004859299999225186,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.0,
+      "v": 1.0,
+      "uv": [
+        1.0,
+        1.0
+      ],
+      "x": 800.0,
+      "y": 0.8,
+      "stable_equilibria": "MP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "coarse",
+      "screening_seconds": 0.0042917999999190215,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0042917999999190215,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 1.66322e-05,
+      "v": 0.991500053,
+      "uv": [
+        1.66322e-05,
+        0.991500053
+      ],
+      "x": 1.0132891278,
+      "y": 0.79362503975,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "M has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.0018925999993371079,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.0018925999993371079,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0025614568,
+      "v": 0.4689125035,
+      "uv": [
+        0.0025614568,
+        0.4689125035
+      ],
+      "x": 3.0466039832,
+      "y": 0.40168437762500003,
+      "stable_equilibria": "SP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.006351699999868288,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006351699999868288,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0077395305,
+      "v": 0.9727728745,
+      "uv": [
+        0.0077395305,
+        0.9727728745
+      ],
+      "x": 7.1838848695,
+      "y": 0.7795796558750001,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "S has a strictly negative upper growth bound.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.004505999999310006,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.004505999999310006,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0088177849,
+      "v": 0.8930798191,
+      "uv": [
+        0.0088177849,
+        0.8930798191
+      ],
+      "x": 8.0454101351,
+      "y": 0.719809864325,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.004565999999613268,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.004565999999613268,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0099560986,
+      "v": 0.9412242565,
+      "uv": [
+        0.0099560986,
+        0.9412242565
+      ],
+      "x": 8.9549227814,
+      "y": 0.755918192375,
+      "stable_equilibria": "P",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": false,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.005095900000014808,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.005095900000014808,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0226070301,
+      "v": 0.7532822865,
+      "uv": [
+        0.0226070301,
+        0.7532822865
+      ],
+      "x": 19.0630170499,
+      "y": 0.614961714875,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.006780100000469247,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006780100000469247,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0231054272,
+      "v": 0.749656503,
+      "uv": [
+        0.0231054272,
+        0.749656503
+      ],
+      "x": 19.4612363328,
+      "y": 0.6122423772500001,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.006357899999784422,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006357899999784422,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0236099022,
+      "v": 0.746013719,
+      "uv": [
+        0.0236099022,
+        0.746013719
+      ],
+      "x": 19.8643118578,
+      "y": 0.6095102892500001,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.007575100000394741,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.007575100000394741,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0241210137,
+      "v": 0.7423518985,
+      "uv": [
+        0.0241210137,
+        0.7423518985
+      ],
+      "x": 20.272689946299998,
+      "y": 0.6067639238750001,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.006577899999683723,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006577899999683723,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0246390677,
+      "v": 0.7386710205,
+      "uv": [
+        0.0246390677,
+        0.7386710205
+      ],
+      "x": 20.6866150923,
+      "y": 0.604003265375,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.006618800000069314,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006618800000069314,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0251643858,
+      "v": 0.7349711625,
+      "uv": [
+        0.0251643858,
+        0.7349711625
+      ],
+      "x": 21.1063442542,
+      "y": 0.6012283718750001,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.006615300000703428,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.006615300000703428,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    },
+    {
+      "H": 4.0,
+      "u": 0.0256973006,
+      "v": 0.7312525295,
+      "uv": [
+        0.0256973006,
+        0.7312525295
+      ],
+      "x": 21.532143179400002,
+      "y": 0.598439397125,
+      "stable_equilibria": "MSP",
+      "stable_equilibrium_count": 1,
+      "equilibrium_search_error": "",
+      "oscillation_priority": null,
+      "oscillatory_instability": false,
+      "weak_oscillatory_damping": false,
+      "analytical_exclusion": "One-way S coupling; mixed M\u2013P plane excludes a periodic driver.",
+      "msp_equilibrium_found": true,
+      "sampling_stage": "refinement",
+      "screening_seconds": 0.007129499999791733,
+      "stable_cycle_found": false,
+      "coexistence_eq_and_cycle": false,
+      "status": "analytically_excluded",
+      "seconds": 0.007129499999791733,
+      "attractor_class": "stable_equilibrium_cycle_not_confirmed"
+    }
+  ],
+  "attempts": [],
+  "branches": [],
+  "hopf": [],
+  "coverage": {
+    "scheduled_locations": 60,
+    "checked_locations": 60,
+    "completed_locations": 60,
+    "verified_periodic_locations": 0,
+    "analytical_exclusions": 60,
+    "msp_skipped_locations": 0,
+    "search_attempts": 0,
+    "native_attempts": 0,
+    "shooting_attempts": 0,
+    "elapsed_seconds": 0.4794268000005104,
+    "unvisited_locations": [],
+    "deferred_candidate_locations": [
+      [
+        0.0262381574,
+        0.7275154725
+      ],
+      [
+        0.0267873121,
+        0.7237605235
+      ],
+      [
+        0.0273451278,
+        0.719988431
+      ],
+      [
+        0.0279119711,
+        0.71620021
+      ],
+      [
+        0.0284882068,
+        0.7123971905
+      ],
+      [
+        0.0290741893,
+        0.7085810925
+      ],
+      [
+        0.0296702528,
+        0.7047540945
+      ],
+      [
+        0.0302766967,
+        0.7009189295
+      ],
+      [
+        0.0308937699,
+        0.697078982
+      ],
+      [
+        0.0315216077,
+        0.6932386455
+      ],
+      [
+        0.0321602132,
+        0.689403353
+      ],
+      [
+        0.0328095118,
+        0.685579185
+      ],
+      [
+        0.0333862569,
+        0.6822477145
+      ],
+      [
+        0.0340548738,
+        0.67846433
+      ],
+      [
+        0.034733054,
+        0.6747151645
+      ],
+      [
+        0.0354200208,
+        0.6710099705
+      ],
+      [
+        0.0360275816,
+        0.667812078
+      ],
+      [
+        0.0367339018,
+        0.664188928
+      ],
+      [
+        0.0374611197,
+        0.6605661315
+      ],
+      [
+        0.0382115316,
+        0.656943345
+      ],
+      [
+        0.0389876942,
+        0.65332057
+      ],
+      [
+        0.0397925561,
+        0.649697807
+      ],
+      [
+        0.0406295329,
+        0.6460750595
+      ],
+      [
+        0.0415026042,
+        0.642452329
+      ],
+      [
+        0.042416436,
+        0.6388296195
+      ],
+      [
+        0.0433765348,
+        0.635206935
+      ],
+      [
+        0.044389446,
+        0.631584279
+      ],
+      [
+        0.0454630091,
+        0.6279616595
+      ],
+      [
+        0.0466066965,
+        0.6243390835
+      ],
+      [
+        0.0478320602,
+        0.6207165625
+      ],
+      [
+        0.0491533352,
+        0.6170941105
+      ],
+      [
+        0.050588265,
+        0.6134717465
+      ],
+      [
+        0.051954764,
+        0.610302272
+      ],
+      [
+        0.0536683309,
+        0.6066801565
+      ],
+      [
+        0.1408695428,
+        0.5648942948
+      ],
+      [
+        0.153434789,
+        0.5637937446
+      ],
+      [
+        0.1862735071,
+        0.5617907315
+      ],
+      [
+        0.2065612682,
+        0.5609406474
+      ],
+      [
+        0.2479681381,
+        0.5597134819
+      ],
+      [
+        0.2539174619,
+        0.5595768534
+      ],
+      [
+        0.267915831,
+        0.5592782684
+      ],
+      [
+        0.2730016043,
+        0.5591795934
+      ],
+      [
+        0.2832912709,
+        0.5589909444
+      ],
+      [
+        0.2864580246,
+        0.7464833052
+      ],
+      [
+        0.2973985977,
+        0.5587578152
+      ],
+      [
+        0.3029431414,
+        0.5586725252
+      ],
+      [
+        0.3166247245,
+        0.5584775573
+      ],
+      [
+        0.3226636255,
+        0.5583971423
+      ],
+      [
+        0.3360187218,
+        0.5582315059
+      ],
+      [
+        0.3424391829,
+        0.5581568279
+      ],
+      [
+        0.3555399708,
+        0.558014234
+      ],
+      [
+        0.362257957,
+        0.55794543
+      ],
+      [
+        0.3751576153,
+        0.5578212833
+      ],
+      [
+        0.3821101017,
+        0.5577581278
+      ],
+      [
+        0.3948494557,
+        0.5576489831
+      ],
+      [
+        0.4019887233,
+        0.5575910856
+      ],
+      [
+        0.4145985697,
+        0.557494319
+      ],
+      [
+        0.4218881412,
+        0.55744123
+      ],
+      [
+        0.434393129,
+        0.5573547988
+      ],
+      [
+        0.4418048149,
+        0.5573060643
+      ],
+      [
+        0.4537404851,
+        0.5572311972
+      ],
+      [
+        0.4608632457,
+        0.5571886667
+      ],
+      [
+        0.4714674701,
+        0.5571272728
+      ],
+      [
+        0.4831752655,
+        0.557063767
+      ],
+      [
+        0.4975948616,
+        0.5569896145
+      ],
+      [
+        0.5077395305,
+        0.9727728745
+      ],
+      [
+        0.5169680042,
+        0.5568972065
+      ],
+      [
+        0.5394084698,
+        0.5567991997
+      ],
+      [
+        0.5464635641,
+        0.5567700747
+      ],
+      [
+        0.5585362582,
+        0.5567221893
+      ],
+      [
+        0.5659574131,
+        0.5566938223
+      ],
+      [
+        0.576850206,
+        0.5566534851
+      ],
+      [
+        0.585908696,
+        0.5566213578
+      ],
+      [
+        0.5985010458,
+        0.5565782769
+      ],
+      [
+        0.6038929622,
+        0.544041337
+      ],
+      [
+        0.6058652875,
+        0.5565539774
+      ],
+      [
+        0.6184889339,
+        0.5565137482
+      ],
+      [
+        0.6258301554,
+        0.5564911557
+      ],
+      [
+        0.629105393,
+        0.531300408
+      ],
+      [
+        0.6384800687,
+        0.556453514
+      ],
+      [
+        0.6458011388,
+        0.556432451
+      ],
+      [
+        0.654577102,
+        0.5184224225
+      ],
+      [
+        0.6584675179,
+        0.5563971774
+      ],
+      [
+        0.6657709825,
+        0.5563774909
+      ],
+      [
+        0.6784526453,
+        0.5563443693
+      ],
+      [
+        0.6800536679,
+        0.505535812
+      ],
+      [
+        0.6825618648,
+        0.7496148615
+      ],
+      [
+        0.6857406519,
+        0.5563259263
+      ],
+      [
+        0.6984418524,
+        0.5562947526
+      ],
+      [
+        0.7055351139,
+        0.4926404655
+      ],
+      [
+        0.7057161414,
+        0.5562774371
+      ],
+      [
+        0.7184375558,
+        0.5562480414
+      ],
+      [
+        0.7218628301,
+        0.4843741975
+      ],
+      [
+        0.7310214559,
+        0.4797362805
+      ],
+      [
+        0.7384316362,
+        0.5562040045
+      ],
+      [
+        0.7456827621,
+        0.556188651
+      ],
+      [
+        0.7475522025,
+        0.4713630346
+      ],
+      [
+        0.7565127059,
+        0.4668231645
+      ],
+      [
+        0.7584222624,
+        0.5561624226
+      ],
+      [
+        0.765663711,
+        0.5561479256
+      ],
+      [
+        0.7732700057,
+        0.4583308627
+      ],
+      [
+        0.7784195713,
+        0.5561230767
+      ],
+      [
+        0.7820088678,
+        0.4539010345
+      ],
+      [
+        0.7990090374,
+        0.445281237
+      ],
+      [
+        0.8075651266,
+        0.440941825
+      ],
+      [
+        0.8245133713,
+        0.4323439245
+      ],
+      [
+        0.8333576092,
+        0.4278560413
+      ],
+      [
+        0.8500226006,
+        0.4193974205
+      ],
+      [
+        0.8587548216,
+        0.4498877365
+      ],
+      [
+        0.8590966618,
+        0.4147905086
+      ],
+      [
+        0.8755367125,
+        0.406441673
+      ],
+      [
+        0.8848747872,
+        0.4016982217
+      ],
+      [
+        0.9010556845,
+        0.3934766405
+      ],
+      [
+        0.9105960336,
+        0.3886278725
+      ],
+      [
+        0.9265794922,
+        0.3805022875
+      ],
+      [
+        0.9319243943,
+        0.4838486546
+      ],
+      [
+        0.936322524,
+        0.37554787
+      ],
+      [
+        0.9521081078,
+        0.3675185855
+      ],
+      [
+        0.9620654572,
+        0.3624524777
+      ]
+    ],
+    "incomplete_locations": [],
+    "pending_branches": [],
+    "incomplete_arms": [],
+    "limit_reached": true
+  },
+  "limitations": "Pointwise verified attracting MSP cycles only. No global absence claim, no unstable periodic branches, no certified periodic-region boundaries. Search order and warm starts can vary with worker completion order."
+}

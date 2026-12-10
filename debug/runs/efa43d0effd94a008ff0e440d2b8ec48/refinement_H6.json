@@ -1,0 +1,9 @@
+{
+  "rounds": [],
+  "equilibrium_checks": 6844,
+  "stop_reason": "below_map_resolution",
+  "unresolved_regions": 41,
+  "unresolved_area": 1.301564240290315e-07,
+  "map_pixel_area": 1e-06,
+  "geometry_actions": 12
+}
