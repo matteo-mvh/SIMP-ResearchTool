@@ -1,0 +1,242 @@
+[
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 39,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 41,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 37,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 38,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 30,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 53,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 53,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 54,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 59,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 82,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 88,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 66,
+    "community": "M",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 71,
+    "community": "MP",
+    "kind": "invasion",
+    "invader": "S"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 55,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 56,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "SP",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 103,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 103,
+    "community": "S",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 109,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 1,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 111,
+    "community": "P",
+    "kind": "invasion",
+    "invader": "M"
+  }
+]

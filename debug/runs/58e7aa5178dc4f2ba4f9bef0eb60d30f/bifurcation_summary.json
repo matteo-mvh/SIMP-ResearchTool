@@ -1,0 +1,60 @@
+{
+  "H1": {
+    "native_event_candidates": 12,
+    "independent_candidates": 0,
+    "classified_curve_points": 980,
+    "event_classifications": {
+      "unresolved": 2,
+      "transcritical_forward": 10
+    },
+    "curve_classifications": {
+      "transcritical_forward": 832,
+      "unresolved": 148
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 10
+  },
+  "H2": {
+    "native_event_candidates": 15,
+    "independent_candidates": 0,
+    "classified_curve_points": 1273,
+    "event_classifications": {
+      "unresolved": 1,
+      "transcritical_forward": 14
+    },
+    "curve_classifications": {
+      "transcritical_forward": 1141,
+      "unresolved": 132
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 14
+  },
+  "H4": {
+    "native_event_candidates": 21,
+    "independent_candidates": 0,
+    "classified_curve_points": 4362,
+    "event_classifications": {
+      "transcritical_forward": 21
+    },
+    "curve_classifications": {
+      "transcritical_forward": 4337,
+      "unresolved": 25
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 21
+  },
+  "H6": {
+    "native_event_candidates": 20,
+    "independent_candidates": 0,
+    "classified_curve_points": 4651,
+    "event_classifications": {
+      "transcritical_forward": 20
+    },
+    "curve_classifications": {
+      "transcritical_forward": 4590,
+      "unresolved": 61
+    },
+    "audit_correction_failures": 0,
+    "verified_events": 20
+  }
+}
