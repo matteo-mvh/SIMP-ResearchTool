@@ -30,6 +30,7 @@ FREQ_TOL = 1e-6
 COEFF_TOL = 1e-9
 
 COLORS = {
+    'invasion_threshold': '#666666',
     'saddle_node': '#222222',
     'transcritical_forward': '#2475B0',
     'transcritical_backward': '#D88A22',
@@ -39,6 +40,7 @@ COLORS = {
 }
 
 MARKERS = {
+    'invasion_threshold': '+',
     'saddle_node': '^',
     'transcritical_forward': 'o',
     'transcritical_backward': 'v',
@@ -48,6 +50,7 @@ MARKERS = {
 }
 
 LABELS = {
+    'invasion_threshold': 'Invasion threshold (subtype uncertain)',
     'saddle_node': 'Saddle-node (SN)',
     'transcritical_forward': 'Forward TC',
     'transcritical_backward': 'Backward TC',
@@ -385,7 +388,7 @@ def classify_local(f, j, uv, kind, residents, invader=None, state_step=1e-3):
 def classify_with_refinement(f, j, uv, kind, residents, invader, step):
     """Refine uncertain Hopf coefficients without relaxing verification."""
     original = classify_local(f, j, uv, kind, residents, invader, state_step=step)
-    if kind != 'hopf' or original['classification_status'] == 'verified':
+    if kind not in ('invasion', 'hopf') or original['classification_status'] == 'verified':
         return original
     reasons = ('Vanishing or numerically uncertain parameter crossing',
                'Possible degenerate Hopf / generalized Hopf')
@@ -413,7 +416,7 @@ def classify_with_refinement(f, j, uv, kind, residents, invader, step):
         if previous is not None and (
             result['classification'] == previous['classification']
             and reliable_nonzero(previous['parameter_coefficient'], result['parameter_coefficient'])
-            and reliable_nonzero(previous['first_lyapunov_coefficient'], result['first_lyapunov_coefficient'])
+            and reliable_nonzero(previous['nonlinear_coefficient'], result['nonlinear_coefficient'])
         ):
             result.update(derivative_step=h, derivative_refinements=level,
                           derivative_refinement_history=history)
@@ -483,6 +486,13 @@ def classify_event(row, base, axes):
 
         invader = (SPECIES.index(row['invader']) if row['kind'] == 'invasion' else None)
         result = classify_with_refinement(f, j, uv, row['kind'], residents, invader, step)
+        if (invader is not None and result['classification_status'] == 'unresolved'
+                and abs(rates[invader]) <= EIG_TOL
+                and result['classification_reason'].startswith((
+                    'Expected one simple zero eigenvalue', 'Additional nearly critical eigenvalue',
+                    'Vanishing or numerically uncertain parameter crossing',
+                    'Vanishing or uncertain quadratic coefficient'))):
+            result.update(classification='invasion_threshold', classification_status='threshold_only')
         output.update(result)
         if 'classification_axis' in result:
             output['classification_parameter'] = axes[result['classification_axis']].name
@@ -912,45 +922,21 @@ def plot_classification(events, curves, branches, axes, depth, folder, panel=Non
         for row in curves:
             groups.setdefault(row['curve'], []).append(row)
 
+        from scripts.continuation_plots import CURVE_STYLES, curve_sections, map_classification
+        shown = set()
         for path in groups.values():
             path.sort(key=lambda row: int(row['point']))
-            ax.plot(
-                [float(r['x']) for r in path],
-                [float(r['y']) for r in path],
-                color='.8',
-                lw=1.,
-                zorder=1,
-            )
-
-            # Color only segments whose endpoint
-            # classifications agree.
-            for a, b in zip(path[:-1], path[1:]):
-                category = a['classification']
-                if category != b['classification']:
-                    continue
-
-                ax.plot(
-                    [float(a['x']), float(b['x'])],
-                    [float(a['y']), float(b['y'])],
-                    color=COLORS[category],
-                    lw=1.7,
-                    zorder=2,
-                )
-
-        for category, color in COLORS.items():
-            rows = [r for r in events+curves if r['classification'] == category]
-            if not rows:
-                continue
-
-            ax.scatter(
-                [float(r['x']) for r in rows],
-                [float(r['y']) for r in rows],
-                color=color,
-                marker=MARKERS[category],
-                s=10,
-                label=LABELS[category],
-                zorder=3,
-            )
+            for category, section in curve_sections(path):
+                style,width,color,label = CURVE_STYLES[category]
+                ax.plot([float(r['x']) for r in section], [float(r['y']) for r in section],
+                        ls=style, lw=width, color=color, label=label if category not in shown else None)
+                shown.add(category)
+        for event in events:
+            category = map_classification(event)
+            _,_,color,label = CURVE_STYLES[category]
+            ax.scatter(float(event['x']), float(event['y']), color=color, s=12,
+                       label=label if category not in shown else None, zorder=3)
+            shown.add(category)
 
         ax.set_xlabel(axis_label(axes[0]))
         ax.set_ylabel(axis_label(axes[1]))

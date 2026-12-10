@@ -1,0 +1,196 @@
+{
+  "engine": "reduced pseudo-arclength",
+  "periodic_engine": "adaptive_ode_shooting",
+  "dimensions": 1,
+  "depths": [
+    4.0
+  ],
+  "axes": [
+    {
+      "name": "N_wc",
+      "low": 1.0,
+      "high": 800.0,
+      "resolution": 100
+    }
+  ],
+  "seconds": 18.696555399999852,
+  "equation_source": "model/shared_eqn.py",
+  "limitations": "1D periodic results are confirmed attracting cycles at independently sampled parameter locations. Finite initial conditions and parameter sampling cannot establish global absence of cycles. Unstable periodic branches and exact periodic folds are not traced in 1D. 2D stable mode verifies pointwise attracting cycles only; native Hopf mode searches branches connected to sampled Hopf seeds; full native mode additionally searches disconnected branches. None of these finite searches proves global absence of periodic orbits.",
+  "diagnostics": 14,
+  "depth_workers": 1,
+  "seed_workers": 4,
+  "branch_workers": 1,
+  "performance": {
+    "4.0": {
+      "engine": "reduced_pseudo_arclength",
+      "discovery_seconds": 0.19760889999997744,
+      "tracing_seconds": 1.9973563000003196,
+      "equilibrium_seconds": 3.795933100000184,
+      "oscillation_seconds": 2.7055266999996093,
+      "elapsed_seconds": 6.501463800001147
+    }
+  },
+  "periodic": {
+    "4.0": {
+      "verified_points": 0,
+      "coexistence_points": 0,
+      "status": "completed_with_unresolved_searches",
+      "coverage": {
+        "scheduled_locations": 23,
+        "checked_locations": 23,
+        "completed_locations": 23,
+        "native_attempts": 0,
+        "search_attempts": 40,
+        "msp_skipped_locations": 13,
+        "shooting_attempts": 0,
+        "direct_return_cycles": 0,
+        "analytical_exclusions": 0,
+        "refinement_rounds": 3,
+        "elapsed_seconds": 2.4768619000005856,
+        "verified_periodic_locations": 0,
+        "unvisited_locations": [],
+        "incomplete_locations": [
+          [
+            0.0
+          ],
+          [
+            0.0625
+          ],
+          [
+            0.125
+          ],
+          [
+            0.1875
+          ],
+          [
+            0.25
+          ],
+          [
+            0.3125
+          ],
+          [
+            0.375
+          ],
+          [
+            0.4375
+          ],
+          [
+            0.5
+          ],
+          [
+            0.5625
+          ],
+          [
+            0.625
+          ],
+          [
+            0.6875
+          ],
+          [
+            0.75
+          ],
+          [
+            0.8125
+          ],
+          [
+            0.875
+          ],
+          [
+            0.9375
+          ],
+          [
+            1.0
+          ],
+          [
+            0.03125
+          ],
+          [
+            0.53125
+          ],
+          [
+            0.015625
+          ],
+          [
+            0.515625
+          ],
+          [
+            0.0234375
+          ],
+          [
+            0.5234375
+          ]
+        ],
+        "pending_branches": [],
+        "incomplete_arms": [],
+        "limit_reached": false
+      }
+    }
+  },
+  "flux_diagnostics": {
+    "4.0": {
+      "equilibrium_rows": 3468,
+      "cycle_rows": 0,
+      "missing_cycle_flux_locations": [],
+      "figures": [],
+      "flux_basis": "areal, signed losses; P multiplied by H",
+      "cycle_summary": "trapezoidal mean and sampled extrema; no additional integration",
+      "seconds": 0.3288120999986859
+    }
+  },
+  "loop_analysis": {
+    "4.0": {
+      "points": 1156,
+      "figures": 0,
+      "undefined_modes": 0,
+      "loops": {
+        "L1": "M self",
+        "L2": "S self",
+        "L3": "P self",
+        "L4": "M\u2013S",
+        "L5": "M\u2013P",
+        "L6": "M\u2013P\u2013S"
+      }
+    }
+  },
+  "stable_branch_diagnostics": {
+    "4.0": {
+      "figures": [
+        "stable_biomass_N_wc_H4",
+        "stable_area_fluxes_N_wc_H4",
+        "stable_per_capita_rates_N_wc_H4",
+        "stable_resource_limitations_N_wc_H4",
+        "stable_leea_N_wc_H4",
+        "stable_experienced_light_N_wc_H4",
+        "stable_optical_depth_N_wc_H4"
+      ],
+      "tracks": [
+        [
+          {
+            "community": "SP",
+            "low": 1.0,
+            "high": 23.86930406864327
+          },
+          {
+            "community": "MSP",
+            "low": 23.86930406864327,
+            "high": 415.0172220301554
+          },
+          {
+            "community": "MP",
+            "low": 415.0172220301554,
+            "high": 800.0
+          }
+        ]
+      ]
+    }
+  },
+  "panel_parameter": "H",
+  "requested_depths": [
+    4.0
+  ],
+  "completed_depths": [
+    4.0
+  ],
+  "failed_depths": {},
+  "status": "completed"
+}

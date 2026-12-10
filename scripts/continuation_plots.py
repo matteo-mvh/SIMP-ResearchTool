@@ -706,13 +706,25 @@ def polygon_patch(poly,axes,**kwargs):
 
 
 CURVE_STYLES = {
+    'state_change': ('-', 1., '#555555', 'Stable-state change'),
+    'transcritical': ((0, (2.4, 1.6)), 1.35, '#111111', 'Transcritical'),
     'saddle_node': ('-', 2., '#151515', 'Saddle-node (fold)'),
-    'transcritical_forward': (':', 1.8, '#111111', 'Forward transcritical'),
-    'transcritical_backward': ('-.', 1.8, '#111111', 'Backward transcritical'),
     'hopf_supercritical': ('--', 1.9, '#bc244e', 'Supercritical Hopf'),
     'hopf_subcritical': ('-.', 1.9, '#bc244e', 'Subcritical Hopf'),
     'unresolved': (':', 1.5, '#666666', 'Unclassified boundary'),
 }
+
+
+def map_classification(row):
+    category = row.get('classification')
+    if category in ('transcritical_forward', 'transcritical_backward'):
+        return 'transcritical'
+    if (category == 'invasion_threshold' and row.get('kind') == 'invasion'
+            and row.get('classification_status') == 'threshold_only'
+            and row.get('classification_reason', '').startswith((
+                'Expected one simple zero eigenvalue', 'Additional nearly critical eigenvalue'))):
+        return 'transcritical'
+    return category if category in CURVE_STYLES else 'unresolved'
 
 
 def curve_sections(curve):
@@ -720,9 +732,8 @@ def curve_sections(curve):
     start = 0
     previous = None
     for i, (left, right) in enumerate(zip(curve, curve[1:])):
-        key = left.get('classification')
-        verified = all(r.get('classification_status') == 'verified' for r in (left, right))
-        if not verified or key != right.get('classification') or key not in CURVE_STYLES:
+        key = map_classification(left)
+        if key != map_classification(right):
             key = 'unresolved'
         if previous is not None and key != previous:
             yield previous, curve[start:i+1]
@@ -730,6 +741,58 @@ def curve_sections(curve):
         previous = key
     if previous is not None:
         yield previous, curve[start:]
+
+
+def state_change_lines(data, controls):
+    """Style shared polygon edges only where the two stable-state labels differ."""
+    from shapely import LineString, MultiLineString, STRtree, get_parts, line_merge
+
+    traces, styles = [], []
+    for curve in data['curves']:
+        for style, rows in curve_sections(curve):
+            traces.append(LineString([(r['u'], r['v']) for r in rows]))
+            styles.append(style)
+    tree = STRtree(traces)
+    lines = {}
+    from shapely import coverage_clean, unary_union
+    grouped = {}
+    for region in data['regions']:
+        poly = region['polygon']
+        if region['label'] == '?' and poly.buffer(-5e-6).is_empty:
+            # Remove a numerical sliver only if a classified continuation
+            # trace covers it. The adjacent known labels decide the boundary.
+            close = tree.query(poly, predicate='dwithin', distance=1e-5)
+            if any(styles[i] != 'unresolved' and traces[i].buffer(1e-5).covers(poly)
+                   for i in close):
+                continue
+        grouped.setdefault(region['label'], []).append(region['polygon'])
+    # Traces from different continuation seeds can enclose subpixel gaps.
+    # Repair the coverage before asking which stable states share an edge.
+    labels = list(grouped)
+    polygons = coverage_clean([unary_union(grouped[label]) for label in labels],
+                              gap_width=1e-5, snapping_distance=1e-10)
+    for i, left in enumerate(polygons):
+        for j in range(i+1, len(polygons)):
+            if '?' in (labels[i], labels[j]):
+                continue
+            shared = left.boundary.intersection(polygons[j].boundary)
+            for part in get_parts(shared):
+                if part.geom_type != 'LineString':
+                    continue
+                coords = list(part.coords)
+                for a, b in zip(coords, coords[1:]):
+                    edge = LineString([a,b])
+                    middle = edge.interpolate(.5, normalized=True)
+                    idx = tree.nearest(middle)
+                    key = 'state_change'
+                    if idx is not None and max(traces[idx].distance(edge.interpolate(t, normalized=True))
+                                               for t in (0., .5, 1.)) <= 1e-5:
+                        key = styles[idx]
+                    lines.setdefault(key, []).append([(controls[0].physical(u), controls[1].physical(v))
+                                                      for u,v in (a,b)])
+    # Join contiguous edges so the dash phase carries across polygon vertices.
+    return {key: [list(path.coords) for path in get_parts(line_merge(MultiLineString(edges)))]
+            for key, edges in lines.items()}
 
 
 def draw_curves(ax,data):
@@ -768,6 +831,11 @@ def finish_axes(axes,data,controls):
         ax.set_title(panel_label(d))
         ax.set_xlim(controls[0].low,controls[0].high);ax.set_ylim(controls[1].low,controls[1].high)
         space_map_ticks(ax)
+    if axes.shape == (2, 2):
+        fig = axes.flat[0].figure
+        fig.supxlabel(axis_label(controls[0]), x=.435, y=.055, fontsize=9)
+        fig.supylabel(axis_label(controls[1]), x=.053, y=.54, fontsize=9)
+        return
     for ax in axes[-1]:ax.set_xlabel(axis_label(controls[0]))
     for ax in axes[:,0]:ax.set_ylabel(axis_label(controls[1]))
 
@@ -789,16 +857,21 @@ def visible_region_labels(datasets,axes):
     return visible
 
 
-def plot_2d(datasets,controls,folder):
+def plot_2d(datasets,controls,folder, *, states_only=False):
     labels=sorted({r['label'] for d in datasets for r in d['regions']})
     palette={label:BASE_COLORS.get(label,OTHER_COLORS[i%len(OTHER_COLORS)]) for i,label in enumerate(labels)}
     kinds={key for d in datasets for curve in d['curves'] for key, _ in curve_sections(curve)}
     events=[Line2D([],[],ls=style,lw=width,color=color,label=label)
             for key,(style,width,color,label) in CURVE_STYLES.items() if key in kinds]
     with plt.rc_context({'font.size':9,'pdf.fonttype':42,'ps.fonttype':42}):
+        from matplotlib.collections import LineCollection
+        boundaries = [state_change_lines(d, controls) for d in datasets]
+        state_events = [Line2D([], [], ls=style, lw=width, color=color, label=label)
+                        for key, (style,width,color,label) in CURVE_STYLES.items()
+                        if any(key in lines for lines in boundaries)]
         for bw in (False,True):
             fig,axes=depth_axes(len(datasets))
-            for ax,data in zip(axes.flat,datasets):
+            for ax,data,lines in zip(axes.flat,datasets,boundaries):
                 for region in data['regions']:
                     label=region['label'];poly=region['polygon']
                     ax.add_patch(polygon_patch(poly,controls,facecolor=('white' if label!='?' else '#eeeeee') if bw else palette[label],edgecolor='none'))
@@ -806,7 +879,10 @@ def plot_2d(datasets,controls,folder):
                         pt=poly.representative_point()
                         ax.text(controls[0].physical(pt.x),controls[1].physical(pt.y),label,
                                 ha='center',va='center',fontsize=8,clip_on=True)
-                draw_curves(ax,data)
+                for key, segments in lines.items():
+                    style,width,color,_ = CURVE_STYLES[key]
+                    ax.add_collection(LineCollection(segments, linestyles=style, linewidths=width,
+                                                     colors=color, zorder=6))
                 for cycle in data.get('oscillations',[]):
                     if cycle['status']=='verified_periodic':
                         stable=cycle['stability']=='stable'
@@ -815,7 +891,7 @@ def plot_2d(datasets,controls,folder):
             finish_axes(axes,datasets,controls)
             display={'?':'Unresolved','∅':'No stable state found'}
             visible=visible_region_labels(datasets,axes)
-            handles=events if bw else [Patch(facecolor=palette[l],label=display.get(l,l)) for l in labels if l in visible]+events
+            handles=state_events if bw else [Patch(facecolor=palette[l],label=display.get(l,l)) for l in labels if l in visible]+state_events
             cycle_labels=sorted({(r['stable_equilibria'],r['community']) for d in datasets
                                  for r in d.get('oscillations',[]) if r['status']=='verified_periodic' and r['stability']=='stable'})
             handles=handles+[Line2D([],[],ls='',marker='o',markeredgecolor='black',
@@ -825,6 +901,8 @@ def plot_2d(datasets,controls,folder):
                 handles.append(Line2D([],[],ls='',marker='^',markerfacecolor='none',color=STATE_COLORS['MSP'],label='Unstable / unresolved orbit'))
             if handles:fig.legend(handles=handles,loc='center left',bbox_to_anchor=(.77,.52),frameon=False,fontsize=8)
             save(fig,folder,'stable_states_2D_BW_labels' if bw else 'stable_states_2D_color')
+        if states_only:
+            return
         for component in ('M','S','P_area','N_area'):
             fig,axes=depth_axes(len(datasets))
             all_values=[s['selected'][component] for d in datasets for r in d['regions'] if r['label']!='?'
