@@ -1,0 +1,20 @@
+{
+  "run_id": "5fc9ecb9d493442dae2b71480bf20376",
+  "analysis_id": "continuation_1d",
+  "created_at": "2026-12-10T16:30:33+00:00",
+  "started_at": "2026-12-10T16:30:34+00:00",
+  "python": "3.13.1",
+  "command": [
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\.venv\\Scripts\\python.exe",
+    "-u",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\scripts\\continuation_1d\\run.py",
+    "--config",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261210_173033_LEEAContinuation_5fc9ecb9\\config.json",
+    "--output",
+    "C:\\Users\\Mmm\\OneDrive\\Master Studies\\Master Thesis\\code\\SIMP_Control_Center\\results\\runs\\20261210_173033_LEEAContinuation_5fc9ecb9"
+  ],
+  "status": "completed",
+  "ended_at": "2026-12-10T16:30:55+00:00",
+  "exit_code": 0,
+  "registered_seeds": 0
+}

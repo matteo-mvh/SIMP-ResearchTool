@@ -1,0 +1,114 @@
+[
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 113,
+    "community": "M",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 113,
+    "community": "M",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 58,
+    "community": "MP",
+    "reduced_dimension": 1,
+    "explicit_macro": true
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 52,
+    "community": "MP",
+    "reduced_dimension": 1,
+    "explicit_macro": true
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 467,
+    "community": "MS",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 66,
+    "community": "MS",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  },
+  {
+    "direction": -1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 146,
+    "community": "MSP",
+    "reduced_dimension": 1,
+    "explicit_macro": true
+  },
+  {
+    "direction": 1,
+    "reason": "chart_or_presence_boundary: Failed physical/stationarity check",
+    "points": 15,
+    "community": "MSP",
+    "reduced_dimension": 1,
+    "explicit_macro": true
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 119,
+    "community": "P",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 52,
+    "community": "P",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 52,
+    "community": "S",
+    "reduced_dimension": 0,
+    "explicit_macro": false
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 52,
+    "community": "S",
+    "reduced_dimension": 0,
+    "explicit_macro": false
+  },
+  {
+    "direction": -1,
+    "reason": "range_boundary",
+    "points": 119,
+    "community": "SP",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  },
+  {
+    "direction": 1,
+    "reason": "range_boundary",
+    "points": 52,
+    "community": "SP",
+    "reduced_dimension": 1,
+    "explicit_macro": false
+  }
+]
